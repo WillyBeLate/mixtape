@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.22.0", d: "2026-11-28", e: [
+    ["neu", "Aufgestockt (rund 180 neue Songs): ABBA, Queen, Coldplay, Udo Jürgens, Grönemeyer und Die Ärzte auf je 50–60 Songs, Finnland 65, Polen 63, Türkei 45, Electro & EDM auf 103 und Spanisch & Latino auf 112. Die neuen Songs kommen nach der Nachtprüfung ins Spiel."],
+  ]},
   { v: "0.21.4", d: "2026-11-28", e: [
     ["fix", "Prüfliste von Hand durchgesehen: 12 Spotify-Versionen bestätigt, 57 Jahre per Quelle bestätigt bzw. korrigiert – u. a. „Steh auf, wenn du am Boden bist“ (2002), „Bonnie & Clyde“ (1996), „Land unter“ (1993), „194 Länder“ (2018), „Cuba“ (1978)."],
   ]},
