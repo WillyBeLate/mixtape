@@ -170,9 +170,10 @@
    "seit": "2026-11-28"
   },
   "Tańczące Eurydyki|Anna German": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 1964,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Sen o Warszawie|Czesław Niemen": {
    "status": "unsicher",
@@ -189,46 +190,43 @@
    "seit": "2026-11-28"
   },
   "Kolorowe jarmarki|Maryla Rodowicz": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 1977,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Jolka, Jolka pamiętasz|Budka Suflera": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 1982,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Biała flaga|Republika": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 1982,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Baśka|Wilki": {
-   "status": "neu suchen",
-   "id": "7IgMV8ly65ucFmoWghpFsd",
-   "name": "Baśka",
-   "artist": "Wilki",
-   "album": "4",
-   "date": "2005-04-01",
-   "typ": "album",
+   "status": "nicht gefunden",
    "jahr": 1992,
-   "flags": [
-    "nur spätere Ausgabe (2005)"
-   ],
    "abgelehnt": [
     "7IgMV8ly65ucFmoWghpFsd"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Martılar|Edis": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 2016,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Pişman Değilim|Semicenk": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 2021,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Marina|Rocco Granata": {
    "status": "unsicher",
@@ -259,9 +257,9 @@
    "seit": "2026-11-28"
   },
   "Die Liebe meines Lebens (Für immer du)|Claudia Jung": {
-   "status": "neu suchen",
-   "id": "4B4cqYhat1RCTtR9rn2hUZ",
-   "name": "Die Liebe meines Lebens (Für Immer Du) - Classic Mix",
+   "status": "unsicher",
+   "id": "5XoFgM9D7ZVFqXBAWwJo28",
+   "name": "Die Liebe meines Lebens (Für Immer Du) - Country Mix Extended",
    "artist": "Claudia Jung",
    "album": "Liebe meines Lebens (Für Immer Du)",
    "date": "2026-06-26",
@@ -273,73 +271,80 @@
    "abgelehnt": [
     "4B4cqYhat1RCTtR9rn2hUZ"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Jenseits von Eden|Nino de Angelo": {
-   "status": "neu suchen",
-   "id": "7sPG6wNhvZEmlxgINSLs7d",
-   "name": "Jenseits von Eden - Single Version",
+   "status": "unsicher",
+   "id": "7dlgDblB0DLQJ0xSg1EzEO",
+   "name": "Jenseits von Eden - 2021",
    "artist": "Nino de Angelo",
-   "album": "Jenseits von Eden",
-   "date": "2014-01-01",
+   "album": "Gesegnet und Verflucht (Helden & Träumer Edition)",
+   "date": "2022-02-25",
    "typ": "album",
    "jahr": 1983,
    "flags": [
-    "nur spätere Ausgabe (2014)",
-    "Versionshinweis im Titel"
+    "nur spätere Ausgabe (2022)"
    ],
-   "seit": "2026-11-28"
+   "abgelehnt": [
+    "7sPG6wNhvZEmlxgINSLs7d"
+   ],
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Land unter|Herbert Grönemeyer": {
-   "status": "neu suchen",
-   "id": "1JxOFJEIFsPrqW29yAIQAR",
-   "name": "Land unter - Remastered 2016",
+   "status": "unsicher",
+   "id": "1TVi0Ko9xDkXLbyfKTqXT5",
+   "name": "Land unter",
    "artist": "Herbert Grönemeyer",
-   "album": "Chaos (Remastered 2016)",
-   "date": "1993-05-24",
-   "typ": "album",
+   "album": "Was Muss Muss - Best Of",
+   "date": "2008-01-01",
+   "typ": "compilation",
    "jahr": 1988,
    "flags": [
-    "nur spätere Ausgabe (1993)"
+    "nur auf Sampler"
    ],
    "abgelehnt": [
     "1JxOFJEIFsPrqW29yAIQAR"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Wunder gibt es immer wieder|Katja Ebstein": {
-   "status": "neu suchen",
-   "id": "5RwHsUNR6Vrx5fFbgfTxmy",
-   "name": "Wunder Gibt Es Immer Wieder",
+   "status": "unsicher",
+   "id": "3BKrmS7x99qM9zVPTf0Lu2",
+   "name": "Wunder gibt es immer wieder",
    "artist": "Katja Ebstein",
-   "album": "Witkiewicz",
-   "date": "2005-12-02",
+   "album": "Wunder gibt es immer wieder",
+   "date": "2025-10-24",
    "typ": "album",
    "jahr": 1970,
    "flags": [
-    "nur spätere Ausgabe (2005)"
+    "nur spätere Ausgabe (2025)"
    ],
    "abgelehnt": [
     "5RwHsUNR6Vrx5fFbgfTxmy"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "194 Länder|Mark Forster": {
-   "status": "neu suchen",
-   "id": "6rnJn3QbXeYUQpdFsr3kzm",
+   "status": "unsicher",
+   "id": "64q4SWpo1RMTDMB1OTntDP",
    "name": "194 Länder",
    "artist": "Mark Forster",
-   "album": "LIEBE",
-   "date": "2018-11-16",
+   "album": "LIEBE s/w",
+   "date": "2019-11-29",
    "typ": "album",
    "jahr": 2016,
    "flags": [
-    "nur spätere Ausgabe (2018)"
+    "nur spätere Ausgabe (2019)"
    ],
    "abgelehnt": [
     "6rnJn3QbXeYUQpdFsr3kzm"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Bonnie & Clyde|Die Toten Hosen": {
    "status": "unsicher",
@@ -384,9 +389,10 @@
    "seit": "2026-11-28"
   },
   "Bettina, zieh dir bitte etwas an|Fred Sonnenschein": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 1983,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Eisgekühlter Bommerlunder|Die Toten Hosen": {
    "status": "unsicher",
@@ -473,14 +479,16 @@
    "seit": "2026-11-28"
   },
   "A-Ba-Ni-Bi|Izhar Cohen": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 1978,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Hallelujah|Milk and Honey": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 1979,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Dancing Lasha Tumbai|Verka Serduchka": {
    "status": "unsicher",
@@ -511,9 +519,10 @@
    "seit": "2026-11-28"
   },
   "Mustafa|Bob Azzam": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 1960,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Big Bad John|Jimmy Dean": {
    "status": "unsicher",
@@ -572,21 +581,22 @@
    "seit": "2026-11-28"
   },
   "Marmor, Stein und Eisen bricht|Drafi Deutscher": {
-   "status": "neu suchen",
-   "id": "1L5y2fsLTY9K2PMdbasiH7",
-   "name": "Marmor, Stein und Eisen bricht (Neuaufnahme)",
+   "status": "unsicher",
+   "id": "2qnulLjWZIAxPpDt5XH7lN",
+   "name": "Marmor, Stein und Eisen bricht",
    "artist": "Drafi Deutscher",
-   "album": "Marmor, Stein und Eisen bricht",
-   "date": "2002-06-01",
-   "typ": "single",
+   "album": "Keep Smiling",
+   "date": "2002-10-04",
+   "typ": "compilation",
    "jahr": 1965,
    "flags": [
-    "nur spätere Ausgabe (2002)"
+    "nur auf Sampler"
    ],
    "abgelehnt": [
     "1L5y2fsLTY9K2PMdbasiH7"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Caravan|Duke Ellington": {
    "status": "unsicher",
@@ -603,9 +613,9 @@
    "seit": "2026-11-28"
   },
   "Guildo hat euch lieb!|Guildo Horn": {
-   "status": "neu suchen",
-   "id": "3I9ivcOBwYWzOeWLu5COuK",
-   "name": "Guildo hat euch lieb! - Slapstick",
+   "status": "unsicher",
+   "id": "4t4gJadOzp1E70bAbw71cO",
+   "name": "Guildo hat euch lieb! - Klassik",
    "artist": "Guildo Horn, Die Orthopädischen Strümpfe",
    "album": "Guildo hat euch lieb! (25 Jahre Piep)",
    "date": "2023-04-28",
@@ -617,7 +627,8 @@
    "abgelehnt": [
     "3I9ivcOBwYWzOeWLu5COuK"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Heimweh|Freddy Quinn": {
    "status": "unsicher",
@@ -634,38 +645,13 @@
    "seit": "2026-11-28"
   },
   "Friedenspanzer|Die Ärzte": {
-   "status": "neu suchen",
-   "id": "3sN6oxlKoqjrBnyh8yvXAF",
-   "name": "Friedenspanzer (Neue Super-Fassung, ehrlich!)",
-   "artist": "Die Ärzte",
-   "album": "Bäst Of",
-   "date": "2006-10-06",
-   "typ": "compilation",
+   "status": "nicht gefunden",
    "jahr": 2007,
-   "flags": [
-    "nur auf Sampler"
-   ],
    "abgelehnt": [
     "3sN6oxlKoqjrBnyh8yvXAF"
    ],
-   "seit": "2026-11-28"
-  },
-  "ME!|Taylor Swift": {
-   "status": "neu suchen",
-   "id": "1R0a2iXumgCiFb7HEZ7gUE",
-   "name": "Don’t Blame Me",
-   "artist": "Taylor Swift",
-   "album": "reputation",
-   "date": "2017-11-10",
-   "typ": "album",
-   "jahr": 2019,
-   "flags": [
-    "Spotify-Album von 2017 – älter als unser Jahr 2019"
-   ],
-   "abgelehnt": [
-    "1R0a2iXumgCiFb7HEZ7gUE"
-   ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Mambo Italiano|Rosemary Clooney": {
    "status": "unsicher",
@@ -682,112 +668,92 @@
    "seit": "2026-11-28"
   },
   "Danza Kuduro|Don Omar": {
-   "status": "neu suchen",
-   "id": "6UcRpwQooAsR4ru2IPEcFP",
-   "name": "Danza Kuduro 2019 - Diamont Dr",
-   "artist": "Lucenzo, Don Omar, Big Ali, Luigi Ramirez",
-   "album": "Emigrante Del Mundo",
-   "date": "2020-12-04",
-   "typ": "album",
+   "status": "unsicher",
+   "id": "1z1WFjgfl2W1OaiLeIULmd",
+   "name": "Danza Kuduro",
+   "artist": "W&W, AXMO, Andre Schnura, Lucenzo, Don Omar",
+   "album": "Danza Kuduro",
+   "date": "2024-10-25",
+   "typ": "single",
    "jahr": 2010,
    "flags": [
-    "nur spätere Ausgabe (2020)"
+    "nur spätere Ausgabe (2024)"
    ],
    "abgelehnt": [
     "6UcRpwQooAsR4ru2IPEcFP"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Copacabana|Barry Manilow": {
-   "status": "neu suchen",
-   "id": "3hWOGUIOcqKDoVpFBLp9Qc",
-   "name": "Copacabana (At the Copa)",
+   "status": "unsicher",
+   "id": "3VgVhmZkA99quKw6O5NLNh",
+   "name": "Copacabana - Remastered",
    "artist": "Barry Manilow",
-   "album": "The Greatest Songs Of The Seventies",
-   "date": "2007-09-10",
-   "typ": "album",
+   "album": "The Complete Collection...And Then Some",
+   "date": "1992-11-10",
+   "typ": "compilation",
    "jahr": 1978,
    "flags": [
-    "nur spätere Ausgabe (2007)"
+    "nur auf Sampler"
    ],
    "abgelehnt": [
     "3hWOGUIOcqKDoVpFBLp9Qc"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Tretboot in Seenot|Frl. Menke": {
-   "status": "neu suchen",
-   "id": "33bSyCfPMQGaFT0uHFTVv3",
-   "name": "Tretboot in Seenot",
+   "status": "unsicher",
+   "id": "0Ib5LwlJ87RQnFyIuSyso1",
+   "name": "Tretboot in Seenot - Andreas Linden Club Mix",
    "artist": "Frl. Menke, De Lancaster",
    "album": "Tretboot in Seenot",
    "date": "2017-01-13",
    "typ": "single",
    "jahr": 1982,
    "flags": [
-    "nur spätere Ausgabe (2017)"
+    "nur spätere Ausgabe (2017)",
+    "Versionshinweis im Titel"
    ],
    "abgelehnt": [
     "33bSyCfPMQGaFT0uHFTVv3"
    ],
-   "seit": "2026-11-28"
-  },
-  "Cry|Michael Jackson": {
-   "status": "neu suchen",
-   "id": "5j1hnJbfDm8WmqdZ0MPmbo",
-   "name": "You Can Cry On My Shoulder - Single Version",
-   "artist": "Michael Jackson",
-   "album": "Ben",
-   "date": "1972-08-04",
-   "typ": "album",
-   "jahr": 2001,
-   "flags": [
-    "Spotify-Album von 1972 – älter als unser Jahr 2001",
-    "Versionshinweis im Titel"
-   ],
-   "abgelehnt": [
-    "5j1hnJbfDm8WmqdZ0MPmbo"
-   ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "This Is It|Michael Jackson": {
-   "status": "neu suchen",
-   "id": "49xZUHJrpCWnb1OWoVYXue",
-   "name": "This Is It (with Michael Jackson)",
-   "artist": "Paul Anka, Michael Jackson",
-   "album": "Duets",
-   "date": "2013-04-05",
-   "typ": "album",
+   "status": "unsicher",
+   "id": "5XaOvJcyNBNXRohL3eB9dL",
+   "name": "This Is It",
+   "artist": "Michael Jackson",
+   "album": "Michael Jackson's This Is It",
+   "date": "2009-10-26",
+   "typ": "compilation",
    "jahr": 2009,
    "flags": [
-    "nur spätere Ausgabe (2013)"
+    "nur auf Sampler"
    ],
    "abgelehnt": [
     "49xZUHJrpCWnb1OWoVYXue"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Stark|Ich + Ich": {
-   "status": "neu suchen",
-   "id": "4BH3bwOLMm7VLqMNuU5VT6",
-   "name": "Stark - Long Version",
-   "artist": "Ich + Ich, Adel Tawil",
-   "album": "Vom selben Stern (Exklusive Version)",
-   "date": "2008-11-21",
-   "typ": "album",
+   "status": "nicht gefunden",
    "jahr": 2007,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
    "abgelehnt": [
     "4BH3bwOLMm7VLqMNuU5VT6"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Hinterm Horizont|Udo Lindenberg": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 1987,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Christmas (Baby Please Come Home)|Darlene Love": {
    "status": "unsicher",
@@ -804,124 +770,131 @@
    "seit": "2026-11-28"
   },
   "Merry Christmas Darling|Carpenters": {
-   "status": "neu suchen",
-   "id": "3qPeF3U10lZYScRS9JY8cu",
-   "name": "Merry Christmas, Darling",
-   "artist": "Carpenters, Royal Philharmonic Orchestra",
-   "album": "Carpenters With The Royal Philharmonic Orchestra",
-   "date": "2018-12-07",
-   "typ": "album",
+   "status": "unsicher",
+   "id": "6W65jVdn0JtttcvFN1KppC",
+   "name": "Merry Christmas Darling - Single Version",
+   "artist": "Carpenters",
+   "album": "The Essential Collection (1965-1997)",
+   "date": "2002-10-15",
+   "typ": "compilation",
    "jahr": 1970,
    "flags": [
-    "nur spätere Ausgabe (2018)"
+    "nur auf Sampler",
+    "Versionshinweis im Titel"
    ],
    "abgelehnt": [
     "3qPeF3U10lZYScRS9JY8cu"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Der Junge mit der Mundharmonika|Bernd Clüver": {
-   "status": "neu suchen",
-   "id": "7o8mCrWOh6WhLbCJE1MhrF",
-   "name": "Der Junge mit der Mundharmonika (feat. Manuela)",
+   "status": "unsicher",
+   "id": "7nAHi74kqDUrQ5bL257qj9",
+   "name": "Der Junge mit der Mundharmonika - feat. Manuela",
    "artist": "Bernd Clüver, Manuela",
-   "album": "Lieben heißt leben",
-   "date": "2003-01-13",
+   "album": "Seine Größten Erfolge",
+   "date": "2007-03-30",
    "typ": "compilation",
-   "jahr": 1973,
+   "jahr": 1972,
    "flags": [
     "nur auf Sampler"
    ],
    "abgelehnt": [
     "7o8mCrWOh6WhLbCJE1MhrF"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Kreuzberger Nächte|Gebrüder Blattschuss": {
-   "status": "neu suchen",
-   "id": "4s44JIyNHGksBQJVA8WmFi",
-   "name": "Kreuzberger Nächte 2008",
+   "status": "unsicher",
+   "id": "5zOTYihDHgLl1K2o2w1S9O",
+   "name": "Kreuzberger Nächte",
    "artist": "Gebrüder Blattschuss",
-   "album": "Kreuzberger Nächte 2008",
-   "date": "2008-01-18",
-   "typ": "single",
+   "album": "Die Sieger - Das beste aus 40 Jahren Hitparade",
+   "date": "2009-02-20",
+   "typ": "compilation",
    "jahr": 1978,
    "flags": [
-    "nur spätere Ausgabe (2008)"
+    "nur auf Sampler"
    ],
    "abgelehnt": [
     "4s44JIyNHGksBQJVA8WmFi"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Mama Laudaaa|Almklausi": {
-   "status": "neu suchen",
-   "id": "6xUmX3B8YtUkeSj8KZ4SK6",
-   "name": "Mama Laudaaa - Après Ski Edition",
-   "artist": "Almklausi",
-   "album": "Mama Laudaaa (Après Ski Edition)",
-   "date": "2018-10-05",
-   "typ": "single",
+   "status": "unsicher",
+   "id": "5Ix7UuyAYwlg8EePeJTxEk",
+   "name": "Mama Laudaaa",
+   "artist": "Almklausi, Specktakel",
+   "album": "Mallorca Hits 2018 powered by Xtreme Sound",
+   "date": "2018-05-04",
+   "typ": "compilation",
    "jahr": 2010,
    "flags": [
-    "nur spätere Ausgabe (2018)"
+    "nur auf Sampler"
    ],
    "abgelehnt": [
     "6xUmX3B8YtUkeSj8KZ4SK6"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Coal Miner's Daughter|Loretta Lynn": {
-   "status": "neu suchen",
-   "id": "3IUU4AieO7iC4yPjfVvAUh",
-   "name": "Coal Miner's Daughter",
+   "status": "unsicher",
+   "id": "0ZS5ksNkCuqcwKXz4HifT3",
+   "name": "Coal Miner's Daughter (Recitation)",
    "artist": "Loretta Lynn",
-   "album": "Wouldn't It Be Great",
-   "date": "2018-09-28",
+   "album": "Still Woman Enough",
+   "date": "2021-03-19",
    "typ": "album",
    "jahr": 1970,
    "flags": [
-    "nur spätere Ausgabe (2018)"
+    "nur spätere Ausgabe (2021)"
    ],
    "abgelehnt": [
     "3IUU4AieO7iC4yPjfVvAUh"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "How Do I Live|LeAnn Rimes": {
-   "status": "neu suchen",
-   "id": "4gUtVFKNloFhCTOx8GxndN",
-   "name": "How Do I Live - Mr. Mig Club Radio Edit",
-   "artist": "LeAnn Rimes, Mr. Mig",
-   "album": "How Do I Live (Dance Mixes)",
-   "date": "1997-06-03",
+   "status": "unsicher",
+   "id": "7eJuKKES6UqidFF8FRdPNP",
+   "name": "How Do I Live - Re-Imagined",
+   "artist": "LeAnn Rimes",
+   "album": "How Do I Live (Re-Imagined)",
+   "date": "2018-03-30",
    "typ": "single",
    "jahr": 1997,
    "flags": [
-    "Versionshinweis im Titel"
+    "nur spätere Ausgabe (2018)"
    ],
    "abgelehnt": [
     "4gUtVFKNloFhCTOx8GxndN"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Gente di mare|Umberto Tozzi": {
-   "status": "neu suchen",
-   "id": "7ntft9zMGbBQwy1iOsOL09",
-   "name": "Gente Di Mare - Version 2010",
-   "artist": "Al Bano, Umberto Tozzi",
-   "album": "The Great Italian Songbook",
-   "date": "2010-01-01",
+   "status": "unsicher",
+   "id": "6fq2oEFBKqIy1hv8UMpNzg",
+   "name": "Gente di mare",
+   "artist": "Umberto Tozzi",
+   "album": "Yesterday, Today",
+   "date": "2012-05-15",
    "typ": "album",
    "jahr": 1987,
    "flags": [
-    "nur spätere Ausgabe (2010)",
-    "Versionshinweis im Titel"
+    "nur spätere Ausgabe (2012)"
    ],
    "abgelehnt": [
     "7ntft9zMGbBQwy1iOsOL09"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Si la vie est cadeau|Corinne Hermès": {
    "status": "unsicher",
@@ -938,12 +911,12 @@
    "seit": "2026-11-28"
   },
   "Hundert Mann und ein Befehl|Freddy Quinn": {
-   "status": "neu suchen",
-   "id": "5RCpX9bfYyHKtKsZKWao6C",
-   "name": "Hundert Mann und ein Befehl - Autorisierte Neuaufnahme 1991",
+   "status": "unsicher",
+   "id": "3EXmn5KC3ZVsNr5nCqzrmP",
+   "name": "Hundert Mann und ein Befehl",
    "artist": "Freddy Quinn",
-   "album": "Schön war die Zeit",
-   "date": "1991",
+   "album": "Glanzlichter",
+   "date": "2015-02-23",
    "typ": "compilation",
    "jahr": 1966,
    "flags": [
@@ -952,29 +925,31 @@
    "abgelehnt": [
     "5RCpX9bfYyHKtKsZKWao6C"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "St. Elmo's Fire (Man in Motion)|John Parr": {
-   "status": "neu suchen",
-   "id": "1lZeAoeRbCSKRyqx1PBvT6",
-   "name": "St Elmo's Fire (Anniversary Edition)",
+   "status": "unsicher",
+   "id": "1A2PWRltFrX8iB8IP3CUgo",
+   "name": "St. Elmos Fire (Man in Motion)",
    "artist": "John Parr",
-   "album": "St Elmo's Fire (Anniversary Edition)",
-   "date": "2013-09-18",
-   "typ": "single",
+   "album": "St. Elmo's Fire - Music From The Original Motion Picture Soundtrack",
+   "date": "1985-01-01",
+   "typ": "compilation",
    "jahr": 1985,
    "flags": [
-    "nur spätere Ausgabe (2013)"
+    "nur auf Sampler"
    ],
    "abgelehnt": [
     "1lZeAoeRbCSKRyqx1PBvT6"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Exterminate!|SNAP!": {
-   "status": "neu suchen",
-   "id": "71MoFUOB8gkhSAXBra9RYQ",
-   "name": "Exterminate - feat. Niki Haris - Endzeit 7",
+   "status": "unsicher",
+   "id": "3VWCHScOOxDU26B3JSpgb7",
+   "name": "Exterminate - feat. Niki Haris",
    "artist": "SNAP!, Niki Haris",
    "album": "Exterminate (feat. Niki Haris)",
    "date": "1990-11-13",
@@ -986,90 +961,50 @@
    "abgelehnt": [
     "71MoFUOB8gkhSAXBra9RYQ"
    ],
-   "seit": "2026-11-28"
-  },
-  "It's Alright|East 17": {
-   "status": "neu suchen",
-   "id": "1vfyb8ne02w37q8mQgyHzX",
-   "name": "It's Alright - The Ballad Mix",
-   "artist": "East 17",
-   "album": "It's Alright (Remixes)",
-   "date": "1993-01-01",
-   "typ": "single",
-   "jahr": 1993,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "abgelehnt": [
-    "1vfyb8ne02w37q8mQgyHzX"
-   ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Thank You (Falettinme Be Mice Elf Agin)|Sly & the Family Stone": {
-   "status": "neu suchen",
-   "id": "46WP0OdSspEBfJpHBFrcM0",
-   "name": "Thank You for Talkin' to Me, Africa",
+   "status": "unsicher",
+   "id": "08Fxi3F9WlPDt8xRebUeDG",
+   "name": "Thank You (Falettinme Be Mice Elf Agin)",
    "artist": "Sly & The Family Stone",
-   "album": "There's a Riot Goin' On",
-   "date": "1971-11-01",
+   "album": "SLY LIVES! (Aka The Burden Of Black Genius)",
+   "date": "2025-02-13",
    "typ": "album",
    "jahr": 1969,
    "flags": [
-    "nur spätere Ausgabe (1971)"
+    "nur spätere Ausgabe (2025)"
    ],
    "abgelehnt": [
     "46WP0OdSspEBfJpHBFrcM0"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Get Up (I Feel Like Being a) Sex Machine|James Brown": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 1970,
-   "seit": "2026-11-28"
-  },
-  "Fly, Robin, Fly|Silver Convention": {
-   "status": "neu suchen",
-   "id": "4BzIFYuujBQsdmELx5fUhA",
-   "name": "Fly Robin Fly - Alternate Mix",
-   "artist": "Silver Convention",
-   "album": "Save Me",
-   "date": "1975-01-01",
-   "typ": "album",
-   "jahr": 1975,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "abgelehnt": [
-    "4BzIFYuujBQsdmELx5fUhA"
-   ],
-   "seit": "2026-11-28"
-  },
-  "Get Down Tonight|KC and the Sunshine Band": {
-   "status": "neu suchen",
-   "jahr": 1975,
-   "seit": "2026-11-28"
-  },
-  "That's the Way (I Like It)|KC and the Sunshine Band": {
-   "status": "neu suchen",
-   "jahr": 1975,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Car Wash|Rose Royce": {
-   "status": "neu suchen",
-   "id": "2pbWkjtGtjkzBdZ95GFINm",
-   "name": "Car Wash - Long Version",
+   "status": "unsicher",
+   "id": "2fwhPYJviq6R9qGZs5vTFQ",
+   "name": "Car Wash",
    "artist": "Rose Royce",
-   "album": "Car Wash",
-   "date": "1976-01-01",
-   "typ": "album",
+   "album": "Love Funk",
+   "date": "2000-05-02",
+   "typ": "compilation",
    "jahr": 1976,
    "flags": [
-    "Versionshinweis im Titel"
+    "nur auf Sampler"
    ],
    "abgelehnt": [
     "2pbWkjtGtjkzBdZ95GFINm"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Got to Give It Up|Marvin Gaye": {
    "status": "unsicher",
@@ -1086,39 +1021,41 @@
    "seit": "2026-11-28"
   },
   "More Than a Woman|Bee Gees": {
-   "status": "neu suchen",
-   "id": "0L3XCv9i9IHs8cJEVhsJ3J",
-   "name": "More Than A Woman - SG's Paradise Edit",
-   "artist": "Bee Gees, SG Lewis",
-   "album": "More Than A Woman (SG's Paradise Edit)",
-   "date": "2021-06-25",
-   "typ": "single",
+   "status": "unsicher",
+   "id": "3KfFrcJoCFXU2uFiO7XwTh",
+   "name": "More Than A Woman - From \"Saturday Night Fever\" Soundtrack",
+   "artist": "Bee Gees",
+   "album": "Saturday Night Fever (The Original Movie Soundtrack Deluxe Edition)",
+   "date": "1977-11-15",
+   "typ": "compilation",
    "jahr": 1977,
    "flags": [
-    "nur spätere Ausgabe (2021)",
+    "nur auf Sampler",
     "Versionshinweis im Titel"
    ],
    "abgelehnt": [
     "0L3XCv9i9IHs8cJEVhsJ3J"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Last Dance|Donna Summer": {
-   "status": "neu suchen",
-   "id": "4nWrCsWZzxiXX8FYHbydzl",
-   "name": "Last Dance - 12\" Version",
+   "status": "unsicher",
+   "id": "7pczsvGagWqde6Xr9LMvtZ",
+   "name": "Last Dance",
    "artist": "Donna Summer, Marc Paul Simon, Bobby Guttadaro",
-   "album": "Bad Girls (Deluxe Edition)",
-   "date": "1979-04-25",
-   "typ": "album",
+   "album": "Thank God It's Friday (Original Motion Picture Soundtrack)",
+   "date": "1978-04-22",
+   "typ": "compilation",
    "jahr": 1978,
    "flags": [
-    "Versionshinweis im Titel"
+    "nur auf Sampler"
    ],
    "abgelehnt": [
     "4nWrCsWZzxiXX8FYHbydzl"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Cuba|Gibson Brothers": {
    "status": "unsicher",
@@ -1135,42 +1072,28 @@
    "seit": "2026-11-28"
   },
   "Knock on Wood|Amii Stewart": {
-   "status": "neu suchen",
-   "id": "6hG8HM8AqD5wIJTQH37sIV",
-   "name": "Knock on Wood (7\" Edit)",
+   "status": "unsicher",
+   "id": "7uPY04JODJM6EKFoJp65LL",
+   "name": "Knock on Wood",
    "artist": "Amii Stewart",
-   "album": "Knock on Wood",
-   "date": "2024-03-22",
-   "typ": "single",
+   "album": "Ultimate 70s",
+   "date": "2022-04-22",
+   "typ": "compilation",
    "jahr": 1979,
    "flags": [
-    "nur spätere Ausgabe (2024)",
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-11-28"
-  },
-  "Axel F|Harold Faltermeyer": {
-   "status": "neu suchen",
-   "id": "6JQ7RvkydVBiftAV9wsjvh",
-   "name": "Axel F - Extended Version",
-   "artist": "Harold Faltermeyer",
-   "album": "Axel F (The M & M Mix)",
-   "date": "1984-01-01",
-   "typ": "single",
-   "jahr": 1984,
-   "flags": [
-    "Versionshinweis im Titel"
+    "nur auf Sampler"
    ],
    "abgelehnt": [
-    "6JQ7RvkydVBiftAV9wsjvh"
+    "6hG8HM8AqD5wIJTQH37sIV"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Café del Mar|Energy 52": {
-   "status": "neu suchen",
-   "id": "791WQUn8PePLamJVPgGKZC",
-   "name": "Café Del Mar - Three 'N One Radio Edit",
-   "artist": "Energy 52, Three 'N One",
+   "status": "unsicher",
+   "id": "5utf0CcB5fwNOY4Emmt6mX",
+   "name": "Café Del Mar - DJ Kid Paul Mix",
+   "artist": "Energy 52, DJ Kid Paul",
    "album": "Café Del Mar: The Best of the Remixes",
    "date": "2005-07-28",
    "typ": "single",
@@ -1182,16 +1105,17 @@
    "abgelehnt": [
     "791WQUn8PePLamJVPgGKZC"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Feel So Close|Calvin Harris": {
-   "status": "neu suchen",
-   "id": "0K40h9LfEW12p7kk35vT1Y",
-   "name": "Feel So Close - Extended Mix",
+   "status": "unsicher",
+   "id": "1gihuPhrLraKYrJMAEONyc",
+   "name": "Feel So Close - Radio Edit",
    "artist": "Calvin Harris",
-   "album": "Feel So Close",
-   "date": "2011-08-19",
-   "typ": "single",
+   "album": "18 Months",
+   "date": "2012-10-29",
+   "typ": "album",
    "jahr": 2011,
    "flags": [
     "Versionshinweis im Titel"
@@ -1199,24 +1123,8 @@
    "abgelehnt": [
     "0K40h9LfEW12p7kk35vT1Y"
    ],
-   "seit": "2026-11-28"
-  },
-  "Hey Brother|Avicii": {
-   "status": "neu suchen",
-   "id": "4f1PgGgzxo6fHH98jt1cK0",
-   "name": "Hey Brother - Extended Version",
-   "artist": "Avicii",
-   "album": "Hey Brother (Remixes)",
-   "date": "2013-01-01",
-   "typ": "single",
-   "jahr": 2013,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "abgelehnt": [
-    "4f1PgGgzxo6fHH98jt1cK0"
-   ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Plastic Love|Mariya Takeuchi": {
    "status": "unsicher",
@@ -1233,143 +1141,83 @@
    "seit": "2026-11-28"
   },
   "Polyrhythm|Perfume": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 2007,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Blue Bird|Ikimonogakari": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 2008,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Gentleman|PSY": {
-   "status": "neu suchen",
-   "id": "5IH5jVDkZISI9Drtx4BJEO",
-   "name": "I'm A Gentleman",
-   "artist": "Psyche",
-   "album": "Tales From The Darkside",
-   "date": "1990-06-13",
-   "typ": "album",
+   "status": "unsicher",
+   "id": "6djlRvx69CBXQAoXKqk082",
+   "name": "Gentleman",
+   "artist": "PSY",
+   "album": "Best of 10s",
+   "date": "2021-02-26",
+   "typ": "compilation",
    "jahr": 2013,
    "flags": [
-    "Spotify-Album von 1990 – älter als unser Jahr 2013"
+    "nur auf Sampler"
    ],
    "abgelehnt": [
     "5IH5jVDkZISI9Drtx4BJEO"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Gurenge|LiSA": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 2019,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Racing into the Night|YOASOBI": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 2019,
-   "seit": "2026-11-28"
-  },
-  "Butter|BTS": {
-   "status": "neu suchen",
-   "id": "3bjg5cbmuwDoS7e2dAWyRG",
-   "name": "Butterfly",
-   "artist": "BTS",
-   "album": "The Most Beautiful Moment in Life Pt.2",
-   "date": "2015-11-30",
-   "typ": "album",
-   "jahr": 2021,
-   "flags": [
-    "Spotify-Album von 2015 – älter als unser Jahr 2021"
-   ],
-   "abgelehnt": [
-    "3bjg5cbmuwDoS7e2dAWyRG"
-   ],
-   "seit": "2026-11-28"
-  },
-  "Money|LISA": {
-   "status": "neu suchen",
-   "id": "5EedmVnj72Rtx8R6JPZoeX",
-   "name": "Everything Money Can Buy",
-   "artist": "Lisa Dal Bello",
-   "album": "Lisa Dal Bello",
-   "date": "1977-01-01",
-   "typ": "album",
-   "jahr": 2021,
-   "flags": [
-    "Spotify-Album von 1977 – älter als unser Jahr 2021"
-   ],
-   "abgelehnt": [
-    "5EedmVnj72Rtx8R6JPZoeX"
-   ],
-   "seit": "2026-11-28"
-  },
-  "On The Ground|ROSÉ": {
-   "status": "neu suchen",
-   "id": "4DH6rNMbk2dHjuIgP40QWV",
-   "name": "Feet On The Ground",
-   "artist": "Pernille Rosendahl",
-   "album": "Dark Bird",
-   "date": "2016-04-08",
-   "typ": "album",
-   "jahr": 2021,
-   "flags": [
-    "Spotify-Album von 2016 – älter als unser Jahr 2021"
-   ],
-   "abgelehnt": [
-    "4DH6rNMbk2dHjuIgP40QWV"
-   ],
-   "seit": "2026-11-28"
-  },
-  "Flower|JISOO": {
-   "status": "neu suchen",
-   "id": "1eCc4sV6lIECBeD8TYO33x",
-   "name": "Rain Of Flowers",
-   "artist": "Soeun & Jisoo",
-   "album": "Rain Of Flowers",
-   "date": "2020-04-08",
-   "typ": "single",
-   "jahr": 2023,
-   "flags": [
-    "Spotify-Album von 2020 – älter als unser Jahr 2023"
-   ],
-   "abgelehnt": [
-    "1eCc4sV6lIECBeD8TYO33x"
-   ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Gracias a la Vida|Mercedes Sosa": {
-   "status": "neu suchen",
-   "id": "0aL4gILFQsJ6JXllb3gw3G",
-   "name": "Gracias A La Vida - En Directo",
+   "status": "unsicher",
+   "id": "0UKSse3fcKetDzXnXzE1Pv",
+   "name": "Gracias A La Vida",
    "artist": "Mercedes Sosa",
-   "album": "Mercedes Sosa En Argentina (En Directo)",
-   "date": "1982-01-01",
+   "album": "30 años",
+   "date": "1993-01-01",
    "typ": "album",
    "jahr": 1971,
    "flags": [
-    "nur spätere Ausgabe (1982)"
+    "nur spätere Ausgabe (1993)"
    ],
    "abgelehnt": [
     "0aL4gILFQsJ6JXllb3gw3G"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Aserejé|Las Ketchup": {
-   "status": "neu suchen",
-   "id": "6UEfyhyfhYQsyipxOd95Ie",
-   "name": "The Ketchup Song (Aserejé) - Spanglish Version",
+   "status": "unsicher",
+   "id": "3ZT9yfaYbpPbFFfYUJjVI8",
+   "name": "Aserejé (2018 Radio Mix)",
    "artist": "Las Ketchup",
-   "album": "Hijas del Tomate",
-   "date": "2002",
-   "typ": "album",
+   "album": "Aserejé (2018 Radio Mix)",
+   "date": "2018-11-08",
+   "typ": "single",
    "jahr": 2002,
    "flags": [
+    "nur spätere Ausgabe (2018)",
     "Versionshinweis im Titel"
    ],
    "abgelehnt": [
     "6UEfyhyfhYQsyipxOd95Ie"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Valió la Pena|Marc Anthony": {
    "status": "unsicher",
@@ -1399,23 +1247,6 @@
    ],
    "seit": "2026-11-28"
   },
-  "Ich weiß, was ich will|Udo Jürgens": {
-   "status": "neu suchen",
-   "id": "3KG0DSXm1gSVSrSLvUK4Tz",
-   "name": "Ich weiß, was ich will - Original Long-Version",
-   "artist": "Udo Jürgens",
-   "album": "Ich weiß, was ich will (Original Long-Version)",
-   "date": "1979-10-28",
-   "typ": "single",
-   "jahr": 1979,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "abgelehnt": [
-    "3KG0DSXm1gSVSrSLvUK4Tz"
-   ],
-   "seit": "2026-11-28"
-  },
   "Das wünsch' ich dir|Udo Jürgens": {
    "status": "unsicher",
    "id": "2wbB6PiHacQRMIdF9jxydS",
@@ -1431,35 +1262,23 @@
    "seit": "2026-11-28"
   },
   "Heute beginnt der Rest deines Lebens|Udo Jürgens": {
-   "status": "neu suchen",
-   "id": "7zGs2s2NJcx6crJwNvSQDi",
+   "status": "unsicher",
+   "id": "6D1aXu7E2s3Iwaibg25teq",
    "name": "Heute beginnt der Rest deines Lebens - Udos Version",
    "artist": "Udo Jürgens",
-   "album": "Zärtlicher Chaot",
-   "date": "1995-11-10",
+   "album": "Ihr von morgen",
+   "date": "2000-05-15",
    "typ": "album",
    "jahr": 1995,
    "flags": [
+    "nur spätere Ausgabe (2000)",
     "Versionshinweis im Titel"
    ],
-   "seit": "2026-11-28"
-  },
-  "Morgen|Herbert Grönemeyer": {
-   "status": "neu suchen",
-   "id": "5HEh5vlYMyzpCzSbUIIpWN",
-   "name": "Morgenrot - Remastered 2016",
-   "artist": "Herbert Grönemeyer",
-   "album": "Chaos (Remastered 2016)",
-   "date": "1993-05-24",
-   "typ": "album",
-   "jahr": 2014,
-   "flags": [
-    "Spotify-Album von 1993 – älter als unser Jahr 2014"
-   ],
    "abgelehnt": [
-    "5HEh5vlYMyzpCzSbUIIpWN"
+    "7zGs2s2NJcx6crJwNvSQDi"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Claudia hat 'nen Schäferhund|Die Ärzte": {
    "status": "unsicher",
@@ -1504,26 +1323,10 @@
    "seit": "2026-11-28"
   },
   "Die Antwort bin ich|Die Ärzte": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 2003,
-   "seit": "2026-11-28"
-  },
-  "Breit|Die Ärzte": {
-   "status": "neu suchen",
-   "id": "7AJMxyuCmTGRNvmPOClqRw",
-   "name": "Der Afro von Paul Breitner",
-   "artist": "Die Ärzte",
-   "album": "Le Frisur",
-   "date": "1996-05-25",
-   "typ": "album",
-   "jahr": 2007,
-   "flags": [
-    "Spotify-Album von 1996 – älter als unser Jahr 2007"
-   ],
-   "abgelehnt": [
-    "7AJMxyuCmTGRNvmPOClqRw"
-   ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Alles im Griff (auf dem sinkenden Schiff)|Udo Jürgens": {
    "status": "unsicher",
@@ -1582,48 +1385,238 @@
    "seit": "2026-11-28"
   },
   "Telefony|Republika": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 1983,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Jaka róża, taki cierń|Edyta Geppert": {
-   "status": "neu suchen",
+   "status": "nicht gefunden",
    "jahr": 1984,
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Szklana pogoda|Lombard": {
-   "status": "neu suchen",
-   "id": "4FLlgvEWdbAasguGfMKu49",
-   "name": "Szklana Pogoda",
-   "artist": "Lombard",
-   "album": "Lombard Swing",
-   "date": "2016-04-01",
+   "status": "unsicher",
+   "id": "2oODkOddHfufp4LS9iky1W",
+   "name": "Szklana pogoda",
+   "artist": "Lombard, Marta Cugier",
+   "album": "LOMBARD 40/40 (CD4)",
+   "date": "2025-03-28",
    "typ": "album",
    "jahr": 1984,
    "flags": [
-    "nur spätere Ausgabe (2016)"
+    "nur spätere Ausgabe (2025)"
    ],
    "abgelehnt": [
     "4FLlgvEWdbAasguGfMKu49"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
   },
   "Przeżyj to sam|Lombard": {
-   "status": "neu suchen",
-   "id": "5aiqXGnweyx8PDvQ2SxTqc",
-   "name": "Przeżyj To Sam",
-   "artist": "Lombard",
-   "album": "Lombard Swing",
-   "date": "2016-04-01",
+   "status": "unsicher",
+   "id": "2ntukXVr6AF1YkWyOGZIvb",
+   "name": "Przeżyj to sam",
+   "artist": "Lombard, Grzegorz Strozniak",
+   "album": "Lombard 40/40 (CD1)",
+   "date": "2025-01-03",
    "typ": "album",
    "jahr": 1985,
    "flags": [
-    "nur spätere Ausgabe (2016)"
+    "nur spätere Ausgabe (2025)"
    ],
    "abgelehnt": [
     "5aiqXGnweyx8PDvQ2SxTqc"
    ],
-   "seit": "2026-11-28"
+   "seit": "2026-11-28",
+   "versuche": 1
+  },
+  "Zawsze tam gdzie ty|Lady Pank": {
+   "status": "unsicher",
+   "id": "1f3C0tSFKsjcflvMCa3X27",
+   "name": "Zawsze tam gdzie Ty",
+   "artist": "Lady Pank",
+   "album": "Zawsze tam gdzie Ty",
+   "date": "2007-12-13",
+   "typ": "album",
+   "jahr": 1988,
+   "flags": [
+    "nur spätere Ausgabe (2007)"
+   ],
+   "seit": "2026-11-29",
+   "versuche": 1
+  },
+  "Dmuchawce, latawce, wiatr|Urszula": {
+   "status": "unsicher",
+   "id": "3AHVG9lA9ecTKjXSHON8lf",
+   "name": "Dmuchawce, latawce, wiatr",
+   "artist": "Urszula, Budka Suflera",
+   "album": "Urszula 1983 (2011 Remastered)",
+   "date": "2011-01-01",
+   "typ": "album",
+   "jahr": 1996,
+   "flags": [
+    "nur spätere Ausgabe (2011)"
+   ],
+   "seit": "2026-11-29",
+   "versuche": 1
+  },
+  "Jesteś szalona|Boys": {
+   "status": "unsicher",
+   "id": "6LKcoNixZ0rNfYrjlij35K",
+   "name": "Jesteś Szalona - Bonus Track",
+   "artist": "Boys",
+   "album": "Zadowoleni",
+   "date": "1999-01-01",
+   "typ": "album",
+   "jahr": 1997,
+   "flags": [
+    "nur spätere Ausgabe (1999)"
+   ],
+   "seit": "2026-11-29",
+   "versuche": 1
+  },
+  "Warszawa|T.Love": {
+   "status": "unsicher",
+   "id": "5lFmuFUZM6vF36fzjnJZSu",
+   "name": "Warszawa",
+   "artist": "T.Love",
+   "album": "Pocisk miłości",
+   "date": "1991-10-11",
+   "typ": "album",
+   "jahr": 1997,
+   "flags": [
+    "Spotify-Album von 1991 – älter als unser Jahr 1997"
+   ],
+   "seit": "2026-11-29",
+   "versuche": 1
+  },
+  "Bambaşka Biri|Ajda Pekkan": {
+   "status": "unsicher",
+   "id": "3fGaGCZpIL7CNvz1IcAIIn",
+   "name": "Bambaşka Biri",
+   "artist": "Ajda Pekkan",
+   "album": "Süper Star, Vol.2",
+   "date": "2013-02-28",
+   "typ": "album",
+   "jahr": 1975,
+   "flags": [
+    "nur spätere Ausgabe (2013)"
+   ],
+   "seit": "2026-11-29",
+   "versuche": 1
+  },
+  "Ele Güne Karşı|MFÖ": {
+   "status": "unsicher",
+   "id": "1iTjhHfixkSRmlnN27dUqu",
+   "name": "Ele Güne Karşı",
+   "artist": "MFÖ",
+   "album": "MFÖ",
+   "date": "2003-06-20",
+   "typ": "single",
+   "jahr": 1984,
+   "flags": [
+    "nur spätere Ausgabe (2003)"
+   ],
+   "seit": "2026-11-29",
+   "versuche": 1
+  },
+  "Didai Didai Dai|MFÖ": {
+   "status": "unsicher",
+   "id": "5nSz1ouWzlJW51ywcvcEWx",
+   "name": "Didai Didai Dai",
+   "artist": "MFÖ",
+   "album": "Peki Peki Anladık",
+   "date": "2007-02-14",
+   "typ": "album",
+   "jahr": 1985,
+   "flags": [
+    "nur spätere Ausgabe (2007)"
+   ],
+   "seit": "2026-11-29",
+   "versuche": 1
+  },
+  "Gülpembe|Barış Manço": {
+   "status": "unsicher",
+   "id": "5au0Qx28lE5J5RSvTF6oR8",
+   "name": "Gülpembe",
+   "artist": "Barış Manço",
+   "album": "Sözüm Meclisten Dışarı",
+   "date": "1981-04-09",
+   "typ": "album",
+   "jahr": 1985,
+   "flags": [
+    "Spotify-Album von 1981 – älter als unser Jahr 1985"
+   ],
+   "seit": "2026-11-29",
+   "versuche": 1
+  },
+  "Bu Akşam|Duman": {
+   "status": "unsicher",
+   "id": "6jo5kjABNphNwXQ8ZyOLtZ",
+   "name": "Bu Akşam",
+   "artist": "Duman",
+   "album": "Belki Alışman Lazım",
+   "date": "2002-10-16",
+   "typ": "album",
+   "jahr": 2005,
+   "flags": [
+    "Spotify-Album von 2002 – älter als unser Jahr 2005"
+   ],
+   "seit": "2026-11-29",
+   "versuche": 1
+  },
+  "Hepsi Senin mi?|Tarkan": {
+   "status": "unsicher",
+   "id": "72QQfTR5KfRJbVxaDrSmWO",
+   "name": "Hepsi Senin Mi?",
+   "artist": "Tarkan",
+   "album": "Aacayipsin",
+   "date": "1994",
+   "typ": "album",
+   "jahr": 2007,
+   "flags": [
+    "Spotify-Album von 1994 – älter als unser Jahr 2007"
+   ],
+   "seit": "2026-11-29",
+   "versuche": 1
+  },
+  "Vaziyetler|Sıla": {
+   "status": "unsicher",
+   "id": "5voZKuwzMtKxp4Vkgc7kdY",
+   "name": "Vaziyetler",
+   "artist": "Sıla",
+   "album": "Yeni Ay",
+   "date": "2014-03-04",
+   "typ": "album",
+   "jahr": 2012,
+   "flags": [
+    "nur spätere Ausgabe (2014)"
+   ],
+   "seit": "2026-11-29",
+   "versuche": 1
+  },
+  "Felaket|Ezhel": {
+   "status": "unsicher",
+   "id": "5vJTUmbKFvFMcirWag0XJD",
+   "name": "Felaket",
+   "artist": "Ezhel",
+   "album": "Felaket",
+   "date": "2019-02-01",
+   "typ": "single",
+   "jahr": 2017,
+   "flags": [
+    "nur spätere Ausgabe (2019)"
+   ],
+   "seit": "2026-11-29",
+   "versuche": 1
+  },
+  "Ich steh auf Berlin|Ideal": {
+   "status": "nicht gefunden",
+   "jahr": 1980,
+   "seit": "2026-11-29",
+   "versuche": 1
   }
  },
  "jahr": {
@@ -1668,14 +1661,477 @@
    "mb": 1978,
    "datum": "1978-12-27",
    "seit": "2026-11-28"
+  },
+  "Pretender|Official HIGE DANdism": {
+   "wir": 2019,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Money|LISA": {
+   "wir": 2021,
+   "mb": 2012,
+   "datum": "2012-05-15",
+   "seit": "2026-11-29"
+  },
+  "Odoriko|Vaundy": {
+   "wir": 2021,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Kick Back|Kenshi Yonezu": {
+   "wir": 2022,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Love Dive|IVE": {
+   "wir": 2022,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Mixed Nuts|Official HIGE DANdism": {
+   "wir": 2022,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Subtitle|Official HIGE DANdism": {
+   "wir": 2022,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Suzume|RADWIMPS": {
+   "wir": 2022,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Otonoke|Creepy Nuts": {
+   "wir": 2024,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Djobi Djoba|Gipsy Kings": {
+   "wir": 1987,
+   "mb": 1982,
+   "datum": "1982",
+   "seit": "2026-11-29"
+  },
+  "Valió la Pena|Marc Anthony": {
+   "wir": 2004,
+   "mb": 2006,
+   "datum": "2006-12-11",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Robarte un Beso|Carlos Vives": {
+   "wir": 2017,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Quevedo: Bzrp Music Sessions, Vol. 52|Bizarrap": {
+   "wir": 2022,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Shakira: Bzrp Music Sessions, Vol. 53|Bizarrap": {
+   "wir": 2023,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Matador|Udo Jürgens": {
+   "wir": 1969,
+   "mb": 1968,
+   "datum": "1968",
+   "seit": "2026-11-29"
+  },
+  "Tausend Fenster|Udo Jürgens": {
+   "wir": 1969,
+   "mb": 1968,
+   "datum": "1968",
+   "seit": "2026-11-29"
+  },
+  "Spiel, Zigan|Udo Jürgens": {
+   "wir": 1971,
+   "mb": 1970,
+   "datum": "1970",
+   "seit": "2026-11-29"
+  },
+  "Und dabei könnt' sie meine Tochter sein|Udo Jürgens": {
+   "wir": 1976,
+   "mb": 1975,
+   "datum": "1975",
+   "seit": "2026-11-29"
+  },
+  "Ein Lied für alle, die einsam sind|Udo Jürgens": {
+   "wir": 1976,
+   "mb": 1975,
+   "datum": "1975",
+   "seit": "2026-11-29"
+  },
+  "Das wünsch' ich dir|Udo Jürgens": {
+   "wir": 1982,
+   "mb": 1985,
+   "datum": "1985",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Café Größenwahn|Udo Jürgens": {
+   "wir": 1994,
+   "mb": 1993,
+   "datum": "1993-10-11",
+   "seit": "2026-11-29"
+  },
+  "A Place for My Head|Linkin Park": {
+   "wir": 2000,
+   "mb": 1999,
+   "datum": "1999",
+   "seit": "2026-11-29"
+  },
+  "Teenagerliebe|Die Ärzte": {
+   "wir": 1984,
+   "mb": 1999,
+   "datum": "1999",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Nichts in der Welt|Die Ärzte": {
+   "wir": 2000,
+   "mb": 2003,
+   "datum": "2003-09-29",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Die Antwort bin ich|Die Ärzte": {
+   "wir": 2003,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Demokratie|Die Ärzte": {
+   "wir": 2021,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Einmal wenn du gehst|Udo Jürgens": {
+   "wir": 1978,
+   "mb": 1969,
+   "datum": "1969",
+   "seit": "2026-11-29"
+  },
+  "Ist das nichts?|Udo Jürgens": {
+   "wir": 1980,
+   "mb": 1979,
+   "datum": "1979",
+   "seit": "2026-11-29"
+  },
+  "Angela|Udo Jürgens": {
+   "wir": 1983,
+   "mb": 1969,
+   "datum": "1969",
+   "seit": "2026-11-29"
+  },
+  "Mitten durch's Herz|Udo Jürgens": {
+   "wir": 1996,
+   "mb": 1995,
+   "datum": "1995-11-10",
+   "seit": "2026-11-29"
+  },
+  "Gone with the Sin|HIM": {
+   "wir": 2000,
+   "mb": 1999,
+   "datum": "1999-12-19",
+   "seit": "2026-11-29"
+  },
+  "Ihmisten edessä|Jenni Vartiainen": {
+   "wir": 2010,
+   "mb": 2007,
+   "datum": "2007-09-05",
+   "seit": "2026-11-29"
+  },
+  "Ale wkoło jest wesoło|Perfect": {
+   "wir": 1981,
+   "mb": 1989,
+   "datum": "1989",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Wszystko czego dziś chcę|Izabela Trojanowska": {
+   "wir": 1981,
+   "mb": 1999,
+   "datum": "1999",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Cykady na Cykladach|Maanam": {
+   "wir": 1983,
+   "mb": 1991,
+   "datum": "1991-08",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Telefony|Republika": {
+   "wir": 1983,
+   "mb": 1991,
+   "datum": "1991",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Whisky|Dżem": {
+   "wir": 1983,
+   "mb": 1985,
+   "datum": "1985-10",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Jaka róża, taki cierń|Edyta Geppert": {
+   "wir": 1984,
+   "mb": 1986,
+   "datum": "1986",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Szklana pogoda|Lombard": {
+   "wir": 1984,
+   "mb": 1991,
+   "datum": "1991",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Przeżyj to sam|Lombard": {
+   "wir": 1985,
+   "mb": 1983,
+   "datum": "1983",
+   "seit": "2026-11-29"
+  },
+  "Do Ani|Kult": {
+   "wir": 1988,
+   "mb": 1986,
+   "datum": "1986",
+   "seit": "2026-11-29"
+  },
+  "Zawsze tam gdzie ty|Lady Pank": {
+   "wir": 1988,
+   "mb": 1990,
+   "datum": "1990",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Dmuchawce, latawce, wiatr|Urszula": {
+   "wir": 1996,
+   "mb": 1983,
+   "datum": "1983",
+   "seit": "2026-11-29"
+  },
+  "Warszawa|T.Love": {
+   "wir": 1997,
+   "mb": 1991,
+   "datum": "1991",
+   "seit": "2026-11-29"
+  },
+  "Bambaşka Biri|Ajda Pekkan": {
+   "wir": 1975,
+   "mb": 1979,
+   "datum": "1979-05-07",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Gülpembe|Barış Manço": {
+   "wir": 1985,
+   "mb": 1981,
+   "datum": "1981-04-09",
+   "seit": "2026-11-29"
+  },
+  "Bu Akşam|Duman": {
+   "wir": 2005,
+   "mb": 2002,
+   "datum": "2002-10-16",
+   "seit": "2026-11-29"
+  },
+  "Hepsi Senin mi?|Tarkan": {
+   "wir": 2007,
+   "mb": 1994,
+   "datum": "1994-04-28",
+   "seit": "2026-11-29"
+  },
+  "Vaziyetler|Sıla": {
+   "wir": 2012,
+   "mb": 2014,
+   "datum": "2014",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Felaket|Ezhel": {
+   "wir": 2017,
+   "mb": 2019,
+   "datum": "2019-02-01",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Ich steh auf Berlin|Ideal": {
+   "wir": 1980,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Kebabträume|Fehlfarben": {
+   "wir": 1980,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Pogo in Togo|United Balls": {
+   "wir": 1982,
+   "mb": 1980,
+   "datum": "1980",
+   "seit": "2026-11-29"
+  },
+  "Sunday Morning|The Velvet Underground": {
+   "wir": 1967,
+   "mb": 1971,
+   "datum": "1971-12",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Pale Blue Eyes|The Velvet Underground": {
+   "wir": 1969,
+   "mb": 1971,
+   "datum": "1971-12",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "New Slang|The Shins": {
+   "wir": 2001,
+   "mb": 2000,
+   "datum": "2000",
+   "seit": "2026-11-29"
+  },
+  "R U Mine?|Arctic Monkeys": {
+   "wir": 2012,
+   "mb": 2023,
+   "datum": "2023-08-27",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Royals|Lorde": {
+   "wir": 2013,
+   "mb": 2012,
+   "datum": "2012-11-21",
+   "seit": "2026-11-29"
+  },
+  "Er steht im Tor|Wencke Myhre": {
+   "wir": 1969,
+   "mb": 1997,
+   "datum": "1997",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Ich bin wie du|Marianne Rosenberg": {
+   "wir": 1976,
+   "mb": 1975,
+   "datum": "1975",
+   "seit": "2026-11-29"
+  },
+  "Pack die Badehose ein|Conny Froboess": {
+   "wir": 1951,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Souvenirs, Souvenirs|Bill Ramsey": {
+   "wir": 1959,
+   "mb": 1987,
+   "datum": "1987",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Kriminal-Tango|Hazy Osterwald Sextett": {
+   "wir": 1959,
+   "mb": 1975,
+   "datum": "1975",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Es war Sommer|Peter Maffay": {
+   "wir": 1976,
+   "mb": 2012,
+   "datum": "2012-11-16",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Verlieben, verloren, vergessen, verzeih'n|Wolfgang Petry": {
+   "wir": 1996,
+   "mb": 1992,
+   "datum": "1992",
+   "seit": "2026-11-29"
+  },
+  "Fake Plastic Trees|Radiohead": {
+   "wir": 1995,
+   "mb": 1994,
+   "datum": "1994-11-29",
+   "seit": "2026-11-29"
+  },
+  "Paranoid Android|Radiohead": {
+   "wir": 1997,
+   "mb": 1996,
+   "datum": "1996-08-19",
+   "seit": "2026-11-29"
+  },
+  "Herbergsvater|Joachim Witt": {
+   "wir": 1981,
+   "mb": 1991,
+   "datum": "1991",
+   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
+  },
+  "Flieger, grüß mir die Sonne|Extrabreit": {
+   "wir": 1982,
+   "mb": 1980,
+   "datum": "1980",
+   "seit": "2026-11-29"
+  },
+  "Die Wüste lebt|Peter Schilling": {
+   "wir": 1983,
+   "mb": 1982,
+   "datum": "1982-07-02",
+   "seit": "2026-11-29"
+  },
+  "Sen Ağlama|Sezen Aksu": {
+   "wir": 1991,
+   "mb": 1984,
+   "datum": "1984",
+   "seit": "2026-11-29"
+  },
+  "Hüp|Tarkan": {
+   "wir": 2003,
+   "mb": 2001,
+   "datum": "2001-07-26",
+   "seit": "2026-11-29"
+  },
+  "Kır Zincirlerini|Tarkan": {
+   "wir": 2010,
+   "mb": 1997,
+   "datum": "1997-07",
+   "seit": "2026-11-29"
+  },
+  "Bi' Tek Ben Anlarım|Gülşen": {
+   "wir": 2013,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-11-29"
   }
  },
  "luecken": {},
  "ersatz": {},
- "zuwenig": {
-  "latino": 15,
-  "udo": 16
- },
  "tv": {
   "tv:Das A-Team": {
    "serie": "Das A-Team",
