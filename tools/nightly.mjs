@@ -23,7 +23,7 @@ const spDeadline = T0 + 30 * 60e3;                 // Spotify höchstens 30 Min.
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(rd("daten.js") + rd("ids.js") + rd("geprueft.js") +
-  ";this.SONGS=SONGS;this.KATEGORIEN=KATEGORIEN;this.PRUEFEN=typeof PRUEFEN!=='undefined'?PRUEFEN:{};this.RETTE_8=typeof RETTE_8!=='undefined'?RETTE_8:{};this.KUENSTLER_10=typeof KUENSTLER_10!=='undefined'?KUENSTLER_10:{};this.SPOTIFY_IDS=SPOTIFY_IDS;this.MB_GEPRUEFT=MB_GEPRUEFT;this.BESTAETIGT=typeof BESTAETIGT!=='undefined'?BESTAETIGT:new Set();" +
+  ";this.SONGS=SONGS;this.KATEGORIEN=KATEGORIEN;this.PRUEFEN=typeof PRUEFEN!=='undefined'?PRUEFEN:{};this.RETTE_8=typeof RETTE_8!=='undefined'?RETTE_8:{};this.KUENSTLER_10=typeof KUENSTLER_10!=='undefined'?KUENSTLER_10:{};this.SPOTIFY_IDS=SPOTIFY_IDS;this.MB_GEPRUEFT=MB_GEPRUEFT;this.BESTAETIGT=typeof BESTAETIGT!=='undefined'?BESTAETIGT:new Set();this.HAND_JAHR=typeof HAND_JAHR!=='undefined'?HAND_JAHR:{};" +
   "this.NICHT_BEI_SPOTIFY=typeof NICHT_BEI_SPOTIFY!=='undefined'?NICHT_BEI_SPOTIFY:[];this.TV_IDS=typeof TV_IDS!=='undefined'?TV_IDS:{};" +
   "this.SYNC_FALSCH_IDS=typeof SYNC_FALSCH_IDS!=='undefined'?SYNC_FALSCH_IDS:null;" +
   "this.TVLISTEN={tv:typeof TVTHEMEN!=='undefined'?TVTHEMEN:[],kids:typeof KINDERTHEMEN!=='undefined'?KINDERTHEMEN:[],games:typeof GAMETHEMEN!=='undefined'?GAMETHEMEN:[],disney:typeof DISNEYTHEMEN!=='undefined'?DISNEYTHEMEN:[],film:typeof FILMTHEMEN!=='undefined'?FILMTHEMEN:[]};", ctx);
@@ -33,6 +33,8 @@ const html = rd("index.html");
 // Bekannt falsche Spotify-Aufnahmen (SYNC_FALSCH_IDS in ids.js; früher direkt in index.html)
 const SYNC_FALSCH = new Set(ctx.SYNC_FALSCH_IDS || JSON.parse("[" + (html.match(/const SYNC_FALSCH = new Set\(\[([^\]]*)\]\)/) || [, ""])[1] + "]"));
 const key = s => s[0] + "|" + s[1];
+const HEUTE = new Date().toISOString().slice(0, 10);
+const HAND_JAHR = ctx.HAND_JAHR;                       // von Hand in der App geprüfte Jahre: "Titel|Interpret": Jahr
 const inlineId = s => typeof s[5] === "string" ? s[5] : null;
 let pruefen = fs.existsSync(ROOT + "tools/pruefen.json") ? JSON.parse(rd("tools/pruefen.json")) : { spotify: {}, jahr: {} };
 pruefen.spotify ??= {}; pruefen.jahr ??= {}; pruefen.ersatz ??= {}; pruefen.tv ??= {};
@@ -63,7 +65,7 @@ if (process.env.GH_TOKEN) {
     const m = (it.body || "").match(/```json\s*([\s\S]*?)```/);
     let d = null; try { d = m && JSON.parse(m[1]); } catch(e) {}
     if (!d || typeof d !== "object") { sum.bad.push(it.number); continue; }      // unlesbar → Workflow schließt mit Hinweis
-    const vorher = sum.fix + sum.nospot + (sum.tvfix || 0);
+    const vorher = sum.fix + sum.nospot + (sum.tvfix || 0) + (sum.jahr || 0);
     for (const [k, v] of Object.entries(d.fix || {})) {
       if (!v?.id || !/^[A-Za-z0-9]{22}$/.test(v.id)) continue;
       SPOTIFY_IDS[k] = v.id; NOSPOT.delete(k); delete pruefen.spotify[k]; sum.fix++;
@@ -73,7 +75,14 @@ if (process.env.GH_TOKEN) {
       ctx.TV_IDS[k] = v.id; sum.tvfix = (sum.tvfix || 0) + 1;
     }
     for (const k of Array.isArray(d.nospot) ? d.nospot : []) { if (typeof k === "string" && k.length < 300) { if (!NOSPOT.has(k)) ersatzNoetig(k); NOSPOT.add(k); delete SPOTIFY_IDS[k]; delete pruefen.spotify[k]; sum.nospot++; } }
-    if (sum.fix + sum.nospot + (sum.tvfix || 0) === vorher) { sum.bad.push(it.number); continue; }  // nichts Gültiges drin
+    // Von Hand geprüfte Jahre (App → „Von Hand prüfen“): bestätigt oder korrigiert
+    for (const [k, y] of Object.entries(d.jahr && typeof d.jahr === "object" ? d.jahr : {})) {
+      const s = SONGS.find(x => key(x) === k); if (!s || !Number.isInteger(y) || y < 1900 || y > 2035) continue;
+      HAND_JAHR[k] = y; sum.jahr = (sum.jahr || 0) + 1;
+      if (y === s[2]) delete pruefen.jahr[k];
+      else pruefen.jahr[k] = { wir: s[2], hand: y, status: `von Hand geprüft: richtiges Jahr ist ${y} – in daten.js ändern`, seit: pruefen.jahr[k]?.seit || HEUTE };
+    }
+    if (sum.fix + sum.nospot + (sum.tvfix || 0) + (sum.jahr || 0) === vorher) { sum.bad.push(it.number); continue; }  // nichts Gültiges drin
     sum.issues.push(it.number);
   }
 }
@@ -135,7 +144,7 @@ if (spTok) {
     if (Date.now() > spDeadline) break;
     const alt = pruefen.spotify[key(s)], wieder = alt?.status === "neu suchen";
     const abgelehnt = [...new Set([...(alt?.abgelehnt || []), ...(wieder && alt.id ? [alt.id] : [])])];
-    const extra = abgelehnt.length ? { abgelehnt } : {};
+    const extra = { ...(abgelehnt.length ? { abgelehnt } : {}), seit: alt?.seit || HEUTE, versuche: (alt?.versuche || 0) + 1 };
     try {
       const b = await spSearch(s);
       if (!b) { pruefen.spotify[key(s)] = { status: "nicht gefunden", jahr: s[2], ...extra }; sum.review++; }
@@ -211,15 +220,15 @@ async function mbCheck(s){
   throw new Error("MusicBrainz antwortet nicht");
 }
 {
-  const todo = SONGS.filter(s => !NOSPOT.has(key(s)) && !BESTAETIGT.has(key(s)) && (!MB_GEPRUEFT[key(s)] || MB_GEPRUEFT[key(s)][0] !== s[2])).slice(0, MAX_MB);
+  const todo = SONGS.filter(s => !NOSPOT.has(key(s)) && !BESTAETIGT.has(key(s)) && HAND_JAHR[key(s)] !== s[2] && (!MB_GEPRUEFT[key(s)] || MB_GEPRUEFT[key(s)][0] !== s[2])).slice(0, MAX_MB);
   for (const s of todo) {
     if (Date.now() > deadline) break;
     try { const b = await mbCheck(s); MB_GEPRUEFT[key(s)] = [s[2], b ? b.y : null]; sum.mb++;
-      if (b && b.y < s[2]) { pruefen.jahr[key(s)] = { wir: s[2], mb: b.y, datum: b.d }; sum.review++; }
+      if (b && b.y < s[2]) { pruefen.jahr[key(s)] = { wir: s[2], mb: b.y, datum: b.d, seit: pruefen.jahr[key(s)]?.seit || HEUTE }; sum.review++; }
       // MusicBrainz kennt erst eine deutlich spätere Ausgabe: bei alten Songs oft nur Lücken in MusicBrainz – trotzdem
       // nicht ungeprüft durchwinken (sonst ginge ein zu früh eingetragenes Jahr durch), sondern per Quelle bestätigen lassen
-      else if (b && b.y > s[2] + 1) { pruefen.jahr[key(s)] = { wir: s[2], mb: b.y, datum: b.d, status: "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen" }; sum.review++; }
-      else if (!b) { pruefen.jahr[key(s)] = { wir: s[2], mb: null, status: "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen" }; sum.review++; }
+      else if (b && b.y > s[2] + 1) { pruefen.jahr[key(s)] = { wir: s[2], mb: b.y, datum: b.d, status: "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen", seit: pruefen.jahr[key(s)]?.seit || HEUTE }; sum.review++; }
+      else if (!b) { pruefen.jahr[key(s)] = { wir: s[2], mb: null, status: "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen", seit: pruefen.jahr[key(s)]?.seit || HEUTE }; sum.review++; }
       else delete pruefen.jahr[key(s)]; }
     catch(e) { console.log("MB:", s[0], e.message); }
     await sleep(1100);   // MusicBrainz: höchstens 1 Anfrage pro Sekunde
@@ -227,6 +236,8 @@ async function mbCheck(s){
 }
 
 // ---------- Schreiben ----------
+// Jeder offene Fall bekommt ein Startdatum – nach 3 Tagen ohne Klärung erscheint er in der App unter „Von Hand prüfen“
+for (const g of [pruefen.spotify, pruefen.jahr]) for (const v of Object.values(g)) v.seit ??= HEUTE;
 const q = JSON.stringify;
 const idsTxt = rd("ids.js");
 const head = idsTxt.slice(0, idsTxt.indexOf("const SPOTIFY_IDS"));
@@ -238,7 +249,9 @@ wr("ids.js", head + "const SPOTIFY_IDS = {\n" + Object.entries(SPOTIFY_IDS).map(
   "// Bekannt falsche Spotify-Aufnahmen (falsche Version/anderer Song) – werden bei keiner Suche mehr genommen\n" +
   "const SYNC_FALSCH_IDS = [" + [...SYNC_FALSCH].map(q).join(", ") + "];\n");
 const gTxt = rd("geprueft.js"), gHead = gTxt.slice(0, gTxt.indexOf("const MB_GEPRUEFT"));
-wr("geprueft.js", gHead + "const MB_GEPRUEFT = {\n" + Object.entries(MB_GEPRUEFT).map(([k, v]) => `  ${q(k)}: ${q(v).replace(",", ", ")},`).join("\n") + "\n};\n");
+wr("geprueft.js", gHead + "const MB_GEPRUEFT = {\n" + Object.entries(MB_GEPRUEFT).map(([k, v]) => `  ${q(k)}: ${q(v).replace(",", ", ")},`).join("\n") + "\n};\n" +
+  "// Von Hand in der App geprüfte Jahre („Von Hand prüfen“) – gilt als bestätigt, wenn es zum Jahr in daten.js passt\n" +
+  "const HAND_JAHR = {\n" + Object.entries(HAND_JAHR).map(([k, v]) => `  ${q(k)}: ${v},`).join("\n") + "\n};\n");
 wr("tools/pruefen.json", JSON.stringify(pruefen, null, 1) + "\n");
 
 // Unsichere Songs (Liste UNSICHER in ids.js) und Lücken je Main-Kategorie (pruefen.luecken) neu berechnen
@@ -248,6 +261,7 @@ if (sum.ids) parts.push(`${sum.ids} Spotify-IDs`);
 if (sum.fix) parts.push(`${sum.fix} Korrekturen`);
 if (sum.nospot) parts.push(`${sum.nospot} ohne Spotify`);
 if (sum.tvfix) parts.push(`${sum.tvfix} Titelmelodien`);
+if (sum.jahr) parts.push(`${sum.jahr} Jahre von Hand`);
 if (sum.neu) parts.push(`${sum.neu} neu gefunden`);
 if (sum.tv) parts.push(`${sum.tv} Melodien zur Auswahl`);
 if (sum.mb) parts.push(`${sum.mb} Jahre geprüft`);

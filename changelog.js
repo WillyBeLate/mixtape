@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.21.0", d: "2026-11-28", e: [
+    ["neu", "„Von Hand prüfen“: Songs, die die Nachtprüfung seit 3 Tagen nicht eindeutig zuordnen kann, erscheinen unter Einstellungen → Song-Prüfung (und als Hinweis auf der Startseite). Dort Version anhören und bestätigen, eine andere suchen, „gibt es nicht“ wählen oder das Jahr bestätigen bzw. korrigieren."],
+  ]},
   { v: "0.20.1", d: "2026-11-29", e: [
     ["change", "Nachtprüfung ausgewertet: 46 Songs mit geprüfter Spotify-Version wieder im Spiel (u. a. „September“, „Diana“, „Children“, „Levels“ und mehrere Udo-Jürgens-Titel), 36 Jahreszahlen bestätigt, 16 Titelmelodien fest zugeordnet (u. a. Knight Rider, Miami Vice, Cheers, Twin Peaks)."],
     ["fix", "Jahreszahlen korrigiert: „Der Junge mit der Mundharmonika“ 1972, „Kleine Taschenlampe brenn'“ 1982, „Wonderland by Night“ 1959. „Tausendmal berührt“ war doppelt (= „1000 und 1 Nacht (Zoom!)“) und ist zusammengeführt. 47 falsche Aufnahmen (Remixe, Neuaufnahmen, falsche Songs) werden neu gesucht. „Rette 8“: Für 1960 und 1973 je ein Song ausgetauscht, weil sich das Jahr geändert hat."],

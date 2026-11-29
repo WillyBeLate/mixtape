@@ -2390,3 +2390,6 @@ const MB_GEPRUEFT = {
   "Life Goes On|BTS": [2020, 2020],
   "Shinunoga E-Wa|Fujii Kaze": [2020, null],
 };
+// Von Hand in der App geprüfte Jahre („Von Hand prüfen“) – gilt als bestätigt, wenn es zum Jahr in daten.js passt
+const HAND_JAHR = {
+};

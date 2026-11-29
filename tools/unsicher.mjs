@@ -6,7 +6,7 @@ import vm from "vm";
 const ROOT = new URL("..", import.meta.url).pathname;
 const rd = f => fs.readFileSync(ROOT + f, "utf8"), wr = (f, t) => fs.writeFileSync(ROOT + f, t);
 const ctx = {}; vm.createContext(ctx);
-vm.runInContext(rd("daten.js") + rd("geprueft.js") + rd("ids.js") + ";this.MB=MB_GEPRUEFT;this.BEST=typeof BESTAETIGT!=='undefined'?BESTAETIGT:new Set();" + ";this.SONGS=SONGS;this.KATEGORIEN=KATEGORIEN;this.PRUEFEN=typeof PRUEFEN!=='undefined'?PRUEFEN:{};" +
+vm.runInContext(rd("daten.js") + rd("geprueft.js") + rd("ids.js") + ";this.MB=MB_GEPRUEFT;this.BEST=typeof BESTAETIGT!=='undefined'?BESTAETIGT:new Set();this.HJ=typeof HAND_JAHR!=='undefined'?HAND_JAHR:{};" + ";this.SONGS=SONGS;this.KATEGORIEN=KATEGORIEN;this.PRUEFEN=typeof PRUEFEN!=='undefined'?PRUEFEN:{};" +
   "this.NOSPOT=typeof NICHT_BEI_SPOTIFY!=='undefined'?NICHT_BEI_SPOTIFY:[];this.SPOTIFY_IDS=SPOTIFY_IDS;", ctx);
 const pruefen = JSON.parse(rd("tools/pruefen.json"));
 const NOSPOT = new Set(ctx.NOSPOT), key = s => s[0] + "|" + s[1], q = JSON.stringify;
@@ -25,7 +25,7 @@ const [, from, to] = rd("index.html").match(/const DEFAULT_FROM = (\d+), DEFAULT
 const out = new Set(UNSICHER);
 // wie in der App: nur mit fester Spotify-ID und geprüftem Jahr spielbar
 const ok = ctx.SONGS.filter(s => typeof s[2] === "number" && !NOSPOT.has(key(s)) && !out.has(key(s)) && !ctx.PRUEFEN[key(s)] &&
-  (typeof s[5] === "string" || ctx.SPOTIFY_IDS[key(s)]) && ((ctx.MB[key(s)]?.[0] === s[2] && ctx.MB[key(s)][1] != null) || ctx.BEST.has(key(s))));
+  (typeof s[5] === "string" || ctx.SPOTIFY_IDS[key(s)]) && ((ctx.MB[key(s)]?.[0] === s[2] && ctx.MB[key(s)][1] != null) || ctx.BEST.has(key(s)) || ctx.HJ[key(s)] === s[2]));
 const luecken = {};
 for (const c of ctx.KATEGORIEN.filter(c => c.typ === "main")) {
   const miss = [];
