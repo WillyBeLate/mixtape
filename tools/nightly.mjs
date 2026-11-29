@@ -16,7 +16,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const OWNER = "WillyBeLate";
 const REPO = process.env.REPO || "WillyBeLate/mixtape";
 const MAX_SPOTIFY = +(process.env.MAX_SPOTIFY || 400), MAX_MB = +(process.env.MAX_MB || 900);
-const deadline = Date.now() + 45 * 60e3;   // nach 45 Min. aufhören, Rest morgen
+const T0 = Date.now(), deadline = T0 + 55 * 60e3;   // nach 55 Min. aufhören, Rest morgen
+const spDeadline = T0 + 30 * 60e3;                 // Spotify höchstens 30 Min. – MusicBrainz braucht auch Zeit
 
 // ---------- Daten laden ----------
 const ctx = {};
@@ -131,7 +132,7 @@ if (spTok) {
   const neu = SONGS.filter(s => pruefen.spotify[key(s)]?.status === "neu suchen" && !NOSPOT.has(key(s)));
   const todo = [...neu, ...SONGS.filter(s => !inlineId(s) && !SPOTIFY_IDS[key(s)] && !NOSPOT.has(key(s)) && !pruefen.spotify[key(s)])].slice(0, MAX_SPOTIFY);
   for (const s of todo) {
-    if (Date.now() > deadline) break;
+    if (Date.now() > spDeadline) break;
     const alt = pruefen.spotify[key(s)], wieder = alt?.status === "neu suchen";
     const abgelehnt = [...new Set([...(alt?.abgelehnt || []), ...(wieder && alt.id ? [alt.id] : [])])];
     const extra = abgelehnt.length ? { abgelehnt } : {};
@@ -169,7 +170,7 @@ if (spTok && MAX_TV > 0) {
   const offen = Object.entries(ctx.TVLISTEN).flatMap(([pre, arr]) => arr.map(r => ({ i: pre + ":" + r[0], pre, serie: r[0], t: r[1], a: r[2], y: r[3], sid: r[5] })))
     .filter(x => !x.sid && !ctx.TV_IDS[x.i] && !pruefen.tv[x.i]).slice(0, MAX_TV);
   for (const x of offen) {
-    if (Date.now() > deadline) break;
+    if (Date.now() > spDeadline + 5 * 60e3) break;
     try {
       const qs = x.a ? [`track:${x.t} artist:${x.a}`, `${x.t} ${x.a}`] : [];
       qs.push(...(TV_SUCH[x.pre] || tvSuchStd)(x));
