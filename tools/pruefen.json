@@ -292,24 +292,6 @@
    "seit": "2026-11-28",
    "versuche": 1
   },
-  "Land unter|Herbert Grönemeyer": {
-   "status": "unsicher",
-   "id": "1TVi0Ko9xDkXLbyfKTqXT5",
-   "name": "Land unter",
-   "artist": "Herbert Grönemeyer",
-   "album": "Was Muss Muss - Best Of",
-   "date": "2008-01-01",
-   "typ": "compilation",
-   "jahr": 1988,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "abgelehnt": [
-    "1JxOFJEIFsPrqW29yAIQAR"
-   ],
-   "seit": "2026-11-28",
-   "versuche": 1
-  },
   "Wunder gibt es immer wieder|Katja Ebstein": {
    "status": "unsicher",
    "id": "3BKrmS7x99qM9zVPTf0Lu2",
@@ -327,52 +309,6 @@
    ],
    "seit": "2026-11-28",
    "versuche": 1
-  },
-  "194 Länder|Mark Forster": {
-   "status": "unsicher",
-   "id": "64q4SWpo1RMTDMB1OTntDP",
-   "name": "194 Länder",
-   "artist": "Mark Forster",
-   "album": "LIEBE s/w",
-   "date": "2019-11-29",
-   "typ": "album",
-   "jahr": 2016,
-   "flags": [
-    "nur spätere Ausgabe (2019)"
-   ],
-   "abgelehnt": [
-    "6rnJn3QbXeYUQpdFsr3kzm"
-   ],
-   "seit": "2026-11-28",
-   "versuche": 1
-  },
-  "Bonnie & Clyde|Die Toten Hosen": {
-   "status": "unsicher",
-   "id": "2hZAJcLnFGk6V50TiD7yzm",
-   "name": "Bonnie & Clyde",
-   "artist": "Die Toten Hosen",
-   "album": "Opium für's Volk (Deluxe-Edition mit Bonus-Tracks)",
-   "date": "1996",
-   "typ": "album",
-   "jahr": 1993,
-   "flags": [
-    "nur spätere Ausgabe (1996)"
-   ],
-   "seit": "2026-11-28"
-  },
-  "Steh auf, wenn du am Boden bist|Die Toten Hosen": {
-   "status": "unsicher",
-   "id": "2xSTNXJaxrZSw536qlCr34",
-   "name": "Steh auf, wenn du am Boden bist",
-   "artist": "Die Toten Hosen",
-   "album": "Auswärtsspiel (Deluxe-Edition mit Bonus-Tracks)",
-   "date": "2002",
-   "typ": "album",
-   "jahr": 1996,
-   "flags": [
-    "nur spätere Ausgabe (2002)"
-   ],
-   "seit": "2026-11-28"
   },
   "Lonely This Christmas|Mud": {
    "status": "unsicher",
@@ -598,20 +534,6 @@
    "seit": "2026-11-28",
    "versuche": 1
   },
-  "Caravan|Duke Ellington": {
-   "status": "unsicher",
-   "id": "6TXQ0Ld4TNUxbrsMInePl2",
-   "name": "Caravan",
-   "artist": "Duke Ellington",
-   "album": "Ken Burns Jazz-Duke Ellington",
-   "date": "2000-10-30",
-   "typ": "album",
-   "jahr": 1937,
-   "flags": [
-    "nur spätere Ausgabe (2000)"
-   ],
-   "seit": "2026-11-28"
-  },
   "Guildo hat euch lieb!|Guildo Horn": {
    "status": "unsicher",
    "id": "4t4gJadOzp1E70bAbw71cO",
@@ -652,20 +574,6 @@
    ],
    "seit": "2026-11-28",
    "versuche": 1
-  },
-  "Mambo Italiano|Rosemary Clooney": {
-   "status": "unsicher",
-   "id": "6TuxjAzRA0r9Q4muDVoQHB",
-   "name": "Mambo Italiano",
-   "artist": "Rosemary Clooney",
-   "album": "Milestones of a Pop Legend - Rosemary Clooney, Vol. 9",
-   "date": "2019-06-07",
-   "typ": "album",
-   "jahr": 1954,
-   "flags": [
-    "nur spätere Ausgabe (2019)"
-   ],
-   "seit": "2026-11-28"
   },
   "Danza Kuduro|Don Omar": {
    "status": "unsicher",
@@ -1233,20 +1141,6 @@
    ],
    "seit": "2026-11-28"
   },
-  "Ein Lied für alle, die einsam sind|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "7FoLmrcVs1IzmBVNueVI50",
-   "name": "Ein Lied für alle, die einsam sind",
-   "artist": "Udo Jürgens",
-   "album": "Lieder, die im Schatten stehen 7",
-   "date": "1998-09-01",
-   "typ": "album",
-   "jahr": 1976,
-   "flags": [
-    "nur spätere Ausgabe (1998)"
-   ],
-   "seit": "2026-11-28"
-  },
   "Das wünsch' ich dir|Udo Jürgens": {
    "status": "unsicher",
    "id": "2wbB6PiHacQRMIdF9jxydS",
@@ -1280,20 +1174,6 @@
    "seit": "2026-11-28",
    "versuche": 1
   },
-  "Claudia hat 'nen Schäferhund|Die Ärzte": {
-   "status": "unsicher",
-   "id": "6IrO9ehTFyyceVqFcCTf18",
-   "name": "Claudia hat 'nen Schäferhund",
-   "artist": "Die Ärzte",
-   "album": "Devil (Debil Re-Release)",
-   "date": "1990-09-06",
-   "typ": "album",
-   "jahr": 1984,
-   "flags": [
-    "nur spätere Ausgabe (1990)"
-   ],
-   "seit": "2026-11-28"
-  },
   "Teenagerliebe|Die Ärzte": {
    "status": "unsicher",
    "id": "01n0FXlcixbge7oe5Sax2X",
@@ -1308,67 +1188,11 @@
    ],
    "seit": "2026-11-28"
   },
-  "Nichts in der Welt|Die Ärzte": {
-   "status": "unsicher",
-   "id": "5qyA5bE6WEUcG141mLKGax",
-   "name": "Nichts in der Welt",
-   "artist": "Die Ärzte",
-   "album": "Geräusch (Bonus Track Version)",
-   "date": "2003-09-29",
-   "typ": "album",
-   "jahr": 2000,
-   "flags": [
-    "nur spätere Ausgabe (2003)"
-   ],
-   "seit": "2026-11-28"
-  },
   "Die Antwort bin ich|Die Ärzte": {
    "status": "nicht gefunden",
    "jahr": 2003,
    "seit": "2026-11-28",
    "versuche": 1
-  },
-  "Alles im Griff (auf dem sinkenden Schiff)|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "1tfWhOu5xsSyD4aVS03gLw",
-   "name": "Alles im Griff (auf dem sinkenden Schiff)",
-   "artist": "Udo Jürgens",
-   "album": "Aber bitte mit Sahne II",
-   "date": "1998-02-19",
-   "typ": "album",
-   "jahr": 1980,
-   "flags": [
-    "nur spätere Ausgabe (1998)"
-   ],
-   "seit": "2026-11-28"
-  },
-  "Lust am Leben|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "7FTikA2qKXDYqXE6IcIdow",
-   "name": "Lust am Leben",
-   "artist": "Udo Jürgens",
-   "album": "Gestern - Heute - Morgen",
-   "date": "1996-10-18",
-   "typ": "album",
-   "jahr": 1983,
-   "flags": [
-    "nur spätere Ausgabe (1996)"
-   ],
-   "seit": "2026-11-28"
-  },
-  "Ihmisten edessä|Jenni Vartiainen": {
-   "status": "unsicher",
-   "id": "78jY6qGQtZAM7E5W7APoNg",
-   "name": "Ihmisten edessä",
-   "artist": "Jenni Vartiainen",
-   "album": "Ihmisten edessä",
-   "date": "2007-09-05",
-   "typ": "album",
-   "jahr": 2010,
-   "flags": [
-    "Spotify-Album von 2007 – älter als unser Jahr 2010"
-   ],
-   "seit": "2026-11-28"
   },
   "Wszystko czego dziś chcę|Izabela Trojanowska": {
    "status": "unsicher",
@@ -1632,12 +1456,6 @@
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-11-28"
   },
-  "Pişman Değilim|Semicenk": {
-   "wir": 2021,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-28"
-  },
   "Die Liebe meines Lebens (Für immer du)|Claudia Jung": {
    "wir": 2026,
    "mb": null,
@@ -1650,144 +1468,10 @@
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-11-28"
   },
-  "Cuba|Gibson Brothers": {
-   "wir": 1979,
-   "mb": 1978,
-   "datum": "1978",
-   "seit": "2026-11-28"
-  },
-  "He's the Greatest Dancer|Sister Sledge": {
-   "wir": 1979,
-   "mb": 1978,
-   "datum": "1978-12-27",
-   "seit": "2026-11-28"
-  },
-  "Pretender|Official HIGE DANdism": {
-   "wir": 2019,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Money|LISA": {
-   "wir": 2021,
-   "mb": 2012,
-   "datum": "2012-05-15",
-   "seit": "2026-11-29"
-  },
-  "Odoriko|Vaundy": {
-   "wir": 2021,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Kick Back|Kenshi Yonezu": {
-   "wir": 2022,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Love Dive|IVE": {
-   "wir": 2022,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Mixed Nuts|Official HIGE DANdism": {
-   "wir": 2022,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Subtitle|Official HIGE DANdism": {
-   "wir": 2022,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Suzume|RADWIMPS": {
-   "wir": 2022,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Otonoke|Creepy Nuts": {
-   "wir": 2024,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
   "Djobi Djoba|Gipsy Kings": {
    "wir": 1987,
    "mb": 1982,
    "datum": "1982",
-   "seit": "2026-11-29"
-  },
-  "Valió la Pena|Marc Anthony": {
-   "wir": 2004,
-   "mb": 2006,
-   "datum": "2006-12-11",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Robarte un Beso|Carlos Vives": {
-   "wir": 2017,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Quevedo: Bzrp Music Sessions, Vol. 52|Bizarrap": {
-   "wir": 2022,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Shakira: Bzrp Music Sessions, Vol. 53|Bizarrap": {
-   "wir": 2023,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Matador|Udo Jürgens": {
-   "wir": 1969,
-   "mb": 1968,
-   "datum": "1968",
-   "seit": "2026-11-29"
-  },
-  "Tausend Fenster|Udo Jürgens": {
-   "wir": 1969,
-   "mb": 1968,
-   "datum": "1968",
-   "seit": "2026-11-29"
-  },
-  "Spiel, Zigan|Udo Jürgens": {
-   "wir": 1971,
-   "mb": 1970,
-   "datum": "1970",
-   "seit": "2026-11-29"
-  },
-  "Und dabei könnt' sie meine Tochter sein|Udo Jürgens": {
-   "wir": 1976,
-   "mb": 1975,
-   "datum": "1975",
-   "seit": "2026-11-29"
-  },
-  "Ein Lied für alle, die einsam sind|Udo Jürgens": {
-   "wir": 1976,
-   "mb": 1975,
-   "datum": "1975",
-   "seit": "2026-11-29"
-  },
-  "Das wünsch' ich dir|Udo Jürgens": {
-   "wir": 1982,
-   "mb": 1985,
-   "datum": "1985",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Café Größenwahn|Udo Jürgens": {
-   "wir": 1994,
-   "mb": 1993,
-   "datum": "1993-10-11",
    "seit": "2026-11-29"
   },
   "A Place for My Head|Linkin Park": {
@@ -1803,35 +1487,10 @@
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-11-29"
   },
-  "Nichts in der Welt|Die Ärzte": {
-   "wir": 2000,
-   "mb": 2003,
-   "datum": "2003-09-29",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Die Antwort bin ich|Die Ärzte": {
-   "wir": 2003,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Demokratie|Die Ärzte": {
-   "wir": 2021,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
   "Einmal wenn du gehst|Udo Jürgens": {
    "wir": 1978,
    "mb": 1969,
    "datum": "1969",
-   "seit": "2026-11-29"
-  },
-  "Ist das nichts?|Udo Jürgens": {
-   "wir": 1980,
-   "mb": 1979,
-   "datum": "1979",
    "seit": "2026-11-29"
   },
   "Angela|Udo Jürgens": {
@@ -1840,43 +1499,10 @@
    "datum": "1969",
    "seit": "2026-11-29"
   },
-  "Mitten durch's Herz|Udo Jürgens": {
-   "wir": 1996,
-   "mb": 1995,
-   "datum": "1995-11-10",
-   "seit": "2026-11-29"
-  },
   "Gone with the Sin|HIM": {
    "wir": 2000,
    "mb": 1999,
    "datum": "1999-12-19",
-   "seit": "2026-11-29"
-  },
-  "Ihmisten edessä|Jenni Vartiainen": {
-   "wir": 2010,
-   "mb": 2007,
-   "datum": "2007-09-05",
-   "seit": "2026-11-29"
-  },
-  "Ale wkoło jest wesoło|Perfect": {
-   "wir": 1981,
-   "mb": 1989,
-   "datum": "1989",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Wszystko czego dziś chcę|Izabela Trojanowska": {
-   "wir": 1981,
-   "mb": 1999,
-   "datum": "1999",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Cykady na Cykladach|Maanam": {
-   "wir": 1983,
-   "mb": 1991,
-   "datum": "1991-08",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-11-29"
   },
   "Telefony|Republika": {
@@ -1919,13 +1545,6 @@
    "datum": "1986",
    "seit": "2026-11-29"
   },
-  "Zawsze tam gdzie ty|Lady Pank": {
-   "wir": 1988,
-   "mb": 1990,
-   "datum": "1990",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
   "Dmuchawce, latawce, wiatr|Urszula": {
    "wir": 1996,
    "mb": 1983,
@@ -1945,24 +1564,6 @@
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-11-29"
   },
-  "Gülpembe|Barış Manço": {
-   "wir": 1985,
-   "mb": 1981,
-   "datum": "1981-04-09",
-   "seit": "2026-11-29"
-  },
-  "Bu Akşam|Duman": {
-   "wir": 2005,
-   "mb": 2002,
-   "datum": "2002-10-16",
-   "seit": "2026-11-29"
-  },
-  "Hepsi Senin mi?|Tarkan": {
-   "wir": 2007,
-   "mb": 1994,
-   "datum": "1994-04-28",
-   "seit": "2026-11-29"
-  },
   "Vaziyetler|Sıla": {
    "wir": 2012,
    "mb": 2014,
@@ -1970,108 +1571,10 @@
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-11-29"
   },
-  "Felaket|Ezhel": {
-   "wir": 2017,
-   "mb": 2019,
-   "datum": "2019-02-01",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Ich steh auf Berlin|Ideal": {
-   "wir": 1980,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Kebabträume|Fehlfarben": {
-   "wir": 1980,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
   "Pogo in Togo|United Balls": {
    "wir": 1982,
    "mb": 1980,
    "datum": "1980",
-   "seit": "2026-11-29"
-  },
-  "Sunday Morning|The Velvet Underground": {
-   "wir": 1967,
-   "mb": 1971,
-   "datum": "1971-12",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Pale Blue Eyes|The Velvet Underground": {
-   "wir": 1969,
-   "mb": 1971,
-   "datum": "1971-12",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "New Slang|The Shins": {
-   "wir": 2001,
-   "mb": 2000,
-   "datum": "2000",
-   "seit": "2026-11-29"
-  },
-  "R U Mine?|Arctic Monkeys": {
-   "wir": 2012,
-   "mb": 2023,
-   "datum": "2023-08-27",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Royals|Lorde": {
-   "wir": 2013,
-   "mb": 2012,
-   "datum": "2012-11-21",
-   "seit": "2026-11-29"
-  },
-  "Er steht im Tor|Wencke Myhre": {
-   "wir": 1969,
-   "mb": 1997,
-   "datum": "1997",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Ich bin wie du|Marianne Rosenberg": {
-   "wir": 1976,
-   "mb": 1975,
-   "datum": "1975",
-   "seit": "2026-11-29"
-  },
-  "Pack die Badehose ein|Conny Froboess": {
-   "wir": 1951,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Souvenirs, Souvenirs|Bill Ramsey": {
-   "wir": 1959,
-   "mb": 1987,
-   "datum": "1987",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Kriminal-Tango|Hazy Osterwald Sextett": {
-   "wir": 1959,
-   "mb": 1975,
-   "datum": "1975",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Es war Sommer|Peter Maffay": {
-   "wir": 1976,
-   "mb": 2012,
-   "datum": "2012-11-16",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29"
-  },
-  "Verlieben, verloren, vergessen, verzeih'n|Wolfgang Petry": {
-   "wir": 1996,
-   "mb": 1992,
-   "datum": "1992",
    "seit": "2026-11-29"
   },
   "Fake Plastic Trees|Radiohead": {
@@ -2103,24 +1606,6 @@
    "wir": 1983,
    "mb": 1982,
    "datum": "1982-07-02",
-   "seit": "2026-11-29"
-  },
-  "Sen Ağlama|Sezen Aksu": {
-   "wir": 1991,
-   "mb": 1984,
-   "datum": "1984",
-   "seit": "2026-11-29"
-  },
-  "Hüp|Tarkan": {
-   "wir": 2003,
-   "mb": 2001,
-   "datum": "2001-07-26",
-   "seit": "2026-11-29"
-  },
-  "Kır Zincirlerini|Tarkan": {
-   "wir": 2010,
-   "mb": 1997,
-   "datum": "1997-07",
    "seit": "2026-11-29"
   },
   "Bi' Tek Ben Anlarım|Gülşen": {

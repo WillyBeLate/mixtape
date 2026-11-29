@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.21.4", d: "2026-11-28", e: [
+    ["fix", "Prüfliste von Hand durchgesehen: 12 Spotify-Versionen bestätigt, 57 Jahre per Quelle bestätigt bzw. korrigiert – u. a. „Steh auf, wenn du am Boden bist“ (2002), „Bonnie & Clyde“ (1996), „Land unter“ (1993), „194 Länder“ (2018), „Cuba“ (1978)."],
+  ]},
   { v: "0.21.3", d: "2026-11-28", e: [
     ["change", "„Von Hand prüfen“ zählt jetzt Prüfrunden: Ein Song wird jede Nacht einmal geprüft – kommt er nach 3 Runden nicht durch, landet er bei dir."],
     ["fix", "Nachtprüfung findet die richtige Spotify-Version zuverlässiger (exakter Titel vor ähnlichem, z. B. „Butter“ statt „Butterfly“; „&“ und „und“ gleich; Neuaufnahmen und Live-Versionen werden ausgeschlossen)."],
