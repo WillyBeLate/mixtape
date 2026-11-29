@@ -88,8 +88,12 @@ if (process.env.GH_TOKEN) {
 }
 
 // ---------- 2) Spotify ----------
-const BAD = /\b(live|remix|mixed|karaoke|instrumental|cover|tribute|re-?record(ed)?|taylor'?s version|acoustic|unplugged|demo|sped up|slowed|nightcore|orchestral|symphonic|edit by|8-bit|lullaby)\b/i;
-const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+const BAD = /\b(live|remix|mixed|karaoke|instrumental|cover|tribute|re-?record(ed|ing)?|taylor'?s version|acoustic|unplugged|demo|sped up|slowed|nightcore|orchestral|symphonic|edit by|8-bit|lullaby|neuaufnahme|neu aufgenommen|en directo|version \d{4}|\d{4} version|anniversary edition|après ski edition)\b/i;
+const norm = s => s.toLowerCase().replace(/ł/g, "l").replace(/ß/g, "ss").replace(/&/g, " and ").replace(/\bund\b/g, " and ").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+// Kern eines Titels: ohne Klammern und ohne Zusatz nach „ - “ (z. B. „ - Remastered 2016“, „ - Single Version“)
+const core = t => norm(cleanTitle(t.replace(/\s[-–]\s.*$/, "")));
+// Versionshinweise im Spotify-Titel (Remaster ist ok – gleiche Aufnahme)
+const VERS = /\b(version|edit|mix|long|extended|club|radio|12"|7"|single version|alternate|slapstick)\b/i;
 const cleanTitle = t => t.replace(/\(.*?\)/g, "").replace(/[!?,.]/g, " ").replace(/\s+/g, " ").trim();
 let spTok = null;
 async function spotify(path){
@@ -121,9 +125,12 @@ async function spSearch(s){
     const items = (j?.tracks?.items || []).filter(tr => !SYNC_FALSCH.has(tr.id) && !nein.has(tr.id) &&
       !BAD.test(tr.name.toLowerCase().replace(own, "")) && !BAD.test((tr.album?.name || "").toLowerCase().replace(own, "")) &&
       tr.artists.some(ar => norm(ar.name).includes(norm(a)) || norm(a).includes(norm(ar.name))) &&
-      norm(tr.name).includes(norm(cleanTitle(t))) && (!opt.mit || tr.artists.some(ar => norm(ar.name).includes(norm(opt.mit)))));
+      (norm(tr.name).includes(norm(cleanTitle(t))) || core(tr.name).includes(core(t))) && (!opt.mit || tr.artists.some(ar => norm(ar.name).includes(norm(opt.mit)))));
     if (!items.length) { await sleep(250); continue; }
-    items.sort((x, y) => (x.album.album_type === "compilation") - (y.album.album_type === "compilation")
+    // Reihenfolge: exakt gleicher Titel vor „enthält den Titel“ (sonst gewinnt z. B. „Butterfly“ gegen „Butter“),
+    // ohne Versionshinweis, kein Sampler, dann die früheste Veröffentlichung
+    const ex = tr => core(tr.name) === core(t) ? 0 : 1, vs = tr => VERS.test(tr.name.replace(/remaster(ed)?( \d{4})?/i, "")) ? 1 : 0;
+    items.sort((x, y) => ex(x) - ex(y) || vs(x) - vs(y) || (x.album.album_type === "compilation") - (y.album.album_type === "compilation")
       || (x.album.release_date || "9999").localeCompare(y.album.release_date || "9999"));
     return items[0];
   }
