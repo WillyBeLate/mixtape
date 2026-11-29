@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.21.1"></script>
-<script src="regeln.js?v=0.21.1"></script>
-<script src="changelog.js?v=0.21.1"></script>
-<script src="geprueft.js?v=0.21.1"></script>
-<script src="ids.js?v=0.21.1"></script>
+<script src="daten.js?v=0.21.2"></script>
+<script src="regeln.js?v=0.21.2"></script>
+<script src="changelog.js?v=0.21.2"></script>
+<script src="geprueft.js?v=0.21.2"></script>
+<script src="ids.js?v=0.21.2"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -843,7 +843,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.21.1";
+const APP_VERSION = "0.21.2";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -2577,14 +2577,14 @@ if (store.get("syncFalschN", 0) !== SYNC_FALSCH.size) { DB.forEach(x => { const 
 // ---------- Stand der nächtlichen Prüfung (nur Zahlen) ----------
 function renderPruefStat(){
   const el = $("#pruefStat"); if (!el) return;
-  const k = s => s.t + "|" + s.a, B = typeof BESTAETIGT !== "undefined" ? BESTAETIGT : new Set(), G = typeof MB_GEPRUEFT !== "undefined" ? MB_GEPRUEFT : {};
-  const L = DB.filter(s => !noSpot(s));
-  const jahr = L.filter(s => !B.has(k(s)) && !(G[k(s)] && G[k(s)][0] === s.y)).length;
-  const inPr = L.filter(unsicher).length;
-  const ohneId = L.filter(s => !s.sid && !unsicher(s) && !store.get("fix:" + k(s), null)).length;
-  el.innerHTML = jahr + inPr + ohneId === 0 ? `<b>Alle ${L.length} Songs sind geprüft ✓</b>`
-    : `<b>Stand der Prüfung</b> (${L.length} Songs)<br>Jahr noch ungeprüft: <b>${jahr}</b> · noch ohne Spotify-ID: <b>${ohneId}</b>` +
-      (inPr ? `<br>Bei Claude in Prüfung: <b>${inPr}</b> – bis dahin in keinem Spiel` : "");
+  const k = s => s.t + "|" + s.a, L = DB.filter(s => !noSpot(s));
+  const liste = L.filter(s => s.pruefen || UNS_ALL.has(k(s)) || UNS_JAHR.has(k(s)));            // auf der Prüfliste (Auswertung am Morgen bzw. von Hand)
+  const offen = L.filter(s => !liste.includes(s) && unsicher(s));                              // von der Nachtprüfung noch gar nicht bearbeitet
+  const ok = L.length - liste.length - offen.length;
+  el.innerHTML = !liste.length && !offen.length ? `<b>Alle ${L.length} Songs sind geprüft ✓</b>`
+    : `<b>Stand der Prüfung</b> (${L.length} Songs)<br>Spielbar (geprüft): <b>${ok}</b>` +
+      (offen.length ? `<br>Wartet auf die Nachtprüfung: <b>${offen.length}</b>` : "") +
+      (liste.length ? `<br>Auf der Prüfliste (unklar): <b>${liste.length}</b>` : "") + `<br><span style="opacity:.8">Ungeprüfte Songs sind in keinem Spiel.</span>`;
 }
 // ---------- Automatisch an die nächtliche Prüfung senden (GitHub-Issue) ----------
 // Korrekturen („Falscher Song“) landen in einer Warteschlange und gehen per GitHub-Issue ans Repo.

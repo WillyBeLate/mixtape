@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.21.2", d: "2026-11-28", e: [
+    ["fix", "Song-Prüfung: Der Stand zeigt jetzt richtig, was spielbar ist, was noch auf die Nachtprüfung wartet und was auf der Prüfliste steht."],
+  ]},
   { v: "0.21.1", d: "2026-11-28", e: [
     ["change", "„Von Hand prüfen“ (Liste und Hinweis auf der Startseite) erscheint nur noch auf Geräten mit erweiterten Einstellungen."],
   ]},
