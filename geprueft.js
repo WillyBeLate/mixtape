@@ -1907,7 +1907,6 @@ const MB_GEPRUEFT = {
   "Eisgekühlter Bommerlunder|Die Toten Hosen": [1983, 1991],
   "Taxi nach Paris|Felix de Luxe": [1984, 1984],
   "Engel 07|Hubert Kah": [1984, 1984],
-  "Tausendmal berührt|Klaus Lage": [1984, null],
   "Bye Bye Love|The Everly Brothers": [1957, 1970],
   "He'll Have to Go|Jim Reeves": [1959, 1959],
   "Distant Drums|Jim Reeves": [1966, 1962],

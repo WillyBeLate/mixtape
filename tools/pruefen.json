@@ -187,7 +187,7 @@
    "jahr": 1982
   },
   "Baśka|Wilki": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7IgMV8ly65ucFmoWghpFsd",
    "name": "Baśka",
    "artist": "Wilki",
@@ -197,6 +197,9 @@
    "jahr": 1992,
    "flags": [
     "nur spätere Ausgabe (2005)"
+   ],
+   "abgelehnt": [
+    "7IgMV8ly65ucFmoWghpFsd"
    ]
   },
   "Martılar|Edis": {
@@ -234,7 +237,7 @@
    ]
   },
   "Die Liebe meines Lebens (Für immer du)|Claudia Jung": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "4B4cqYhat1RCTtR9rn2hUZ",
    "name": "Die Liebe meines Lebens (Für Immer Du) - Classic Mix",
    "artist": "Claudia Jung",
@@ -244,6 +247,9 @@
    "jahr": 2026,
    "flags": [
     "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "4B4cqYhat1RCTtR9rn2hUZ"
    ]
   },
   "Jenseits von Eden|Nino de Angelo": {
@@ -261,7 +267,7 @@
    ]
   },
   "Land unter|Herbert Grönemeyer": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "1JxOFJEIFsPrqW29yAIQAR",
    "name": "Land unter - Remastered 2016",
    "artist": "Herbert Grönemeyer",
@@ -271,10 +277,13 @@
    "jahr": 1988,
    "flags": [
     "nur spätere Ausgabe (1993)"
+   ],
+   "abgelehnt": [
+    "1JxOFJEIFsPrqW29yAIQAR"
    ]
   },
   "Wunder gibt es immer wieder|Katja Ebstein": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "5RwHsUNR6Vrx5fFbgfTxmy",
    "name": "Wunder Gibt Es Immer Wieder",
    "artist": "Katja Ebstein",
@@ -284,10 +293,13 @@
    "jahr": 1970,
    "flags": [
     "nur spätere Ausgabe (2005)"
+   ],
+   "abgelehnt": [
+    "5RwHsUNR6Vrx5fFbgfTxmy"
    ]
   },
   "194 Länder|Mark Forster": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "6rnJn3QbXeYUQpdFsr3kzm",
    "name": "194 Länder",
    "artist": "Mark Forster",
@@ -297,6 +309,9 @@
    "jahr": 2016,
    "flags": [
     "nur spätere Ausgabe (2018)"
+   ],
+   "abgelehnt": [
+    "6rnJn3QbXeYUQpdFsr3kzm"
    ]
   },
   "Bonnie & Clyde|Die Toten Hosen": {
@@ -511,7 +526,7 @@
    ]
   },
   "Marmor, Stein und Eisen bricht|Drafi Deutscher": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "1L5y2fsLTY9K2PMdbasiH7",
    "name": "Marmor, Stein und Eisen bricht (Neuaufnahme)",
    "artist": "Drafi Deutscher",
@@ -521,6 +536,9 @@
    "jahr": 1965,
    "flags": [
     "nur spätere Ausgabe (2002)"
+   ],
+   "abgelehnt": [
+    "1L5y2fsLTY9K2PMdbasiH7"
    ]
   },
   "Caravan|Duke Ellington": {
@@ -537,7 +555,7 @@
    ]
   },
   "Guildo hat euch lieb!|Guildo Horn": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "3I9ivcOBwYWzOeWLu5COuK",
    "name": "Guildo hat euch lieb! - Slapstick",
    "artist": "Guildo Horn, Die Orthopädischen Strümpfe",
@@ -547,6 +565,9 @@
    "jahr": 1998,
    "flags": [
     "nur spätere Ausgabe (2023)"
+   ],
+   "abgelehnt": [
+    "3I9ivcOBwYWzOeWLu5COuK"
    ]
   },
   "Heimweh|Freddy Quinn": {
@@ -562,21 +583,8 @@
     "nur spätere Ausgabe (2023)"
    ]
   },
-  "Diana|Paul Anka": {
-   "status": "unsicher",
-   "id": "0hjYuU2Z9jcKvOl39oUpeE",
-   "name": "Diana - Remastered 2003",
-   "artist": "Paul Anka",
-   "album": "Paul Anka Sings His Big 15 (Remastered)",
-   "date": "1959-01-02",
-   "typ": "compilation",
-   "jahr": 1957,
-   "flags": [
-    "nur auf Sampler"
-   ]
-  },
   "Friedenspanzer|Die Ärzte": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "3sN6oxlKoqjrBnyh8yvXAF",
    "name": "Friedenspanzer (Neue Super-Fassung, ehrlich!)",
    "artist": "Die Ärzte",
@@ -586,23 +594,13 @@
    "jahr": 2007,
    "flags": [
     "nur auf Sampler"
-   ]
-  },
-  "Teardrops on My Guitar|Taylor Swift": {
-   "status": "unsicher",
-   "id": "7gfzBsM4xaMb8c2WdpzEat",
-   "name": "Teardrops On My Guitar",
-   "artist": "Taylor Swift",
-   "album": "Fearless",
-   "date": "2008-11-11",
-   "typ": "album",
-   "jahr": 2006,
-   "flags": [
-    "nur spätere Ausgabe (2008)"
+   ],
+   "abgelehnt": [
+    "3sN6oxlKoqjrBnyh8yvXAF"
    ]
   },
   "ME!|Taylor Swift": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "1R0a2iXumgCiFb7HEZ7gUE",
    "name": "Don’t Blame Me",
    "artist": "Taylor Swift",
@@ -612,6 +610,9 @@
    "jahr": 2019,
    "flags": [
     "Spotify-Album von 2017 – älter als unser Jahr 2019"
+   ],
+   "abgelehnt": [
+    "1R0a2iXumgCiFb7HEZ7gUE"
    ]
   },
   "Mambo Italiano|Rosemary Clooney": {
@@ -627,21 +628,8 @@
     "nur spätere Ausgabe (2019)"
    ]
   },
-  "Coco Jamboo|Mr. President": {
-   "status": "unsicher",
-   "id": "7JxpZ2pd9l8LDfYWp2iOKe",
-   "name": "Coco Jamboo - Radio Version",
-   "artist": "Mr. President",
-   "album": "Coco Jamboo",
-   "date": "1996-03-29",
-   "typ": "single",
-   "jahr": 1996,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
   "Danza Kuduro|Don Omar": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "6UcRpwQooAsR4ru2IPEcFP",
    "name": "Danza Kuduro 2019 - Diamont Dr",
    "artist": "Lucenzo, Don Omar, Big Ali, Luigi Ramirez",
@@ -651,10 +639,13 @@
    "jahr": 2010,
    "flags": [
     "nur spätere Ausgabe (2020)"
+   ],
+   "abgelehnt": [
+    "6UcRpwQooAsR4ru2IPEcFP"
    ]
   },
   "Copacabana|Barry Manilow": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "3hWOGUIOcqKDoVpFBLp9Qc",
    "name": "Copacabana (At the Copa)",
    "artist": "Barry Manilow",
@@ -664,10 +655,13 @@
    "jahr": 1978,
    "flags": [
     "nur spätere Ausgabe (2007)"
+   ],
+   "abgelehnt": [
+    "3hWOGUIOcqKDoVpFBLp9Qc"
    ]
   },
   "Tretboot in Seenot|Frl. Menke": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "33bSyCfPMQGaFT0uHFTVv3",
    "name": "Tretboot in Seenot",
    "artist": "Frl. Menke, De Lancaster",
@@ -677,10 +671,13 @@
    "jahr": 1982,
    "flags": [
     "nur spätere Ausgabe (2017)"
+   ],
+   "abgelehnt": [
+    "33bSyCfPMQGaFT0uHFTVv3"
    ]
   },
   "Cry|Michael Jackson": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "5j1hnJbfDm8WmqdZ0MPmbo",
    "name": "You Can Cry On My Shoulder - Single Version",
    "artist": "Michael Jackson",
@@ -691,10 +688,13 @@
    "flags": [
     "Spotify-Album von 1972 – älter als unser Jahr 2001",
     "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "5j1hnJbfDm8WmqdZ0MPmbo"
    ]
   },
   "This Is It|Michael Jackson": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "49xZUHJrpCWnb1OWoVYXue",
    "name": "This Is It (with Michael Jackson)",
    "artist": "Paul Anka, Michael Jackson",
@@ -704,10 +704,13 @@
    "jahr": 2009,
    "flags": [
     "nur spätere Ausgabe (2013)"
+   ],
+   "abgelehnt": [
+    "49xZUHJrpCWnb1OWoVYXue"
    ]
   },
   "Stark|Ich + Ich": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "4BH3bwOLMm7VLqMNuU5VT6",
    "name": "Stark - Long Version",
    "artist": "Ich + Ich, Adel Tawil",
@@ -717,32 +720,9 @@
    "jahr": 2007,
    "flags": [
     "Versionshinweis im Titel"
-   ]
-  },
-  "The Rhythm of the Night|Corona": {
-   "status": "unsicher",
-   "id": "5UCPOJs8VJARoIX6acKRuJ",
-   "name": "The Rhythm Of The Night",
-   "artist": "Corona",
-   "album": "The Rhythm of the Night",
-   "date": "1995-01-01",
-   "typ": "album",
-   "jahr": 1993,
-   "flags": [
-    "nur spätere Ausgabe (1995)"
-   ]
-  },
-  "Happier Than Ever|Billie Eilish": {
-   "status": "unsicher",
-   "id": "6acCFTsXAYNtcs3fwfn5CK",
-   "name": "Happier Than Ever - Edit",
-   "artist": "Billie Eilish",
-   "album": "Happier Than Ever (Edit)",
-   "date": "2021-07-28",
-   "typ": "single",
-   "jahr": 2021,
-   "flags": [
-    "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "4BH3bwOLMm7VLqMNuU5VT6"
    ]
   },
   "Hinterm Horizont|Udo Lindenberg": {
@@ -762,21 +742,8 @@
     "nur spätere Ausgabe (2026)"
    ]
   },
-  "Do You Hear What I Hear?|Bing Crosby": {
-   "status": "unsicher",
-   "id": "4cQ9ucRx0brWky04cw1Mxr",
-   "name": "Do You Hear What I Hear? - Remastered 2006",
-   "artist": "Bing Crosby",
-   "album": "A Cozy Little Christmas",
-   "date": "2026-10-09",
-   "typ": "album",
-   "jahr": 1963,
-   "flags": [
-    "nur spätere Ausgabe (2026)"
-   ]
-  },
   "Merry Christmas Darling|Carpenters": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "3qPeF3U10lZYScRS9JY8cu",
    "name": "Merry Christmas, Darling",
    "artist": "Carpenters, Royal Philharmonic Orchestra",
@@ -786,23 +753,13 @@
    "jahr": 1970,
    "flags": [
     "nur spätere Ausgabe (2018)"
-   ]
-  },
-  "Mistletoe and Wine|Cliff Richard": {
-   "status": "unsicher",
-   "id": "2OAr25vBQT4f7AO1CeCI6w",
-   "name": "Mistletoe and Wine",
-   "artist": "Cliff Richard",
-   "album": "Private Collection",
-   "date": "1988-11-07",
-   "typ": "compilation",
-   "jahr": 1988,
-   "flags": [
-    "nur auf Sampler"
+   ],
+   "abgelehnt": [
+    "3qPeF3U10lZYScRS9JY8cu"
    ]
   },
   "Der Junge mit der Mundharmonika|Bernd Clüver": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7o8mCrWOh6WhLbCJE1MhrF",
    "name": "Der Junge mit der Mundharmonika (feat. Manuela)",
    "artist": "Bernd Clüver, Manuela",
@@ -812,10 +769,13 @@
    "jahr": 1973,
    "flags": [
     "nur auf Sampler"
+   ],
+   "abgelehnt": [
+    "7o8mCrWOh6WhLbCJE1MhrF"
    ]
   },
   "Kreuzberger Nächte|Gebrüder Blattschuss": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "4s44JIyNHGksBQJVA8WmFi",
    "name": "Kreuzberger Nächte 2008",
    "artist": "Gebrüder Blattschuss",
@@ -825,10 +785,13 @@
    "jahr": 1978,
    "flags": [
     "nur spätere Ausgabe (2008)"
+   ],
+   "abgelehnt": [
+    "4s44JIyNHGksBQJVA8WmFi"
    ]
   },
   "Mama Laudaaa|Almklausi": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "6xUmX3B8YtUkeSj8KZ4SK6",
    "name": "Mama Laudaaa - Après Ski Edition",
    "artist": "Almklausi",
@@ -838,23 +801,13 @@
    "jahr": 2010,
    "flags": [
     "nur spätere Ausgabe (2018)"
-   ]
-  },
-  "Kleine Taschenlampe brenn'|Markus": {
-   "status": "unsicher",
-   "id": "1HEv8TneVZHKhtZxSvctDp",
-   "name": "Kleine Taschenlampe brenn'",
-   "artist": "Markus",
-   "album": "Stereo (2 Originale)",
-   "date": "2019-04-26",
-   "typ": "album",
-   "jahr": 1983,
-   "flags": [
-    "nur spätere Ausgabe (2019)"
+   ],
+   "abgelehnt": [
+    "6xUmX3B8YtUkeSj8KZ4SK6"
    ]
   },
   "Coal Miner's Daughter|Loretta Lynn": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "3IUU4AieO7iC4yPjfVvAUh",
    "name": "Coal Miner's Daughter",
    "artist": "Loretta Lynn",
@@ -864,10 +817,13 @@
    "jahr": 1970,
    "flags": [
     "nur spätere Ausgabe (2018)"
+   ],
+   "abgelehnt": [
+    "3IUU4AieO7iC4yPjfVvAUh"
    ]
   },
   "How Do I Live|LeAnn Rimes": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "4gUtVFKNloFhCTOx8GxndN",
    "name": "How Do I Live - Mr. Mig Club Radio Edit",
    "artist": "LeAnn Rimes, Mr. Mig",
@@ -877,23 +833,13 @@
    "jahr": 1997,
    "flags": [
     "Versionshinweis im Titel"
-   ]
-  },
-  "Pensieri e parole|Lucio Battisti": {
-   "status": "unsicher",
-   "id": "6XtdTzP6mAXNvJLr0R4bZO",
-   "name": "Pensieri e parole",
-   "artist": "Lucio Battisti",
-   "album": "Lucio Battisti Vol. 4",
-   "date": "2019-09-29",
-   "typ": "compilation",
-   "jahr": 1971,
-   "flags": [
-    "nur auf Sampler"
+   ],
+   "abgelehnt": [
+    "4gUtVFKNloFhCTOx8GxndN"
    ]
   },
   "Gente di mare|Umberto Tozzi": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7ntft9zMGbBQwy1iOsOL09",
    "name": "Gente Di Mare - Version 2010",
    "artist": "Al Bano, Umberto Tozzi",
@@ -904,6 +850,9 @@
    "flags": [
     "nur spätere Ausgabe (2010)",
     "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "7ntft9zMGbBQwy1iOsOL09"
    ]
   },
   "Si la vie est cadeau|Corinne Hermès": {
@@ -919,34 +868,8 @@
     "nur auf Sampler"
    ]
   },
-  "Amerika|Rammstein": {
-   "status": "unsicher",
-   "id": "7yRac7BYT7Mfa4exWTlSyi",
-   "name": "Amerika - Single Version",
-   "artist": "Rammstein",
-   "album": "Amerika",
-   "date": "2004-09-13",
-   "typ": "single",
-   "jahr": 2004,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
-  "Are You Lonesome Tonight?|Elvis Presley": {
-   "status": "unsicher",
-   "id": "6vXZs9rEQF7Nd6O8Ue7NrT",
-   "name": "Are You Lonesome Tonight",
-   "artist": "Elvis Presley",
-   "album": "Elvis' Golden Records, Vol. 3",
-   "date": "1963-08-11",
-   "typ": "compilation",
-   "jahr": 1960,
-   "flags": [
-    "nur auf Sampler"
-   ]
-  },
   "Hundert Mann und ein Befehl|Freddy Quinn": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "5RCpX9bfYyHKtKsZKWao6C",
    "name": "Hundert Mann und ein Befehl - Autorisierte Neuaufnahme 1991",
    "artist": "Freddy Quinn",
@@ -956,49 +879,13 @@
    "jahr": 1966,
    "flags": [
     "nur auf Sampler"
-   ]
-  },
-  "Block Buster!|Sweet": {
-   "status": "unsicher",
-   "id": "03hAaKoH7kSPPCoDJSUXve",
-   "name": "Blockbuster - Remastered",
-   "artist": "Sweet",
-   "album": "Hits (Special Edition) [Remastered]",
-   "date": "2022-04-01",
-   "typ": "album",
-   "jahr": 1973,
-   "flags": [
-    "nur spätere Ausgabe (2022)"
-   ]
-  },
-  "Rockin' All Over the World|Status Quo": {
-   "status": "unsicher",
-   "id": "6YlOxoHWLjH6uVQvxUIUug",
-   "name": "Rockin' All Over The World",
-   "artist": "Status Quo",
-   "album": "Rockin' All Over The World",
-   "date": "1977-11-11",
-   "typ": "compilation",
-   "jahr": 1977,
-   "flags": [
-    "nur auf Sampler"
-   ]
-  },
-  "September|Earth, Wind & Fire": {
-   "status": "unsicher",
-   "id": "2grjqo0Frpf2okIBiifQKs",
-   "name": "September",
-   "artist": "Earth, Wind & Fire",
-   "album": "The Best Of Earth, Wind & Fire Vol. 1",
-   "date": "1978-11-23",
-   "typ": "compilation",
-   "jahr": 1978,
-   "flags": [
-    "nur auf Sampler"
+   ],
+   "abgelehnt": [
+    "5RCpX9bfYyHKtKsZKWao6C"
    ]
   },
   "St. Elmo's Fire (Man in Motion)|John Parr": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "1lZeAoeRbCSKRyqx1PBvT6",
    "name": "St Elmo's Fire (Anniversary Edition)",
    "artist": "John Parr",
@@ -1008,10 +895,13 @@
    "jahr": 1985,
    "flags": [
     "nur spätere Ausgabe (2013)"
+   ],
+   "abgelehnt": [
+    "1lZeAoeRbCSKRyqx1PBvT6"
    ]
   },
   "Exterminate!|SNAP!": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "71MoFUOB8gkhSAXBra9RYQ",
    "name": "Exterminate - feat. Niki Haris - Endzeit 7",
    "artist": "SNAP!, Niki Haris",
@@ -1021,10 +911,13 @@
    "jahr": 1992,
    "flags": [
     "Spotify-Album von 1990 – älter als unser Jahr 1992"
+   ],
+   "abgelehnt": [
+    "71MoFUOB8gkhSAXBra9RYQ"
    ]
   },
   "It's Alright|East 17": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "1vfyb8ne02w37q8mQgyHzX",
    "name": "It's Alright - The Ballad Mix",
    "artist": "East 17",
@@ -1034,23 +927,13 @@
    "jahr": 1993,
    "flags": [
     "Versionshinweis im Titel"
-   ]
-  },
-  "Eins, zwei, Polizei|Mo-Do": {
-   "status": "unsicher",
-   "id": "3saFx0IbtFusUZZXQeGxc1",
-   "name": "Eins Zwei Polizei - Radio Edit",
-   "artist": "Mo-Do",
-   "album": "Eins Zwei Polizei",
-   "date": "1994-01-01",
-   "typ": "single",
-   "jahr": 1994,
-   "flags": [
-    "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "1vfyb8ne02w37q8mQgyHzX"
    ]
   },
   "Thank You (Falettinme Be Mice Elf Agin)|Sly & the Family Stone": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "46WP0OdSspEBfJpHBFrcM0",
    "name": "Thank You for Talkin' to Me, Africa",
    "artist": "Sly & The Family Stone",
@@ -1060,27 +943,17 @@
    "jahr": 1969,
    "flags": [
     "nur spätere Ausgabe (1971)"
+   ],
+   "abgelehnt": [
+    "46WP0OdSspEBfJpHBFrcM0"
    ]
   },
   "Get Up (I Feel Like Being a) Sex Machine|James Brown": {
    "status": "nicht gefunden",
    "jahr": 1970
   },
-  "Never Can Say Goodbye|Gloria Gaynor": {
-   "status": "unsicher",
-   "id": "3b9Cpi8jW9jNoyx72QbfRO",
-   "name": "Never Can Say Goodbye - Single Version",
-   "artist": "Gloria Gaynor",
-   "album": "Never Can Say Goodbye (Deluxe Edition)",
-   "date": "1975-01-23",
-   "typ": "album",
-   "jahr": 1974,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
   "Fly, Robin, Fly|Silver Convention": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "4BzIFYuujBQsdmELx5fUhA",
    "name": "Fly Robin Fly - Alternate Mix",
    "artist": "Silver Convention",
@@ -1090,6 +963,9 @@
    "jahr": 1975,
    "flags": [
     "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "4BzIFYuujBQsdmELx5fUhA"
    ]
   },
   "Get Down Tonight|KC and the Sunshine Band": {
@@ -1101,7 +977,7 @@
    "jahr": 1975
   },
   "Car Wash|Rose Royce": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "2pbWkjtGtjkzBdZ95GFINm",
    "name": "Car Wash - Long Version",
    "artist": "Rose Royce",
@@ -1111,6 +987,9 @@
    "jahr": 1976,
    "flags": [
     "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "2pbWkjtGtjkzBdZ95GFINm"
    ]
   },
   "Got to Give It Up|Marvin Gaye": {
@@ -1127,7 +1006,7 @@
    ]
   },
   "More Than a Woman|Bee Gees": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "0L3XCv9i9IHs8cJEVhsJ3J",
    "name": "More Than A Woman - SG's Paradise Edit",
    "artist": "Bee Gees, SG Lewis",
@@ -1138,10 +1017,13 @@
    "flags": [
     "nur spätere Ausgabe (2021)",
     "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "0L3XCv9i9IHs8cJEVhsJ3J"
    ]
   },
   "Last Dance|Donna Summer": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "4nWrCsWZzxiXX8FYHbydzl",
    "name": "Last Dance - 12\" Version",
    "artist": "Donna Summer, Marc Paul Simon, Bobby Guttadaro",
@@ -1151,6 +1033,9 @@
    "jahr": 1978,
    "flags": [
     "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "4nWrCsWZzxiXX8FYHbydzl"
    ]
   },
   "Cuba|Gibson Brothers": {
@@ -1164,19 +1049,6 @@
    "jahr": 1979,
    "flags": [
     "nur spätere Ausgabe (2005)"
-   ]
-  },
-  "D.I.S.C.O.|Ottawan": {
-   "status": "unsicher",
-   "id": "7KkdYJqxvq4ZFq9gvFy06v",
-   "name": "D.I.S.C.O. - Single Version",
-   "artist": "Ottawan",
-   "album": "D.I.S.C.O.",
-   "date": "1980-01-01",
-   "typ": "single",
-   "jahr": 1979,
-   "flags": [
-    "Versionshinweis im Titel"
    ]
   },
   "Knock on Wood|Amii Stewart": {
@@ -1193,21 +1065,8 @@
     "Versionshinweis im Titel"
    ]
   },
-  "Hands Up (Give Me Your Heart)|Ottawan": {
-   "status": "unsicher",
-   "id": "5xQr5TxQ77siaKfuyiJbT0",
-   "name": "Hands Up - Single Version",
-   "artist": "Ottawan",
-   "album": "Hands Up",
-   "date": "1980-01-01",
-   "typ": "single",
-   "jahr": 1980,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
   "Axel F|Harold Faltermeyer": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "6JQ7RvkydVBiftAV9wsjvh",
    "name": "Axel F - Extended Version",
    "artist": "Harold Faltermeyer",
@@ -1217,10 +1076,13 @@
    "jahr": 1984,
    "flags": [
     "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "6JQ7RvkydVBiftAV9wsjvh"
    ]
   },
   "Café del Mar|Energy 52": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "791WQUn8PePLamJVPgGKZC",
    "name": "Café Del Mar - Three 'N One Radio Edit",
    "artist": "Energy 52, Three 'N One",
@@ -1231,141 +1093,13 @@
    "flags": [
     "nur spätere Ausgabe (2005)",
     "Versionshinweis im Titel"
-   ]
-  },
-  "Children|Robert Miles": {
-   "status": "unsicher",
-   "id": "3zZCK9CqutoHe93hYO7Ksa",
-   "name": "Children - Dream Version",
-   "artist": "Robert Miles",
-   "album": "Dreamland",
-   "date": "1996-05-21",
-   "typ": "album",
-   "jahr": 1995,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
-  "Insomnia|Faithless": {
-   "status": "unsicher",
-   "id": "65alEHNH6CrabO8o4dXPj7",
-   "name": "Insomnia - Radio Edit",
-   "artist": "Faithless",
-   "album": "Insomnia (30th Anniversary)",
-   "date": "2025-11-28",
-   "typ": "album",
-   "jahr": 1995,
-   "flags": [
-    "nur spätere Ausgabe (2025)",
-    "Versionshinweis im Titel"
-   ]
-  },
-  "Breathe|The Prodigy": {
-   "status": "unsicher",
-   "id": "0tOSjuYowBba9F34ecAcBY",
-   "name": "Breathe - Edit",
-   "artist": "The Prodigy",
-   "album": "Breathe",
-   "date": "1996-11-11",
-   "typ": "single",
-   "jahr": 1996,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
-  "9 PM (Till I Come)|ATB": {
-   "status": "unsicher",
-   "id": "5oRcArT4YUU0hAo5EzNW3u",
-   "name": "9 PM (Till I Come) - Radio Edit",
-   "artist": "ATB",
-   "album": "9 PM (Till I Come)",
-   "date": "1998-10-26",
-   "typ": "single",
-   "jahr": 1998,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
-  "Better Off Alone|Alice Deejay": {
-   "status": "unsicher",
-   "id": "3pxLd5PljHR7rMBZjnS6Pq",
-   "name": "Better Off Alone - UK Short Cut",
-   "artist": "Alice Deejay",
-   "album": "Better Off Alone",
-   "date": "1998-01-01",
-   "typ": "single",
-   "jahr": 1999,
-   "flags": [
-    "Spotify-Album von 1998 – älter als unser Jahr 1999"
-   ]
-  },
-  "Kernkraft 400|Zombie Nation": {
-   "status": "unsicher",
-   "id": "7C7BY0Ady2WePUN427nF7L",
-   "name": "Kernkraft 400 - Original Mix",
-   "artist": "Zombie Nation",
-   "album": "Kernkraft 400 EP",
-   "date": "1999-06-01",
-   "typ": "single",
-   "jahr": 1999,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
-  "One More Time|Daft Punk": {
-   "status": "unsicher",
-   "id": "2Uy6EhQXAYkXA6MohPgjpV",
-   "name": "One More Time - Radio Edit",
-   "artist": "Daft Punk",
-   "album": "One More Time",
-   "date": "2000-11-13",
-   "typ": "single",
-   "jahr": 2000,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
-  "Satisfaction|Benny Benassi": {
-   "status": "unsicher",
-   "id": "2mRNUz2RbAFf0AkPeQWelt",
-   "name": "Satisfaction - Uk Radio Edit",
-   "artist": "Benny Benassi, The Biz",
-   "album": "Satisfaction (Benny Benassi Presents The Biz)",
-   "date": "2002-06-12",
-   "typ": "single",
-   "jahr": 2002,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
-  "Call on Me|Eric Prydz": {
-   "status": "unsicher",
-   "id": "1xNcBAoUw8Hz6LqK2jt4Ff",
-   "name": "Call on Me - Radio Mix",
-   "artist": "Eric Prydz",
-   "album": "Call on Me (Radio Mix)",
-   "date": "2004-09-10",
-   "typ": "single",
-   "jahr": 2004,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
-  "Love Generation|Bob Sinclar": {
-   "status": "unsicher",
-   "id": "7iee007QypdrTXbLVF5KuF",
-   "name": "Love Generation - Edit",
-   "artist": "Bob Sinclar, Gary Pine",
-   "album": "Love Generation (Edit)",
-   "date": "2005-06-20",
-   "typ": "single",
-   "jahr": 2005,
-   "flags": [
-    "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "791WQUn8PePLamJVPgGKZC"
    ]
   },
   "Feel So Close|Calvin Harris": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "0K40h9LfEW12p7kk35vT1Y",
    "name": "Feel So Close - Extended Mix",
    "artist": "Calvin Harris",
@@ -1375,36 +1109,13 @@
    "jahr": 2011,
    "flags": [
     "Versionshinweis im Titel"
-   ]
-  },
-  "Levels|Avicii": {
-   "status": "unsicher",
-   "id": "5UqCQaDshqbIk3pkhy4Pjg",
-   "name": "Levels - Radio Edit",
-   "artist": "Avicii",
-   "album": "Levels",
-   "date": "2011-10-28",
-   "typ": "single",
-   "jahr": 2011,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
-  "Without You|David Guetta": {
-   "status": "unsicher",
-   "id": "0V6J3G6SyYGQzzLUSAlAKe",
-   "name": "Without You (feat. Usher) - Radio Edit",
-   "artist": "David Guetta, USHER",
-   "album": "Without You (feat. Usher) [Remixes]",
-   "date": "2011-10-21",
-   "typ": "single",
-   "jahr": 2011,
-   "flags": [
-    "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "0K40h9LfEW12p7kk35vT1Y"
    ]
   },
   "Hey Brother|Avicii": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "4f1PgGgzxo6fHH98jt1cK0",
    "name": "Hey Brother - Extended Version",
    "artist": "Avicii",
@@ -1414,19 +1125,9 @@
    "jahr": 2013,
    "flags": [
     "Versionshinweis im Titel"
-   ]
-  },
-  "Stay With Me|Miki Matsubara": {
-   "status": "unsicher",
-   "id": "7J5uS4KWccKN1Bj1QBZ3qe",
-   "name": "Mayonaka no Door~stay with me",
-   "artist": "Miki Matsubara",
-   "album": "Pocket Park (Remastered)",
-   "date": "2009-01-21",
-   "typ": "album",
-   "jahr": 1979,
-   "flags": [
-    "nur spätere Ausgabe (2009)"
+   ],
+   "abgelehnt": [
+    "4f1PgGgzxo6fHH98jt1cK0"
    ]
   },
   "Plastic Love|Mariya Takeuchi": {
@@ -1451,7 +1152,7 @@
    "jahr": 2008
   },
   "Gentleman|PSY": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "5IH5jVDkZISI9Drtx4BJEO",
    "name": "I'm A Gentleman",
    "artist": "Psyche",
@@ -1461,6 +1162,9 @@
    "jahr": 2013,
    "flags": [
     "Spotify-Album von 1990 – älter als unser Jahr 2013"
+   ],
+   "abgelehnt": [
+    "5IH5jVDkZISI9Drtx4BJEO"
    ]
   },
   "Gurenge|LiSA": {
@@ -1472,7 +1176,7 @@
    "jahr": 2019
   },
   "Butter|BTS": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "3bjg5cbmuwDoS7e2dAWyRG",
    "name": "Butterfly",
    "artist": "BTS",
@@ -1482,10 +1186,13 @@
    "jahr": 2021,
    "flags": [
     "Spotify-Album von 2015 – älter als unser Jahr 2021"
+   ],
+   "abgelehnt": [
+    "3bjg5cbmuwDoS7e2dAWyRG"
    ]
   },
   "Money|LISA": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "5EedmVnj72Rtx8R6JPZoeX",
    "name": "Everything Money Can Buy",
    "artist": "Lisa Dal Bello",
@@ -1495,10 +1202,13 @@
    "jahr": 2021,
    "flags": [
     "Spotify-Album von 1977 – älter als unser Jahr 2021"
+   ],
+   "abgelehnt": [
+    "5EedmVnj72Rtx8R6JPZoeX"
    ]
   },
   "On The Ground|ROSÉ": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "4DH6rNMbk2dHjuIgP40QWV",
    "name": "Feet On The Ground",
    "artist": "Pernille Rosendahl",
@@ -1508,10 +1218,13 @@
    "jahr": 2021,
    "flags": [
     "Spotify-Album von 2016 – älter als unser Jahr 2021"
+   ],
+   "abgelehnt": [
+    "4DH6rNMbk2dHjuIgP40QWV"
    ]
   },
   "Flower|JISOO": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "1eCc4sV6lIECBeD8TYO33x",
    "name": "Rain Of Flowers",
    "artist": "Soeun & Jisoo",
@@ -1521,10 +1234,13 @@
    "jahr": 2023,
    "flags": [
     "Spotify-Album von 2020 – älter als unser Jahr 2023"
+   ],
+   "abgelehnt": [
+    "1eCc4sV6lIECBeD8TYO33x"
    ]
   },
   "Gracias a la Vida|Mercedes Sosa": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "0aL4gILFQsJ6JXllb3gw3G",
    "name": "Gracias A La Vida - En Directo",
    "artist": "Mercedes Sosa",
@@ -1534,23 +1250,13 @@
    "jahr": 1971,
    "flags": [
     "nur spätere Ausgabe (1982)"
-   ]
-  },
-  "Bidi Bidi Bom Bom|Selena": {
-   "status": "unsicher",
-   "id": "08rj3keDexxAbhXnRM86ri",
-   "name": "Bidi Bidi Bom Bom - 1994 Version",
-   "artist": "Selena",
-   "album": "Amor Prohibido",
-   "date": "1994-03-22",
-   "typ": "album",
-   "jahr": 1994,
-   "flags": [
-    "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "0aL4gILFQsJ6JXllb3gw3G"
    ]
   },
   "Aserejé|Las Ketchup": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "6UEfyhyfhYQsyipxOd95Ie",
    "name": "The Ketchup Song (Aserejé) - Spanglish Version",
    "artist": "Las Ketchup",
@@ -1560,6 +1266,9 @@
    "jahr": 2002,
    "flags": [
     "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "6UEfyhyfhYQsyipxOd95Ie"
    ]
   },
   "Valió la Pena|Marc Anthony": {
@@ -1573,84 +1282,6 @@
    "jahr": 2004,
    "flags": [
     "Spotify-Album von 2001 – älter als unser Jahr 2004"
-   ]
-  },
-  "Labios Compartidos|Maná": {
-   "status": "unsicher",
-   "id": "3FyqYODt6oFxjmFiZs9Jlz",
-   "name": "Labios Compartidos - Radio Edit",
-   "artist": "Maná",
-   "album": "Labios Compartidos",
-   "date": "2006-07-10",
-   "typ": "single",
-   "jahr": 2006,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
-  "El Perdón|Nicky Jam": {
-   "status": "unsicher",
-   "id": "7qCAVkHWZkF44OzOUKf8Cr",
-   "name": "El Perdón (with Enrique Iglesias)",
-   "artist": "Nicky Jam, Enrique Iglesias",
-   "album": "Fénix",
-   "date": "2017-01-20",
-   "typ": "album",
-   "jahr": 2015,
-   "flags": [
-    "nur spätere Ausgabe (2017)"
-   ]
-  },
-  "Matador|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "49RRabEE9wFbJwcuOWJ5Rx",
-   "name": "Matador",
-   "artist": "Udo Jürgens",
-   "album": "udo",
-   "date": "1968",
-   "typ": "album",
-   "jahr": 1969,
-   "flags": [
-    "Spotify-Album von 1968 – älter als unser Jahr 1969"
-   ]
-  },
-  "Tausend Fenster|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "2RL7CrZjadBmdMMqg2Z7th",
-   "name": "Tausend Fenster",
-   "artist": "Udo Jürgens",
-   "album": "Mein Lied für dich",
-   "date": "1967",
-   "typ": "album",
-   "jahr": 1969,
-   "flags": [
-    "Spotify-Album von 1967 – älter als unser Jahr 1969"
-   ]
-  },
-  "Spiel, Zigan|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "60PdGu2ezDpgwPqHGiXyvA",
-   "name": "Spiel, Zigan",
-   "artist": "Udo Jürgens",
-   "album": "Udo '71",
-   "date": "1970",
-   "typ": "album",
-   "jahr": 1971,
-   "flags": [
-    "Spotify-Album von 1970 – älter als unser Jahr 1971"
-   ]
-  },
-  "Und dabei könnt' sie meine Tochter sein|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "0OvQ7m8ctVvMim5d1d0Wu4",
-   "name": "Und dabei könnt' sie meine Tochter sein",
-   "artist": "Udo Jürgens",
-   "album": "udo75 - Ein neuer Morgen",
-   "date": "1975",
-   "typ": "album",
-   "jahr": 1976,
-   "flags": [
-    "Spotify-Album von 1975 – älter als unser Jahr 1976"
    ]
   },
   "Ein Lied für alle, die einsam sind|Udo Jürgens": {
@@ -1667,7 +1298,7 @@
    ]
   },
   "Ich weiß, was ich will|Udo Jürgens": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "3KG0DSXm1gSVSrSLvUK4Tz",
    "name": "Ich weiß, was ich will - Original Long-Version",
    "artist": "Udo Jürgens",
@@ -1677,6 +1308,9 @@
    "jahr": 1979,
    "flags": [
     "Versionshinweis im Titel"
+   ],
+   "abgelehnt": [
+    "3KG0DSXm1gSVSrSLvUK4Tz"
    ]
   },
   "Das wünsch' ich dir|Udo Jürgens": {
@@ -1690,19 +1324,6 @@
    "jahr": 1982,
    "flags": [
     "nur spätere Ausgabe (1988)"
-   ]
-  },
-  "Café Größenwahn|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "18LVEMTaNMBlXOozmiJXjZ",
-   "name": "Café Größenwahn",
-   "artist": "Udo Jürgens",
-   "album": "Café Grössenwahn",
-   "date": "1993-10-08",
-   "typ": "album",
-   "jahr": 1994,
-   "flags": [
-    "Spotify-Album von 1993 – älter als unser Jahr 1994"
    ]
   },
   "Heute beginnt der Rest deines Lebens|Udo Jürgens": {
@@ -1719,7 +1340,7 @@
    ]
   },
   "Morgen|Herbert Grönemeyer": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "5HEh5vlYMyzpCzSbUIIpWN",
    "name": "Morgenrot - Remastered 2016",
    "artist": "Herbert Grönemeyer",
@@ -1729,6 +1350,9 @@
    "jahr": 2014,
    "flags": [
     "Spotify-Album von 1993 – älter als unser Jahr 2014"
+   ],
+   "abgelehnt": [
+    "5HEh5vlYMyzpCzSbUIIpWN"
    ]
   },
   "Claudia hat 'nen Schäferhund|Die Ärzte": {
@@ -1775,7 +1399,7 @@
    "jahr": 2003
   },
   "Breit|Die Ärzte": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7AJMxyuCmTGRNvmPOClqRw",
    "name": "Der Afro von Paul Breitner",
    "artist": "Die Ärzte",
@@ -1785,19 +1409,9 @@
    "jahr": 2007,
    "flags": [
     "Spotify-Album von 1996 – älter als unser Jahr 2007"
-   ]
-  },
-  "Einmal wenn du gehst|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "6BS3fmFh7C9l6dPEJSntlg",
-   "name": "Einmal wenn du gehst",
-   "artist": "Udo Jürgens, Judy Cheeks",
-   "album": "Lieder, die auf Reisen gehen",
-   "date": "1977",
-   "typ": "album",
-   "jahr": 1978,
-   "flags": [
-    "Spotify-Album von 1977 – älter als unser Jahr 1978"
+   ],
+   "abgelehnt": [
+    "7AJMxyuCmTGRNvmPOClqRw"
    ]
   },
   "Alles im Griff (auf dem sinkenden Schiff)|Udo Jürgens": {
@@ -1826,58 +1440,6 @@
     "nur spätere Ausgabe (1996)"
    ]
   },
-  "Sogar Engel brauchen Glück|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "1QogEUY0zrBCMA4Suwb2YQ",
-   "name": "Sogar Engel brauchen Glück",
-   "artist": "Udo Jürgens",
-   "album": "Sogar Engel brauchen Glück",
-   "date": "1988-03-07",
-   "typ": "album",
-   "jahr": 1989,
-   "flags": [
-    "Spotify-Album von 1988 – älter als unser Jahr 1989"
-   ]
-  },
-  "Mitten durch's Herz|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "5BRndwrfAEbel4frTe1MXc",
-   "name": "Mitten durch's Herz",
-   "artist": "Udo Jürgens",
-   "album": "Zärtlicher Chaot",
-   "date": "1995-11-10",
-   "typ": "album",
-   "jahr": 1996,
-   "flags": [
-    "Spotify-Album von 1995 – älter als unser Jahr 1996"
-   ]
-  },
-  "Gone with the Sin|HIM": {
-   "status": "unsicher",
-   "id": "3EEur887pYePiTyu1XUjYY",
-   "name": "Gone With The Sin",
-   "artist": "HIM",
-   "album": "Razorblade Romance",
-   "date": "1999-11-15",
-   "typ": "album",
-   "jahr": 2000,
-   "flags": [
-    "Spotify-Album von 1999 – älter als unser Jahr 2000"
-   ]
-  },
-  "I'm Not Jesus|Apocalyptica": {
-   "status": "unsicher",
-   "id": "7rCHmESfvRcjqaU7My7ge8",
-   "name": "I'm Not Jesus - International Version",
-   "artist": "Apocalyptica, Corey Taylor",
-   "album": "Worlds Collide",
-   "date": "2007",
-   "typ": "album",
-   "jahr": 2007,
-   "flags": [
-    "Versionshinweis im Titel"
-   ]
-  },
   "Ihmisten edessä|Jenni Vartiainen": {
    "status": "unsicher",
    "id": "78jY6qGQtZAM7E5W7APoNg",
@@ -1904,42 +1466,16 @@
     "nur spätere Ausgabe (2006)"
    ]
   },
-  "Cykady na Cykladach|Maanam": {
-   "status": "unsicher",
-   "id": "405oT48J84IgtbWVDsCODc",
-   "name": "Cykady na Cykladach - 2011 Remaster",
-   "artist": "Maanam",
-   "album": "Rockandrolle [2001 Remaster]",
-   "date": "1997",
-   "typ": "album",
-   "jahr": 1983,
-   "flags": [
-    "nur spätere Ausgabe (1997)"
-   ]
-  },
   "Telefony|Republika": {
    "status": "nicht gefunden",
    "jahr": 1983
-  },
-  "Whisky|Dżem": {
-   "status": "unsicher",
-   "id": "1myHUK5IEvX4WtY5Co5HFg",
-   "name": "Whisky - 2003 Remaster",
-   "artist": "Dżem",
-   "album": "Cegla",
-   "date": "1999-10-16",
-   "typ": "album",
-   "jahr": 1983,
-   "flags": [
-    "nur spätere Ausgabe (1999)"
-   ]
   },
   "Jaka róża, taki cierń|Edyta Geppert": {
    "status": "nicht gefunden",
    "jahr": 1984
   },
   "Szklana pogoda|Lombard": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "4FLlgvEWdbAasguGfMKu49",
    "name": "Szklana Pogoda",
    "artist": "Lombard",
@@ -1949,10 +1485,13 @@
    "jahr": 1984,
    "flags": [
     "nur spätere Ausgabe (2016)"
+   ],
+   "abgelehnt": [
+    "4FLlgvEWdbAasguGfMKu49"
    ]
   },
   "Przeżyj to sam|Lombard": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "5aiqXGnweyx8PDvQ2SxTqc",
    "name": "Przeżyj To Sam",
    "artist": "Lombard",
@@ -1962,42 +1501,15 @@
    "jahr": 1985,
    "flags": [
     "nur spätere Ausgabe (2016)"
+   ],
+   "abgelehnt": [
+    "5aiqXGnweyx8PDvQ2SxTqc"
    ]
   }
  },
  "jahr": {
-  "Der Junge mit der Mundharmonika|Bernd Clüver": {
-   "wir": 1973,
-   "mb": 1972,
-   "datum": "1972-11"
-  },
-  "Kleine Taschenlampe brenn'|Markus": {
-   "wir": 1983,
-   "mb": 1982,
-   "datum": "1982"
-  },
-  "Wonderland by Night|Bert Kaempfert": {
-   "wir": 1960,
-   "mb": 1959,
-   "datum": "1959"
-  },
-  "Is It Over Now?|Taylor Swift": {
-   "wir": 2023,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Prawy do lewego|Kayah & Goran Bregović": {
-   "wir": 1999,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
   "Mój przyjacielu|Krzysztof Krawczyk & Goran Bregović": {
    "wir": 1999,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Şımarık|Tarkan": {
-   "wir": 1997,
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
   },
@@ -2011,38 +1523,8 @@
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
   },
-  "Summer Breeze|Seals and Crofts": {
-   "wir": 1972,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Hot Fun in the Summertime|Sly and the Family Stone": {
-   "wir": 1969,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
   "Die Liebe meines Lebens (Für immer du)|Claudia Jung": {
    "wir": 2026,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Ich vermiss dich wie die Hölle|Zlatko & Jürgen": {
-   "wir": 2000,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Wenn Inge tanzt|Systemfehler": {
-   "wir": 2013,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Mädchen aus Ost-Berlin|Udo Lindenberg": {
-   "wir": 1973,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Mary's Boy Child – Oh My Lord|Boney M.": {
-   "wir": 1978,
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
   },
@@ -2051,521 +1533,24 @@
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
   },
-  "Tausendmal berührt|Klaus Lage": {
-   "wir": 1984,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Harper Valley P.T.A.|Jeannie C. Riley": {
-   "wir": 1968,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Piccolo grande amore|Claudio Baglioni": {
-   "wir": 1972,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Mustafa|Bob Azzam": {
-   "wir": 1960,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Doo Wop (That Thing)|Ms. Lauryn Hill": {
-   "wir": 1998,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Get Up (I Feel Like Being a) Sex Machine|James Brown": {
-   "wir": 1970,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Pick Up the Pieces|Average White Band": {
-   "wir": 1974,
-   "mb": 1973,
-   "datum": "1973"
-  },
-  "Car Wash|Rose Royce": {
-   "wir": 1976,
-   "mb": 1988,
-   "datum": "1988",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen"
-  },
   "Cuba|Gibson Brothers": {
    "wir": 1979,
    "mb": 1978,
    "datum": "1978"
   },
-  "D.I.S.C.O.|Ottawan": {
-   "wir": 1979,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
   "He's the Greatest Dancer|Sister Sledge": {
    "wir": 1979,
    "mb": 1978,
    "datum": "1978-12-27"
-  },
-  "Celebration|Kool & the Gang": {
-   "wir": 1980,
-   "mb": 1985,
-   "datum": "1985",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen"
-  },
-  "I'm Coming Out|Diana Ross": {
-   "wir": 1980,
-   "mb": 1988,
-   "datum": "1988",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen"
-  },
-  "Around the World|Daft Punk": {
-   "wir": 1997,
-   "mb": 1996,
-   "datum": "1996"
-  },
-  "Without You|David Guetta": {
-   "wir": 2011,
-   "mb": 2010,
-   "datum": "2010"
-  },
-  "Stay With Me|Miki Matsubara": {
-   "wir": 1979,
-   "mb": 2023,
-   "datum": "2023-08-25",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen"
-  },
-  "Plastic Love|Mariya Takeuchi": {
-   "wir": 1984,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Automatic|Hikaru Utada": {
-   "wir": 1998,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Tank!|Seatbelts": {
-   "wir": 1998,
-   "mb": 2022,
-   "datum": "2022-09-16",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen"
-  },
-  "First Love|Hikaru Utada": {
-   "wir": 1999,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Polyrhythm|Perfume": {
-   "wir": 2007,
-   "mb": 2011,
-   "datum": "2011-01-11",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen"
-  },
-  "Blue Bird|Ikimonogakari": {
-   "wir": 2008,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Gee|Girls' Generation": {
-   "wir": 2009,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "PONPONPON|Kyary Pamyu Pamyu": {
-   "wir": 2011,
-   "mb": 2014,
-   "datum": "2014-09-14",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen"
-  },
-  "Unravel|TK from Ling tosite sigure": {
-   "wir": 2014,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Lemon|Kenshi Yonezu": {
-   "wir": 2018,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Gurenge|LiSA": {
-   "wir": 2019,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Racing into the Night|YOASOBI": {
-   "wir": 2019,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Kaikai Kitan|Eve": {
-   "wir": 2020,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
-  },
-  "Shinunoga E-Wa|Fujii Kaze": {
-   "wir": 2020,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen"
   }
  },
  "luecken": {},
  "ersatz": {},
- "doppelt": {
-  "50brQMN8OxkmYUb1LyOsnQ": [
-   "1000 und 1 Nacht (Zoom!)|Klaus Lage",
-   "Tausendmal berührt|Klaus Lage"
-  ]
- },
  "zuwenig": {
-  "tuerkei": 19,
   "latino": 15,
   "udo": 16
  },
  "tv": {
-  "tv:Die Addams Family": {
-   "serie": "Die Addams Family",
-   "titel": "The Addams Family",
-   "komponist": "Vic Mizzy",
-   "jahr": 1964,
-   "kandidaten": [
-    {
-     "id": "00oHVAstyM08Q82e2XYvkS",
-     "name": "Main Theme: The Addams Family - from \"The Addams Family\" Original Motion Picture Soundtrack",
-     "artist": "Vic Mizzy and His Orchestra and Chorus",
-     "album": "The Addams Family (Original Music From The T.V. Show)",
-     "date": "1991-11-12",
-     "score": 11
-    },
-    {
-     "id": "7M2t3mrwREenfKCvpRCed7",
-     "name": "Main Theme: The Addams Family - Instrumental Version",
-     "artist": "Vic Mizzy and His Orchestra and Chorus",
-     "album": "The Addams Family (Original Music From The T.V. Show)",
-     "date": "1991-11-12",
-     "score": 11
-    },
-    {
-     "id": "4F0HcVD9AoTsRycUkPWhow",
-     "name": "The Addams Family Theme - De \"La Familia Addams\"",
-     "artist": "Vic Mizzy",
-     "album": "Grandes Clásicos de la Tele, Vol. 2",
-     "date": "2015-07-03",
-     "score": 11
-    },
-    {
-     "id": "4mATgoQxQpyMwazojFWTCI",
-     "name": "Morticia's Theme (From the Television Series \"The Addams Family\")",
-     "artist": "Vic Mizzy and His Orchestra and Chorus",
-     "album": "The Addams Family (Original Music From The T.V. Show)",
-     "date": "1991-11-12",
-     "score": 11
-    },
-    {
-     "id": "1XsalkMydZN4243LyA9wcI",
-     "name": "Lurch's Theme (From the Television Series \"The Addams Family\")",
-     "artist": "Vic Mizzy and His Orchestra and Chorus",
-     "album": "The Addams Family (Original Music From The T.V. Show)",
-     "date": "1991-11-12",
-     "score": 11
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Kobra, übernehmen Sie (Mission: Impossible)": {
-   "serie": "Kobra, übernehmen Sie (Mission: Impossible)",
-   "titel": "Mission: Impossible",
-   "komponist": "Lalo Schifrin",
-   "jahr": 1966,
-   "kandidaten": [
-    {
-     "id": "0RoRvpUO7AmVPtBQQQAmIf",
-     "name": "Mission: Impossible (Main Title)",
-     "artist": "Lalo Schifrin & John E. Davis",
-     "album": "The Best of Mission: Impossible (Then and Now)",
-     "date": "1993",
-     "score": 11
-    },
-    {
-     "id": "1XnzC28Z5QSglwHBDvGTtN",
-     "name": "Mission: Impossible - From \"Music From Mission: Impossible\" Original Television Soundtrack",
-     "artist": "Lalo Schifrin",
-     "album": "Mission: Impossible And Other Thrilling Themes",
-     "date": "2008-01-01",
-     "score": 11
-    },
-    {
-     "id": "09YGG2X8TGSgaZJEaQAo3G",
-     "name": "Fallout (from \"Mission: Impossible - Fallout\")",
-     "artist": "Lorne Balfe, Lalo Schifrin, London Music Works",
-     "album": "Epic Themes IV",
-     "date": "2023-11-03",
-     "score": 11
-    },
-    {
-     "id": "0MllGaWbz0mewA6atQmm1e",
-     "name": "Mission: Impossible Theme",
-     "artist": "Lalo Schifrin & John E. Davis",
-     "album": "The Best of Mission: Impossible (Then and Now)",
-     "date": "1993",
-     "score": 11
-    },
-    {
-     "id": "1AKgDa6yH2rADt9HwdND8z",
-     "name": "Mission: Impossible '88 Main Title",
-     "artist": "Lalo Schifrin & John E. Davis",
-     "album": "The Best of Mission: Impossible (Then and Now)",
-     "date": "1993",
-     "score": 11
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Hawaii Fünf-Null": {
-   "serie": "Hawaii Fünf-Null",
-   "titel": "Hawaii Five-O",
-   "komponist": "The Ventures",
-   "jahr": 1968,
-   "kandidaten": [
-    {
-     "id": "3UUwbJd2j4RORlalTUhaDk",
-     "name": "Hawaii Five-O",
-     "artist": "The Ventures",
-     "album": "Hawaii Five-O",
-     "date": "1969",
-     "score": 8
-    },
-    {
-     "id": "1BIB7YrfTH91kkoA1ZhomM",
-     "name": "Hawaii Five-O",
-     "artist": "The Ventures",
-     "album": "Madagascar (Original Motion Picture Soundtrack)",
-     "date": "2005-05-24",
-     "score": 8
-    },
-    {
-     "id": "1mSOg50ARjYqv412w8aB0b",
-     "name": "Hawaii Five-O",
-     "artist": "The Ventures",
-     "album": "The Very Best Of The Ventures",
-     "date": "2008-01-01",
-     "score": 8
-    },
-    {
-     "id": "5hcV7upxfzKIWn6y6IUwHq",
-     "name": "Hawaii Five-O",
-     "artist": "The Ventures",
-     "album": "Instrumental Hits",
-     "date": "2020-06-12",
-     "score": 8
-    },
-    {
-     "id": "4IgKbELDOMsjMPaBDKbBIG",
-     "name": "Hawaii Five-O",
-     "artist": "The Ventures",
-     "album": "Walk - Don't Run: The Best Of The Ventures",
-     "date": "1990-01-01",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Magnum": {
-   "serie": "Magnum",
-   "titel": "Magnum",
-   "komponist": "Mike Post",
-   "jahr": 1980,
-   "kandidaten": [
-    {
-     "id": "7GtQGAPt0FaK5qJQpc4tpf",
-     "name": "Theme from Magnum, P. I. (feat. Larry Carlton)",
-     "artist": "Mike Post, Larry Carlton",
-     "album": "Television Theme Songs",
-     "date": "2005-02-08",
-     "score": 11
-    },
-    {
-     "id": "3crRjGmjWCyYe4enNrT1qe",
-     "name": "Theme from \"Magnum, P. I.\"",
-     "artist": "Mike Post, Larry Carlton",
-     "album": "California Revisited - Rock Classics",
-     "date": "2021-02-19",
-     "score": 11
-    },
-    {
-     "id": "34oUFINuwP8jMN2cSC0Jgx",
-     "name": "Theme from \"Magnum, P. I.\"",
-     "artist": "Mike Post, Larry Carlton",
-     "album": "Vintage Soft Rock",
-     "date": "2022-01-28",
-     "score": 11
-    },
-    {
-     "id": "1ETfTNcAy9Pwwsq1kgPSQd",
-     "name": "Theme from \"Magnum, P. I.\"",
-     "artist": "Mike Post, Larry Carlton",
-     "album": "70's & 80's Soft Rock",
-     "date": "2022-05-13",
-     "score": 11
-    },
-    {
-     "id": "5KoTaZJDKu1f9KaXn49eES",
-     "name": "Theme from \"Magnum, P. I.\" (feat. Larry Carlton)",
-     "artist": "Mike Post, Larry Carlton",
-     "album": "TV Theme Tunes",
-     "date": "2025-07-08",
-     "score": 11
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Das Traumschiff": {
-   "serie": "Das Traumschiff",
-   "titel": "Das Traumschiff",
-   "komponist": "James Last",
-   "jahr": 1981,
-   "kandidaten": [
-    {
-     "id": "4YvP5gtm2ztpjuIs5I69dY",
-     "name": "Das Traumschiff",
-     "artist": "TV Sounds Unlimited",
-     "album": "Kult TV Themen",
-     "date": "2011-02-16",
-     "score": 6
-    },
-    {
-     "id": "245BfQDJAxcpqodPm1viHo",
-     "name": "Ich habe das Leben gelebt",
-     "artist": "James Last",
-     "album": "Traumschiff Melodien",
-     "date": "1986-11-17",
-     "score": 5
-    },
-    {
-     "id": "3h6bnCUThKKrcSH1UqDRMz",
-     "name": "Traumschiff Thema",
-     "artist": "James Last",
-     "album": "Ocean Drive \"Easy Living\"",
-     "date": "2001-05-11",
-     "score": 5
-    },
-    {
-     "id": "0lC2Nuo5FAN9ELNwAEUUxk",
-     "name": "Dinner-Marsch",
-     "artist": "James Last",
-     "album": "Traumschiff Melodien",
-     "date": "1986-11-17",
-     "score": 5
-    },
-    {
-     "id": "2QmKIrr1HXol7nkgdXJnZl",
-     "name": "Traumschiff Thema",
-     "artist": "James Last",
-     "album": "Traumschiff Melodien",
-     "date": "1986-11-17",
-     "score": 5
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Knight Rider": {
-   "serie": "Knight Rider",
-   "titel": "Knight Rider",
-   "komponist": "Stu Phillips",
-   "jahr": 1982,
-   "kandidaten": [
-    {
-     "id": "2R2gMe3zb9BgCdT2PZh1s3",
-     "name": "Main Title (from the Television Series \"Knight Rider\")",
-     "artist": "Stu Phillips",
-     "album": "Knight Rider (Original Television Soundtrack)",
-     "date": "2020-10-09",
-     "score": 11
-    },
-    {
-     "id": "2bDwHNAKGjtEmOf3wtaaxn",
-     "name": "Knight Rider Theme",
-     "artist": "Stu Phillips, London Music Works",
-     "album": "TV Themes",
-     "date": "2023-09-12",
-     "score": 11
-    },
-    {
-     "id": "5zbJ0odkXI1F6BVen5cpto",
-     "name": "End Title (from the Television Series \"Knight Rider\")",
-     "artist": "Stu Phillips",
-     "album": "Knight Rider (Original Television Soundtrack)",
-     "date": "2020-10-09",
-     "score": 11
-    },
-    {
-     "id": "7fvP4niCpgiiKAOP8NrKQR",
-     "name": "Knight Rider",
-     "artist": "Stu Phillips, DnC Groove",
-     "album": "Knight Rider",
-     "date": "2026-01-20",
-     "score": 8
-    },
-    {
-     "id": "3FnSNtCcN0dySWXSQ0lFQl",
-     "name": "Knight Rider",
-     "artist": "TV Themes",
-     "album": "Greatest Crime TV Themes",
-     "date": "2016-02-15",
-     "score": 6
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Cheers": {
-   "serie": "Cheers",
-   "titel": "Where Everybody Knows Your Name",
-   "komponist": "Gary Portnoy",
-   "jahr": 1982,
-   "kandidaten": [
-    {
-     "id": "2uE8l7sar0JT0tZYhrPz8S",
-     "name": "Where Everybody Knows Your Name (Cheers Theme)",
-     "artist": "Gary Portnoy",
-     "album": "Keeper",
-     "date": "2004-01-27",
-     "score": 11
-    },
-    {
-     "id": "16LYmZSyl2MbO0vGPdti8l",
-     "name": "Where Everybody Knows Your Name (Cheers Theme) - 2025 Remaster",
-     "artist": "Gary Portnoy",
-     "album": "CHEERS to the 80's!",
-     "date": "2025-11-20",
-     "score": 11
-    },
-    {
-     "id": "2gqDThwXXnWs0KZQgn8zFE",
-     "name": "Theme from Cheers (Where Everybody Knows Your Name)",
-     "artist": "Gary Portnoy",
-     "album": "Theme from Cheers (Where Everybody Knows Your Name) / Jenny",
-     "date": "1982",
-     "score": 11
-    },
-    {
-     "id": "7GfyRnOeyhA950v90Wz0F9",
-     "name": "(Theme from ''Cheers'') Where Everybody Knows Your Name",
-     "artist": "Gary Portnoy",
-     "album": "(Theme from ''Cheers'') Where Everybody Knows Your Name / Jenny",
-     "date": "1982-12-16",
-     "score": 11
-    },
-    {
-     "id": "4xbWthjoFJpBUfo1FNDoNc",
-     "name": "Jenny",
-     "artist": "Gary Portnoy",
-     "album": "(Theme from ''Cheers'') Where Everybody Knows Your Name / Jenny",
-     "date": "1982-12-16",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-29"
-  },
   "tv:Das A-Team": {
    "serie": "Das A-Team",
    "titel": "A-Team",
@@ -2611,55 +1596,6 @@
      "album": "BANG! - Top TV Theme Tune Hits Vol. 1 Classic Crime",
      "date": "2012-03-27",
      "score": 6
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Miami Vice": {
-   "serie": "Miami Vice",
-   "titel": "Miami Vice Theme",
-   "komponist": "Jan Hammer",
-   "jahr": 1984,
-   "kandidaten": [
-    {
-     "id": "1biP5gM7Le8S3E7GJEKgXC",
-     "name": "Miami Vice Theme",
-     "artist": "Jan Hammer",
-     "album": "Escape From Television",
-     "date": "1987-01-01",
-     "score": 11
-    },
-    {
-     "id": "6OSTRZgE632RQ2a5l6NReb",
-     "name": "Miami Vice Theme - From \"Miami Vice\" Soundtrack",
-     "artist": "Jan Hammer",
-     "album": "'80s Pop #1's",
-     "date": "2007-01-01",
-     "score": 11
-    },
-    {
-     "id": "4UvPSeI6KQzuC5pa3i6uql",
-     "name": "Original Miami Vice Theme",
-     "artist": "Jan Hammer",
-     "album": "Miami Vice: Special Edition",
-     "date": "2018-05-27",
-     "score": 11
-    },
-    {
-     "id": "4a8XPqFdoucXFkrZIYVQ7F",
-     "name": "Miami Vice Theme - From \"Miami Vice\" Soundtrack",
-     "artist": "Jan Hammer",
-     "album": "The Best Of Miami Vice",
-     "date": "2006-01-01",
-     "score": 11
-    },
-    {
-     "id": "7y5dwV1qQfCVC3uu4KXs2u",
-     "name": "Miami Vice Theme - From \"Miami Vice\" Soundtrack",
-     "artist": "Jan Hammer",
-     "album": "ドライブが楽しくなる洋楽ヒッツ！80年代 DANCE",
-     "date": "2025-05-02",
-     "score": 11
     }
    ],
    "seit": "2026-11-29"
@@ -2811,202 +1747,6 @@
    ],
    "seit": "2026-11-29"
   },
-  "tv:Twin Peaks": {
-   "serie": "Twin Peaks",
-   "titel": "Twin Peaks Theme",
-   "komponist": "Angelo Badalamenti",
-   "jahr": 1990,
-   "kandidaten": [
-    {
-     "id": "7FO7BolIZsl1o8DDSjeOph",
-     "name": "Twin Peaks Theme - Instrumental",
-     "artist": "Angelo Badalamenti",
-     "album": "Soundtrack From Twin Peaks",
-     "date": "1990-09-07",
-     "score": 11
-    },
-    {
-     "id": "5xdtUZKYnE4l7KSzgQ6MBD",
-     "name": "Twin Peaks Theme",
-     "artist": "Angelo Badalamenti",
-     "album": "Twin Peaks (Limited Event Series Soundtrack)",
-     "date": "2017-09-08",
-     "score": 11
-    },
-    {
-     "id": "06NJs6e0cWu4lrhNxzPCIp",
-     "name": "Laura Palmer's Theme - Love Theme from Twin Peaks",
-     "artist": "Angelo Badalamenti",
-     "album": "Twin Peaks (Limited Event Series Soundtrack)",
-     "date": "2017-09-08",
-     "score": 8
-    },
-    {
-     "id": "1RdIzQqdOttfKAkzrB7Ea7",
-     "name": "Twin Peaks Main Theme - Edit",
-     "artist": "Angelo Badalamenti",
-     "album": "Twin Peaks Theme (Main Titles)",
-     "date": "2017-05-22",
-     "score": 8
-    },
-    {
-     "id": "6ov87ZmFzA62REV8KrbWXj",
-     "name": "Theme from Twin Peaks - Fire Walk with Me",
-     "artist": "Angelo Badalamenti",
-     "album": "Twin Peaks: Fire Walk With Me - Soundtrack",
-     "date": "1992",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Baywatch": {
-   "serie": "Baywatch",
-   "titel": "I'm Always Here",
-   "komponist": "Jimi Jamison",
-   "jahr": 1991,
-   "kandidaten": [
-    {
-     "id": "0JObI2XeDkkoiEv3xkVoUE",
-     "name": "I'm Always Here (Theme from \"Baywatch\")",
-     "artist": "Jimi Jamison",
-     "album": "Jimi Jamison",
-     "date": "2012-11-29",
-     "score": 11
-    },
-    {
-     "id": "3e6pMd60bzt4Kd72qmPRfA",
-     "name": "I'm Always Here",
-     "artist": "Jimi Jamison",
-     "album": "I'm Always Here",
-     "date": "2006-01-30",
-     "score": 8
-    },
-    {
-     "id": "6C4MEmdAhoMPOMRcuIJ4KK",
-     "name": "I'm Always Here",
-     "artist": "Jimi Jamison",
-     "album": "Empires",
-     "date": "1999",
-     "score": 8
-    },
-    {
-     "id": "1VPFVwex8qVekgPbd869kv",
-     "name": "I'm Always Here",
-     "artist": "Jimi Jamison",
-     "album": "Baywatch",
-     "date": "1994-10-11",
-     "score": 8
-    },
-    {
-     "id": "3jrrzARtRHEtv54XADkftw",
-     "name": "I'm Always Here",
-     "artist": "Jimi Jamison",
-     "album": "Empires",
-     "date": "2003",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Akte X": {
-   "serie": "Akte X",
-   "titel": "The X-Files",
-   "komponist": "Mark Snow",
-   "jahr": 1993,
-   "kandidaten": [
-    {
-     "id": "4th0mPYPuZUs564oCu5I1U",
-     "name": "Materia Primoris: The X-Files Theme (Main Title)",
-     "artist": "Mark Snow",
-     "album": "The Truth And The Light: Music From The X-Files",
-     "date": "1996",
-     "score": 11
-    },
-    {
-     "id": "2v4pLHpKG2c3HuY0Sv8xrq",
-     "name": "X-Files (UNKLE Variation on a Theme Surrender Sounds Session #10)",
-     "artist": "Mark Snow",
-     "album": "X Files - I Want To Believe / OST",
-     "date": "2008-01-01",
-     "score": 11
-    },
-    {
-     "id": "0MCH52ixMLS2H6vJtISfZx",
-     "name": "The Surgery (X-Files: I Want To Believe OST)",
-     "artist": "Mark Snow",
-     "album": "X Files - I Want To Believe / OST",
-     "date": "2008-01-01",
-     "score": 8
-    },
-    {
-     "id": "3YScVJMpjDiYgpkzbmZ4Z2",
-     "name": "The Trip To DC (X-Files: I Want To Believe OST)",
-     "artist": "Mark Snow",
-     "album": "X Files - I Want To Believe / OST",
-     "date": "2008-01-01",
-     "score": 8
-    },
-    {
-     "id": "1LmIwkZoYUXOe5ARKFmmac",
-     "name": "The Preparation (X-Files: I Want To Believe OST)",
-     "artist": "Mark Snow",
-     "album": "X Files - I Want To Believe / OST",
-     "date": "2008-01-01",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Alarm für Cobra 11": {
-   "serie": "Alarm für Cobra 11",
-   "titel": "Alarm für Cobra 11",
-   "komponist": "Reinhard Scheuregger",
-   "jahr": 1996,
-   "kandidaten": [
-    {
-     "id": "7gScJrEpdYHczI01j9J1I2",
-     "name": "Alarm Für Cobra 11 - Original Theme",
-     "artist": "Reinhard Scheuregger",
-     "album": "RTL-Action Tunes",
-     "date": "2007-06-19",
-     "score": 11
-    },
-    {
-     "id": "2pIgfa4PlWoXXUqY3wTt1u",
-     "name": "Cobra 11 - Main Title 2023",
-     "artist": "Reinhard Scheuregger",
-     "album": "Alarm Für Cobra 11 - Die Autobahnpolizei (Kein Kinderspiel - Hoffnung)",
-     "date": "2025-01-14",
-     "score": 8
-    },
-    {
-     "id": "6D0TNru1khvx7tCYWL7Tig",
-     "name": "Original Theme 1996",
-     "artist": "Reinhard Scheuregger",
-     "album": "Alarm für Cobra 11 - Reinhard Scheuregger",
-     "date": "2012-01-30",
-     "score": 8
-    },
-    {
-     "id": "0rMRlUO1cUOdPvyQA8lHby",
-     "name": "Alarm für Cobra 11 - Titelmusik 2021",
-     "artist": "Jaro Messerschmidt, Nik Reich",
-     "album": "Alarm für Cobra 11 (Die Autobahnpolizei, Vol. 2)",
-     "date": "2021-08-09",
-     "score": 6
-    },
-    {
-     "id": "5rJIibkgrpupkxAx3kmeXr",
-     "name": "Showdown",
-     "artist": "Reinhard Scheuregger",
-     "album": "Alarm für Cobra 11 - Reinhard Scheuregger",
-     "date": "2012-01-30",
-     "score": 5
-    }
-   ],
-   "seit": "2026-11-29"
-  },
   "tv:Buffy – Im Bann der Dämonen": {
    "serie": "Buffy – Im Bann der Dämonen",
    "titel": "Buffy the Vampire Slayer",
@@ -3052,104 +1792,6 @@
      "album": "Dracula: Greatest Vampire Themes From Film And Television Volume 1",
      "date": "2015-06-23",
      "score": 6
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Ally McBeal": {
-   "serie": "Ally McBeal",
-   "titel": "Searchin' My Soul",
-   "komponist": "Vonda Shepard",
-   "jahr": 1997,
-   "kandidaten": [
-    {
-     "id": "79j4SpDXCUywNAgccmCq9v",
-     "name": "Searchin' My Soul",
-     "artist": "Vonda Shepard",
-     "album": "The Best of Ally McBeal: The Songs of Vonda Shepard",
-     "date": "2009-10-06",
-     "score": 11
-    },
-    {
-     "id": "2wq1pdAXiDhTthSQL5k0nM",
-     "name": "Searchin' My Soul",
-     "artist": "Vonda Shepard",
-     "album": "Contemporary Singer Songwriters",
-     "date": "2018-09-14",
-     "score": 11
-    },
-    {
-     "id": "1E3Z69s2MRO2b0tR5UOZsq",
-     "name": "Searchin' My Soul",
-     "artist": "Vonda Shepard",
-     "album": "The Radical Light",
-     "date": "1992",
-     "score": 8
-    },
-    {
-     "id": "5hAOH9nsqmqOTtZj2FTbXb",
-     "name": "Searchin' My Soul",
-     "artist": "Vonda Shepard",
-     "album": "90s Pop Hits",
-     "date": "2022-07-01",
-     "score": 8
-    },
-    {
-     "id": "4CLn4n0kRYR8lqRJKcWonL",
-     "name": "Searchin' My Soul",
-     "artist": "Vonda Shepard",
-     "album": "Happy 90s",
-     "date": "2022-03-25",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Dawson's Creek": {
-   "serie": "Dawson's Creek",
-   "titel": "I Don't Want to Wait",
-   "komponist": "Paula Cole",
-   "jahr": 1998,
-   "kandidaten": [
-    {
-     "id": "41P46Wb5CeogAilrFAMu9P",
-     "name": "I Don't Want to Wait - Dawson's Creek Theme",
-     "artist": "Paula Cole",
-     "album": "I Don't Want to Wait (Dawson's Creek Theme)",
-     "date": "2021-12-30",
-     "score": 11
-    },
-    {
-     "id": "5MDQNJ7SZTytJwCbWKqJDL",
-     "name": "I Don't Want to Wait",
-     "artist": "Paula Cole",
-     "album": "This Fire",
-     "date": "1996",
-     "score": 8
-    },
-    {
-     "id": "7zu3Xuz7D8OTilEr2oHKdL",
-     "name": "I Don't Want to Wait",
-     "artist": "Paula Cole",
-     "album": "Greatest Hits - Postcards From East Oceanside",
-     "date": "2006-06-06",
-     "score": 8
-    },
-    {
-     "id": "0icsuB2yzjSpMxLdizjXas",
-     "name": "I Don't Want To Wait - DEMO",
-     "artist": "Paula Cole",
-     "album": "SONIC MEMOIR, Vol. I (Demos 1989-1998)",
-     "date": "2026-09-10",
-     "score": 8
-    },
-    {
-     "id": "3u1i48wVzpsMOV4OucIprh",
-     "name": "I Don't Want to Wait - Artist Preferred Version",
-     "artist": "Paula Cole",
-     "album": "I Don't Want to Wait (Artist Preferred Version)",
-     "date": "2019-05-18",
-     "score": 8
     }
    ],
    "seit": "2026-11-29"
@@ -3321,96 +1963,6 @@
      "artist": "TV-Titelsong Meister",
      "album": "TV-Titelsongs Show-Musik, Vol. 1",
      "date": "2016-04-30",
-     "score": 6
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Malcolm mittendrin": {
-   "serie": "Malcolm mittendrin",
-   "titel": "Boss of Me",
-   "komponist": "They Might Be Giants",
-   "jahr": 2000,
-   "kandidaten": [
-    {
-     "id": "3N38mpqpqtDIy7LlpsVVsF",
-     "name": "Boss Of Me",
-     "artist": "They Might Be Giants",
-     "album": "Mink Car",
-     "date": "2001-09-11",
-     "score": 8
-    },
-    {
-     "id": "62X5Nc50jIaHp1l1yujjKi",
-     "name": "Boss of Me (from Malcolm in the Middle)",
-     "artist": "Southern Creek Players",
-     "album": "Television and Movie Themes",
-     "date": "2015-06-03",
-     "score": 6
-    },
-    {
-     "id": "56GGoyUlC68476tFeBosth",
-     "name": "Boss of Me",
-     "artist": "Kontrollverlust",
-     "album": "Boss of Me",
-     "date": "2025-11-05",
-     "score": 3
-    },
-    {
-     "id": "5NbakuBtm6SKgmGxPS5QJh",
-     "name": "Boss of Me (From \"Malcolm in the Middle\")",
-     "artist": "The Superstation",
-     "album": "Boss of Me (From \"Malcolm in the Middle\")",
-     "date": "2019-11-01",
-     "score": 3
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Scrubs – Die Anfänger": {
-   "serie": "Scrubs – Die Anfänger",
-   "titel": "Superman",
-   "komponist": "Lazlo Bane",
-   "jahr": 2001,
-   "kandidaten": [
-    {
-     "id": "19nAFg6Mb6jXN3yxPC2sSk",
-     "name": "Superman",
-     "artist": "Lazlo Bane",
-     "album": "All The Time In The World",
-     "date": "2002-01-01",
-     "score": 8
-    },
-    {
-     "id": "18jRciuLAj4yQK9kal8xRD",
-     "name": "I'm No Superman",
-     "artist": "Lazlo Bane",
-     "album": "Someday We'll Be Together",
-     "date": "2021-10-30",
-     "score": 8
-    },
-    {
-     "id": "3ffJKEoVfbiSlDHztViu6O",
-     "name": "Superman",
-     "artist": "Lazlo Bane",
-     "album": "Scrubs",
-     "date": "2002-01-01",
-     "score": 8
-    },
-    {
-     "id": "4tABZngfyleLXr5wxHgRxZ",
-     "name": "Theme from Superman - Concert Version",
-     "artist": "John Williams",
-     "album": "Superman: The Movie (Original Motion Picture Soundtrack)",
-     "date": "2005-03-15",
-     "score": 6
-    },
-    {
-     "id": "0rtr9ZCb4MnLD6Zmz3Wgte",
-     "name": "Superman Theme Song",
-     "artist": "Joseph Caquias, Crown Imperial Orchestra",
-     "album": "The Superman Collection",
-     "date": "2025-09-29",
      "score": 6
     }
    ],

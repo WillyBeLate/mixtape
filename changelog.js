@@ -4,6 +4,10 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.20.1", d: "2026-11-29", e: [
+    ["change", "Nachtprüfung ausgewertet: 46 Songs mit geprüfter Spotify-Version wieder im Spiel (u. a. „September“, „Diana“, „Children“, „Levels“ und mehrere Udo-Jürgens-Titel), 36 Jahreszahlen bestätigt, 16 Titelmelodien fest zugeordnet (u. a. Knight Rider, Miami Vice, Cheers, Twin Peaks)."],
+    ["fix", "Jahreszahlen korrigiert: „Der Junge mit der Mundharmonika“ 1972, „Kleine Taschenlampe brenn'“ 1982, „Wonderland by Night“ 1959. „Tausendmal berührt“ war doppelt (= „1000 und 1 Nacht (Zoom!)“) und ist zusammengeführt. 47 falsche Aufnahmen (Remixe, Neuaufnahmen, falsche Songs) werden neu gesucht."],
+  ]},
   { v: "0.20.0", d: "2026-11-28", e: [
     ["neu", "Kategorien aufgestockt (rund 200 neue Songs): Linkin Park, Grönemeyer, Die Ärzte, Udo Jürgens, Finnland, Polen und Türkei auf je 40+ Songs, NDW auf 51, Indie & Alternative auf 151, Schlager auf 113. Die neuen Songs kommen nach der Nachtprüfung ins Spiel."],
   ]},
