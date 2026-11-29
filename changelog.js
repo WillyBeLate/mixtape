@@ -4,6 +4,12 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.22.1", d: "2026-11-28", e: [
+    ["fix", "Online-Spiele: Wer aus dem Mix ein Online-Spiel startet, landet nicht mehr in einem alten Raum (z. B. Jahres-Blitz statt Zeitstrahl) – der alte Raum wird verlassen."],
+    ["fix", "Melodien-Quiz online heißt jetzt nach der gewählten Quelle, z. B. „Disney-Quiz online“."],
+    ["change", "Nach dem Spiel: „Fertig“ (oder Zurück) verlässt den Raum bzw. schließt ihn als Host für alle – beim nächsten Online-Spiel hängt man nicht mehr im alten Raum."],
+    ["change", "Ist „Online“ gewählt, verschwinden Teams und „Spielen bis“ – online spielt jeder unter seinem Namen mit, die Punkte stellt ihr im Raum ein."],
+  ]},
   { v: "0.22.0", d: "2026-11-28", e: [
     ["neu", "Aufgestockt (rund 180 neue Songs): ABBA, Queen, Coldplay, Udo Jürgens, Grönemeyer und Die Ärzte auf je 50–60 Songs, Finnland 65, Polen 63, Türkei 45, Electro & EDM auf 103 und Spanisch & Latino auf 112. Die neuen Songs kommen nach der Nachtprüfung ins Spiel."],
   ]},

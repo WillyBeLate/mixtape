@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.22.0"></script>
-<script src="regeln.js?v=0.22.0"></script>
-<script src="changelog.js?v=0.22.0"></script>
-<script src="geprueft.js?v=0.22.0"></script>
-<script src="ids.js?v=0.22.0"></script>
+<script src="daten.js?v=0.22.1"></script>
+<script src="regeln.js?v=0.22.1"></script>
+<script src="changelog.js?v=0.22.1"></script>
+<script src="geprueft.js?v=0.22.1"></script>
+<script src="ids.js?v=0.22.1"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -625,6 +625,7 @@
       <p class="small" id="modeDesc" style="margin:12px 2px"></p>
       <div id="teamEd"></div>
       <div id="zielEd"></div>
+      <div id="onlNote" class="small" style="display:none;margin:6px 2px 12px"><span class=dw data-dw=globe></span> Online braucht ihr keine Teams: Wer dem Raum beitritt, spielt mit – unter seinem eigenen Namen. Die Punkte stellt ihr im Raum ein.</div>
       <button class="btn small sec" id="modeRules"><span class=dw data-dw=book></span> Regeln zu diesem Modus</button>
     </div>
 
@@ -843,7 +844,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.22.0";
+const APP_VERSION = "0.22.1";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -3174,6 +3175,9 @@ function renderSetupStep(){
   $("#setupStep2").style.display = setupStep === 2 ? "" : "none";
   $("#toMixBtn").style.display = setupStep === 1 && !noMix ? "" : "none";
   $("#startWrap").style.display = $("#onlineSel").style.display = setupStep === 2 || noMix ? "" : "none";
+  const onl = playOnline();   // online ergeben sich die Mitspieler aus dem Raum – keine Teams/Ziele einstellen
+  ["#teamEd", "#zielEd"].forEach(q => { const el = $(q); if (el) el.style.display = onl ? "none" : ""; });
+  if ($("#onlNote")) $("#onlNote").style.display = onl ? "" : "none";
   if (setupStep === 2) $("#stepSub").textContent = m.name + (playOnline() ? " · online" : " · " + state.game.teams.map(t => t.n).join(", "));
   renderOnlineSel();
 }
@@ -3224,6 +3228,8 @@ $("#startBtn").addEventListener("click", async () => {
   if (playOnline()) {   // Online-Variante: Raum mit dem gewählten Mix
     store.set("exOpt", { ...store.get("exOpt", {}), cats: [...state.sel] });
     const m = modeDef(), sets = m.app.typ === "tv" ? (m.app.daten === "mix" ? sonderSel() : [m.app.daten]) : null;
+    // Noch in einem alten Raum (z. B. Jahres-Blitz von gestern)? Erst verlassen – sonst landet man wieder dort
+    if (bl.code) { const old = bl.code, host = bl.st?.host === blPid(); fb(host ? old : `${old}/players/${blPid()}`, "DELETE").catch(() => {}); blLeave(); }
     ex = { game: MODE_ONLINE[state.game.mode], view: "setup", fromMix: true, cats: [...state.sel], used: [], ...(sets ? { sets } : {}) }; exSave(); show("extra"); return;
   }
   // Modus + Mix gewählt = neue Runde: Punktetafel auf Start (Namen bleiben)
@@ -4098,8 +4104,15 @@ const exPlBtn = k => `<button class="btn sec small" id="exPl" data-k="${esc(k)}"
 function exBindPl(){ $("#exPl")?.addEventListener("click", e => { const k = e.currentTarget.dataset.k; exNow === k ? exStop() : exPlay(k); }); }
 
 // ---------- Gemeinsame Bausteine ----------
+// Titel: beim Melodien-Quiz nach Quelle (Disney-Quiz online …), sonst der Modusname
+const TVQ_NAME = { tv: "TV-Quiz", kids: "Kinderserien-Quiz", games: "Videospiel-Quiz", disney: "Disney-Quiz", film: "Filmmusik-Quiz" };
+function exTitle(){
+  if (ex.game !== "tvq") return EX_DEF[ex.game].name;
+  const sets = (typeof bl !== "undefined" && bl.st?.cfg?.sets) || ex.sets || ["tv"];
+  return (sets.length === 1 && TVQ_NAME[sets[0]] ? TVQ_NAME[sets[0]] : "Melodien-Quiz") + " online";
+}
 const exTop = sub => `<div class="topbar"><button class="backbtn" id="exBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div><div class="tbt"><span class="tbi">${MODE_ICON[ex.game] || ""}</span>${EX_DEF[ex.game].name}</div><div class="tbs">${sub || ""}</div></div></div>`;
+  <div><div class="tbt"><span class="tbi">${MODE_ICON[ex.game] || ""}</span>${exTitle()}</div><div class="tbs">${sub || ""}</div></div></div>`;
 const exCard = (k, extra = "", yr = true) => { const s = exS(k); if (!s) return ""; return `<div class="zsCard"><div class="cvw"><div class="cv" data-cov="${esc(k)}"><span class=dw data-dw=music></span></div>${flagSvg(s.land, 11)}</div><div class="tx"><b>${esc(showT(s))}</b><span>${esc(showA(s))}</span></div>${yr ? `<div class="zsY">${s.y}</div>` : ""}${extra}</div>`; };
 const exHid = (t, sub) => `<div class="zsCard hid"><div class="zsQ">?</div><div class="tx"><b>${t}</b><span>${sub || "Titel und Jahr bleiben geheim"}</span></div></div>`;
 const exScore = (key = "p", fmt = v => v) => `<div class="zsPl ex">${ex.players.map((p, i) => `<div class="zsP ${i === ex.turn ? "on" : ""} ${p.out ? "out" : ""}" style="--c:${EX_COL[i % 6]}"><b>${esc(p.n)}</b><span>${fmt(p[key])}</span></div>`).join("")}</div>`;
@@ -4542,6 +4555,7 @@ function blRender(box){
   if (!blMe()) { // aus dem Raum entfernt oder Raum neu
     box.innerHTML = exTop("Raum " + esc(bl.code)) + `<div class="panel small">Du bist nicht (mehr) in diesem Raum.</div><button class="btn" id="blRe">Wieder beitreten</button><button class="btn sec" id="blQuit">Zurück</button>`;
     $("#blRe").onclick = () => blJoin(bl.code, store.get("blitzName", "Ich")); $("#blQuit").onclick = () => { blLeave(); blRender(box); }; return blBack(); }
+  if ((st.game || "blitz") !== ex.game && OL_GAMES.includes(st.game || "blitz")) { ex = { ...ex, game: st.game || "blitz" }; exSave(); }   // Titel/Regeln immer zum Raum passend
   const P = blPlayers(), host = blHost(), R = st.cfg?.rounds || 10;
   if (P.length > 1) olFriends(P);
   if (st.phase === "play" && bl.lastRound !== st.round) { bl.lastRound = st.round; bl.y = 1995; }
@@ -4553,7 +4567,7 @@ function blRender(box){
       <div class="panel" id="olInv"></div>
       <div id="exMsg"></div>
       ${host ? `<button class="btn" id="blGo" ${P.length < (D.min || 2) || (D.max && P.length > D.max) ? "disabled" : ""}>${P.length < (D.min || 2) ? "Warte auf Mitspieler …" : D.max && P.length > D.max ? `Nur ${D.max} Personen möglich` : `Los geht's (${st.cfg?.v ?? R} ${D.opt?.unit || "Songs"})`}</button>` : `<div class="panel small" style="text-align:center">Warte, bis ${esc(st.players?.[st.host]?.n || "der Host")} startet …</div>`}
-      <button class="btn sec" id="blQuit">${host ? "Raum schließen" : "Raum verlassen"}</button>`;
+      <button class="btn sec" id="blQuit">${st.phase === "end" ? "Fertig – Raum " + (host ? "schließen" : "verlassen") : host ? "Raum schließen" : "Raum verlassen"}</button>`;
   } else if (st.game === "zon") return zonRender(box, st, P, host);
   else if (OL[st.game]) return OL[st.game].render(box, st, P, host);
   else if (st.phase === "play") {
@@ -4577,7 +4591,7 @@ function blRender(box){
       (end ? "" : `<div class="panel">${rows.map(({ p, gs }) => `<div class="row" style="padding:5px 0"><span><span class="rsWho rsMe" style="--c:${EX_COL[P.indexOf(p) % 6]}">${esc(p.n)}</span></span><span class="small">${gs ? `<b>${gs.y}</b> · ${Math.abs(gs.y - rv.y) === 0 ? "genau" : Math.abs(gs.y - rv.y) + " J. daneben"} · ${Math.max(0, (gs.t - st.start) / 1000).toFixed(1)} s` : "kein Tipp"}${rp[p.id] ? ` · <b style="color:#9be15d">+${rp[p.id]}</b>` : ""}</span></div>`).join("")}</div>`) +
       score + `<div id="exMsg"></div>` +
       (host ? (end ? `<button class="btn" id="blAgain">Nochmal – gleiche Leute</button>` : `<button class="btn" id="blNext">${st.round >= R ? "Ergebnis" : "Nächster Song →"}</button>`) : `<div class="panel small" style="text-align:center">${end ? "Der Host kann eine neue Runde starten." : "Gleich kommt der nächste Song …"}</div>`) +
-      `<button class="btn sec" id="blQuit">${host ? "Raum schließen" : "Raum verlassen"}</button>`;
+      `<button class="btn sec" id="blQuit">${st.phase === "end" ? "Fertig – Raum " + (host ? "schließen" : "verlassen") : host ? "Raum schließen" : "Raum verlassen"}</button>`;
     rsCovers(box);
   }
   blBack(); exBindPl();
@@ -4586,8 +4600,10 @@ function blRender(box){
   box.querySelectorAll("[data-dy]").forEach(x => x.onclick = () => { bl.y = Math.max(1920, Math.min(new Date().getFullYear(), bl.y + +x.dataset.dy)); $("#blV").textContent = bl.y; });
   $("#blTip")?.addEventListener("click", async e => { e.target.disabled = true; try { await fb(`${bl.code}/guess/${blPid()}`, "PUT", { y: bl.y, t: SVT, r: st.round }); } catch(err) { e.target.disabled = false; $("#exMsg").innerHTML = `<div class="msg warn">${esc(err.message)}</div>`; } });
   $("#blQuit")?.addEventListener("click", async () => {
-    if (!await ask(host ? "Raum für alle schließen?" : "Raum verlassen?")) return;
+    const fertig = st.phase === "end";                                  // Spiel vorbei: ohne Rückfrage raus, danach zur Startseite
+    if (!fertig && !await ask(host ? "Raum für alle schließen?" : "Raum verlassen?")) return;
     try { await fb(host ? bl.code : `${bl.code}/players/${blPid()}`, "DELETE"); } catch(_) {}
+    if (fertig) { store.del("olHost"); store.del("zonHost"); blLeave(); blClose(); return show("setup"); }
     blLeave(); blRender(box); });
   box.querySelectorAll("[data-kick]").forEach(b => b.onclick = () => fb(`${bl.code}/players/${b.dataset.kick}`, "DELETE").catch(() => {}));
   $("#blGo")?.addEventListener("click", () => st.game === "zon" ? zonStart() : OL[st.game] ? OL[st.game].start(st, P) : blRound(1));
@@ -4597,7 +4613,11 @@ function blRender(box){
   // Host löst automatisch auf, sobald alle getippt haben
   if (host && st.phase === "play" && Object.keys(blGuesses(st)).length >= P.length && !bl.revealing) blReveal();
 }
-function blBack(){ $("#exBack").onclick = () => { blClose(); show("setup"); }; }
+// Zurück: Ist das Spiel vorbei, wird der Raum gleich mit verlassen (Host: für alle geschlossen) – sonst hängt man beim
+// nächsten Online-Spiel noch im alten Raum. Während eines laufenden Spiels bleibt man drin und kann zurückkommen.
+function blBack(){ $("#exBack").onclick = () => {
+  if (bl.code && bl.st?.phase === "end") { const host = bl.st.host === blPid(); fb(host ? bl.code : `${bl.code}/players/${blPid()}`, "DELETE").catch(() => {}); blLeave(); }
+  blClose(); show("setup"); }; }
 // Start: eröffnen oder beitreten
 function blStart(box){
   const D = EX_DEF[ex.game] || EX_DEF.blitz, o = { cats: ["global", "dehits"], ...store.get("exOpt", {}) }, OV = store.get("olOpt:" + ex.game, D.opt?.def ?? 10), name = store.get("blitzName", "");
@@ -4715,7 +4735,7 @@ function zonRender(box, st, P, host){
     ${host && st.phase === "reveal" ? `<button class="btn" id="zlNext">${st.win ? "Ergebnis" : "Nächster Zug →"}</button>` : ""}
     ${host && st.phase === "end" ? `<button class="btn" id="zlAgain">Nochmal – gleiche Leute</button>` : ""}
     <div class="small zsLbl">Zeitstrahl (${tl.length} ${tl.length === 1 ? "Karte" : "Karten"})</div>${line}
-    <button class="btn sec" id="blQuit">${host ? "Raum schließen" : "Raum verlassen"}</button>`;
+    <button class="btn sec" id="blQuit">${st.phase === "end" ? "Fertig – Raum " + (host ? "schließen" : "verlassen") : host ? "Raum schließen" : "Raum verlassen"}</button>`;
   rsCovers(box); blBack(); exBindPl();
   box.querySelectorAll("[data-gap]").forEach(b => b.onclick = async () => {
     box.querySelectorAll("[data-gap]").forEach(x => x.disabled = true);
@@ -4723,8 +4743,10 @@ function zonRender(box, st, P, host){
   $("#zlNext")?.addEventListener("click", () => zonNext(st, P));
   $("#zlAgain")?.addEventListener("click", () => fb(bl.code, "PATCH", { phase: "lobby", round: 0, tl: null, pick: null, reveal: null, win: null }).catch(() => {}));
   $("#blQuit")?.addEventListener("click", async () => {
-    if (!await ask(host ? "Raum für alle schließen?" : "Raum verlassen?")) return;
+    const fertig = st.phase === "end";                                  // Spiel vorbei: ohne Rückfrage raus, danach zur Startseite
+    if (!fertig && !await ask(host ? "Raum für alle schließen?" : "Raum verlassen?")) return;
     try { await fb(host ? bl.code : `${bl.code}/players/${blPid()}`, "DELETE"); } catch(_) {}
+    if (fertig) { store.del("olHost"); store.del("zonHost"); blLeave(); blClose(); return show("setup"); }
     store.del("zonHost"); blLeave(); blRender(box); });
   if (host && st.phase === "play" && pend >= 0) zonResolve(st);
 }
@@ -4764,13 +4786,15 @@ function olEnd(P, st, val, unit){
   return `<div class="panel" style="text-align:center"><div style="font-size:44px"><span class=dw data-dw=trophy></span></div><h2 style="margin:6px 0">${tie ? "Unentschieden!" : esc(R[0]?.n || "") + " gewinnt!"}</h2></div>
     <div class="panel">${R.map((p, r) => `<div class="row" style="padding:5px 0"><span><b>${r + 1}. ${esc(p.n)}</b></span><span class="small">${val(p)} ${unit}</span></div>`).join("")}</div>`;
 }
-const olFoot = (st, host, P) => `${host && st.phase === "end" ? `<button class="btn" id="olAgain">Nochmal – gleiche Leute</button>` : ""}<button class="btn sec" id="blQuit">${host ? "Raum schließen" : "Raum verlassen"}</button>`;
+const olFoot = (st, host, P) => `${host && st.phase === "end" ? `<button class="btn" id="olAgain">Nochmal – gleiche Leute</button>` : ""}<button class="btn sec" id="blQuit">${st.phase === "end" ? "Fertig – Raum " + (host ? "schließen" : "verlassen") : host ? "Raum schließen" : "Raum verlassen"}</button>`;
 function olBindCommon(box, st, P, host, reset){
   rsCovers(box); blBack(); exBindPl();
   $("#olAgain")?.addEventListener("click", () => { const up = { phase: "lobby", round: 0, ...reset }; P.forEach(p => { up[`players/${p.id}/pts`] = 0; up[`players/${p.id}/out`] = null; }); olPatch(up).catch(() => {}); });
   $("#blQuit")?.addEventListener("click", async () => {
-    if (!await ask(host ? "Raum für alle schließen?" : "Raum verlassen?")) return;
+    const fertig = st.phase === "end";                                  // Spiel vorbei: ohne Rückfrage raus, danach zur Startseite
+    if (!fertig && !await ask(host ? "Raum für alle schließen?" : "Raum verlassen?")) return;
     try { await fb(host ? bl.code : `${bl.code}/players/${blPid()}`, "DELETE"); } catch(_) {}
+    if (fertig) { store.del("olHost"); store.del("zonHost"); blLeave(); blClose(); return show("setup"); }
     store.del("olHost"); blLeave(); blRender(box); });
 }
 const olPool = () => { ex.cats ??= store.get("exOpt", {}).cats || ["global", "dehits"]; ex.used ??= []; return exShuf(zsPool(ex.cats).filter(s => !offPlay(s)).map(zsKey)); };
