@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.21.2"></script>
-<script src="regeln.js?v=0.21.2"></script>
-<script src="changelog.js?v=0.21.2"></script>
-<script src="geprueft.js?v=0.21.2"></script>
-<script src="ids.js?v=0.21.2"></script>
+<script src="daten.js?v=0.21.3"></script>
+<script src="regeln.js?v=0.21.3"></script>
+<script src="changelog.js?v=0.21.3"></script>
+<script src="geprueft.js?v=0.21.3"></script>
+<script src="ids.js?v=0.21.3"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -843,7 +843,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.21.2";
+const APP_VERSION = "0.21.3";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -2648,7 +2648,8 @@ async function hcLoad(force){
   try { const r = await fetch("tools/pruefen.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { hcData = await r.json(); hcT = Date.now(); } } catch(e) {}
   return hcData;
 }
-const hcAlt = v => !!v && (((Date.now() - Date.parse(v.seit || "2100-01-01")) / 864e5 >= HC_TAGE) || (v.versuche || 0) >= 3);
+// Nach 3 Prüfrunden (Nachtprüfung + Auswertung) ohne Ergebnis – oder spätestens nach 4 Tagen – entscheidest du
+const hcAlt = v => !!v && ((v.runden || 0) >= 3 || (v.versuche || 0) >= 3 || (Date.now() - Date.parse(v.seit || "2100-01-01")) / 864e5 >= HC_TAGE + 1);
 function hcList(){
   const d = hcData, done = store.get("hcDone", {}), L = []; if (!d) return L;
   for (const [k, v] of Object.entries(d.spotify || {})) if (hcAlt(v) && !done[k + "|s"]) L.push({ k, typ: "s", v });
@@ -2679,7 +2680,7 @@ async function renderHc(force){
     return `<div class="hcI" data-hi="${i}">${head}<div class="small">Unser Jahr: <b>${v.wir}</b>${v.mb ? ` · MusicBrainz: <b>${v.mb}</b>${v.datum ? " (" + esc(v.datum) + ")" : ""}` : " · bei MusicBrainz nicht gefunden"}</div>
       <div class="hcA"><button class="btn small" data-hj>✓ ${v.wir} stimmt</button><input type="number" min="1900" max="2035" data-hy placeholder="Jahr"><button class="btn small sec" data-hc>Ändern</button></div><div data-hl class="small"></div></div>`; };
   el.innerHTML = `<div class="panel" style="border:1px solid #ffb02088"><b><span class=dw data-dw=search></span> Von Hand prüfen (${L.length})</b>
-    <div class="small">Diese Songs konnte die Nachtprüfung seit mindestens ${HC_TAGE} Tagen nicht eindeutig zuordnen. Bis du entscheidest, sind sie in keinem Spiel.${tok ? "" : " <b>Ohne GitHub-Schlüssel (unten) gilt deine Entscheidung nur auf diesem Handy.</b>"}</div>
+    <div class="small">Diese Songs konnte die Nachtprüfung in ${HC_TAGE} Runden nicht eindeutig zuordnen. Bis du entscheidest, sind sie in keinem Spiel.${tok ? "" : " <b>Ohne GitHub-Schlüssel (unten) gilt deine Entscheidung nur auf diesem Handy.</b>"}</div>
     ${L.slice(0, 12).map(one).join("")}${L.length > 12 ? `<div class="small" style="margin-top:8px">… und ${L.length - 12} weitere – erscheinen, sobald diese erledigt sind.</div>` : ""}</div>`;
   el.querySelectorAll("[data-hi]").forEach(row => {
     const x = L[+row.dataset.hi], s = RS_BY.get(x.k), log = row.querySelector("[data-hl]");

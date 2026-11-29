@@ -244,7 +244,12 @@ async function mbCheck(s){
 
 // ---------- Schreiben ----------
 // Jeder offene Fall bekommt ein Startdatum – nach 3 Tagen ohne Klärung erscheint er in der App unter „Von Hand prüfen“
-for (const g of [pruefen.spotify, pruefen.jahr]) for (const v of Object.values(g)) v.seit ??= HEUTE;
+// und zählt die Prüfrunden (höchstens eine pro Tag, auch wenn die Prüfung mal von Hand zusätzlich läuft).
+// Nach 3 Runden ohne Klärung landet er bei Willy unter „Von Hand prüfen“ – kein endloses Im-Kreis-Prüfen.
+for (const g of [pruefen.spotify, pruefen.jahr]) for (const v of Object.values(g)) {
+  v.seit ??= HEUTE;
+  if (v.zuletzt !== HEUTE) { v.runden = (v.runden || 0) + 1; v.zuletzt = HEUTE; }
+}
 const q = JSON.stringify;
 const idsTxt = rd("ids.js");
 const head = idsTxt.slice(0, idsTxt.indexOf("const SPOTIFY_IDS"));

@@ -4,6 +4,10 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.21.3", d: "2026-11-28", e: [
+    ["change", "„Von Hand prüfen“ zählt jetzt Prüfrunden: Ein Song wird jede Nacht einmal geprüft – kommt er nach 3 Runden nicht durch, landet er bei dir."],
+    ["fix", "Nachtprüfung findet die richtige Spotify-Version zuverlässiger (exakter Titel vor ähnlichem, z. B. „Butter“ statt „Butterfly“; „&“ und „und“ gleich; Neuaufnahmen und Live-Versionen werden ausgeschlossen)."],
+  ]},
   { v: "0.21.2", d: "2026-11-28", e: [
     ["fix", "Song-Prüfung: Der Stand zeigt jetzt richtig, was spielbar ist, was noch auf die Nachtprüfung wartet und was auf der Prüfliste steht."],
   ]},
