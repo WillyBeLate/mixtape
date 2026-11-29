@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.23.0", d: "2026-11-30", e: [
+    ["neu", "Neue Künstler-Kategorie: Madonna (57 Songs von „Everybody“ 1982 bis „Medellín“ 2019). Sie erscheint, sobald 20 Songs die Nachtprüfung bestanden haben."],
+  ]},
   { v: "0.22.1", d: "2026-11-28", e: [
     ["fix", "Online-Spiele: Wer aus dem Mix ein Online-Spiel startet, landet nicht mehr in einem alten Raum (z. B. Jahres-Blitz statt Zeitstrahl) – der alte Raum wird verlassen."],
     ["fix", "Melodien-Quiz online heißt jetzt nach der gewählten Quelle, z. B. „Disney-Quiz online“."],
