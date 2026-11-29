@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.21.0"></script>
-<script src="regeln.js?v=0.21.0"></script>
-<script src="changelog.js?v=0.21.0"></script>
-<script src="geprueft.js?v=0.21.0"></script>
-<script src="ids.js?v=0.21.0"></script>
+<script src="daten.js?v=0.21.1"></script>
+<script src="regeln.js?v=0.21.1"></script>
+<script src="changelog.js?v=0.21.1"></script>
+<script src="geprueft.js?v=0.21.1"></script>
+<script src="ids.js?v=0.21.1"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -843,7 +843,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.21.0";
+const APP_VERSION = "0.21.1";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -2666,6 +2666,7 @@ async function hcPlay(id){
 }
 async function renderHc(force){
   const el = $("#hcBox"); if (!el) return;
+  if (!isAdmin()) { el.innerHTML = ""; return; }
   await hcLoad(force); const L = hcList(), tok = store.get("ghTok", "");
   if ($("#ghSum") && L.length) $("#ghSum").textContent = `${L.length} von Hand prüfen`;
   if (!L.length) { el.innerHTML = ""; return; }
@@ -2704,9 +2705,9 @@ async function renderHc(force){
   });
 }
 document.querySelector('[data-fold="pruefung"]')?.addEventListener("toggle", e => { if (e.target.open) renderHc(true); });
-// Startseite: kurzer Hinweis, wenn etwas auf dich wartet (nur auf Geräten mit GitHub-Schlüssel)
+// Startseite: kurzer Hinweis, wenn etwas auf dich wartet (nur auf Geräten mit erweiterten Einstellungen)
 async function renderHcRemind(){
-  $("#hcRemind")?.remove(); if (!store.get("ghTok", "") || store.get("hcSnooze", 0) > Date.now()) return;
+  $("#hcRemind")?.remove(); if (!isAdmin() || store.get("hcSnooze", 0) > Date.now()) return;   // nur mit erweiterten Einstellungen
   await hcLoad(); const n = hcList().length; if (!n || $("#hcRemind")) return;
   const el = document.createElement("div"); el.id = "hcRemind"; el.className = "panel bkr";
   el.innerHTML = `<div><b><span class=dw data-dw=search></span> ${n} Song${n === 1 ? "" : "s"} zum Prüfen</b><div class="small">Die Nachtprüfung kommt hier nicht weiter – kurz selbst entscheiden.</div></div>

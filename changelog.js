@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.21.1", d: "2026-11-28", e: [
+    ["change", "„Von Hand prüfen“ (Liste und Hinweis auf der Startseite) erscheint nur noch auf Geräten mit erweiterten Einstellungen."],
+  ]},
   { v: "0.21.0", d: "2026-11-28", e: [
     ["neu", "„Von Hand prüfen“: Songs, die die Nachtprüfung seit 3 Tagen nicht eindeutig zuordnen kann, erscheinen unter Einstellungen → Song-Prüfung (und als Hinweis auf der Startseite). Dort Version anhören und bestätigen, eine andere suchen, „gibt es nicht“ wählen oder das Jahr bestätigen bzw. korrigieren."],
   ]},
