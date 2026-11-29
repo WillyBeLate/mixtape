@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.23.0"></script>
-<script src="regeln.js?v=0.23.0"></script>
-<script src="changelog.js?v=0.23.0"></script>
-<script src="geprueft.js?v=0.23.0"></script>
-<script src="ids.js?v=0.23.0"></script>
+<script src="daten.js?v=0.23.1"></script>
+<script src="regeln.js?v=0.23.1"></script>
+<script src="changelog.js?v=0.23.1"></script>
+<script src="geprueft.js?v=0.23.1"></script>
+<script src="ids.js?v=0.23.1"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -844,7 +844,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.23.0";
+const APP_VERSION = "0.23.1";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -1138,8 +1138,8 @@ const sp = {
   // Dann nur noch höchstens alle 15 Min. EIN Testaufruf – jeder weitere Fehlversuch kann die Sperre verlängern.
   quota(){ return store.get("spQuota", null); },
   quotaMsg(){ const q = sp.quota(); if (!q) return "";
-    const next = new Date(q.probe + 15 * 6e4).toLocaleTimeString("de-DE", { hour:"2-digit", minute:"2-digit" });
-    return `Spotify-Kontingent aufgebraucht (seit ${new Date(q.since).toLocaleString("de-DE", { weekday:"short", hour:"2-digit", minute:"2-digit" })}). Spotify gibt keine Dauer an, meist 12–24 Stunden. Nächster Versuch frühestens ${next}.`; },
+    const last = new Date(q.probe).toLocaleTimeString("de-DE", { hour:"2-digit", minute:"2-digit" });
+    return `Spotify-Kontingent aufgebraucht (seit ${new Date(q.since).toLocaleString("de-DE", { weekday:"short", hour:"2-digit", minute:"2-digit" })}). Spotify gibt keine Dauer an, meist 12–24 Stunden. Bis dahin kommen nur Songs mit fester Version. Die App prüft alle 15 Minuten von selbst, ob es wieder geht (zuletzt ${last}).`; },
   async _api(path, opt, tries = 0){
     // Kontingent-Sperre gilt nur für die Suche – Abspielen, Pause, Geräte usw. laufen weiter (feste Songs brauchen keine Suche)
     const srch = path.startsWith("/search"), q = srch ? sp.quota() : null;
@@ -2599,6 +2599,14 @@ function ghQueue(kind, k, v){ const qq = store.get("ghQ", { fix: {}, nospot: [] 
   else { if (!qq.nospot.includes(k)) qq.nospot.push(k); delete qq.fix[k]; }
   store.set("ghQ", qq); ghFlush(); }
 let ghBusy = false;
+// Kontingent erschöpft? Alle 15 min mit einer Mini-Suche nachsehen, ob Spotify wieder frei ist (auch ohne zu spielen)
+async function quotaProbe(){
+  const q = sp.quota(); if (!q || !sp.tok() || document.visibilityState !== "visible" || Date.now() - q.probe < 15 * 6e4) return;
+  try { await sp.api("/search?type=track&limit=1&market=DE&q=abba"); } catch(e) {}
+  renderLogin();
+}
+setInterval(quotaProbe, 60000); setTimeout(quotaProbe, 5000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(quotaProbe, 1500); });
 async function ghFlush(){
   const tok = store.get("ghTok", ""), qq = store.get("ghQ", null);
   const nQ = q => q ? Object.keys(q.fix || {}).length + (q.nospot || []).length + Object.keys(q.tvfix || {}).length + Object.keys(q.jahr || {}).length : 0;
@@ -2762,6 +2770,7 @@ function renderLogin(err){
   chip.style.display = on ? "" : "none"; box.style.display = on ? "none" : "";
   chip.innerHTML = on ? `${SPOTIFY_SVG}<span class="spck" style="${sp.quota() ? "color:#d97706" : ""}">${sp.quota() ? "!" : "✓"}</span>` : "";
   if (on && sp.quota()) msg("#devMsg", "warn", sp.quotaMsg());
+  else if ($("#devMsg")?.textContent.includes("Kontingent")) msg("#devMsg");          // wieder frei → Hinweis weg
   if (on) box.innerHTML = "";
   else box.innerHTML = `${err ? `<div class="msg err">${err}</div>` : ""}<div class="small">Spotify Premium nötig. Die App steuert Spotify im Hintergrund – Titel und Cover bleiben verborgen.</div><button class="btn" id="loginBtn">Mit Spotify verbinden</button>`;
   $("#loginBtn")?.addEventListener("click", sp.login);

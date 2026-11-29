@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.23.1", d: "2026-11-30", e: [
+    ["fix", "Spotify-Kontingent: Die App prüft jetzt alle 15 Minuten von selbst (mit einer Mini-Suche), ob Spotify wieder frei ist – dann verschwindet der Hinweis. Vorher blieb er stehen, bis zufällig ein Song gesucht wurde."],
+  ]},
   { v: "0.23.0", d: "2026-11-30", e: [
     ["neu", "Neue Künstler-Kategorie: Madonna (57 Songs von „Everybody“ 1982 bis „Medellín“ 2019). Sie erscheint, sobald 20 Songs die Nachtprüfung bestanden haben."],
   ]},
