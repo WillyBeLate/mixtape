@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.23.3", d: "2026-11-30", e: [
+    ["fix", "Beim Öffnen der App landest du jetzt immer auf „Spiel“ – nicht mehr in den Einstellungen. Nur nach einem Update-Neuladen geht es im zuletzt offenen Reiter weiter, und eine laufende Online-Runde wird direkt wieder geöffnet."],
+  ]},
   { v: "0.23.2", d: "2026-11-30", e: [
     ["neu", "Von Hand prüfen: Spotify-Link direkt einfügen (Song → Teilen → Link kopieren), klare Knöpfe ✓ passt / ✕ raus, und „Auch laufende Fälle zeigen“ – so kannst du offene Songs schon vor den 3 Prüfrunden selbst klären."],
   ]},
