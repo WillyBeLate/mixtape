@@ -2660,10 +2660,11 @@ async function hcLoad(force){
 }
 // Nach 3 Prüfrunden (Nachtprüfung + Auswertung) ohne Ergebnis – oder spätestens nach 4 Tagen – entscheidest du
 const hcAlt = v => !!v && ((v.runden || 0) >= 3 || (v.versuche || 0) >= 3 || (Date.now() - Date.parse(v.seit || "2100-01-01")) / 864e5 >= HC_TAGE + 1);
-function hcList(){
+let hcAll = false;   // „Auch laufende Fälle zeigen“: schon vor den 3 Runden selbst entscheiden
+function hcList(all = hcAll){
   const d = hcData, done = store.get("hcDone", {}), L = []; if (!d) return L;
-  for (const [k, v] of Object.entries(d.spotify || {})) if (hcAlt(v) && !done[k + "|s"]) L.push({ k, typ: "s", v });
-  for (const [k, v] of Object.entries(d.jahr || {})) if (hcAlt(v) && !v.hand && !done[k + "|j"]) L.push({ k, typ: "j", v });
+  for (const [k, v] of Object.entries(d.spotify || {})) if ((all || hcAlt(v)) && !done[k + "|s"]) L.push({ k, typ: "s", v });
+  for (const [k, v] of Object.entries(d.jahr || {})) if ((all || hcAlt(v)) && !v.hand && !done[k + "|j"]) L.push({ k, typ: "j", v });
   return L.filter(x => RS_BY.has(x.k) && !noSpot(RS_BY.get(x.k)));
 }
 function hcDone(x){ const d = store.get("hcDone", {}); d[x.k + "|" + x.typ] = Date.now();
@@ -2678,25 +2679,37 @@ async function hcPlay(id){
 async function renderHc(force){
   const el = $("#hcBox"); if (!el) return;
   if (!isAdmin()) { el.innerHTML = ""; return; }
-  await hcLoad(force); const L = hcList(), tok = store.get("ghTok", "");
-  if ($("#ghSum") && L.length) $("#ghSum").textContent = `${L.length} von Hand prüfen`;
-  if (!L.length) { el.innerHTML = ""; return; }
+  await hcLoad(force); const L = hcList(), tok = store.get("ghTok", ""), nAll = hcList(true).length, nDue = hcList(false).length;
+  if ($("#ghSum") && nDue) $("#ghSum").textContent = `${nDue} von Hand prüfen`;
+  const more = !hcAll && nAll > nDue ? `<button class="btn small sec" id="hcAllBtn" style="margin-top:8px">Auch laufende Fälle zeigen (${nAll - nDue}) – schon jetzt selbst entscheiden</button>` : "";
+  if (!L.length) { el.innerHTML = more ? `<div class="panel small"><b><span class=dw data-dw=search></span> Von Hand prüfen</b><br>Gerade wartet nichts auf dich – die Nachtprüfung arbeitet noch an ${nAll - nDue} Fällen.${more}</div>` : "";
+    $("#hcAllBtn")?.addEventListener("click", () => { hcAll = true; renderHc(); }); return; }
   const one = (x, i) => { const s = RS_BY.get(x.k), v = x.v;
     const head = `<b>„${esc(showT(s))}“ – ${esc(showA(s))}</b> <span class="small">(${s.y})</span>`;
     if (x.typ === "s") return `<div class="hcI" data-hi="${i}">${head}<div class="small">${esc(hcWhy(v))}</div>
       ${v.id ? `<div class="fixit"><div><b>${esc(v.name || "")}</b><br><span class="small">${esc(v.artist || "")} · ${esc(v.album || "")} (${esc((v.date || "").slice(0, 4))})</span></div>
         <button class="btn small sec" data-hp aria-label="Anhören">${IC_PLAY}</button><button class="btn small" data-hok aria-label="Diese Version passt">✓</button></div>` : ""}
-      <div class="hcA"><button class="btn small sec" data-hs>Andere Version suchen</button><button class="btn small sec" data-hn>Gibt's nicht bei Spotify</button></div><div data-hl class="small"></div></div>`;
+      <div class="hcA"><button class="btn small sec" data-hs><span class=dw data-dw=search></span> Andere Version suchen</button><button class="btn small sec" data-hn>✕ Gibt's nicht – raus</button></div>
+      <div class="row" style="gap:6px;margin-top:6px"><input type="text" data-hlink placeholder="oder Spotify-Link einfügen (open.spotify.com/track/…)"><button class="btn small" data-hlok style="width:auto;margin:0">✓</button></div>
+      <div data-hl class="small"></div></div>`;
     return `<div class="hcI" data-hi="${i}">${head}<div class="small">Unser Jahr: <b>${v.wir}</b>${v.mb ? ` · MusicBrainz: <b>${v.mb}</b>${v.datum ? " (" + esc(v.datum) + ")" : ""}` : " · bei MusicBrainz nicht gefunden"}</div>
       <div class="hcA"><button class="btn small" data-hj>✓ ${v.wir} stimmt</button><input type="number" min="1900" max="2035" data-hy placeholder="Jahr"><button class="btn small sec" data-hc>Ändern</button></div><div data-hl class="small"></div></div>`; };
   el.innerHTML = `<div class="panel" style="border:1px solid #ffb02088"><b><span class=dw data-dw=search></span> Von Hand prüfen (${L.length})</b>
-    <div class="small">Diese Songs konnte die Nachtprüfung in ${HC_TAGE} Runden nicht eindeutig zuordnen. Bis du entscheidest, sind sie in keinem Spiel.${tok ? "" : " <b>Ohne GitHub-Schlüssel (unten) gilt deine Entscheidung nur auf diesem Handy.</b>"}</div>
-    ${L.slice(0, 12).map(one).join("")}${L.length > 12 ? `<div class="small" style="margin-top:8px">… und ${L.length - 12} weitere – erscheinen, sobald diese erledigt sind.</div>` : ""}</div>`;
+    <div class="small">${hcAll ? "Alle offenen Fälle – auch die, an denen die Nachtprüfung noch arbeitet." : `Diese Songs konnte die Nachtprüfung in ${HC_TAGE} Runden nicht eindeutig zuordnen.`} Bis du entscheidest, sind sie in keinem Spiel.${tok ? "" : " <b>Ohne GitHub-Schlüssel (unten) gilt deine Entscheidung nur auf diesem Handy.</b>"}</div>
+    <div class="small" style="margin-top:4px">✓ = gefundene Version passt · ✕ = Song gibt's bei Spotify nicht, fliegt raus · oder eine andere Version suchen bzw. den Spotify-Link einfügen.</div>
+    ${L.slice(0, 12).map(one).join("")}${L.length > 12 ? `<div class="small" style="margin-top:8px">… und ${L.length - 12} weitere – erscheinen, sobald diese erledigt sind.</div>` : ""}${more}</div>`;
+  $("#hcAllBtn")?.addEventListener("click", () => { hcAll = true; renderHc(); });
   el.querySelectorAll("[data-hi]").forEach(row => {
     const x = L[+row.dataset.hi], s = RS_BY.get(x.k), log = row.querySelector("[data-hl]");
     const fin = t => { hcDone(x); row.innerHTML = `<div class="msg ok">„${esc(showT(s))}“: ${t} Gilt nach der nächsten Nachtprüfung auf allen Geräten.</div>`; };
     const fix = r => { store.set("fix:" + x.k, r); store.set("trk3:" + x.k, r); ghQueue("fix", x.k, { id: r.uri.split(":").pop(), name: r.name || "", artist: r.artist || "", album: r.album || "", date: r.date || "" }); fin("Version übernommen ✓"); };
     row.querySelector("[data-hp]")?.addEventListener("click", () => hcPlay(x.v.id).catch(e => log.textContent = friendlyErr(e).d || e.message));
+    row.querySelector("[data-hlok]")?.addEventListener("click", async () => {
+      const id = (row.querySelector("[data-hlink]").value.match(/track[\/:]([A-Za-z0-9]{22})/) || [])[1];
+      if (!id) return log.textContent = "Das ist kein Spotify-Track-Link (in Spotify: Song → Teilen → Link kopieren).";
+      let r = { uri: "spotify:track:" + id, name: "", artist: "" };
+      try { const tr = await sp.api("/tracks/" + id + "?market=DE"); r = { uri: tr.uri, name: tr.name, artist: tr.artists.map(a => a.name).join(", "), album: tr.album?.name || "", date: tr.album?.release_date || "" }; } catch(e) {}
+      fix(r); });
     row.querySelector("[data-hok]")?.addEventListener("click", () => fix({ uri: "spotify:track:" + x.v.id, name: x.v.name, artist: x.v.artist, album: x.v.album, date: x.v.date }));
     row.querySelector("[data-hn]")?.addEventListener("click", async () => { if (!await ask(`„${showT(s)}“ aus allen Spielen entfernen, weil es den Song bei Spotify nicht gibt?`)) return;
       store.set("nospot:" + x.k, true); store.del("fix:" + x.k); ghQueue("nospot", x.k); fin("als „gibt es nicht bei Spotify“ markiert."); });
