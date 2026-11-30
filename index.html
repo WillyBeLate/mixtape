@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.23.3"></script>
-<script src="regeln.js?v=0.23.3"></script>
-<script src="changelog.js?v=0.23.3"></script>
-<script src="geprueft.js?v=0.23.3"></script>
-<script src="ids.js?v=0.23.3"></script>
+<script src="daten.js?v=0.24.0"></script>
+<script src="regeln.js?v=0.24.0"></script>
+<script src="changelog.js?v=0.24.0"></script>
+<script src="geprueft.js?v=0.24.0"></script>
+<script src="ids.js?v=0.24.0"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -844,7 +844,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.23.3";
+const APP_VERSION = "0.24.0";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -4207,6 +4207,14 @@ function exStart(){
   if (ex.game === "dj") { ex.dj = (ex.round - 1) % ex.players.length; ex.song = exDraw(1)[0]; ex.phase = "hand"; ex.claim = null; ex.votes = {}; }
   if (ex.game === "memo") { ex.songs = exDraw(6, true); ex.phase = "listen"; ex.i = -1; ex.qs = exMemoQs(ex.songs, ex.R); ex.qi = 0; ex.ans = null; }
 }
+// Vorzeitig entschieden? Der Führende liegt weiter vorn, als der Zweite in den restlichen Runden höchstens holen kann.
+// scores: [{ n, v }] · left: noch offene Runden · maxPer: höchstens mögliche Punkte pro Runde und Person
+function exDecided(scores, left, maxPer){
+  if (scores.length < 2 || left <= 0) return null;
+  const S = [...scores].sort((a, b) => b.v - a.v);
+  return S[0].v - S[1].v > left * maxPer ? S[0] : null;
+}
+const earlyNote = e => e ? `<div class="small" style="margin-top:6px">Vorzeitig entschieden nach Runde ${e.r} von ${e.R} – ${esc(e.n)} war nicht mehr einzuholen.</div>` : "";
 function exFinish(){
   exStop(); clearTimeout(exMemoT); ex.done = true; exSave(); exRender(); window.scrollTo(0, 0); confetti();
 }
@@ -4216,7 +4224,7 @@ function exEnd(box){
   const tie = multi && P[0][key] === P[1][key];
   box.innerHTML = exTop("Runde vorbei") + `
     <div class="panel" style="text-align:center"><div style="font-size:44px"><span class=dw data-dw=trophy></span></div>
-      <h2 style="margin:6px 0">${multi ? (tie ? "Unentschieden!" : esc(P[0].n) + " gewinnt!") : P[0][key] + " " + unit}</h2>
+      <h2 style="margin:6px 0">${multi ? (tie ? "Unentschieden!" : esc(P[0].n) + " gewinnt!") : P[0][key] + " " + unit}</h2>${earlyNote(ex.early)}
       ${ex.game === "memo" && !multi ? `<div class="small">von ${ex.qs.length} Fragen richtig</div>` : ""}</div>
     ${multi ? `<div class="panel">${P.map((p, r) => `<div class="row" style="padding:6px 0"><span><b>${r + 1}. ${esc(p.n)}</b></span><span class="small">${p[key]} ${unit}</span></div>`).join("")}</div>` : ""}
     <button class="btn" id="exAgainG"><span class=dw data-dw=repeat></span> Nochmal – gleiche Leute</button>
@@ -4252,7 +4260,9 @@ function exBlind(box){
     exSave(); exRender(); exPlay(C.songs[C.i]);
   });
   $("#exNext")?.addEventListener("click", () => {
-    if (ex.turn === P.length - 1) { if (ex.round >= ex.R) return exFinish(); ex.round++; }
+    if (ex.turn === P.length - 1) { if (ex.round >= ex.R) return exFinish();
+      const g = exDecided(P.map(p => ({ n: p.n, v: p.p })), ex.R - ex.round, 5); if (g) { ex.early = { n: g.n, r: ex.round, R: ex.R }; return exFinish(); }
+      ex.round++; }
     exNextTurn(); ex.cur = { songs: exDraw(5, true), slots: [null, null, null, null, null], i: 0 }; ex.hand = multi;
     exSave(); exRender(); window.scrollTo(0, 0); if (!multi) exPlay(ex.cur.songs[0]);
   });
@@ -4345,9 +4355,11 @@ function exDj(box){
     <div class="panel">${G.map(i => `<div class="row" style="padding:5px 0"><span>${exName(i)}</span><span class="small">${ex.votes[i] ? "glaubte es" : "rief „Gelogen!“"} · ${ex.votes[i] === r.truth ? "<b style=\"color:#9be15d\">+1</b>" : "reingelegt"}</span></div>`).join("")}
       <div class="row" style="padding:5px 0"><span>${exName(d)} (DJ)</span><span class="small">${r.fooled ? `<b style="color:#9be15d">+${r.fooled}</b> fürs Reinlegen` : "niemanden reingelegt"}</span></div></div>
     ${exScore()}
-    <button class="btn" id="exNext">${ex.round >= total ? "Ergebnis" : "Nächster DJ →"}</button>`;
+    <button class="btn" id="exNext">${ex.round >= total || exDecided(P.map(p => ({ n: p.n, v: p.p })), total - ex.round, Math.max(1, P.length - 1)) ? "Ergebnis" : "Nächster DJ →"}</button>`;
   exBackBind(); rsCovers(box); $("#exPl")?.remove();
-  $("#exNext").onclick = () => { exStop(); if (ex.round >= total) return exFinish(); ex.round++; ex.dj = (ex.round - 1) % P.length; ex.song = exDraw(1)[0]; ex.phase = "hand"; ex.claim = null; ex.votes = {}; ex.res = null; exSave(); exRender(); window.scrollTo(0, 0); };
+  $("#exNext").onclick = () => { exStop(); if (ex.round >= total) return exFinish();
+    { const g = exDecided(P.map(p => ({ n: p.n, v: p.p })), total - ex.round, Math.max(1, P.length - 1)); if (g) { ex.early = { n: g.n, r: ex.round, R: total }; return exFinish(); } }
+    ex.round++; ex.dj = (ex.round - 1) % P.length; ex.song = exDraw(1)[0]; ex.phase = "hand"; ex.claim = null; ex.votes = {}; ex.res = null; exSave(); exRender(); window.scrollTo(0, 0); };
 }
 
 // ---------- 4) Gedächtnis-Mixtape ----------
@@ -4395,7 +4407,9 @@ function exMemo(box){
   if (!ex._ord) { ex._ord = [...box.querySelectorAll("[data-mk]")].map(e => e.dataset.mk); exSave(); }
   exBackBind(); rsCovers(box);
   if (!A) box.querySelectorAll("[data-mk]").forEach(el => el.onclick = () => { ex.ans = el.dataset.mk; if (ex.ans === q.a) P[who].p++; exSave(); exRender(); });
-  $("#exNext")?.addEventListener("click", () => { if (ex.qi + 1 >= ex.qs.length) return exFinish(); ex.qi++; ex.ans = null; delete ex._ord; exSave(); exRender(); window.scrollTo(0, 0); });
+  $("#exNext")?.addEventListener("click", () => { if (ex.qi + 1 >= ex.qs.length) return exFinish();
+    { const g = exDecided(P.map(p => ({ n: p.n, v: p.p })), ex.qs.length - (ex.qi + 1), 1); if (g) { ex.early = { n: g.n, r: ex.qi + 1, R: ex.qs.length }; return exFinish(); } }
+    ex.qi++; ex.ans = null; delete ex._ord; exSave(); exRender(); window.scrollTo(0, 0); });
 }
 
 // =====================================================================
@@ -4609,12 +4623,12 @@ function blRender(box){
     const rk = (a, b) => (b.pts || 0) - (a.pts || 0) || (a.zt || 0) - (b.zt || 0);
     const end = st.phase === "end", rank = [...P].sort(rk), tie = rank.length > 1 && (rank[0].pts || 0) === (rank[1].pts || 0) && (rank[0].zt || 0) === (rank[1].zt || 0);
     const rp = rv.pts || {}, top = Object.entries(rp).sort((a, b) => b[1] - a[1])[0];
-    box.innerHTML = exTop(end ? "Spiel vorbei" : `Song ${st.round} von ${R}`) + (end ? `<div class="panel" style="text-align:center"><div style="font-size:44px"><span class=dw data-dw=trophy></span></div><h2 style="margin:6px 0">${tie ? "Unentschieden!" : esc(rank[0]?.n || "") + " gewinnt!"}</h2>${!tie && rank.length > 1 && (rank[0].pts || 0) === (rank[1].pts || 0) ? `<div class="small">Punktgleich – ${esc(rank[0].n)} war insgesamt schneller.</div>` : ""}</div>
+    box.innerHTML = exTop(end ? "Spiel vorbei" : `Song ${st.round} von ${R}`) + (end ? `<div class="panel" style="text-align:center"><div style="font-size:44px"><span class=dw data-dw=trophy></span></div><h2 style="margin:6px 0">${tie ? "Unentschieden!" : esc(rank[0]?.n || "") + " gewinnt!"}</h2>${!tie && rank.length > 1 && (rank[0].pts || 0) === (rank[1].pts || 0) ? `<div class="small">Punktgleich – ${esc(rank[0].n)} war insgesamt schneller.</div>` : ""}${earlyNote(st.early)}</div>
       <div class="panel">${rank.map((p, r) => `<div class="row" style="padding:5px 0"><span><b>${r + 1}. ${esc(p.n)}</b></span><span class="small">${p.pts || 0} ${(p.pts || 0) === 1 ? "Punkt" : "Punkte"} · ${((p.zt || 0) / 1000).toFixed(1)} s Tippzeit</span></div>`).join("")}</div>` : "") +
       (rv.k && RS_BY.has(rv.k) ? `<div class="zsRes ok"><div class="zsV">${top && top[1] ? `${esc(st.players?.[top[0]]?.n || "?")} ${top[1] === 5 ? "trifft genau! +5" : top[1] === 3 ? "nur 1 Jahr daneben +3" : "nah dran +1"}` : Object.keys(g).length ? "Niemand nah genug dran" : "Niemand hat getippt"}</div>${exCard(rv.k)}</div>` : "") +
       (end ? "" : `<div class="panel">${rows.map(({ p, gs }) => `<div class="row" style="padding:5px 0"><span><span class="rsWho rsMe" style="--c:${EX_COL[P.indexOf(p) % 6]}">${esc(p.n)}</span></span><span class="small">${gs ? `<b>${gs.y}</b> · ${Math.abs(gs.y - rv.y) === 0 ? "genau" : Math.abs(gs.y - rv.y) + " J. daneben"} · ${Math.max(0, (gs.t - st.start) / 1000).toFixed(1)} s` : "kein Tipp"}${rp[p.id] ? ` · <b style="color:#9be15d">+${rp[p.id]}</b>` : ""}</span></div>`).join("")}</div>`) +
       score + `<div id="exMsg"></div>` +
-      (host ? (end ? `<button class="btn" id="blAgain">Nochmal – gleiche Leute</button>` : `<button class="btn" id="blNext">${st.round >= R ? "Ergebnis" : "Nächster Song →"}</button>`) : `<div class="panel small" style="text-align:center">${end ? "Der Host kann eine neue Runde starten." : "Gleich kommt der nächste Song …"}</div>`) +
+      (host ? (end ? `<button class="btn" id="blAgain">Nochmal – gleiche Leute</button>` : `<button class="btn" id="blNext">${st.round >= R || olGone(P, R - st.round, 5) ? "Ergebnis" : "Nächster Song →"}</button>`) : `<div class="panel small" style="text-align:center">${end ? "Der Host kann eine neue Runde starten." : "Gleich kommt der nächste Song …"}</div>`) +
       `<button class="btn sec" id="blQuit">${st.phase === "end" ? "Fertig – Raum " + (host ? "schließen" : "verlassen") : host ? "Raum schließen" : "Raum verlassen"}</button>`;
     rsCovers(box);
   }
@@ -4631,8 +4645,9 @@ function blRender(box){
     blLeave(); blRender(box); });
   box.querySelectorAll("[data-kick]").forEach(b => b.onclick = () => fb(`${bl.code}/players/${b.dataset.kick}`, "DELETE").catch(() => {}));
   $("#blGo")?.addEventListener("click", () => st.game === "zon" ? zonStart() : OL[st.game] ? OL[st.game].start(st, P) : blRound(1));
-  $("#blNext")?.addEventListener("click", () => st.round >= R ? fb(bl.code, "PATCH", { phase: "end" }).then(exStop).catch(() => {}) : blRound(st.round + 1));
-  $("#blAgain")?.addEventListener("click", () => { const up = { phase: "lobby", round: 0, guess: null, reveal: null }; P.forEach(p => { up[`players/${p.id}/pts`] = 0; up[`players/${p.id}/zt`] = 0; }); fb(bl.code, "PATCH", up).catch(() => {}); });
+  $("#blNext")?.addEventListener("click", () => { const g = st.round < R && olGone(P, R - st.round, 5);
+    st.round >= R || g ? fb(bl.code, "PATCH", g ? olEarly(g, st.round, R) : { phase: "end" }).then(exStop).catch(() => {}) : blRound(st.round + 1); });
+  $("#blAgain")?.addEventListener("click", () => { const up = { phase: "lobby", round: 0, guess: null, reveal: null, early: null }; P.forEach(p => { up[`players/${p.id}/pts`] = 0; up[`players/${p.id}/zt`] = 0; }); fb(bl.code, "PATCH", up).catch(() => {}); });
   $("#blRev")?.addEventListener("click", blReveal);
   // Host löst automatisch auf, sobald alle getippt haben
   if (host && st.phase === "play" && Object.keys(blGuesses(st)).length >= P.length && !bl.revealing) blReveal();
@@ -4805,15 +4820,18 @@ function olOpts(list, o = {}){
     return `<button class="rsOpt ${cls}" data-opt="${j}" ${o.lock ? "disabled" : ""}><div class="tx"><b>${esc(s ? showT(s) : String(x))}</b>${s ? `<span>${esc(showA(s))}</span>` : ""}</div></button>`; }).join("")}</div>`;
 }
 const olRank = (P, val) => [...P].sort((a, b) => val(b) - val(a));
+// Online: uneinholbar? → „Ergebnis“ statt nächster Runde; early wird im Raum gespeichert und am Ende angezeigt
+const olGone = (P, left, maxPer) => exDecided(P.map(p => ({ n: p.n, v: p.pts || 0 })), left, maxPer);
+const olEarly = (g, r, R) => ({ phase: "end", early: { n: olText(g.n), r, R } });
 function olEnd(P, st, val, unit){
   const R = olRank(P, val), tie = R.length > 1 && val(R[0]) === val(R[1]);
   return `<div class="panel" style="text-align:center"><div style="font-size:44px"><span class=dw data-dw=trophy></span></div><h2 style="margin:6px 0">${tie ? "Unentschieden!" : esc(R[0]?.n || "") + " gewinnt!"}</h2></div>
-    <div class="panel">${R.map((p, r) => `<div class="row" style="padding:5px 0"><span><b>${r + 1}. ${esc(p.n)}</b></span><span class="small">${val(p)} ${unit}</span></div>`).join("")}</div>`;
+    ${earlyNote(st.early)}<div class="panel">${R.map((p, r) => `<div class="row" style="padding:5px 0"><span><b>${r + 1}. ${esc(p.n)}</b></span><span class="small">${val(p)} ${unit}</span></div>`).join("")}</div>`;
 }
 const olFoot = (st, host, P) => `${host && st.phase === "end" ? `<button class="btn" id="olAgain">Nochmal – gleiche Leute</button>` : ""}<button class="btn sec" id="blQuit">${st.phase === "end" ? "Fertig – Raum " + (host ? "schließen" : "verlassen") : host ? "Raum schließen" : "Raum verlassen"}</button>`;
 function olBindCommon(box, st, P, host, reset){
   rsCovers(box); blBack(); exBindPl();
-  $("#olAgain")?.addEventListener("click", () => { const up = { phase: "lobby", round: 0, ...reset }; P.forEach(p => { up[`players/${p.id}/pts`] = 0; up[`players/${p.id}/out`] = null; }); olPatch(up).catch(() => {}); });
+  $("#olAgain")?.addEventListener("click", () => { const up = { phase: "lobby", round: 0, early: null, ...reset }; P.forEach(p => { up[`players/${p.id}/pts`] = 0; up[`players/${p.id}/out`] = null; }); olPatch(up).catch(() => {}); });
   $("#blQuit")?.addEventListener("click", async () => {
     const fertig = st.phase === "end";                                  // Spiel vorbei: ohne Rückfrage raus, danach zur Startseite
     if (!fertig && !await ask(host ? "Raum für alle schließen?" : "Raum verlassen?")) return;
@@ -4851,12 +4869,12 @@ const PJ = {
       + olPlayBtn(host, olHost().song) + `<div id="exMsg"></div>` + (host ? `<button class="btn sec" id="pjRev">Auflösen${n < P.length ? ` (${n}/${P.length} getippt)` : ""}</button>` : "")
       + olLine(tl, { click: !mine, mark: j => mine?.i === j ? "dein Tipp" : "" });
     else if (st.phase === "reveal" && rv.k) h += `<div class="zsRes ok">${exCard(rv.k)}</div><div class="panel">${P.map(p => `<div class="row" style="padding:4px 0"><span>${olTag(P, st, p.id)}</span><span class="small">${rv.lbl?.[p.id] ? esc(rv.lbl[p.id]) + (rv.ok?.[p.id] ? ` · <b style="color:#9be15d">+1</b>` : " · daneben") : "kein Tipp"}</span></div>`).join("")}</div>`
-      + `<div id="exMsg"></div>` + (host ? `<button class="btn" id="pjNext">${st.round >= R ? "Ergebnis" : "Nächster Song →"}</button>` : "") + olLine(tl, { hi: rv.j });
+      + `<div id="exMsg"></div>` + (host ? `<button class="btn" id="pjNext">${st.round >= R || olGone(P, R - st.round, 1) ? "Ergebnis" : "Nächster Song →"}</button>` : "") + olLine(tl, { hi: rv.j });
     else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte") + olLine(tl);
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { tl: null, pick: null, rev: null });
     box.querySelectorAll("[data-gap]").forEach(b => b.onclick = () => { box.querySelectorAll("[data-gap]").forEach(x => x.disabled = true); olPut(`pick/${blPid()}`, { i: +b.dataset.gap, r: st.round }); });
     $("#pjRev")?.addEventListener("click", () => PJ.reveal(st, P));
-    $("#pjNext")?.addEventListener("click", () => st.round >= R ? olPatch({ phase: "end" }) : PJ.round(st.round + 1, st.tl));
+    $("#pjNext")?.addEventListener("click", () => { const g = st.round < R && olGone(P, R - st.round, 1); st.round >= R || g ? olPatch(g ? olEarly(g, st.round, R) : { phase: "end" }) : PJ.round(st.round + 1, st.tl); });
     if (host && st.phase === "play" && n >= P.length) PJ.reveal(st, P);
   },
 };
@@ -4957,13 +4975,13 @@ const DJO = {
     } else if (st.phase === "reveal") h += `<div class="zsRes ${rv.truth ? "ok" : "no"}"><div class="zsV">${rv.truth ? "✓ Das war die Wahrheit!" : `Gelogen! Gesagt: ${st.claim}`}</div>${exCard(st.secret.k)}</div>
       <div class="panel">${others.map(p => `<div class="row" style="padding:4px 0"><span>${olTag(P, st, p.id)}</span><span class="small">${votes[p.id] ? (votes[p.id].v ? "glaubte es" : "rief „Gelogen!“") + (votes[p.id].v === rv.truth ? ` · <b style="color:#9be15d">+1</b>` : " · reingelegt") : "keine Wahl"}</span></div>`).join("")}
         <div class="row" style="padding:4px 0"><span>${olTag(P, st, st.dj)} (DJ)</span><span class="small">${rv.fooled ? `<b style="color:#9be15d">+${rv.fooled}</b> fürs Reinlegen` : "niemanden reingelegt"}</span></div></div><div id="exMsg"></div>`
-      + (host ? `<button class="btn" id="djNext2">${st.round >= R ? "Ergebnis" : "Nächster DJ →"}</button>` : "");
+      + (host ? `<button class="btn" id="djNext2">${st.round >= R || olGone(P, R - st.round, Math.max(1, P.length - 1)) ? "Ergebnis" : "Nächster DJ →"}</button>` : "");
     else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte");
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { secret: null, claim: null, vote: null, rev: null });
     box.querySelectorAll("[data-cl]").forEach(b => b.onclick = () => olPatch({ claim: +b.dataset.cl, phase: "vote" }).catch(() => {}));
     box.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { box.querySelectorAll("[data-v]").forEach(x => x.disabled = true); olPut(`vote/${blPid()}`, { v: b.dataset.v === "1", r: st.round }); });
     $("#djRev2")?.addEventListener("click", () => DJO.reveal(st, P));
-    $("#djNext2")?.addEventListener("click", () => st.round >= R ? olPatch({ phase: "end" }) : DJO.round(st.round + 1, P));
+    $("#djNext2")?.addEventListener("click", () => { const g = st.round < R && olGone(P, R - st.round, Math.max(1, P.length - 1)); st.round >= R || g ? olPatch(g ? olEarly(g, st.round, R) : { phase: "end" }) : DJO.round(st.round + 1, P); });
     if (host && st.phase === "vote" && olOnce("djplay" + st.round)) exPlay(st.secret.k);
     if (host && st.phase === "vote" && Object.keys(votes).length >= others.length) DJO.reveal(st, P);
   },
@@ -4991,13 +5009,13 @@ const MEMO = {
       h += `<div class="rsYear"><div class="w"><b>${esc(st.q || "")}</b></div></div>`
         + olOpts(opts, { mine: mine ? opts.indexOf(mine.k) : undefined, ok: done ? opts.indexOf(rv.a) : undefined, lock: !!mine || done })
         + (done ? `<div class="panel small">${P.map(p => `${olTag(P, st, p.id)} ${ans[p.id] ? (ans[p.id].k === rv.a ? "✓" : "✗") : "–"}`).join(" ")}</div>` : `<div class="small" style="text-align:center">${n}/${P.length} haben geantwortet</div>`)
-        + `<div id="exMsg"></div>` + (host ? (done ? `<button class="btn" id="mmNext">${st.round >= Q ? "Ergebnis" : "Nächste Frage →"}</button>` : `<button class="btn sec" id="mmRev">Auflösen</button>`) : "");
+        + `<div id="exMsg"></div>` + (host ? (done ? `<button class="btn" id="mmNext">${st.round >= Q || olGone(P, Q - st.round, 1) ? "Ergebnis" : "Nächste Frage →"}</button>` : `<button class="btn sec" id="mmRev">Auflösen</button>`) : "");
     } else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "richtig");
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { i: null, q: null, opts: null, ans: null, rev: null });
     $("#mmGo")?.addEventListener("click", MEMO.listen);
     box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { if (mine || st.phase !== "q") return; box.querySelectorAll("[data-opt]").forEach(x => x.disabled = true); olPut(`ans/${blPid()}`, { k: opts[+b.dataset.opt], t: SVT, r: st.round }); });
     $("#mmRev")?.addEventListener("click", () => MEMO.reveal(st, P));
-    $("#mmNext")?.addEventListener("click", () => st.round >= Q ? olPatch({ phase: "end" }) : MEMO.ask(st.round + 1));
+    $("#mmNext")?.addEventListener("click", () => { const g = st.round < Q && olGone(P, Q - st.round, 1); st.round >= Q || g ? olPatch(g ? olEarly(g, st.round, Q) : { phase: "end" }) : MEMO.ask(st.round + 1); });
     if (host && st.phase === "q" && n >= P.length) MEMO.reveal(st, P);
   },
 };

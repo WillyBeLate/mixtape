@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.24.0", d: "2026-11-30", e: [
+    ["neu", "Vorzeitig entschieden: Spiele mit fester Rundenzahl enden jetzt, sobald der Führende nicht mehr einzuholen ist – z. B. Jahres-Blitz, Punktejagd, Gedächtnis-Mixtape und Der DJ lügt (online und am Handy) sowie Blind sortiert. Das Ergebnis zeigt, nach welcher Runde es entschieden war."],
+  ]},
   { v: "0.23.3", d: "2026-11-30", e: [
     ["fix", "Beim Öffnen der App landest du jetzt immer auf „Spiel“ – nicht mehr in den Einstellungen. Nur nach einem Update-Neuladen geht es im zuletzt offenen Reiter weiter, und eine laufende Online-Runde wird direkt wieder geöffnet."],
   ]},
