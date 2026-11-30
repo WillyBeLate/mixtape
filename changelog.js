@@ -4,6 +4,11 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.23.2", d: "2026-11-30", e: [
+    ["change", "Nachtprüfung ausgewertet: 30 weitere Songs mit bestätigter Spotify-Aufnahme freigegeben, 20 neue Serien-Titelmelodien (u. a. 24, Dr. House, Narcos, Dark, Babylon Berlin, Haus des Geldes, Die Sopranos), 16 falsche Versionen (Remixe/Neuaufnahmen) aussortiert."],
+    ["fix", "Jahre korrigiert: Martılar (2021), Djobi Djoba (1982), Bambaşka Biri (1979), Vaziyetler (2014), Öp (2010), Héroe (2001), Takie tango (1997), Treibjagd (1985), Flieger, grüß mir die Sonne – Extrabreit (1980), Die Wüste lebt (1982)."],
+    ["fix", "Doppelte Einträge „Songs für Liam“ und „Ein bißchen Spaß muß sein“ entfernt."],
+  ]},
   { v: "0.23.1", d: "2026-11-30", e: [
     ["fix", "Spotify-Kontingent: Die App prüft jetzt alle 15 Minuten von selbst (mit einer Mini-Suche), ob Spotify wieder frei ist – dann verschwindet der Hinweis. Vorher blieb er stehen, bis zufällig ein Song gesucht wurde."],
   ]},

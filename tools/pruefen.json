@@ -66,20 +66,15 @@
    "zuletzt": "2026-11-30"
   },
   "What's Another Year|Johnny Logan": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "2VPyWgAjdIRlMvk4XQCO44",
-   "name": "What's Another Year",
-   "artist": "Johnny Logan",
-   "album": "The Best Of",
-   "date": "1996-04-30",
-   "typ": "compilation",
    "jahr": 1980,
-   "flags": [
-    "nur auf Sampler"
-   ],
    "seit": "2026-11-28",
    "runden": 1,
-   "zuletzt": "2026-11-30"
+   "zuletzt": "2026-11-30",
+   "abgelehnt": [
+    "2VPyWgAjdIRlMvk4XQCO44"
+   ]
   },
   "Irgendwie, irgendwo, irgendwann|Nena": {
    "status": "unsicher",
@@ -301,19 +296,12 @@
    "zuletzt": "2026-11-30"
   },
   "Die Liebe meines Lebens (Für immer du)|Claudia Jung": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "5XoFgM9D7ZVFqXBAWwJo28",
-   "name": "Die Liebe meines Lebens (Für Immer Du) - Country Mix Extended",
-   "artist": "Claudia Jung",
-   "album": "Liebe meines Lebens (Für Immer Du)",
-   "date": "2026-06-26",
-   "typ": "single",
    "jahr": 2026,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
    "abgelehnt": [
-    "4B4cqYhat1RCTtR9rn2hUZ"
+    "4B4cqYhat1RCTtR9rn2hUZ",
+    "5XoFgM9D7ZVFqXBAWwJo28"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
@@ -321,19 +309,12 @@
    "zuletzt": "2026-11-30"
   },
   "Jenseits von Eden|Nino de Angelo": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7dlgDblB0DLQJ0xSg1EzEO",
-   "name": "Jenseits von Eden - 2021",
-   "artist": "Nino de Angelo",
-   "album": "Gesegnet und Verflucht (Helden & Träumer Edition)",
-   "date": "2022-02-25",
-   "typ": "album",
    "jahr": 1983,
-   "flags": [
-    "nur spätere Ausgabe (2022)"
-   ],
    "abgelehnt": [
-    "7sPG6wNhvZEmlxgINSLs7d"
+    "7sPG6wNhvZEmlxgINSLs7d",
+    "7dlgDblB0DLQJ0xSg1EzEO"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
@@ -381,22 +362,6 @@
    "jahr": 1983,
    "seit": "2026-11-28",
    "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Eisgekühlter Bommerlunder|Die Toten Hosen": {
-   "status": "unsicher",
-   "id": "31vf35YB7M8muNPXoGtf9b",
-   "name": "Eisgekühlter Bommerlunder",
-   "artist": "Die Toten Hosen",
-   "album": "Reich & Sexy (Deluxe-Edition mit Bonus-Tracks)",
-   "date": "1993-11-02",
-   "typ": "album",
-   "jahr": 1983,
-   "flags": [
-    "nur spätere Ausgabe (1993)"
-   ],
-   "seit": "2026-11-28",
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
@@ -621,19 +586,12 @@
    "zuletzt": "2026-11-30"
   },
   "Guildo hat euch lieb!|Guildo Horn": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "4t4gJadOzp1E70bAbw71cO",
-   "name": "Guildo hat euch lieb! - Klassik",
-   "artist": "Guildo Horn, Die Orthopädischen Strümpfe",
-   "album": "Guildo hat euch lieb! (25 Jahre Piep)",
-   "date": "2023-04-28",
-   "typ": "single",
    "jahr": 1998,
-   "flags": [
-    "nur spätere Ausgabe (2023)"
-   ],
    "abgelehnt": [
-    "3I9ivcOBwYWzOeWLu5COuK"
+    "3I9ivcOBwYWzOeWLu5COuK",
+    "4t4gJadOzp1E70bAbw71cO"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
@@ -668,39 +626,12 @@
    "zuletzt": "2026-11-30"
   },
   "Danza Kuduro|Don Omar": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "1z1WFjgfl2W1OaiLeIULmd",
-   "name": "Danza Kuduro",
-   "artist": "W&W, AXMO, Andre Schnura, Lucenzo, Don Omar",
-   "album": "Danza Kuduro",
-   "date": "2024-10-25",
-   "typ": "single",
    "jahr": 2010,
-   "flags": [
-    "nur spätere Ausgabe (2024)"
-   ],
    "abgelehnt": [
-    "6UcRpwQooAsR4ru2IPEcFP"
-   ],
-   "seit": "2026-11-28",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Copacabana|Barry Manilow": {
-   "status": "unsicher",
-   "id": "3VgVhmZkA99quKw6O5NLNh",
-   "name": "Copacabana - Remastered",
-   "artist": "Barry Manilow",
-   "album": "The Complete Collection...And Then Some",
-   "date": "1992-11-10",
-   "typ": "compilation",
-   "jahr": 1978,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "abgelehnt": [
-    "3hWOGUIOcqKDoVpFBLp9Qc"
+    "6UcRpwQooAsR4ru2IPEcFP",
+    "1z1WFjgfl2W1OaiLeIULmd"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
@@ -708,40 +639,12 @@
    "zuletzt": "2026-11-30"
   },
   "Tretboot in Seenot|Frl. Menke": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "0Ib5LwlJ87RQnFyIuSyso1",
-   "name": "Tretboot in Seenot - Andreas Linden Club Mix",
-   "artist": "Frl. Menke, De Lancaster",
-   "album": "Tretboot in Seenot",
-   "date": "2017-01-13",
-   "typ": "single",
    "jahr": 1982,
-   "flags": [
-    "nur spätere Ausgabe (2017)",
-    "Versionshinweis im Titel"
-   ],
    "abgelehnt": [
-    "33bSyCfPMQGaFT0uHFTVv3"
-   ],
-   "seit": "2026-11-28",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "This Is It|Michael Jackson": {
-   "status": "unsicher",
-   "id": "5XaOvJcyNBNXRohL3eB9dL",
-   "name": "This Is It",
-   "artist": "Michael Jackson",
-   "album": "Michael Jackson's This Is It",
-   "date": "2009-10-26",
-   "typ": "compilation",
-   "jahr": 2009,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "abgelehnt": [
-    "49xZUHJrpCWnb1OWoVYXue"
+    "33bSyCfPMQGaFT0uHFTVv3",
+    "0Ib5LwlJ87RQnFyIuSyso1"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
@@ -783,41 +686,13 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Merry Christmas Darling|Carpenters": {
-   "status": "unsicher",
-   "id": "6W65jVdn0JtttcvFN1KppC",
-   "name": "Merry Christmas Darling - Single Version",
-   "artist": "Carpenters",
-   "album": "The Essential Collection (1965-1997)",
-   "date": "2002-10-15",
-   "typ": "compilation",
-   "jahr": 1970,
-   "flags": [
-    "nur auf Sampler",
-    "Versionshinweis im Titel"
-   ],
-   "abgelehnt": [
-    "3qPeF3U10lZYScRS9JY8cu"
-   ],
-   "seit": "2026-11-28",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Der Junge mit der Mundharmonika|Bernd Clüver": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7nAHi74kqDUrQ5bL257qj9",
-   "name": "Der Junge mit der Mundharmonika - feat. Manuela",
-   "artist": "Bernd Clüver, Manuela",
-   "album": "Seine Größten Erfolge",
-   "date": "2007-03-30",
-   "typ": "compilation",
    "jahr": 1972,
-   "flags": [
-    "nur auf Sampler"
-   ],
    "abgelehnt": [
-    "7o8mCrWOh6WhLbCJE1MhrF"
+    "7o8mCrWOh6WhLbCJE1MhrF",
+    "7nAHi74kqDUrQ5bL257qj9"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
@@ -865,19 +740,12 @@
    "zuletzt": "2026-11-30"
   },
   "Coal Miner's Daughter|Loretta Lynn": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "0ZS5ksNkCuqcwKXz4HifT3",
-   "name": "Coal Miner's Daughter (Recitation)",
-   "artist": "Loretta Lynn",
-   "album": "Still Woman Enough",
-   "date": "2021-03-19",
-   "typ": "album",
    "jahr": 1970,
-   "flags": [
-    "nur spätere Ausgabe (2021)"
-   ],
    "abgelehnt": [
-    "3IUU4AieO7iC4yPjfVvAUh"
+    "3IUU4AieO7iC4yPjfVvAUh",
+    "0ZS5ksNkCuqcwKXz4HifT3"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
@@ -885,19 +753,12 @@
    "zuletzt": "2026-11-30"
   },
   "How Do I Live|LeAnn Rimes": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7eJuKKES6UqidFF8FRdPNP",
-   "name": "How Do I Live - Re-Imagined",
-   "artist": "LeAnn Rimes",
-   "album": "How Do I Live (Re-Imagined)",
-   "date": "2018-03-30",
-   "typ": "single",
    "jahr": 1997,
-   "flags": [
-    "nur spätere Ausgabe (2018)"
-   ],
    "abgelehnt": [
-    "4gUtVFKNloFhCTOx8GxndN"
+    "4gUtVFKNloFhCTOx8GxndN",
+    "7eJuKKES6UqidFF8FRdPNP"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
@@ -954,46 +815,6 @@
    ],
    "abgelehnt": [
     "5RCpX9bfYyHKtKsZKWao6C"
-   ],
-   "seit": "2026-11-28",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "St. Elmo's Fire (Man in Motion)|John Parr": {
-   "status": "unsicher",
-   "id": "1A2PWRltFrX8iB8IP3CUgo",
-   "name": "St. Elmos Fire (Man in Motion)",
-   "artist": "John Parr",
-   "album": "St. Elmo's Fire - Music From The Original Motion Picture Soundtrack",
-   "date": "1985-01-01",
-   "typ": "compilation",
-   "jahr": 1985,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "abgelehnt": [
-    "1lZeAoeRbCSKRyqx1PBvT6"
-   ],
-   "seit": "2026-11-28",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Exterminate!|SNAP!": {
-   "status": "unsicher",
-   "id": "3VWCHScOOxDU26B3JSpgb7",
-   "name": "Exterminate - feat. Niki Haris",
-   "artist": "SNAP!, Niki Haris",
-   "album": "Exterminate (feat. Niki Haris)",
-   "date": "1990-11-13",
-   "typ": "single",
-   "jahr": 1992,
-   "flags": [
-    "Spotify-Album von 1990 – älter als unser Jahr 1992"
-   ],
-   "abgelehnt": [
-    "71MoFUOB8gkhSAXBra9RYQ"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
@@ -1064,27 +885,6 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "More Than a Woman|Bee Gees": {
-   "status": "unsicher",
-   "id": "3KfFrcJoCFXU2uFiO7XwTh",
-   "name": "More Than A Woman - From \"Saturday Night Fever\" Soundtrack",
-   "artist": "Bee Gees",
-   "album": "Saturday Night Fever (The Original Movie Soundtrack Deluxe Edition)",
-   "date": "1977-11-15",
-   "typ": "compilation",
-   "jahr": 1977,
-   "flags": [
-    "nur auf Sampler",
-    "Versionshinweis im Titel"
-   ],
-   "abgelehnt": [
-    "0L3XCv9i9IHs8cJEVhsJ3J"
-   ],
-   "seit": "2026-11-28",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Last Dance|Donna Summer": {
    "status": "unsicher",
    "id": "7pczsvGagWqde6Xr9LMvtZ",
@@ -1142,59 +942,15 @@
    "zuletzt": "2026-11-30"
   },
   "Café del Mar|Energy 52": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "5utf0CcB5fwNOY4Emmt6mX",
-   "name": "Café Del Mar - DJ Kid Paul Mix",
-   "artist": "Energy 52, DJ Kid Paul",
-   "album": "Café Del Mar: The Best of the Remixes",
-   "date": "2005-07-28",
-   "typ": "single",
    "jahr": 1993,
-   "flags": [
-    "nur spätere Ausgabe (2005)",
-    "Versionshinweis im Titel"
-   ],
    "abgelehnt": [
-    "791WQUn8PePLamJVPgGKZC"
+    "791WQUn8PePLamJVPgGKZC",
+    "5utf0CcB5fwNOY4Emmt6mX"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Feel So Close|Calvin Harris": {
-   "status": "unsicher",
-   "id": "1gihuPhrLraKYrJMAEONyc",
-   "name": "Feel So Close - Radio Edit",
-   "artist": "Calvin Harris",
-   "album": "18 Months",
-   "date": "2012-10-29",
-   "typ": "album",
-   "jahr": 2011,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "abgelehnt": [
-    "0K40h9LfEW12p7kk35vT1Y"
-   ],
-   "seit": "2026-11-28",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Plastic Love|Mariya Takeuchi": {
-   "status": "unsicher",
-   "id": "7rU6Iebxzlvqy5t857bKFq",
-   "name": "Plastic Love",
-   "artist": "Mariya Takeuchi",
-   "album": "Expressions",
-   "date": "2008-05-21",
-   "typ": "album",
-   "jahr": 1984,
-   "flags": [
-    "nur spätere Ausgabe (2008)"
-   ],
-   "seit": "2026-11-28",
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
@@ -1209,26 +965,6 @@
   "Blue Bird|Ikimonogakari": {
    "status": "nicht gefunden",
    "jahr": 2008,
-   "seit": "2026-11-28",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Gentleman|PSY": {
-   "status": "unsicher",
-   "id": "6djlRvx69CBXQAoXKqk082",
-   "name": "Gentleman",
-   "artist": "PSY",
-   "album": "Best of 10s",
-   "date": "2021-02-26",
-   "typ": "compilation",
-   "jahr": 2013,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "abgelehnt": [
-    "5IH5jVDkZISI9Drtx4BJEO"
-   ],
    "seit": "2026-11-28",
    "versuche": 1,
    "runden": 1,
@@ -1250,41 +986,13 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Gracias a la Vida|Mercedes Sosa": {
-   "status": "unsicher",
-   "id": "0UKSse3fcKetDzXnXzE1Pv",
-   "name": "Gracias A La Vida",
-   "artist": "Mercedes Sosa",
-   "album": "30 años",
-   "date": "1993-01-01",
-   "typ": "album",
-   "jahr": 1971,
-   "flags": [
-    "nur spätere Ausgabe (1993)"
-   ],
-   "abgelehnt": [
-    "0aL4gILFQsJ6JXllb3gw3G"
-   ],
-   "seit": "2026-11-28",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Aserejé|Las Ketchup": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "3ZT9yfaYbpPbFFfYUJjVI8",
-   "name": "Aserejé (2018 Radio Mix)",
-   "artist": "Las Ketchup",
-   "album": "Aserejé (2018 Radio Mix)",
-   "date": "2018-11-08",
-   "typ": "single",
    "jahr": 2002,
-   "flags": [
-    "nur spätere Ausgabe (2018)",
-    "Versionshinweis im Titel"
-   ],
    "abgelehnt": [
-    "6UEfyhyfhYQsyipxOd95Ie"
+    "6UEfyhyfhYQsyipxOd95Ie",
+    "3ZT9yfaYbpPbFFfYUJjVI8"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
@@ -1401,19 +1109,12 @@
    "zuletzt": "2026-11-30"
   },
   "Szklana pogoda|Lombard": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "2oODkOddHfufp4LS9iky1W",
-   "name": "Szklana pogoda",
-   "artist": "Lombard, Marta Cugier",
-   "album": "LOMBARD 40/40 (CD4)",
-   "date": "2025-03-28",
-   "typ": "album",
    "jahr": 1984,
-   "flags": [
-    "nur spätere Ausgabe (2025)"
-   ],
    "abgelehnt": [
-    "4FLlgvEWdbAasguGfMKu49"
+    "4FLlgvEWdbAasguGfMKu49",
+    "2oODkOddHfufp4LS9iky1W"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
@@ -1421,19 +1122,12 @@
    "zuletzt": "2026-11-30"
   },
   "Przeżyj to sam|Lombard": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "2ntukXVr6AF1YkWyOGZIvb",
-   "name": "Przeżyj to sam",
-   "artist": "Lombard, Grzegorz Strozniak",
-   "album": "Lombard 40/40 (CD1)",
-   "date": "2025-01-03",
-   "typ": "album",
    "jahr": 1985,
-   "flags": [
-    "nur spätere Ausgabe (2025)"
-   ],
    "abgelehnt": [
-    "5aiqXGnweyx8PDvQ2SxTqc"
+    "5aiqXGnweyx8PDvQ2SxTqc",
+    "2ntukXVr6AF1YkWyOGZIvb"
    ],
    "seit": "2026-11-28",
    "versuche": 1,
@@ -1559,40 +1253,6 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Gülpembe|Barış Manço": {
-   "status": "unsicher",
-   "id": "5au0Qx28lE5J5RSvTF6oR8",
-   "name": "Gülpembe",
-   "artist": "Barış Manço",
-   "album": "Sözüm Meclisten Dışarı",
-   "date": "1981-04-09",
-   "typ": "album",
-   "jahr": 1985,
-   "flags": [
-    "Spotify-Album von 1981 – älter als unser Jahr 1985"
-   ],
-   "seit": "2026-11-29",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Bu Akşam|Duman": {
-   "status": "unsicher",
-   "id": "6jo5kjABNphNwXQ8ZyOLtZ",
-   "name": "Bu Akşam",
-   "artist": "Duman",
-   "album": "Belki Alışman Lazım",
-   "date": "2002-10-16",
-   "typ": "album",
-   "jahr": 2005,
-   "flags": [
-    "Spotify-Album von 2002 – älter als unser Jahr 2005"
-   ],
-   "seit": "2026-11-29",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Hepsi Senin mi?|Tarkan": {
    "status": "unsicher",
    "id": "72QQfTR5KfRJbVxaDrSmWO",
@@ -1608,24 +1268,8 @@
    "seit": "2026-11-29",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Vaziyetler|Sıla": {
-   "status": "unsicher",
-   "id": "5voZKuwzMtKxp4Vkgc7kdY",
-   "name": "Vaziyetler",
-   "artist": "Sıla",
-   "album": "Yeni Ay",
-   "date": "2014-03-04",
-   "typ": "album",
-   "jahr": 2012,
-   "flags": [
-    "nur spätere Ausgabe (2014)"
-   ],
-   "seit": "2026-11-29",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
+   "zuletzt": "2026-11-30",
+   "hinweis": "Gleicher Song wie „Şıkıdım|Tarkan“ (Hepsi Senin mi? = Şıkıdım, gleiche Spotify-ID) – doppelter Eintrag in daten.js, Willy entscheidet, welcher bleibt"
   },
   "Felaket|Ezhel": {
    "status": "unsicher",
@@ -1958,40 +1602,6 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Flieger, grüß mir die Sonne|Extrabreit": {
-   "status": "unsicher",
-   "id": "5z169R6yuAqyAlp70kpcBl",
-   "name": "Flieger, grüß mir die Sonne - Remastered 2025",
-   "artist": "Extrabreit",
-   "album": "Ihre grössten Erfolge (Remastered 2025)",
-   "date": "1980-01-01",
-   "typ": "album",
-   "jahr": 1982,
-   "flags": [
-    "Spotify-Album von 1980 – älter als unser Jahr 1982"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Die Wüste lebt|Peter Schilling": {
-   "status": "unsicher",
-   "id": "2nYxJkHpweWUSxj28N9Yoc",
-   "name": "Die Wüste lebt - 2023 Remaster",
-   "artist": "Peter Schilling",
-   "album": "Fehler im System (2023 Remaster)",
-   "date": "1982-10-04",
-   "typ": "album",
-   "jahr": 1983,
-   "flags": [
-    "Spotify-Album von 1982 – älter als unser Jahr 1983"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Kır Zincirlerini|Tarkan": {
    "status": "nicht gefunden",
    "jahr": 1997,
@@ -2009,55 +1619,16 @@
    "zuletzt": "2026-11-30"
   },
   "Lovers (Live a Little Longer)|ABBA": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "0p5qjC473Lwd3LmRWRAzuF",
-   "name": "Night Lovers",
-   "artist": "The Disko Starz, Amir Abbas",
-   "album": "Blue Moon Lite EP",
-   "date": "2022-12-02",
-   "typ": "single",
    "jahr": 1979,
-   "flags": [
-    "nur spätere Ausgabe (2022)"
-   ],
    "seit": "2026-11-30",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Cassandra|ABBA": {
-   "status": "unsicher",
-   "id": "5Qawpf7n2qDIcTaBDK67Sb",
-   "name": "Cassandra",
-   "artist": "ABBA",
-   "album": "The Visitors (Deluxe Edition)",
-   "date": "1981",
-   "typ": "album",
-   "jahr": 1982,
-   "flags": [
-    "Spotify-Album von 1981 – älter als unser Jahr 1982"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Everything's Not Lost|Coldplay": {
-   "status": "unsicher",
-   "id": "4HnooZQo4TtCPQEG3FPwwH",
-   "name": "Everything's Not Lost",
-   "artist": "Coldplay",
-   "album": "Top Sad Songs",
-   "date": "2022-04-01",
-   "typ": "compilation",
-   "jahr": 2000,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
+   "zuletzt": "2026-11-30",
+   "abgelehnt": [
+    "0p5qjC473Lwd3LmRWRAzuF"
+   ]
   },
   "Potato Fritz|Udo Jürgens": {
    "status": "nicht gefunden",
@@ -2118,23 +1689,6 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Treibjagd|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "0fk1Dydj2l29hhZcVSUIcM",
-   "name": "Treibjagd",
-   "artist": "Udo Jürgens",
-   "album": "Treibjagd",
-   "date": "1985-10-05",
-   "typ": "album",
-   "jahr": 1988,
-   "flags": [
-    "Spotify-Album von 1985 – älter als unser Jahr 1988"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Carpe diem|Udo Jürgens": {
    "status": "nicht gefunden",
    "jahr": 1992,
@@ -2178,21 +1732,16 @@
    "zuletzt": "2026-11-30"
   },
   "Morgenrot|Herbert Grönemeyer": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7MppUplcmWGoq4Yh6AyGlZ",
-   "name": "Morgenrot - Trance MIx Radio Edit",
-   "artist": "Herbert Grönemeyer, Felix J. Gauder",
-   "album": "Cosmic Chaos",
-   "date": "1994-10-20",
-   "typ": "album",
    "jahr": 1993,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
    "seit": "2026-11-30",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-11-30"
+   "zuletzt": "2026-11-30",
+   "abgelehnt": [
+    "7MppUplcmWGoq4Yh6AyGlZ"
+   ]
   },
   "Buddy Holly's Brille|Die Ärzte": {
    "status": "unsicher",
@@ -2235,40 +1784,6 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Öp|Tarkan": {
-   "status": "unsicher",
-   "id": "0OFivfe4fC4QR20TzMVbfM",
-   "name": "Öp",
-   "artist": "Tarkan",
-   "album": "Adımı Kalbine Yaz",
-   "date": "2010-07-12",
-   "typ": "album",
-   "jahr": 2007,
-   "flags": [
-    "nur spätere Ausgabe (2010)"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Late Goodbye|Poets of the Fall": {
-   "status": "unsicher",
-   "id": "4PrTqGuWlUGySFIB0uNQcO",
-   "name": "Late Goodbye",
-   "artist": "Poets of the Fall",
-   "album": "Late Goodbye (Theme from Max Payne 2)",
-   "date": "2004-05-16",
-   "typ": "single",
-   "jahr": 2005,
-   "flags": [
-    "Spotify-Album von 2004 – älter als unser Jahr 2005"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Mamona|Republika": {
    "status": "unsicher",
    "id": "7qboThq6AiQBDDq2wCj578",
@@ -2280,91 +1795,6 @@
    "jahr": 1983,
    "flags": [
     "nur spätere Ausgabe (1998)"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Takie tango|Budka Suflera": {
-   "status": "unsicher",
-   "id": "2w0g3wLkzlGj9mW4QTk3yU",
-   "name": "Takie tango",
-   "artist": "Budka Suflera",
-   "album": "Nic Nie Boli Tak Jak Życie",
-   "date": "1997-11-20",
-   "typ": "album",
-   "jahr": 1999,
-   "flags": [
-    "Spotify-Album von 1997 – älter als unser Jahr 1999"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Pjanoo|Eric Prydz": {
-   "status": "unsicher",
-   "id": "0F2BxpbxH8Yc3pLub48hrb",
-   "name": "Pjanoo - Radio Edit",
-   "artist": "Eric Prydz",
-   "album": "Pjanoo",
-   "date": "2008-08-29",
-   "typ": "single",
-   "jahr": 2008,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Seek Bromance|Tim Berg": {
-   "status": "unsicher",
-   "id": "7tSO7DrrYpiMXX3zM4b3oM",
-   "name": "Seek Bromance - Avicii Vocal Edit",
-   "artist": "Tim Berg, Avicii",
-   "album": "Seek Bromance",
-   "date": "2010-10-24",
-   "typ": "single",
-   "jahr": 2010,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Fade into Darkness|Avicii": {
-   "status": "unsicher",
-   "id": "4DLwNoXDVKX1R2Xemojfsx",
-   "name": "Fade Into Darkness",
-   "artist": "Avicii",
-   "album": "Avicii Forever",
-   "date": "2025-05-16",
-   "typ": "compilation",
-   "jahr": 2011,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Sun Is Shining|Axwell Λ Ingrosso": {
-   "status": "unsicher",
-   "id": "40mUdHXsQS3O5iNMXIPL2J",
-   "name": "Sun Is Shining",
-   "artist": "Axwell /\\ Ingrosso, Axwell, Sebastian Ingrosso",
-   "album": "More Than You Know",
-   "date": "2017-07-28",
-   "typ": "album",
-   "jahr": 2015,
-   "flags": [
-    "nur spätere Ausgabe (2017)"
    ],
    "seit": "2026-11-30",
    "versuche": 1,
@@ -2405,107 +1835,17 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Héroe|Enrique Iglesias": {
-   "status": "unsicher",
-   "id": "4AkrkORGjiz7c90mwxAvdW",
-   "name": "Heroe",
-   "artist": "Enrique Iglesias",
-   "album": "Escape",
-   "date": "2001-01-01",
-   "typ": "album",
-   "jahr": 2002,
-   "flags": [
-    "Spotify-Album von 2001 – älter als unser Jahr 2002"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Rompe|Daddy Yankee": {
-   "status": "unsicher",
-   "id": "3w22YUeRKI3hHsPVCdXNWk",
-   "name": "Rompe",
-   "artist": "Daddy Yankee",
-   "album": "Reggaeton Para el Verano",
-   "date": "2019-05-31",
-   "typ": "compilation",
-   "jahr": 2005,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Everybody|Madonna": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "1cFoTq42j1rB7aOA4oz0iq",
-   "name": "Everybody",
-   "artist": "Madonna, Bruce Forest, Frank Heller",
-   "album": "You Can Dance",
-   "date": "1987-11-13",
-   "typ": "compilation",
    "jahr": 1982,
-   "flags": [
-    "nur auf Sampler"
-   ],
    "seit": "2026-11-30",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Crazy for You|Madonna": {
-   "status": "unsicher",
-   "id": "6iABG3ruJ1ArrulilbVhai",
-   "name": "Crazy for You",
-   "artist": "Madonna",
-   "album": "Something to Remember",
-   "date": "1995-11-17",
-   "typ": "compilation",
-   "jahr": 1985,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Justify My Love|Madonna": {
-   "status": "unsicher",
-   "id": "6NBGabiAuQklrfkufcOqlN",
-   "name": "Justify My Love",
-   "artist": "Madonna",
-   "album": "The Immaculate Collection",
-   "date": "1990-11-09",
-   "typ": "compilation",
-   "jahr": 1990,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Beautiful Stranger|Madonna": {
-   "status": "unsicher",
-   "id": "4jRaFkR8dBYwbKXryAI29a",
-   "name": "Beautiful Stranger",
-   "artist": "Madonna",
-   "album": "Austin Powers: The Spy Who Shagged Me Sndtrk",
-   "date": "1999-06-01",
-   "typ": "compilation",
-   "jahr": 1999,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
+   "zuletzt": "2026-11-30",
+   "abgelehnt": [
+    "1cFoTq42j1rB7aOA4oz0iq"
+   ]
   }
  },
  "jahr": {
@@ -2517,43 +1857,11 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Martılar|Edis": {
-   "wir": 2016,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-28",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Die Liebe meines Lebens (Für immer du)|Claudia Jung": {
-   "wir": 2026,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-28",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Bettina, zieh dir bitte etwas an|Fred Sonnenschein": {
    "wir": 1983,
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-11-28",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Djobi Djoba|Gipsy Kings": {
-   "wir": 1987,
-   "mb": 1982,
-   "datum": "1982",
-   "seit": "2026-11-29",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "A Place for My Head|Linkin Park": {
-   "wir": 2000,
-   "mb": 1999,
-   "datum": "1999",
-   "seit": "2026-11-29",
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
@@ -2578,14 +1886,6 @@
    "wir": 1983,
    "mb": 1969,
    "datum": "1969",
-   "seit": "2026-11-29",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Gone with the Sin|HIM": {
-   "wir": 2000,
-   "mb": 1999,
-   "datum": "1999-12-19",
    "seit": "2026-11-29",
    "runden": 1,
    "zuletzt": "2026-11-30"
@@ -2634,14 +1934,6 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Do Ani|Kult": {
-   "wir": 1988,
-   "mb": 1986,
-   "datum": "1986",
-   "seit": "2026-11-29",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Dmuchawce, latawce, wiatr|Urszula": {
    "wir": 1996,
    "mb": 1983,
@@ -2658,44 +1950,10 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Bambaşka Biri|Ajda Pekkan": {
-   "wir": 1975,
-   "mb": 1979,
-   "datum": "1979-05-07",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Vaziyetler|Sıla": {
-   "wir": 2012,
-   "mb": 2014,
-   "datum": "2014",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Pogo in Togo|United Balls": {
    "wir": 1982,
    "mb": 1980,
    "datum": "1980",
-   "seit": "2026-11-29",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Fake Plastic Trees|Radiohead": {
-   "wir": 1995,
-   "mb": 1994,
-   "datum": "1994-11-29",
-   "seit": "2026-11-29",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Paranoid Android|Radiohead": {
-   "wir": 1997,
-   "mb": 1996,
-   "datum": "1996-08-19",
    "seit": "2026-11-29",
    "runden": 1,
    "zuletzt": "2026-11-30"
@@ -2709,59 +1967,11 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Flieger, grüß mir die Sonne|Extrabreit": {
-   "wir": 1982,
-   "mb": 1980,
-   "datum": "1980",
-   "seit": "2026-11-29",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Die Wüste lebt|Peter Schilling": {
-   "wir": 1983,
-   "mb": 1982,
-   "datum": "1982-07-02",
-   "seit": "2026-11-29",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Bi' Tek Ben Anlarım|Gülşen": {
    "wir": 2013,
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-11-29",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Lovers (Live a Little Longer)|ABBA": {
-   "wir": 1979,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "When You Danced with Me|ABBA": {
-   "wir": 2021,
-   "mb": 2010,
-   "datum": "2010-12-06",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "I Can Be That Woman|ABBA": {
-   "wir": 2021,
-   "mb": 2010,
-   "datum": "2010-12-06",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Las Palabras de Amor (The Words of Love)|Queen": {
-   "wir": 1982,
-   "mb": 1980,
-   "datum": "1980",
-   "seit": "2026-11-30",
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
@@ -2789,27 +1999,10 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Treibjagd|Udo Jürgens": {
-   "wir": 1988,
-   "mb": 1985,
-   "datum": "1985",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Schöne Grüße aus der Hölle|Udo Jürgens": {
    "wir": 2003,
    "mb": 2002,
    "datum": "2002-09-30",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Öp|Tarkan": {
-   "wir": 2007,
-   "mb": 2010,
-   "datum": "2010-07-12",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-11-30",
    "runden": 1,
    "zuletzt": "2026-11-30"
@@ -2827,14 +2020,6 @@
    "mb": 1998,
    "datum": "1998-11",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Takie tango|Budka Suflera": {
-   "wir": 1999,
-   "mb": 1997,
-   "datum": "1997",
    "seit": "2026-11-30",
    "runden": 1,
    "zuletzt": "2026-11-30"
@@ -2867,30 +2052,6 @@
    "wir": 2020,
    "mb": 2019,
    "datum": "2019-09-27",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Vuelve|Ricky Martin": {
-   "wir": 1998,
-   "mb": 1993,
-   "datum": "1993",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Héroe|Enrique Iglesias": {
-   "wir": 2002,
-   "mb": 2001,
-   "datum": "2001-10-24",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Secret|Madonna": {
-   "wir": 1994,
-   "mb": 1992,
-   "datum": "1992-10-19",
    "seit": "2026-11-30",
    "runden": 1,
    "zuletzt": "2026-11-30"
@@ -3267,104 +2428,6 @@
    ],
    "seit": "2026-11-29"
   },
-  "tv:Die Sopranos": {
-   "serie": "Die Sopranos",
-   "titel": "Woke Up This Morning",
-   "komponist": "Alabama 3",
-   "jahr": 1999,
-   "kandidaten": [
-    {
-     "id": "1cuclT4cacekr88IvVtCpz",
-     "name": "Woke Up This Morning",
-     "artist": "Alabama 3",
-     "album": "Woke Up This Morning (From 'The Sopranos')",
-     "date": "2008-04-07",
-     "score": 8
-    },
-    {
-     "id": "21uRAQSdGG4nyNbTvwXYH9",
-     "name": "Woke Up This Morning",
-     "artist": "Alabama 3",
-     "album": "Exile On Coldharbour Lane",
-     "date": "1997-11-11",
-     "score": 8
-    },
-    {
-     "id": "1AxM2Yrl6mRnVt0Y26tsvs",
-     "name": "Woke Up This Morning",
-     "artist": "Alabama 3",
-     "album": "The Last Train To Mashville Vol.2",
-     "date": "2002-10-28",
-     "score": 8
-    },
-    {
-     "id": "6EBbDkQVM9R1sFfduAz27h",
-     "name": "Woke Up This Morning",
-     "artist": "Alabama 3",
-     "album": "Hits And Exit Wounds",
-     "date": "2008-04-21",
-     "score": 8
-    },
-    {
-     "id": "5KrbiogHwqaRlGnE0wuTBC",
-     "name": "Woke Up This Morning (Musik Aus Die \"Soprano's\")",
-     "artist": "TV-Titelsong Meister",
-     "album": "TV-Titelsongs Show-Musik, Vol. 1",
-     "date": "2016-04-30",
-     "score": 6
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:24": {
-   "serie": "24",
-   "titel": "24",
-   "komponist": "Sean Callery",
-   "jahr": 2001,
-   "kandidaten": [
-    {
-     "id": "758R5AwfFV4FBriIeWquXe",
-     "name": "'24' Theme",
-     "artist": "Sean Callery",
-     "album": "24 (Original Television Soundtrack)",
-     "date": "2004",
-     "score": 11
-    },
-    {
-     "id": "3H7QL396du21Ax0bP0dohr",
-     "name": "24 Main Theme",
-     "artist": "Sean Callery, The City of Prague Philharmonic Orchestra",
-     "album": "TV Themes",
-     "date": "2023-09-12",
-     "score": 11
-    },
-    {
-     "id": "7drVZwMjU1tzXX0v1ldifT",
-     "name": "24 Symphonic Suite",
-     "artist": "Sean Callery",
-     "album": "24: The Game",
-     "date": "2006-02-28",
-     "score": 8
-    },
-    {
-     "id": "3LC6EENFmASSlUR3N7sy1A",
-     "name": "24 kleine Päckchen (Adventskalenderlied) - Instrumental mit Melodie",
-     "artist": "Sandra Lierz, Stephen Janetzko, Ralf Trautner",
-     "album": "Dann ist Winter",
-     "date": "2026-11-27",
-     "score": 6
-    },
-    {
-     "id": "0s9dS6EfuDp5F05Vynb62p",
-     "name": "Eugene Onegin, Op. 24, TH. 5 / Act I: Introduction",
-     "artist": "Pyotr Ilyich Tchaikovsky, Staatskapelle Dresden, James Levine",
-     "album": "Tchaikovsky: Eugen Onegin",
-     "date": "1988-01-01",
-     "score": 6
-    }
-   ],
-   "seit": "2026-11-30"
-  },
   "tv:O.C., California": {
    "serie": "O.C., California",
    "titel": "California",
@@ -3414,104 +2477,6 @@
    ],
    "seit": "2026-11-30"
   },
-  "tv:Desperate Housewives": {
-   "serie": "Desperate Housewives",
-   "titel": "Desperate Housewives",
-   "komponist": "Danny Elfman",
-   "jahr": 2004,
-   "kandidaten": [
-    {
-     "id": "2iuPMHqU7dvKK4ezEBTAgh",
-     "name": "Desperate Housewives Theme",
-     "artist": "Danny Elfman",
-     "album": "Desperate Housewives (TV Soundtrack)",
-     "date": "2005-01-01",
-     "score": 11
-    },
-    {
-     "id": "6VuZqr5WzsubiJawQczXlY",
-     "name": "Desperate Housewives",
-     "artist": "Danny Elfman, London Music Works",
-     "album": "TV Themes",
-     "date": "2023-09-12",
-     "score": 11
-    },
-    {
-     "id": "0m1u1SFiuoLM5VnL0i0l58",
-     "name": "Theme - From \"Desperate Housewives\"",
-     "artist": "Danny Elfman, London Music Works",
-     "album": "\"Cinema Sounds: Film Music\"",
-     "date": "2026-02-21",
-     "score": 11
-    },
-    {
-     "id": "1msvN1JtAXKyyTz2QTdhSx",
-     "name": "Desperate Housewives Main Title Theme (From \"Desperate Housewives\")",
-     "artist": "Geek Music",
-     "album": "The Danny Elfman Collection",
-     "date": "2019-07-12",
-     "score": 6
-    },
-    {
-     "id": "5Q057tyL0xHcgn1HHibBJN",
-     "name": "Desperate Housewives - Theme from the Television Series",
-     "artist": "Dominik Hauser",
-     "album": "Desperate Housewives - Theme from the Television Series (Danny Elfman)",
-     "date": "2012-06-29",
-     "score": 6
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Dr. House": {
-   "serie": "Dr. House",
-   "titel": "Teardrop",
-   "komponist": "Massive Attack",
-   "jahr": 2004,
-   "kandidaten": [
-    {
-     "id": "67Hna13dNDkZvBpTXRIaOJ",
-     "name": "Teardrop",
-     "artist": "Massive Attack, Elizabeth Fraser",
-     "album": "Mezzanine",
-     "date": "1998-01-01",
-     "score": 8
-    },
-    {
-     "id": "6uGs60NyaZuPTtRmuva6AC",
-     "name": "Teardrop",
-     "artist": "Massive Attack, Elizabeth Fraser",
-     "album": "Teardrop",
-     "date": "1998-04-27",
-     "score": 8
-    },
-    {
-     "id": "36G7q9VtOVEYhuALFcO04W",
-     "name": "Teardrop - Remastered 2019",
-     "artist": "Massive Attack, Elizabeth Fraser",
-     "album": "Mezzanine (Deluxe)",
-     "date": "2019-08-23",
-     "score": 8
-    },
-    {
-     "id": "4wL5s83Ft705ZNtMh3Lzgg",
-     "name": "Teardrop - Edit",
-     "artist": "Massive Attack, Elizabeth Fraser",
-     "album": "Teardrop",
-     "date": "1998-04-27",
-     "score": 8
-    },
-    {
-     "id": "1CFXBugUwX57RzV0v23LLX",
-     "name": "Teardrop",
-     "artist": "Massive Attack, Elizabeth Fraser",
-     "album": "Teardrop",
-     "date": "1998-04-27",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-30"
-  },
   "tv:Grey's Anatomy": {
    "serie": "Grey's Anatomy",
    "titel": "Cosy in the Rocket",
@@ -3557,153 +2522,6 @@
      "album": "Grey's Anatomy Soundtrack (Music Inspired from the TV Series)",
      "date": "2014-08-22",
      "score": 3
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:How I Met Your Mother": {
-   "serie": "How I Met Your Mother",
-   "titel": "Hey Beautiful",
-   "komponist": "The Solids",
-   "jahr": 2005,
-   "kandidaten": [
-    {
-     "id": "1QvpsbjYAVVFvFrWVC0qnQ",
-     "name": "Hey Beautiful - From \"How I Met Your Mother\"/Theme",
-     "artist": "The Solids",
-     "album": "How I Met Your Music (Original Songs from the Hit Series \"How I Met Your Mother\")",
-     "date": "2012-09-23",
-     "score": 11
-    },
-    {
-     "id": "1NdpUcsAG5mA3kZbGWc4TH",
-     "name": "How I Met Your Mother Theme",
-     "artist": "Hey Beautiful",
-     "album": "How I Met Your Mother Theme",
-     "date": "2020-11-30",
-     "score": 3
-    },
-    {
-     "id": "0AwXFZnTFv4A38WqhChSDh",
-     "name": "How I met your mother (TV Series) - Opening Theme Quadruple Length",
-     "artist": "Good Feelas",
-     "album": "TV Series Special Music Versions",
-     "date": "2012-05-31",
-     "score": 3
-    },
-    {
-     "id": "27teptrEp89QrWzWHY7ErK",
-     "name": "How I Met Your Mother",
-     "artist": "Musik aus Serien",
-     "album": "TV-Titelsongs Show-Musik, Vol. 4",
-     "date": "2016-06-16",
-     "score": 3
-    },
-    {
-     "id": "36nvMcGfniv611NPCcIYUb",
-     "name": "How I Met Your Mother (Main Theme)",
-     "artist": "TV Themes",
-     "album": "The Greatest TV Songs",
-     "date": "2017-08-03",
-     "score": 3
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Prison Break": {
-   "serie": "Prison Break",
-   "titel": "Prison Break",
-   "komponist": "Ramin Djawadi",
-   "jahr": 2005,
-   "kandidaten": [
-    {
-     "id": "7G9EwWCjQd2mN9dTeuWMau",
-     "name": "Main Title Season 3",
-     "artist": "Ramin Djawadi",
-     "album": "Prison Break Seasons 3 & 4 (Original Television Soundtrack)",
-     "date": "2009-01-01",
-     "score": 8
-    },
-    {
-     "id": "2CT6iktZ9nORlih72PI234",
-     "name": "Prison Break Main Theme",
-     "artist": "Geek Music",
-     "album": "Prison Break Main Theme",
-     "date": "2016-10-31",
-     "score": 6
-    },
-    {
-     "id": "0XLFpydJFfjnTbiCFn5neW",
-     "name": "Prison Break (MainTheme)",
-     "artist": "Tv Music Masters",
-     "album": "Tv Themes Nostalgia",
-     "date": "2019-06-08",
-     "score": 6
-    },
-    {
-     "id": "6FeXq5cZhoJkxa3Jnf6mLm",
-     "name": "Prison Break",
-     "artist": "Titelmusik",
-     "album": "TV-Titelsongs Show-Musik, Vol. 1",
-     "date": "2016-04-30",
-     "score": 6
-    },
-    {
-     "id": "4hZPx5BQbEkkVTDKORw17p",
-     "name": "Prison Break",
-     "artist": "KnightsBridge",
-     "album": "TV Themes of the 2000s",
-     "date": "2009-12-15",
-     "score": 6
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Weeds": {
-   "serie": "Weeds",
-   "titel": "Little Boxes",
-   "komponist": "Malvina Reynolds",
-   "jahr": 2005,
-   "kandidaten": [
-    {
-     "id": "6uO6Qenli1Dof3ano0e7Qp",
-     "name": "Little Boxes",
-     "artist": "Malvina Reynolds",
-     "album": "Little Boxes and Magic Pennies: an Anthology of Children's Songs",
-     "date": "2017-11-13",
-     "score": 11
-    },
-    {
-     "id": "2PdFIQEgvjmCbaSnd7vc5V",
-     "name": "Little Boxes (Intro)",
-     "artist": "Malvina Reynolds",
-     "album": "Ear to the Ground",
-     "date": "2000-05-23",
-     "score": 11
-    },
-    {
-     "id": "2u4MTYF76PdeirP8ia5LFi",
-     "name": "Little Boxes - 45 Version",
-     "artist": "Malvina Reynolds",
-     "album": "Little Boxes and Other Handmade Songs",
-     "date": "2022-01-17",
-     "score": 11
-    },
-    {
-     "id": "0dRvjBVCStIlBxOqbhAQ3q",
-     "name": "Little Boxes",
-     "artist": "Malvina Reynolds",
-     "album": "Ear to the Ground",
-     "date": "2000-05-23",
-     "score": 8
-    },
-    {
-     "id": "0cXOyIxBEJBPvspi3XLoW3",
-     "name": "Little Boxes",
-     "artist": "Malvina Reynolds",
-     "album": "Sings the Truth",
-     "date": "1967-02-13",
-     "score": 8
     }
    ],
    "seit": "2026-11-30"
@@ -3806,153 +2624,6 @@
    ],
    "seit": "2026-11-30"
   },
-  "tv:Mad Men": {
-   "serie": "Mad Men",
-   "titel": "A Beautiful Mine",
-   "komponist": "RJD2",
-   "jahr": 2007,
-   "kandidaten": [
-    {
-     "id": "1k5f1jOidJH55R0yLeZB0X",
-     "name": "A Beautiful Mine (Mad Men Instrumental Theme) - From \"Retrospective: The Music Of Mad Men\" Soundtrack",
-     "artist": "RJD2",
-     "album": "A Beautiful Mine (Mad Men Instrumental Theme) [From \"Retrospective: The Music Of Mad M]",
-     "date": "2015-10-09",
-     "score": 11
-    },
-    {
-     "id": "2702GtxVwaqYxLCgmTF5AS",
-     "name": "A Beautiful Mine (Theme Music From Mad Men)",
-     "artist": "RJD2",
-     "album": "Magnificent City Instrumentals",
-     "date": "2006-05-02",
-     "score": 11
-    },
-    {
-     "id": "0FGYflweFdoDHqn5SBOQ9Y",
-     "name": "A Beautiful Mine (Theme Music from Mad Men)",
-     "artist": "RJD2",
-     "album": "Never Not Fresh",
-     "date": "2010-12-22",
-     "score": 11
-    },
-    {
-     "id": "7IdP3ZfkvUJOk8ezI4MesE",
-     "name": "A Beautiful Mine",
-     "artist": "RJD2",
-     "album": "Magnificent City Intrumentals",
-     "date": "2006-05-02",
-     "score": 8
-    },
-    {
-     "id": "2daI8ka2mJ9qkWYpPSHaoY",
-     "name": "A Beautiful Mine",
-     "artist": "Aceyalone, RJD2",
-     "album": "Magnificent City",
-     "date": "2006-02-06",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:True Blood": {
-   "serie": "True Blood",
-   "titel": "Bad Things",
-   "komponist": "Jace Everett",
-   "jahr": 2008,
-   "kandidaten": [
-    {
-     "id": "7KX1jNH7sIp7CTDtYRLnJu",
-     "name": "Bad Things (Theme from 'True Blood')",
-     "artist": "Jace Everett",
-     "album": "Red Revelations",
-     "date": "2010-09-13",
-     "score": 11
-    },
-    {
-     "id": "3H0XRfbPaBqLd1UjzRMVnt",
-     "name": "Bad Things",
-     "artist": "Jace Everett",
-     "album": "Jace Everett",
-     "date": "2006-01-01",
-     "score": 8
-    },
-    {
-     "id": "4VIDVd87GQcBSbofvDp8Pj",
-     "name": "Bad Things",
-     "artist": "Jace Everett",
-     "album": "Jace Everett",
-     "date": "2005-11-22",
-     "score": 8
-    },
-    {
-     "id": "6NxKPSgpWDbeeOPxlzn7pE",
-     "name": "Bad Things - Soundtrack Version",
-     "artist": "Jace Everett",
-     "album": "TRUE BLOOD: Music from and Inspired by the HBO® Original Series (International)",
-     "date": "2009-05-15",
-     "score": 8
-    },
-    {
-     "id": "46DezCv63xX3O6Rigx9CK4",
-     "name": "Bad Things",
-     "artist": "Jace Everett",
-     "album": "Old New Borrowed Blues",
-     "date": "2007-10-08",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Sons of Anarchy": {
-   "serie": "Sons of Anarchy",
-   "titel": "This Life",
-   "komponist": "Curtis Stigers",
-   "jahr": 2008,
-   "kandidaten": [
-    {
-     "id": "59CTn3W4Ou0Z4Heeg6PCGF",
-     "name": "This Life",
-     "artist": "Curtis Stigers, The Forest Rangers",
-     "album": "Songs of Anarchy: Music from Sons of Anarchy Seasons 1-4",
-     "date": "2011",
-     "score": 11
-    },
-    {
-     "id": "3fSKfGA4zXkzQh1huixeVw",
-     "name": "This Life (Theme from \"Sons of Anarchy\")",
-     "artist": "Curtis Stigers, The Forest Rangers",
-     "album": "Sons of Anarchy: North Country (Music from the TV Series)",
-     "date": "2009-09-07",
-     "score": 11
-    },
-    {
-     "id": "4p8FHio2RFZ64jQDHphsjT",
-     "name": "This Life",
-     "artist": "Curtis Stigers",
-     "album": "This Life",
-     "date": "2022-02-25",
-     "score": 8
-    },
-    {
-     "id": "6lOLkQlxd6gmJbA9BkUXfB",
-     "name": "Sons Of Anarchy - This Life - Main Theme",
-     "artist": "Geek Music",
-     "album": "Sons Of Anarchy - This Life - Main Theme",
-     "date": "2018-02-02",
-     "score": 6
-    },
-    {
-     "id": "20un7M1W8KB5pmTkk145eZ",
-     "name": "You're All That Matters To Me",
-     "artist": "Curtis Stigers",
-     "album": "This Life",
-     "date": "2022-02-25",
-     "score": 5
-    }
-   ],
-   "seit": "2026-11-30"
-  },
   "tv:Downton Abbey": {
    "serie": "Downton Abbey",
    "titel": "Downton Abbey",
@@ -4002,104 +2673,6 @@
    ],
    "seit": "2026-11-30"
   },
-  "tv:Peaky Blinders": {
-   "serie": "Peaky Blinders",
-   "titel": "Red Right Hand",
-   "komponist": "Nick Cave & The Bad Seeds",
-   "jahr": 2013,
-   "kandidaten": [
-    {
-     "id": "2m00UKm7wLk8SxHQTyBRFj",
-     "name": "Red Right Hand",
-     "artist": "Nick Cave & The Bad Seeds",
-     "album": "Red Right Hand (Theme from 'Peaky Blinders')",
-     "date": "1994-10-24",
-     "score": 11
-    },
-    {
-     "id": "0jVo3e34A15l6MNu1O3cfa",
-     "name": "Red Right Hand - 2011 Remaster",
-     "artist": "Nick Cave & The Bad Seeds",
-     "album": "Let Love In (2011 Remaster)",
-     "date": "1994-04-18",
-     "score": 8
-    },
-    {
-     "id": "2rEejosMFFiQkveFvb9P0Q",
-     "name": "Red Right Hand",
-     "artist": "Nick Cave, The Bad Seeds",
-     "album": "텔 미 썸딩 (Original Motion Picture Soundtrack)",
-     "date": "2013-06-03",
-     "score": 8
-    },
-    {
-     "id": "7xL2n8XUwFIH6ptpuDrVNk",
-     "name": "Red Right Hand - Single Version - 1998 Remaster",
-     "artist": "Nick Cave & The Bad Seeds",
-     "album": "Lovely Creatures - The Best of Nick Cave and The Bad Seeds (1984-2014)",
-     "date": "2017-05-05",
-     "score": 8
-    },
-    {
-     "id": "7epbm7N4M9CXhgKlHVahzE",
-     "name": "Red Right Hand - Scream 3 Version",
-     "artist": "Nick Cave & The Bad Seeds",
-     "album": "B-Sides and Rarities",
-     "date": "2005-03-22",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Vikings": {
-   "serie": "Vikings",
-   "titel": "If I Had a Heart",
-   "komponist": "Fever Ray",
-   "jahr": 2013,
-   "kandidaten": [
-    {
-     "id": "3on9znKmGp0TaYcWPhqdVE",
-     "name": "If I Had a Heart",
-     "artist": "Fever Ray",
-     "album": "Fever Ray",
-     "date": "2009-01-12",
-     "score": 8
-    },
-    {
-     "id": "5SyrOyKWsERUBZXUZuYcwz",
-     "name": "If I Had a Heart",
-     "artist": "Fever Ray",
-     "album": "If I Had a Heart",
-     "date": "2009-01-01",
-     "score": 8
-    },
-    {
-     "id": "2YPl6QlK75y5VByCwU06u6",
-     "name": "If I Had a Heart",
-     "artist": "Fever Ray",
-     "album": "Fever Ray (Deluxe Edition)",
-     "date": "2009-10-19",
-     "score": 8
-    },
-    {
-     "id": "04X4ojHaW7YiJqqqtZyytE",
-     "name": "If I Had a Heart",
-     "artist": "Fever Ray",
-     "album": "If I Had a Heart",
-     "date": "2008-12-15",
-     "score": 8
-    },
-    {
-     "id": "3aqiXc1sH2CWglF80z3mjJ",
-     "name": "If I Had A Heart - Radical Romantics Session",
-     "artist": "Fever Ray",
-     "album": "The Year of The Radical Romantics",
-     "date": "2025-07-25",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-30"
-  },
   "tv:Brooklyn Nine-Nine": {
    "serie": "Brooklyn Nine-Nine",
    "titel": "Brooklyn Nine-Nine",
@@ -4132,400 +2705,6 @@
     }
    ],
    "seit": "2026-11-30"
-  },
-  "tv:True Detective": {
-   "serie": "True Detective",
-   "titel": "Far from Any Road",
-   "komponist": "The Handsome Family",
-   "jahr": 2014,
-   "kandidaten": [
-    {
-     "id": "5tWPG0AU9LVjONRofHcLD0",
-     "name": "Far from Any Road",
-     "artist": "The Handsome Family",
-     "album": "Singing Bones",
-     "date": "2003",
-     "score": 8
-    },
-    {
-     "id": "1XvZtp7aOMbipSW37GhIol",
-     "name": "Far From Any Road",
-     "artist": "The Handsome Family",
-     "album": "True Detective (Music From The HBO Series)",
-     "date": "2015-08-14",
-     "score": 8
-    },
-    {
-     "id": "3KQnBQQstF1Esin8IhCskm",
-     "name": "True Detective: Far from Any Road (Titellied Des Hauptsoundtracks der ersten Staffel)",
-     "artist": "Alle Musik-Serien, TV-Serien Hits, Fernsehserie",
-     "album": "True Detective: Far from Any Road (Titellied Des Hauptsoundtracks der ersten Staffel)",
-     "date": "2015-04-28",
-     "score": 6
-    },
-    {
-     "id": "4PWrTZzEuT9ijoij4hzSRp",
-     "name": "Far from Any Road (Staffel Titelsong von \"True Detective\")",
-     "artist": "Serien-Soundtracks",
-     "album": "TV-Titelsongs Show-Musik, Vol. 3",
-     "date": "2016-06-02",
-     "score": 6
-    },
-    {
-     "id": "0YV9tRdces2ydclDdA0xUc",
-     "name": "True Detective: Far from Any Road (Main Soundtrack Theme from Season 1)",
-     "artist": "T.V Themes, TV Theme Players, TV Theme Songs Unlimited",
-     "album": "True Detective: Far from Any Road (Main Soundtrack Theme from Season 1)",
-     "date": "2015-04-24",
-     "score": 6
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Narcos": {
-   "serie": "Narcos",
-   "titel": "Tuyo",
-   "komponist": "Rodrigo Amarante",
-   "jahr": 2015,
-   "kandidaten": [
-    {
-     "id": "6g2BiiVQqY5v1S4HIrM54F",
-     "name": "Tuyo (Narcos Theme) [Extended Version] - A Netflix Original Series Soundtrack",
-     "artist": "Rodrigo Amarante",
-     "album": "Tuyo (Narcos Theme) [Extended Version] [A Netflix Original Series Soundtrack]",
-     "date": "2018-11-16",
-     "score": 11
-    },
-    {
-     "id": "6Dc2tCivms1s2X9myWe4ni",
-     "name": "Tuyo (Narcos Theme) - A Netflix Original Series Soundtrack",
-     "artist": "Rodrigo Amarante",
-     "album": "Tuyo (Narcos Theme) [A Netflix Original Series Soundtrack]",
-     "date": "2015-09-18",
-     "score": 11
-    },
-    {
-     "id": "2ou1v9gweA7PV4NDcNNs57",
-     "name": "Tuyo („Narcos” Theme)",
-     "artist": "Rodrigo Amarante, Aleksander Dębicz, Łukasz Kuropaczewski",
-     "album": "Adela",
-     "date": "2021-02-05",
-     "score": 11
-    },
-    {
-     "id": "71QotBDZjz3QDAlDgPYx81",
-     "name": "Tuyo (Narcos Theme) - Extended Version",
-     "artist": "Rodrigo Amarante",
-     "album": "Narcos: Mexico (A Netflix Original Series Soundtrack) [Music from Seasons 1, 2 & 3]",
-     "date": "2021-11-05",
-     "score": 11
-    },
-    {
-     "id": "7h40cwnAr9LHIreDjdgl99",
-     "name": "Tuyo (Narcos Theme)",
-     "artist": "Rodrigo Amarante",
-     "album": "Narcos: Season 3 (A Netflix Original Series Soundtrack)",
-     "date": "2017-09-01",
-     "score": 11
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Haus des Geldes": {
-   "serie": "Haus des Geldes",
-   "titel": "My Life Is Going On",
-   "komponist": "Cecilia Krull",
-   "jahr": 2017,
-   "kandidaten": [
-    {
-     "id": "1wsfrTGkpzU9I1cMx0w147",
-     "name": "My Life Is Going On - Original Musik Aus Der TV-Serie \"Haus Des Geldes\"",
-     "artist": "Cecilia Krull",
-     "album": "My Life Is Going On (Original Musik Aus Der TV-Serie \"Haus Des Geldes\")",
-     "date": "2018-05-28",
-     "score": 8
-    },
-    {
-     "id": "1mVy6rlvrgg6hJPybMwhqO",
-     "name": "My Life is Going On",
-     "artist": "Cecilia Krull",
-     "album": "Now",
-     "date": "2023-05-19",
-     "score": 8
-    },
-    {
-     "id": "4p6Zdl3HMSpLZduIYmJNug",
-     "name": "My Life Is Going On (Música Original de la Serie de TV \"La Casa de Papel\") - Cecilia Krull vs. Gavin Moss",
-     "artist": "Cecilia Krull, Gavin Moss",
-     "album": "My Life Is Going On (Música Original de la Serie de TV \"La Casa de Papel\") [Cecilia Krull vs. Gavin Moss]",
-     "date": "2018-05-11",
-     "score": 8
-    },
-    {
-     "id": "6DaHovSFfNEgg89WwAWqRL",
-     "name": "My Life Is Going On (Rock Versión)",
-     "artist": "Manel Santisteban, Cecilia Krull",
-     "album": "La Casa de Papel (Soundtrack de la serie de Netflix)",
-     "date": "2023-12-01",
-     "score": 8
-    },
-    {
-     "id": "0GvsgJTKd2EIpNM8OnwNiv",
-     "name": "My Life Is Going On (Trailer Versión)",
-     "artist": "Manel Santisteban, Cecilia Krull",
-     "album": "La Casa de Papel (Soundtrack de la serie de Netflix)",
-     "date": "2023-12-01",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Dark": {
-   "serie": "Dark",
-   "titel": "Goodbye",
-   "komponist": "Apparat",
-   "jahr": 2017,
-   "kandidaten": [
-    {
-     "id": "6qMcBfQ3Dy3Cn6q27tcQDR",
-     "name": "Goodbye - Theme from Dark, a Netflix Original Series",
-     "artist": "Apparat, Soap&Skin",
-     "album": "Goodbye (Theme from Dark, a Netflix Original Series)",
-     "date": "2018-01-26",
-     "score": 11
-    },
-    {
-     "id": "4VxaUj96W2jw9UOtKHu51p",
-     "name": "Goodbye",
-     "artist": "Apparat, Soap&Skin",
-     "album": "The Devil's Walk",
-     "date": "2011",
-     "score": 8
-    },
-    {
-     "id": "0lRUtWiG1Hv4hQ7IxfZkfF",
-     "name": "Bittersweet Goodbye",
-     "artist": "Glass Apparatus",
-     "album": "Glass House Sessions, V. 1 & V. 2",
-     "date": "2014-04-17",
-     "score": 8
-    },
-    {
-     "id": "2gO3D8AEBBcM7fdWCdDXap",
-     "name": "The Grimm Goodbye (Alliance Edition)",
-     "artist": "The Red Jumpsuit Apparatus",
-     "album": "Don't You Fake It (Alliance Edition)",
-     "date": "2014-01-17",
-     "score": 8
-    },
-    {
-     "id": "2dPbWeFM8Wrb2Svg8WRIXE",
-     "name": "Goodbye Song (From \"Bear in The Big Blue House\")",
-     "artist": "Geek Music",
-     "album": "Goodbye Song (From \"Bear in The Big Blue House\")",
-     "date": "2022-02-24",
-     "score": 6
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Babylon Berlin": {
-   "serie": "Babylon Berlin",
-   "titel": "Zu Asche, zu Staub",
-   "komponist": "Severija",
-   "jahr": 2017,
-   "kandidaten": [
-    {
-     "id": "5ZpEwoPboxHDmIto3J6diE",
-     "name": "Zu Asche, zu Staub",
-     "artist": "Moka Efti Orchestra, Severija",
-     "album": "Erstausgabe",
-     "date": "2020-02-14",
-     "score": 8
-    },
-    {
-     "id": "7BEjWlmhiP9x3325CMuCWy",
-     "name": "Zu Asche, Zu Staub (Psycho Nikoros) (Radio Edit)",
-     "artist": "Severija",
-     "album": "Zu Asche, Zu Staub (Psycho Nikoros) [Radio Edit]",
-     "date": "2017-11-03",
-     "score": 8
-    },
-    {
-     "id": "6ZiDY2EFo9XdUSJ6euw1Vm",
-     "name": "Zu Asche, Zu Staub (Psycho Nikoros)",
-     "artist": "Severija",
-     "album": "Zu Asche, Zu Staub (Psycho Nikoros)",
-     "date": "2017-11-03",
-     "score": 8
-    },
-    {
-     "id": "0cjJlMnBeXLdgW4IBcJdKW",
-     "name": "Zu Asche, Zu Staub (Psycho Nikoros)",
-     "artist": "Severija",
-     "album": "Babylon Berlin (Music from the Original TV Series)",
-     "date": "2017-11-24",
-     "score": 8
-    },
-    {
-     "id": "0nb0KQTvwAispox8rJCgfG",
-     "name": "Abwege (Film 1928) - Intro",
-     "artist": "Volko König",
-     "album": "Celluloid in Babylon Berlin (Deutsche Edition)",
-     "date": "2026-09-04",
-     "score": 5
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Succession": {
-   "serie": "Succession",
-   "titel": "Succession",
-   "komponist": "Nicholas Britell",
-   "jahr": 2018,
-   "kandidaten": [
-    {
-     "id": "0bSHwuTOZVJUXWT03H9oD2",
-     "name": "Succession (Main Title Theme)",
-     "artist": "Nicholas Britell",
-     "album": "Succession: Season 1 (HBO Original Series Soundtrack)",
-     "date": "2019-08-09",
-     "score": 11
-    },
-    {
-     "id": "4PgQu8CWZAD6NSqd4mGDmE",
-     "name": "Succession (Main Title Theme) - Extended Intro Version",
-     "artist": "Nicholas Britell",
-     "album": "Succession: Season 2 (Music from the HBO Series)",
-     "date": "2020-05-22",
-     "score": 11
-    },
-    {
-     "id": "7aNUzAjnpWMEct8P1z2ajq",
-     "name": "Succession (Main Title Theme) - Orchestral Intro Version",
-     "artist": "Nicholas Britell",
-     "album": "Succession: Season 4 (HBO Original Series Soundtrack)",
-     "date": "2023-05-29",
-     "score": 11
-    },
-    {
-     "id": "2nA6fKXgWsrCOrNaf1Zn0m",
-     "name": "Succession - End Title Theme - Strings and Winds Variation",
-     "artist": "Nicholas Britell",
-     "album": "Succession: Season 1 (HBO Original Series Soundtrack)",
-     "date": "2019-08-09",
-     "score": 11
-    },
-    {
-     "id": "1KkLfm1ohpMKyUGPQJ3N2Y",
-     "name": "Succession - End Title Theme - Brass Quintet Variation",
-     "artist": "Nicholas Britell",
-     "album": "Succession: Season 1 (HBO Original Series Soundtrack)",
-     "date": "2019-08-09",
-     "score": 11
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:The Mandalorian": {
-   "serie": "The Mandalorian",
-   "titel": "The Mandalorian",
-   "komponist": "Ludwig Göransson",
-   "jahr": 2019,
-   "kandidaten": [
-    {
-     "id": "6tJFtthY0rI1x06qb8NjK0",
-     "name": "The Mandalorian",
-     "artist": "Ludwig Göransson",
-     "album": "The Mandalorian: Chapter 1 (Original Score)",
-     "date": "2019-11-11",
-     "score": 8
-    },
-    {
-     "id": "2soMoQzD2HlsVmys7Se3Pq",
-     "name": "The Mandalorian and Grogu",
-     "artist": "Ludwig Göransson",
-     "album": "Star Wars: The Mandalorian and Grogu (Original Motion Picture Soundtrack)",
-     "date": "2026-05-15",
-     "score": 8
-    },
-    {
-     "id": "4mgVPwEtvXLPhmxCPFNKSi",
-     "name": "The Mandalorian - Orchestral Version",
-     "artist": "Ludwig Göransson",
-     "album": "The Mandalorian: Chapter 7 (Original Score)",
-     "date": "2019-12-17",
-     "score": 8
-    },
-    {
-     "id": "57Ib59HG2Q1mlHfnGeXzwP",
-     "name": "The Mandalorian",
-     "artist": "Ludwig Göransson, Danish National Symphony Orchestra, Antony Hermus",
-     "album": "Galaxymphony II: Galaxymphony Strikes Back",
-     "date": "1900-01-01",
-     "score": 8
-    },
-    {
-     "id": "1yJav63WnZA1g7CPQwS1Ad",
-     "name": "The Mandalorian",
-     "artist": "Ludwig Göransson, Danish National Symphony Orchestra, Antony Hermus",
-     "album": "The Mandalorian",
-     "date": "2022-03-18",
-     "score": 8
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Squid Game": {
-   "serie": "Squid Game",
-   "titel": "Way Back Then",
-   "komponist": "Jung Jae Il",
-   "jahr": 2021,
-   "kandidaten": [
-    {
-     "id": "1QZlW9PmwtZtHKraGG1JdB",
-     "name": "Way Back then",
-     "artist": "jung jaeil",
-     "album": "Squid Game (Original Soundtrack from the Netflix Series)",
-     "date": "2021-09-17",
-     "score": 8
-    },
-    {
-     "id": "4M1bmtjzXQTE3Qasv9lCpa",
-     "name": "Way Back Then (Squid Game)",
-     "artist": "jung jaeil, Onilo Ramos",
-     "album": "Way Back Then (Squid Game)",
-     "date": "2025-06-20",
-     "score": 8
-    },
-    {
-     "id": "4Se7CR8TpVCoUJPV8RSLog",
-     "name": "JUMP ROPE song",
-     "artist": "jung jaeil",
-     "album": "Squid Game 3 (Soundtrack from the Netflix Series)",
-     "date": "2025-06-27",
-     "score": 8
-    },
-    {
-     "id": "4aPpGXy8kN6fZ27WW5fFeL",
-     "name": "HIDE & SEEK song",
-     "artist": "Traditional",
-     "album": "Squid Game 3 (Soundtrack from the Netflix Series)",
-     "date": "2025-06-27",
-     "score": 3
-    }
-   ],
-   "seit": "2026-11-30"
   }
- },
- "doppelt": {
-  "2isyujVLDSr4lYhIo7qCRw": [
-   "Song für Liam|Kraftklub",
-   "Songs für Liam|Kraftklub"
-  ],
-  "2ckLUcZxBiRVRwNKYQHx0x": [
-   "Ein bisschen Spaß muss sein|Roberto Blanco",
-   "Ein bißchen Spaß muß sein|Roberto Blanco"
-  ]
  }
 }
