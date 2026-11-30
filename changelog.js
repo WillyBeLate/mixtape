@@ -4,6 +4,11 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.25.0", d: "2026-12-01", e: [
+    ["neu", "Neue Künstler-Kategorien Lady Gaga und Rihanna (je ~40 Songs)"],
+    ["neu", "Rund 255 neue Songs: NDW, Italienisch, Disco & Funk, K-Pop & J-Pop, Eurovision, Country und Weihnachtslieder aufgestockt"],
+    ["change", "Neue Songs werden erst nach der Nachtprüfung (Spotify + MusicBrainz) spielbar"],
+  ]},
   { v: "0.24.0", d: "2026-11-30", e: [
     ["neu", "Vorzeitig entschieden: Spiele mit fester Rundenzahl enden jetzt, sobald der Führende nicht mehr einzuholen ist – z. B. Jahres-Blitz, Punktejagd, Gedächtnis-Mixtape und Der DJ lügt (online und am Handy) sowie Blind sortiert. Das Ergebnis zeigt, nach welcher Runde es entschieden war."],
   ]},
