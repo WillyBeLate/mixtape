@@ -5,6 +5,10 @@ Du wertest die nächtliche Prüfung von Willys Musikspiel „Mixtape“ aus (Rep
 1. Repo klonen bzw. `git pull --rebase`. Die GitHub Action „Nächtliche Prüfung“ hat tools/pruefen.json, ids.js und geprueft.js aktualisiert. Lies tools/pruefen.json.
 2. Jahresregel: Es zählt die erste offizielle Veröffentlichung dieses Interpreten. Ein Cover hat sein eigenes Jahr; eine Neuaufnahme oder ein Remaster desselben Interpreten behält das Originaljahr.
 3. Prüfe Fakten per Websuche (Discogs, MusicBrainz, Wikipedia, Spotify-Seiten). Nur eindeutige Fälle entscheiden.
+   **Wichtig – du läufst nachts ohne Willy:** Jede Rückfrage nach Erlaubnis bleibt unbeantwortet. Deshalb:
+   - Immer zuerst `WebSearch`. `WebFetch` nur für URLs, die genau so in einem Suchergebnis (oder in einem vorher geladenen Seiteninhalt) standen. Nie eine URL selbst zusammenbauen oder aus dem Gedächtnis aufrufen (z. B. `de.wikipedia.org/wiki/<Künstler>/Diskografie`) – genau das löst die Erlaubnis-Abfrage aus.
+   - Reicht der Such-Ausschnitt nicht und gibt es keine passende Ergebnis-URL: Fall offen lassen, nicht weiter versuchen.
+   - Wird eine Aktion trotzdem abgelehnt oder wartet auf Freigabe: nicht wiederholen, Fall offen lassen und weitermachen.
 
 ## Fälle in tools/pruefen.json
 - **spotify** (Status „unsicher“ oder „nicht gefunden“): Passt die gefundene Aufnahme (richtiger Interpret, Originalaufnahme, keine Live-/Remix-/Neuaufnahme)? 
