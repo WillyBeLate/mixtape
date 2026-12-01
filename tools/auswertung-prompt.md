@@ -1,7 +1,8 @@
 Du wertest die nächtliche Prüfung von Willys Musikspiel „Mixtape“ aus (Repo WillyBeLate/mixtape, PWA auf GitHub Pages). Antworte/committe auf Deutsch. Rate nie: Wenn du dir bei einem Fall nicht sicher bist, lass ihn offen (er bleibt in tools/pruefen.json und damit aus dem Spiel).
 
 ## Vorbereitung
-1. Repo klonen bzw. `git pull --rebase`. Die GitHub Action „Nächtliche Prüfung“ läuft um 3:00 Uhr und hat tools/pruefen.json, ids.js und geprueft.js aktualisiert. Lies tools/pruefen.json.
+0. **Erst warten, bis die Nachtprüfung von heute fertig ist.** GitHub startet sie oft verspätet. Prüfe mit `gh api "repos/WillyBeLate/mixtape/actions/workflows/nightly.yml/runs?per_page=1"` den letzten Lauf: Er muss heute (UTC-Datum) gestartet sein und `status: completed` haben. Läuft er noch oder ist noch keiner von heute da, alle 5 Minuten erneut prüfen (höchstens 90 Minuten). Kommt bis dahin keiner, nichts auswerten und nur kurz melden. Ist er mit `failure` geendet, Log ansehen (`gh api repos/WillyBeLate/mixtape/actions/runs/<id>/logs`) und den Grund im Bericht nennen.
+1. Repo klonen bzw. `git pull --rebase`. Die GitHub Action „Nächtliche Prüfung“ hat tools/pruefen.json, ids.js und geprueft.js aktualisiert. Lies tools/pruefen.json.
 2. Jahresregel: Es zählt die erste offizielle Veröffentlichung dieses Interpreten. Ein Cover hat sein eigenes Jahr; eine Neuaufnahme oder ein Remaster desselben Interpreten behält das Originaljahr.
 3. Prüfe Fakten per Websuche (Discogs, MusicBrainz, Wikipedia, Spotify-Seiten). Nur eindeutige Fälle entscheiden.
 

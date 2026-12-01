@@ -4,6 +4,10 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.25.2", d: "2026-12-01", e: [
+    ["fix", "Nachtprüfung: Ergebnisse gehen nicht mehr verloren, wenn die Morgen-Auswertung gleichzeitig speichert – beide Stände werden Eintrag für Eintrag zusammengeführt"],
+    ["change", "Nachtprüfung startet früher (1:17 Uhr), Auswertung um 5:23 Uhr und wartet, bis die Prüfung fertig ist"],
+  ]},
   { v: "0.25.1", d: "2026-12-01", e: [
     ["fix", "Nachtprüfung ausgewertet: 11 Jahre korrigiert (u. a. Kids 2005, Herbergsvater 1982, Mamona 1998, Dmuchawce, latawce, wiatr 1983, Opus 2015, Lose Control 2019), 6 Spotify-Versionen übernommen, Dexter-Titelmelodie ergänzt"],
   ]},

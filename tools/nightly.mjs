@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import { execSync } from "node:child_process";
 import vm from "node:vm";
+import { schreiben } from "./schreiben.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const rd = f => fs.readFileSync(ROOT + f, "utf8");
@@ -250,21 +251,7 @@ for (const g of [pruefen.spotify, pruefen.jahr]) for (const v of Object.values(g
   v.seit ??= HEUTE;
   if (v.zuletzt !== HEUTE) { v.runden = (v.runden || 0) + 1; v.zuletzt = HEUTE; }
 }
-const q = JSON.stringify;
-const idsTxt = rd("ids.js");
-const head = idsTxt.slice(0, idsTxt.indexOf("const SPOTIFY_IDS"));
-wr("ids.js", head + "const SPOTIFY_IDS = {\n" + Object.entries(SPOTIFY_IDS).map(([k, v]) => `  ${q(k)}: ${q(v)}`).join(",\n") + "\n};\n" +
-  "// Von euch über „Falscher Song“ als „gibt es bei Spotify nicht“ gemeldet – ist in keinem Spiel mehr\n" +
-  "const NICHT_BEI_SPOTIFY = [" + [...NOSPOT].map(q).join(", ") + "];\n" +
-  "// Titelmelodien: eure „Falscher Song?“-Korrekturen aus TV-, Kinder-, Spiele-, Disney- und Film-Quiz (Schlüssel „quiz:Serie“)\n" +
-  "const TV_IDS = {\n" + Object.entries(ctx.TV_IDS).map(([k, v]) => `  ${q(k)}: ${q(v)}`).join(",\n") + "\n};\n" +
-  "// Bekannt falsche Spotify-Aufnahmen (falsche Version/anderer Song) – werden bei keiner Suche mehr genommen\n" +
-  "const SYNC_FALSCH_IDS = [" + [...SYNC_FALSCH].map(q).join(", ") + "];\n");
-const gTxt = rd("geprueft.js"), gHead = gTxt.slice(0, gTxt.indexOf("const MB_GEPRUEFT"));
-wr("geprueft.js", gHead + "const MB_GEPRUEFT = {\n" + Object.entries(MB_GEPRUEFT).map(([k, v]) => `  ${q(k)}: ${q(v).replace(",", ", ")},`).join("\n") + "\n};\n" +
-  "// Von Hand in der App geprüfte Jahre („Von Hand prüfen“) – gilt als bestätigt, wenn es zum Jahr in daten.js passt\n" +
-  "const HAND_JAHR = {\n" + Object.entries(HAND_JAHR).map(([k, v]) => `  ${q(k)}: ${v},`).join("\n") + "\n};\n");
-wr("tools/pruefen.json", JSON.stringify(pruefen, null, 1) + "\n");
+schreiben(ROOT, { SPOTIFY_IDS, NICHT_BEI_SPOTIFY: NOSPOT, TV_IDS: ctx.TV_IDS, SYNC_FALSCH_IDS: SYNC_FALSCH, MB_GEPRUEFT, HAND_JAHR, pruefen });
 
 // Unsichere Songs (Liste UNSICHER in ids.js) und Lücken je Main-Kategorie (pruefen.luecken) neu berechnen
 console.log(execSync("node " + JSON.stringify(ROOT + "tools/unsicher.mjs")).toString().trim());
