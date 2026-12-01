@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.25.1", d: "2026-12-01", e: [
+    ["fix", "Nachtprüfung ausgewertet: 11 Jahre korrigiert (u. a. Kids 2005, Herbergsvater 1982, Mamona 1998, Dmuchawce, latawce, wiatr 1983, Opus 2015, Lose Control 2019), 6 Spotify-Versionen übernommen, Dexter-Titelmelodie ergänzt"],
+  ]},
   { v: "0.25.0", d: "2026-12-01", e: [
     ["neu", "Neue Künstler-Kategorien Lady Gaga und Rihanna (je ~40 Songs)"],
     ["neu", "Rund 255 neue Songs: NDW, Italienisch, Disco & Funk, K-Pop & J-Pop, Eurovision, Country und Weihnachtslieder aufgestockt"],

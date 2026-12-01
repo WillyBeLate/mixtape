@@ -34,7 +34,7 @@
    "zuletzt": "2026-11-30"
   },
   "Dream a Little Dream of Me|Ozzie Nelson": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "4dy4mVS0BvO6vZljeXW7hq",
    "name": "Dream A Little Dream Of Me",
    "artist": "Harriet Nelson, OZZIE",
@@ -47,7 +47,10 @@
    ],
    "seit": "2026-11-28",
    "runden": 1,
-   "zuletzt": "2026-11-30"
+   "zuletzt": "2026-11-30",
+   "abgelehnt": [
+    "4dy4mVS0BvO6vZljeXW7hq"
+   ]
   },
   "All Kinds of Everything|Dana": {
    "status": "unsicher",
@@ -1151,23 +1154,6 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Dmuchawce, latawce, wiatr|Urszula": {
-   "status": "unsicher",
-   "id": "3AHVG9lA9ecTKjXSHON8lf",
-   "name": "Dmuchawce, latawce, wiatr",
-   "artist": "Urszula, Budka Suflera",
-   "album": "Urszula 1983 (2011 Remastered)",
-   "date": "2011-01-01",
-   "typ": "album",
-   "jahr": 1996,
-   "flags": [
-    "nur spätere Ausgabe (2011)"
-   ],
-   "seit": "2026-11-29",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Jesteś szalona|Boys": {
    "status": "unsicher",
    "id": "6LKcoNixZ0rNfYrjlij35K",
@@ -1638,23 +1624,6 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Vier Stunden in der Woche|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "4zrWI76RNhMmZYdtOvBosv",
-   "name": "Vier Stunden in der Woche",
-   "artist": "Udo Jürgens",
-   "album": "Meine Lieder 2",
-   "date": "1976",
-   "typ": "album",
-   "jahr": 1977,
-   "flags": [
-    "Spotify-Album von 1976 – älter als unser Jahr 1977"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Paris, einfach so nur zum Spaß|Udo Jürgens": {
    "status": "unsicher",
    "id": "6h3mJ1GfxhBWs114uDZBYL",
@@ -1666,23 +1635,6 @@
    "jahr": 1980,
    "flags": [
     "nur spätere Ausgabe (1998)"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Sperr mich nicht ein|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "1IbLoy7m2VZMfYbRncrdAP",
-   "name": "Sperr mich nicht ein",
-   "artist": "Udo Jürgens",
-   "album": "Deinetwegen",
-   "date": "1986",
-   "typ": "album",
-   "jahr": 1987,
-   "flags": [
-    "Spotify-Album von 1986 – älter als unser Jahr 1987"
    ],
    "seit": "2026-11-30",
    "versuche": 1,
@@ -1708,23 +1660,6 @@
    "jahr": 1994,
    "flags": [
     "nur spätere Ausgabe (2001)"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Schöne Grüße aus der Hölle|Udo Jürgens": {
-   "status": "unsicher",
-   "id": "3P8OFOCsmg127Trz5oSWzS",
-   "name": "Schöne Grüße aus der Hölle",
-   "artist": "Udo Jürgens",
-   "album": "Es lebe das Laster - 2nd Edition",
-   "date": "2002",
-   "typ": "album",
-   "jahr": 2003,
-   "flags": [
-    "Spotify-Album von 2002 – älter als unser Jahr 2003"
    ],
    "seit": "2026-11-30",
    "versuche": 1,
@@ -1784,40 +1719,6 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Mamona|Republika": {
-   "status": "unsicher",
-   "id": "7qboThq6AiQBDDq2wCj578",
-   "name": "Mamona",
-   "artist": "Republika",
-   "album": "Masakra",
-   "date": "1998",
-   "typ": "album",
-   "jahr": 1983,
-   "flags": [
-    "nur spätere Ausgabe (1998)"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Lose Control|Meduza": {
-   "status": "unsicher",
-   "id": "7dx2BcBcf0OzegEX7AvkGg",
-   "name": "Lose Control (with Meduza & Goodboys)",
-   "artist": "MEDUZA, Becky Hill, Goodboys",
-   "album": "Get To Know",
-   "date": "2019-09-27",
-   "typ": "album",
-   "jahr": 2020,
-   "flags": [
-    "Spotify-Album von 2019 – älter als unser Jahr 2020"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Hey!|Julio Iglesias": {
    "status": "unsicher",
    "id": "3X8buu765D59qlQ6z78I8A",
@@ -1862,15 +1763,6 @@
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-11-28",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Teenagerliebe|Die Ärzte": {
-   "wir": 1984,
-   "mb": 1999,
-   "datum": "1999",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29",
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
@@ -1934,14 +1826,6 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Dmuchawce, latawce, wiatr|Urszula": {
-   "wir": 1996,
-   "mb": 1983,
-   "datum": "1983",
-   "seit": "2026-11-29",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Warszawa|T.Love": {
    "wir": 1997,
    "mb": 1991,
@@ -1958,15 +1842,6 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Herbergsvater|Joachim Witt": {
-   "wir": 1981,
-   "mb": 1991,
-   "datum": "1991",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Bi' Tek Ben Anlarım|Gülşen": {
    "wir": 2013,
    "mb": null,
@@ -1975,83 +1850,10 @@
    "runden": 1,
    "zuletzt": "2026-11-30"
   },
-  "Vier Stunden in der Woche|Udo Jürgens": {
-   "wir": 1977,
-   "mb": 1976,
-   "datum": "1976-06-15",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
   "Paris, einfach so nur zum Spaß|Udo Jürgens": {
    "wir": 1980,
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Sperr mich nicht ein|Udo Jürgens": {
-   "wir": 1987,
-   "mb": 1986,
-   "datum": "1986-08-12",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Schöne Grüße aus der Hölle|Udo Jürgens": {
-   "wir": 2003,
-   "mb": 2002,
-   "datum": "2002-09-30",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Late Goodbye|Poets of the Fall": {
-   "wir": 2005,
-   "mb": 2003,
-   "datum": "2003",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Mamona|Republika": {
-   "wir": 1983,
-   "mb": 1998,
-   "datum": "1998-11",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Galvanize|The Chemical Brothers": {
-   "wir": 2005,
-   "mb": 2004,
-   "datum": "2004-12",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Pjanoo|Eric Prydz": {
-   "wir": 2008,
-   "mb": 2007,
-   "datum": "2007",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Opus|Eric Prydz": {
-   "wir": 2016,
-   "mb": 2015,
-   "datum": "2015-07-27",
-   "seit": "2026-11-30",
-   "runden": 1,
-   "zuletzt": "2026-11-30"
-  },
-  "Lose Control|Meduza": {
-   "wir": 2020,
-   "mb": 2019,
-   "datum": "2019-09-27",
    "seit": "2026-11-30",
    "runden": 1,
    "zuletzt": "2026-11-30"
@@ -2571,55 +2373,6 @@
      "album": "Television and Movie Themes",
      "date": "2015-06-03",
      "score": 6
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Dexter": {
-   "serie": "Dexter",
-   "titel": "Blood Theme",
-   "komponist": "Daniel Licht",
-   "jahr": 2006,
-   "kandidaten": [
-    {
-     "id": "5ikqMGXmemoHn1uCbT3gcr",
-     "name": "Blood Theme",
-     "artist": "Daniel Licht",
-     "album": "Dexter: Resurrection, Vol. 1 (Original Series Soundtrack)",
-     "date": "2026-10-30",
-     "score": 11
-    },
-    {
-     "id": "1NSigpoXX8d3On3V10KyZp",
-     "name": "Dexter - The blood theme",
-     "artist": "Geek Music",
-     "album": "Dexter - The Blood Theme",
-     "date": "2016-10-31",
-     "score": 6
-    },
-    {
-     "id": "0Tw31NEx0vpgPZPxCkzx9l",
-     "name": "Blood Theme (EPIC Version)",
-     "artist": "EpicTrailerMusicUK",
-     "album": "Blood Theme (EPIC Version)",
-     "date": "2006",
-     "score": 6
-    },
-    {
-     "id": "7HtMIZ0wPOQTtUsXrZIxae",
-     "name": "Blood Theme",
-     "artist": "CheapeX",
-     "album": "Blood Theme",
-     "date": "2025-10-31",
-     "score": 6
-    },
-    {
-     "id": "74lJvl31BTyAh2Pm2dYZ9K",
-     "name": "Dexter Main Theme (From \"Dexter\")",
-     "artist": "Geek Music",
-     "album": "Dexter Main Theme (From \"Dexter\")",
-     "date": "2016-10-31",
-     "score": 3
     }
    ],
    "seit": "2026-11-30"
