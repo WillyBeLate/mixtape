@@ -4,6 +4,10 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.25.3", d: "2026-12-01", e: [
+    ["fix", "Nachtprüfung ausgewertet: 16 Spotify-Versionen übernommen, 14 falsche Versionen (Remix, Live, Duett-Neuaufnahme) abgelehnt, 2 Jahre korrigiert (Eiszeit 1981, Voilà 2020)"],
+    ["fix", "3 doppelte Songs entfernt (Tri Tra Trullala = Herbergsvater, Fred vom Jupiter, Hepsi Senin mi? = Şıkıdım)"],
+  ]},
   { v: "0.25.2", d: "2026-12-01", e: [
     ["fix", "Nachtprüfung: Ergebnisse gehen nicht mehr verloren, wenn die Morgen-Auswertung gleichzeitig speichert – beide Stände werden Eintrag für Eintrag zusammengeführt"],
     ["change", "Nachtprüfung startet früher (1:17 Uhr), Auswertung um 5:23 Uhr und wartet, bis die Prüfung fertig ist"],

@@ -33,26 +33,6 @@
    "runden": 2,
    "zuletzt": "2026-12-01"
   },
-  "Dream a Little Dream of Me|Ozzie Nelson": {
-   "status": "unsicher",
-   "id": "0Jy6wO0CbMB9l4XNnmc02V",
-   "name": "Dream a Little Dream of Me",
-   "artist": "Fabian Andre, Wilbur Schwandt, Ozzie Nelson, Ozzie Nelson Orchestra",
-   "album": "Hits Of The 1930S, Vol. 2 (1931-1933)",
-   "date": "2006-07-25",
-   "typ": "compilation",
-   "jahr": 1931,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "abgelehnt": [
-    "4dy4mVS0BvO6vZljeXW7hq"
-   ],
-   "seit": "2026-11-28",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
   "All Kinds of Everything|Dana": {
    "status": "unsicher",
    "id": "3SJPRPwpF0MTFKPrshBeKM",
@@ -309,7 +289,7 @@
    "zuletzt": "2026-12-01"
   },
   "Die Liebe meines Lebens (Für immer du)|Claudia Jung": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7MFJKSUHR8IHEpKVmsX48H",
    "name": "Die Liebe meines Lebens (Für Immer Du) - Country Mix",
    "artist": "Claudia Jung",
@@ -322,7 +302,8 @@
    ],
    "abgelehnt": [
     "4B4cqYhat1RCTtR9rn2hUZ",
-    "5XoFgM9D7ZVFqXBAWwJo28"
+    "5XoFgM9D7ZVFqXBAWwJo28",
+    "7MFJKSUHR8IHEpKVmsX48H"
    ],
    "seit": "2026-11-28",
    "versuche": 2,
@@ -664,7 +645,7 @@
    "zuletzt": "2026-12-01"
   },
   "Danza Kuduro|Don Omar": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "1Qxq9upZ6P9SV2TB4Mprvo",
    "name": "Danza Kuduro - Extended",
    "artist": "W&W, AXMO, Andre Schnura, Lucenzo, Don Omar",
@@ -677,7 +658,8 @@
    ],
    "abgelehnt": [
     "6UcRpwQooAsR4ru2IPEcFP",
-    "1z1WFjgfl2W1OaiLeIULmd"
+    "1z1WFjgfl2W1OaiLeIULmd",
+    "1Qxq9upZ6P9SV2TB4Mprvo"
    ],
    "seit": "2026-11-28",
    "versuche": 2,
@@ -685,7 +667,7 @@
    "zuletzt": "2026-12-01"
   },
   "Tretboot in Seenot|Frl. Menke": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "6iVOohQLmXTUVmMyAAR8tb",
    "name": "Tretboot in Seenot - Javid Senerano Edit",
    "artist": "Frl. Menke, De Lancaster",
@@ -699,7 +681,8 @@
    ],
    "abgelehnt": [
     "33bSyCfPMQGaFT0uHFTVv3",
-    "0Ib5LwlJ87RQnFyIuSyso1"
+    "0Ib5LwlJ87RQnFyIuSyso1",
+    "6iVOohQLmXTUVmMyAAR8tb"
    ],
    "seit": "2026-11-28",
    "versuche": 2,
@@ -742,7 +725,7 @@
    "zuletzt": "2026-12-01"
   },
   "Der Junge mit der Mundharmonika|Bernd Clüver": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "2DYHiLAI3qx9IeEARf17xI",
    "name": "Der Junge mit der Mundharmonika (feat. Manuela)",
    "artist": "Bernd Clüver, Manuela",
@@ -755,7 +738,8 @@
    ],
    "abgelehnt": [
     "7o8mCrWOh6WhLbCJE1MhrF",
-    "7nAHi74kqDUrQ5bL257qj9"
+    "7nAHi74kqDUrQ5bL257qj9",
+    "2DYHiLAI3qx9IeEARf17xI"
    ],
    "seit": "2026-11-28",
    "versuche": 2,
@@ -1021,7 +1005,7 @@
    "zuletzt": "2026-12-01"
   },
   "Café del Mar|Energy 52": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "2w9Yfj0FcyKcPCIkzsRSwD",
    "name": "Café Del Mar - Three 'N One Radio Edit",
    "artist": "Energy 52, Three 'N One",
@@ -1035,7 +1019,8 @@
    ],
    "abgelehnt": [
     "791WQUn8PePLamJVPgGKZC",
-    "5utf0CcB5fwNOY4Emmt6mX"
+    "5utf0CcB5fwNOY4Emmt6mX",
+    "2w9Yfj0FcyKcPCIkzsRSwD"
    ],
    "seit": "2026-11-28",
    "versuche": 2,
@@ -1124,22 +1109,6 @@
    ],
    "seit": "2026-11-28",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-01"
-  },
-  "Teenagerliebe|Die Ärzte": {
-   "status": "unsicher",
-   "id": "01n0FXlcixbge7oe5Sax2X",
-   "name": "Teenager Liebe (Echt)",
-   "artist": "Die Ärzte",
-   "album": "Die Ärzte früher! (1982-83)",
-   "date": "1989-02-13",
-   "typ": "album",
-   "jahr": 1984,
-   "flags": [
-    "nur spätere Ausgabe (1989)"
-   ],
-   "seit": "2026-11-28",
    "runden": 2,
    "zuletzt": "2026-12-01"
   },
@@ -1309,24 +1278,6 @@
    "runden": 2,
    "zuletzt": "2026-12-01"
   },
-  "Hepsi Senin mi?|Tarkan": {
-   "status": "unsicher",
-   "id": "72QQfTR5KfRJbVxaDrSmWO",
-   "name": "Hepsi Senin Mi?",
-   "artist": "Tarkan",
-   "album": "Aacayipsin",
-   "date": "1994",
-   "typ": "album",
-   "jahr": 2007,
-   "flags": [
-    "Spotify-Album von 1994 – älter als unser Jahr 2007"
-   ],
-   "seit": "2026-11-29",
-   "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-01",
-   "hinweis": "Gleicher Song wie „Şıkıdım|Tarkan“ (Hepsi Senin mi? = Şıkıdım, gleiche Spotify-ID) – doppelter Eintrag in daten.js, Willy entscheidet, welcher bleibt"
-  },
   "Felaket|Ezhel": {
    "status": "unsicher",
    "id": "5vJTUmbKFvFMcirWag0XJD",
@@ -1363,23 +1314,6 @@
   "Pogo in Togo|United Balls": {
    "status": "nicht gefunden",
    "jahr": 1982,
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-01"
-  },
-  "Kids|MGMT": {
-   "status": "unsicher",
-   "id": "51DyFngo7nBPes3W1sN931",
-   "name": "Kids",
-   "artist": "MGMT",
-   "album": "Time to Pretend",
-   "date": "2005-08-30",
-   "typ": "single",
-   "jahr": 2007,
-   "flags": [
-    "Spotify-Album von 2005 – älter als unser Jahr 2007"
-   ],
    "seit": "2026-11-30",
    "versuche": 1,
    "runden": 2,
@@ -1736,7 +1670,7 @@
    "zuletzt": "2026-12-01"
   },
   "Morgenrot|Herbert Grönemeyer": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7nePlvEcG1RJT1bIQkCV1w",
    "name": "Morgenrot - Trance MIx",
    "artist": "Herbert Grönemeyer, Felix J. Gauder",
@@ -1748,7 +1682,8 @@
     "Versionshinweis im Titel"
    ],
    "abgelehnt": [
-    "7MppUplcmWGoq4Yh6AyGlZ"
+    "7MppUplcmWGoq4Yh6AyGlZ",
+    "7nePlvEcG1RJT1bIQkCV1w"
    ],
    "seit": "2026-11-30",
    "versuche": 2,
@@ -1797,7 +1732,7 @@
    "zuletzt": "2026-12-01"
   },
   "Hey!|Julio Iglesias": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "3X8buu765D59qlQ6z78I8A",
    "name": "Hey - Spanish",
    "artist": "Julio Iglesias",
@@ -1811,61 +1746,10 @@
    "seit": "2026-11-30",
    "versuche": 1,
    "runden": 2,
-   "zuletzt": "2026-12-01"
-  },
-  "Everybody|Madonna": {
-   "status": "unsicher",
-   "id": "4jVQoUOBwI0DRrZquOiiuq",
-   "name": "Everybody",
-   "artist": "Madonna",
-   "album": "Celebration (Deluxe Version)",
-   "date": "2009-09-29",
-   "typ": "compilation",
-   "jahr": 1982,
-   "flags": [
-    "nur auf Sampler"
-   ],
+   "zuletzt": "2026-12-01",
    "abgelehnt": [
-    "1cFoTq42j1rB7aOA4oz0iq"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 2,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
-  "I'll Never Love Again|Lady Gaga": {
-   "status": "unsicher",
-   "id": "4A7EkKijzA4ryEoCRWJzdG",
-   "name": "I'll Never Love Again - Film Version",
-   "artist": "Lady Gaga, Bradley Cooper",
-   "album": "A Star Is Born Soundtrack",
-   "date": "2018-10-05",
-   "typ": "album",
-   "jahr": 2018,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
-  "Eiszeit|Ideal": {
-   "status": "unsicher",
-   "id": "4WOGvfip17yNBmLpPSZWBV",
-   "name": "Eiszeit",
-   "artist": "Ideal",
-   "album": "Der Ernst des Lebens",
-   "date": "1981",
-   "typ": "album",
-   "jahr": 1982,
-   "flags": [
-    "Spotify-Album von 1981 – älter als unser Jahr 1982"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
+    "3X8buu765D59qlQ6z78I8A"
+   ]
   },
   "Sehnsucht|Purple Schulz": {
    "status": "unsicher",
@@ -1901,23 +1785,6 @@
    "runden": 1,
    "zuletzt": "2026-12-01"
   },
-  "Bum Bum|Trio": {
-   "status": "unsicher",
-   "id": "7IJzPO3tfaFByD71YSpcCM",
-   "name": "Bum Bum - Single Version",
-   "artist": "Trio",
-   "album": "Bye Bye",
-   "date": "1983-01-01",
-   "typ": "album",
-   "jahr": 1983,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
   "Il ragazzo della via Gluck|Adriano Celentano": {
    "status": "unsicher",
    "id": "37pLS8UMAnxlDMRihU24GR",
@@ -1929,23 +1796,6 @@
    "jahr": 1966,
    "flags": [
     "nur spätere Ausgabe (1969)"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
-  "Napule è|Pino Daniele": {
-   "status": "unsicher",
-   "id": "7A7HVrOpqRyXSVpZ9rp8AD",
-   "name": "Napule È - Remastered 2008",
-   "artist": "Pino Daniele",
-   "album": "Terra Mia (2008 - Remaster)",
-   "date": "2008-01-01",
-   "typ": "album",
-   "jahr": 1977,
-   "flags": [
-    "nur spätere Ausgabe (2008)"
    ],
    "seit": "2026-12-01",
    "versuche": 1,
@@ -2020,23 +1870,6 @@
    "runden": 1,
    "zuletzt": "2026-12-01"
   },
-  "L'ombelico del mondo|Jovanotti": {
-   "status": "unsicher",
-   "id": "5IW7ittaXAExWdjNtyU9h5",
-   "name": "L'Ombelico Del Mondo - Remastered 2012",
-   "artist": "Jovanotti",
-   "album": "Backup 1987-2012",
-   "date": "2012-01-01",
-   "typ": "compilation",
-   "jahr": 1995,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
   "E ritorno da te|Laura Pausini": {
    "status": "unsicher",
    "id": "03rT5vyFY2Cr5velZ1s0Fq",
@@ -2072,7 +1905,7 @@
    "zuletzt": "2026-12-01"
   },
   "Una lunga storia d'amore|Gino Paoli": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "23eRv7bWaCD1E0aHHQvNem",
    "name": "Una Lunga Storia D'Amore",
    "artist": "Gino Paoli, Danilo Rea, Rosario Bonaccorso, Roberto Gatto",
@@ -2086,10 +1919,13 @@
    "seit": "2026-12-01",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-12-01"
+   "zuletzt": "2026-12-01",
+   "abgelehnt": [
+    "23eRv7bWaCD1E0aHHQvNem"
+   ]
   },
   "Baila morena|Zucchero": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "2MFiX5NURKleByp8YAn9xq",
    "name": "Baila Morena",
    "artist": "Zucchero, Maná",
@@ -2103,7 +1939,10 @@
    "seit": "2026-12-01",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-12-01"
+   "zuletzt": "2026-12-01",
+   "abgelehnt": [
+    "2MFiX5NURKleByp8YAn9xq"
+   ]
   },
   "Usseewa|Ado": {
    "status": "unsicher",
@@ -2215,77 +2054,9 @@
    "runden": 1,
    "zuletzt": "2026-12-01"
   },
-  "Voilà|Barbara Pravi": {
-   "status": "unsicher",
-   "id": "1uAOCTevGnyKIDbgZdOCnE",
-   "name": "Voilà",
-   "artist": "Barbara Pravi",
-   "album": "Voilà",
-   "date": "2020-11-06",
-   "typ": "single",
-   "jahr": 2021,
-   "flags": [
-    "Spotify-Album von 2020 – älter als unser Jahr 2021"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
   "Everybody|Tanel Padar, Dave Benton & 2XL": {
    "status": "nicht gefunden",
    "jahr": 2001,
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
-  "Folsom Prison Blues|Johnny Cash": {
-   "status": "unsicher",
-   "id": "6mRin9FEDl34pZOZwID90v",
-   "name": "Folsom Prison Blues (2017 Remaster)",
-   "artist": "Johnny Cash",
-   "album": "Johnny Cash with His Hot and Blue Guitar (2017 Definitive Expanded Remastered Edition)",
-   "date": "1957-10-11",
-   "typ": "album",
-   "jahr": 1955,
-   "flags": [
-    "nur spätere Ausgabe (1957)"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
-  "Get Rhythm|Johnny Cash": {
-   "status": "unsicher",
-   "id": "5orHMa8UOUTLlVJI9MO3we",
-   "name": "Get Rhythm",
-   "artist": "Johnny Cash, The Tennessee Two",
-   "album": "Greatest",
-   "date": "1958-01-01",
-   "typ": "album",
-   "jahr": 1956,
-   "flags": [
-    "nur spätere Ausgabe (1958)"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
-  "Walkin' After Midnight|Patsy Cline": {
-   "status": "unsicher",
-   "id": "1EQZfbm4WNEaiw2vtZB8lR",
-   "name": "Walkin' After Midnight",
-   "artist": "Patsy Cline, The Jordanaires",
-   "album": "Showcase",
-   "date": "1961-11-27",
-   "typ": "album",
-   "jahr": 1957,
-   "flags": [
-    "nur spätere Ausgabe (1961)"
-   ],
    "seit": "2026-12-01",
    "versuche": 1,
    "runden": 1,
@@ -2334,7 +2105,7 @@
    "zuletzt": "2026-12-01"
   },
   "I'll Be Home for Christmas|Bing Crosby": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "24CqSl6qcTSWQcrW8HPHyS",
    "name": "I'll Be Home For Christmas",
    "artist": "Bing Crosby, London Symphony Orchestra",
@@ -2348,7 +2119,10 @@
    "seit": "2026-12-01",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-12-01"
+   "zuletzt": "2026-12-01",
+   "abgelehnt": [
+    "24CqSl6qcTSWQcrW8HPHyS"
+   ]
   },
   "Merry Christmas Baby|Charles Brown": {
    "status": "unsicher",
@@ -2385,23 +2159,6 @@
    "runden": 1,
    "zuletzt": "2026-12-01"
   },
-  "The Christmas Waltz|Frank Sinatra": {
-   "status": "unsicher",
-   "id": "6G7QhTqDsP5vIdLQTYXXOU",
-   "name": "The Christmas Waltz - Remastered 1999",
-   "artist": "Frank Sinatra",
-   "album": "A Jolly Christmas From Frank Sinatra",
-   "date": "1957-09",
-   "typ": "album",
-   "jahr": 1954,
-   "flags": [
-    "nur spätere Ausgabe (1957)"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
   "I Wish It Could Be Christmas Everyday|Wizzard": {
    "status": "unsicher",
    "id": "1mH6tZC6iXIHPI6EixCwxw",
@@ -2420,7 +2177,7 @@
    "zuletzt": "2026-12-01"
   },
   "Saviour's Day|Cliff Richard": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "45kJaTtbjxTmjWHNsI3EIQ",
    "name": "Saviour's Day",
    "artist": "Claudia Jung, Cliff Richard",
@@ -2434,7 +2191,10 @@
    "seit": "2026-12-01",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-12-01"
+   "zuletzt": "2026-12-01",
+   "abgelehnt": [
+    "45kJaTtbjxTmjWHNsI3EIQ"
+   ]
   },
   "Christmas Eve/Sarajevo 12/24|Trans-Siberian Orchestra": {
    "status": "nicht gefunden",
@@ -2478,7 +2238,7 @@
    "zuletzt": "2026-12-01"
   },
   "Pretty Paper|Roy Orbison": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "3lsEEzW6G6WMpU4ZDqF5sm",
    "name": "Pretty Paper",
    "artist": "Roy Orbison, Royal Philharmonic Orchestra",
@@ -2492,10 +2252,13 @@
    "seit": "2026-12-01",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-12-01"
+   "zuletzt": "2026-12-01",
+   "abgelehnt": [
+    "3lsEEzW6G6WMpU4ZDqF5sm"
+   ]
   },
   "Someday at Christmas|Stevie Wonder": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "11DkvqLOQ7e5sgOtxReAt5",
    "name": "Someday at Christmas",
    "artist": "Stevie Wonder, Andra Day",
@@ -2509,27 +2272,13 @@
    "seit": "2026-12-01",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
-  "Hard Candy Christmas|Dolly Parton": {
-   "status": "unsicher",
-   "id": "0uTVChzibEWKrXojPaJ9y1",
-   "name": "Hard Candy Christmas",
-   "artist": "Dolly Parton",
-   "album": "Once Upon A Christmas",
-   "date": "1984-10-29",
-   "typ": "album",
-   "jahr": 1982,
-   "flags": [
-    "nur spätere Ausgabe (1984)"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-01"
+   "zuletzt": "2026-12-01",
+   "abgelehnt": [
+    "11DkvqLOQ7e5sgOtxReAt5"
+   ]
   },
   "All Alone on Christmas|Darlene Love": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7e8F3GrWIgoqI92iBqVYrJ",
    "name": "All Alone On Christmas",
    "artist": "Darlene Love",
@@ -2543,7 +2292,10 @@
    "seit": "2026-12-01",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-12-01"
+   "zuletzt": "2026-12-01",
+   "abgelehnt": [
+    "7e8F3GrWIgoqI92iBqVYrJ"
+   ]
   }
  },
  "jahr": {
@@ -2723,15 +2475,6 @@
    "wir": 1984,
    "mb": 1983,
    "datum": "1983",
-   "seit": "2026-12-01",
-   "runden": 1,
-   "zuletzt": "2026-12-01"
-  },
-  "Fred vom Jupiter|Die Doraus und die Marinas": {
-   "wir": 1981,
-   "mb": 2025,
-   "datum": "2025-10-31",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-01",
    "runden": 1,
    "zuletzt": "2026-12-01"
@@ -3617,15 +3360,5 @@
    ],
    "seit": "2026-11-30"
   }
- },
- "doppelt": {
-  "3hejIAfwp43LpIdbmWeZ6d": [
-   "Fred vom Jupiter|Andreas Dorau & Die Marinas",
-   "Fred vom Jupiter|Die Doraus und die Marinas"
-  ],
-  "7p5hKfwynPA6exrzXz0yKM": [
-   "Herbergsvater|Joachim Witt",
-   "Tri Tra Trullala|Joachim Witt"
-  ]
  }
 }
