@@ -4,6 +4,11 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.26.0", d: "2026-12-02", e: [
+    ["neu", "Von Hand prüfen: Nach jeder Entscheidung gibt es „↩ Rückgängig“ – bestätigte Songs verschwinden nach ein paar Sekunden aus der Liste"],
+    ["neu", "Von Hand prüfen: Unter „Erledigt“ kannst du Entscheidungen der letzten 10 Tage einzeln zurücknehmen – auch wenn sie schon gesendet wurden"],
+    ["fix", "Nachtprüfung: Fälle, die neu gesucht werden, behalten ihre Prüfrunden"],
+  ]},
   { v: "0.25.4", d: "2026-12-02", e: [
     ["fix", "Nachtprüfung ausgewertet: 39 Jahre per Quelle geprüft (36 bestätigt, 3 korrigiert), 4 Spotify-Versionen übernommen (Sehnsucht, Usseewa, I Wish It Could Be Christmas Everyday, Silver Bells)"],
     ["fix", "Korrigiert: Sehnsucht (Purple Schulz) 1983, Whiskey Glasses 2016, Need a Favor 2022"],

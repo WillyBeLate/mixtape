@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.25.4"></script>
-<script src="regeln.js?v=0.25.4"></script>
-<script src="changelog.js?v=0.25.4"></script>
-<script src="geprueft.js?v=0.25.4"></script>
-<script src="ids.js?v=0.25.4"></script>
+<script src="daten.js?v=0.26.0"></script>
+<script src="regeln.js?v=0.26.0"></script>
+<script src="changelog.js?v=0.26.0"></script>
+<script src="geprueft.js?v=0.26.0"></script>
+<script src="ids.js?v=0.26.0"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -287,6 +287,7 @@
   .score .tm.two{flex-wrap:wrap;justify-content:flex-end}.score .tm.two .tn{flex:1 1 100%}
   .hcI{padding:10px 0;border-top:1px solid #ffffff1f}.hcI .fixit{border:0;padding:6px 0}.hcA{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.hcA .btn{width:auto;margin:0}
   .hcI input[type=number]{width:90px;padding:8px 10px}
+  .hcI{transition:opacity .35s}.hcGone{opacity:0}.hcOk{display:flex;align-items:center;gap:8px;justify-content:space-between}.hcOk .btn,.hcDn .btn{width:auto;margin:0;flex:none}.hcDn .fixit>div{flex:1}.hcDn summary{cursor:pointer;padding:4px 0}
   .fixit{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #ffffff14}
   .fixit>div{flex:1;min-width:0}.fixit span{color:#cfc6e8;font-size:12px}.fixit .btn{margin:0}
   .wopts{display:grid;gap:8px}.wopts .btn{margin:0}
@@ -844,7 +845,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.25.4";
+const APP_VERSION = "0.26.0";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -2592,8 +2593,9 @@ function renderPruefStat(){
 // Korrekturen („Falscher Song“) landen in einer Warteschlange und gehen per GitHub-Issue ans Repo.
 // Die GitHub Action „Nächtliche Prüfung“ übernimmt sie, gleicht Spotify + MusicBrainz ab und veröffentlicht die neue Version.
 const GH_REPO = "WillyBeLate/mixtape";
-function ghQueue(kind, k, v){ const qq = store.get("ghQ", { fix: {}, nospot: [] }); qq.tvfix ??= {}; qq.jahr ??= {};
+function ghQueue(kind, k, v){ const qq = store.get("ghQ", { fix: {}, nospot: [] }); qq.tvfix ??= {}; qq.jahr ??= {}; qq.undo ??= {};
   if (kind === "tvfix") qq.tvfix[k] = v;
+  else if (kind === "undo") qq.undo[k] = v;
   else if (kind === "jahr") qq.jahr[k] = v;
   else if (kind === "fix") { qq.fix[k] = v; qq.nospot = qq.nospot.filter(x => x !== k); }
   else { if (!qq.nospot.includes(k)) qq.nospot.push(k); delete qq.fix[k]; }
@@ -2609,16 +2611,17 @@ setInterval(quotaProbe, 60000); setTimeout(quotaProbe, 5000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(quotaProbe, 1500); });
 async function ghFlush(){
   const tok = store.get("ghTok", ""), qq = store.get("ghQ", null);
-  const nQ = q => q ? Object.keys(q.fix || {}).length + (q.nospot || []).length + Object.keys(q.tvfix || {}).length + Object.keys(q.jahr || {}).length : 0;
+  const nQ = q => q ? Object.keys(q.fix || {}).length + (q.nospot || []).length + Object.keys(q.tvfix || {}).length + Object.keys(q.jahr || {}).length + Object.keys(q.undo || {}).length : 0;
   if (!tok || ghBusy || !nQ(qq)) { renderGh(); return; }
   ghBusy = true;
   try {
-    const n = nQ(qq), tvf = qq.tvfix || {}, jr = qq.jahr || {};
+    const n = nQ(qq), tvf = qq.tvfix || {}, jr = qq.jahr || {}, un = qq.undo || {};
     const body = `Automatisch aus der App gesendet (${new Date().toLocaleString("de-DE")}, Version ${APP_VERSION}).\n\n` +
       Object.entries(qq.fix).map(([k, v]) => `- ✅ ${k} → ${v.name || ""} · ${v.artist || ""}`).join("\n") + (qq.nospot.length ? "\n" + qq.nospot.map(k => `- 🚫 ${k} (gibt es bei Spotify nicht)`).join("\n") : "") +
       (Object.keys(tvf).length ? "\n" + Object.entries(tvf).map(([k, v]) => `- 📺 ${k} → ${v.name || ""} · ${v.artist || ""}`).join("\n") : "") +
       (Object.keys(jr).length ? "\n" + Object.entries(jr).map(([k, v]) => `- 📅 ${k} → Jahr ${v} (von Hand geprüft)`).join("\n") : "") +
-      "\n\n```json\n" + JSON.stringify({ v: 1, fix: qq.fix, nospot: qq.nospot, tvfix: tvf, jahr: jr }) + "\n```";
+      (Object.keys(un).length ? "\n" + Object.keys(un).map(k => `- ↩️ ${k} (Entscheidung zurückgenommen)`).join("\n") : "") +
+      "\n\n```json\n" + JSON.stringify({ v: 1, fix: qq.fix, nospot: qq.nospot, tvfix: tvf, jahr: jr, undo: un }) + "\n```";
     const r = await fetch(`https://api.github.com/repos/${GH_REPO}/issues`, { method: "POST",
       headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
       body: JSON.stringify({ title: `[mixtape-auto] ${n} Korrektur${n === 1 ? "" : "en"}`, body }) });
@@ -2629,6 +2632,7 @@ async function ghFlush(){
     cur.nospot = (cur.nospot || []).filter(k => !qq.nospot.includes(k));
     Object.keys(tvf).forEach(k => { if (JSON.stringify(cur.tvfix?.[k]) === JSON.stringify(tvf[k])) delete cur.tvfix[k]; });
     Object.keys(jr).forEach(k => { if (cur.jahr?.[k] === jr[k]) delete cur.jahr[k]; });
+    Object.keys(un).forEach(k => { if (JSON.stringify(cur.undo?.[k]) === JSON.stringify(un[k])) delete cur.undo[k]; });
     if (nQ(cur)) { store.set("ghQ", cur); setTimeout(ghFlush, 1500); } else store.del("ghQ");
     store.set("ghLast", { t: Date.now(), n, ok: true });
   } catch(e) { store.set("ghLast", { t: Date.now(), ok: false, err: e.message }); }
@@ -2667,23 +2671,51 @@ function hcList(all = hcAll){
   for (const [k, v] of Object.entries(d.jahr || {})) if ((all || hcAlt(v)) && !v.hand && !done[k + "|j"]) L.push({ k, typ: "j", v });
   return L.filter(x => RS_BY.has(x.k) && !noSpot(RS_BY.get(x.k)));
 }
-function hcDone(x){ const d = store.get("hcDone", {}); d[x.k + "|" + x.typ] = Date.now();
-  for (const [k, t] of Object.entries(d)) if (Date.now() - t > 10 * 864e5) delete d[k];   // nach 10 Tagen vergessen (dann ist die Nacht längst durch)
+const hcTs = v => typeof v === "number" ? v : v?.t || 0;
+function hcDone(x, meta = {}){ const d = store.get("hcDone", {}); d[x.k + "|" + x.typ] = { t: Date.now(), ...meta };
+  for (const [k, v] of Object.entries(d)) if (Date.now() - hcTs(v) > 10 * 864e5) delete d[k];   // nach 10 Tagen vergessen (dann ist die Nacht längst durch)
   store.set("hcDone", d); }
+// Entscheidung zurücknehmen: lokal zurücksetzen; noch nicht gesendet → aus der Warteschlange, sonst Rücknahme an die Nachtprüfung schicken
+function hcUndo(dk){
+  const d = store.get("hcDone", {}), m = d[dk]; if (!m) return;
+  const i = dk.lastIndexOf("|"), k = dk.slice(0, i), typ = dk.slice(i + 1), qq = store.get("ghQ", null);
+  let offen = false;
+  if (typ === "s") {
+    store.del("fix:" + k); store.del("trk3:" + k); store.del("nospot:" + k);
+    if (qq?.fix?.[k]) { delete qq.fix[k]; offen = true; }
+    if (qq?.nospot?.includes(k)) { qq.nospot = qq.nospot.filter(x => x !== k); offen = true; }
+  } else if (qq?.jahr?.[k] !== undefined) { delete qq.jahr[k]; offen = true; }
+  if (qq) store.set("ghQ", qq);
+  if (!offen && typeof m === "object" && m.was) ghQueue("undo", k, { typ, ...(m.id ? { id: m.id } : {}), ...(m.was === "nospot" ? { nospot: true } : {}), ...(m.y ? { y: m.y } : {}) });
+  delete d[dk]; store.set("hcDone", d); renderGh?.();
+}
 const hcWhy = v => v.status === "nicht gefunden" ? "Bei Spotify nicht gefunden." : v.status === "neu suchen" ? "Gefundene Version wurde abgelehnt – keine bessere gefunden." :
   (v.flags || []).length ? "Unsicher: " + v.flags.join(" · ") : v.status || "Unsicher";
 async function hcPlay(id){
   const dev = await getDevice(); if (!dev) throw new Error("Spotify schläft gerade – kurz Spotify öffnen.");
   await sp.api(`/me/player/play?device_id=${dev.id}`, { method: "PUT", body: JSON.stringify({ uris: ["spotify:track:" + id], position_ms: 30000 }) });
 }
+// Erledigte Entscheidungen (10 Tage) – eingeklappt, jede einzeln zurücknehmbar
+function hcDoneHtml(){
+  const d = store.get("hcDone", {}), E = Object.entries(d).filter(([dk]) => RS_BY.has(dk.slice(0, dk.lastIndexOf("|")))).sort((a, b) => hcTs(b[1]) - hcTs(a[1]));
+  if (!E.length) return "";
+  return `<details class="hcDn" style="margin-top:10px"><summary class="small">Erledigt (${E.length}) – hier kannst du Entscheidungen zurücknehmen</summary>` +
+    E.map(([dk, v]) => { const s = RS_BY.get(dk.slice(0, dk.lastIndexOf("|")));
+      return `<div class="fixit"><div><b>„${esc(showT(s))}“</b> – ${esc(showA(s))}<br><span class="small">${esc(typeof v === "object" && v.txt ? v.txt : "erledigt")} · ${new Date(hcTs(v)).toLocaleDateString("de-DE")}</span></div><button class="btn small sec" data-hud="${esc(dk)}">↩</button></div>`; }).join("") + `</details>`;
+}
+function hcDoneBind(el){ el.querySelectorAll("[data-hud]").forEach(b => b.onclick = () => { hcUndo(b.dataset.hud); renderHc(); setTimeout(() => { const f = $("#hcBox .hcDn"); if (f) f.open = true; }, 0); }); }
+function hcDoneRefresh(){ const box = $("#hcBox .panel"); if (!box) return; const old = box.querySelector(".hcDn"), open = old?.open;
+  const t = document.createElement("div"); t.innerHTML = hcDoneHtml(); const nu = t.firstElementChild;
+  if (old) old.remove(); if (nu) { box.appendChild(nu); nu.open = !!open; hcDoneBind(box); } }
+function hcCount(){ const n = $("#hcN"); if (n) n.textContent = Math.max(0, +n.textContent - 1); }
 async function renderHc(force){
   const el = $("#hcBox"); if (!el) return;
   if (!isAdmin()) { el.innerHTML = ""; return; }
   await hcLoad(force); const L = hcList(), tok = store.get("ghTok", ""), nAll = hcList(true).length, nDue = hcList(false).length;
   if ($("#ghSum") && nDue) $("#ghSum").textContent = `${nDue} von Hand prüfen`;
   const more = !hcAll && nAll > nDue ? `<button class="btn small sec" id="hcAllBtn" style="margin-top:8px">Auch laufende Fälle zeigen (${nAll - nDue}) – schon jetzt selbst entscheiden</button>` : "";
-  if (!L.length) { el.innerHTML = more ? `<div class="panel small"><b><span class=dw data-dw=search></span> Von Hand prüfen</b><br>Gerade wartet nichts auf dich – die Nachtprüfung arbeitet noch an ${nAll - nDue} Fällen.${more}</div>` : "";
-    $("#hcAllBtn")?.addEventListener("click", () => { hcAll = true; renderHc(); }); return; }
+  if (!L.length) { const dn = hcDoneHtml(); el.innerHTML = more || dn ? `<div class="panel small"><b><span class=dw data-dw=search></span> Von Hand prüfen</b><br>${more ? `Gerade wartet nichts auf dich – die Nachtprüfung arbeitet noch an ${nAll - nDue} Fällen.${more}` : "Alles erledigt ✓"}${dn}</div>` : "";
+    $("#hcAllBtn")?.addEventListener("click", () => { hcAll = true; renderHc(); }); hcDoneBind(el); return; }
   const one = (x, i) => { const s = RS_BY.get(x.k), v = x.v;
     const head = `<b>„${esc(showT(s))}“ – ${esc(showA(s))}</b> <span class="small">(${s.y})</span>`;
     if (x.typ === "s") return `<div class="hcI" data-hi="${i}">${head}<div class="small">${esc(hcWhy(v))}</div>
@@ -2694,15 +2726,19 @@ async function renderHc(force){
       <div data-hl class="small"></div></div>`;
     return `<div class="hcI" data-hi="${i}">${head}<div class="small">Unser Jahr: <b>${v.wir}</b>${v.mb ? ` · MusicBrainz: <b>${v.mb}</b>${v.datum ? " (" + esc(v.datum) + ")" : ""}` : " · bei MusicBrainz nicht gefunden"}</div>
       <div class="hcA"><button class="btn small" data-hj>✓ ${v.wir} stimmt</button><input type="number" min="1900" max="2035" data-hy placeholder="Jahr"><button class="btn small sec" data-hc>Ändern</button></div><div data-hl class="small"></div></div>`; };
-  el.innerHTML = `<div class="panel" style="border:1px solid #ffb02088"><b><span class=dw data-dw=search></span> Von Hand prüfen (${L.length})</b>
+  el.innerHTML = `<div class="panel" style="border:1px solid #ffb02088"><b><span class=dw data-dw=search></span> Von Hand prüfen (<span id="hcN">${L.length}</span>)</b>
     <div class="small">${hcAll ? "Alle offenen Fälle – auch die, an denen die Nachtprüfung noch arbeitet." : `Diese Songs konnte die Nachtprüfung in ${HC_TAGE} Runden nicht eindeutig zuordnen.`} Bis du entscheidest, sind sie in keinem Spiel.${tok ? "" : " <b>Ohne GitHub-Schlüssel (unten) gilt deine Entscheidung nur auf diesem Handy.</b>"}</div>
     <div class="small" style="margin-top:4px">✓ = gefundene Version passt · ✕ = Song gibt's bei Spotify nicht, fliegt raus · oder eine andere Version suchen bzw. den Spotify-Link einfügen.</div>
-    ${L.slice(0, 12).map(one).join("")}${L.length > 12 ? `<div class="small" style="margin-top:8px">… und ${L.length - 12} weitere – erscheinen, sobald diese erledigt sind.</div>` : ""}${more}</div>`;
+    <div id="hcRows">${L.slice(0, 12).map(one).join("")}</div>${L.length > 12 ? `<div class="small" style="margin-top:8px">… und <span id="hcRest">${L.length - 12}</span> weitere – erscheinen beim nächsten Öffnen.</div>` : ""}${more}${hcDoneHtml()}</div>`;
+  hcDoneBind(el);
   $("#hcAllBtn")?.addEventListener("click", () => { hcAll = true; renderHc(); });
   el.querySelectorAll("[data-hi]").forEach(row => {
     const x = L[+row.dataset.hi], s = RS_BY.get(x.k), log = row.querySelector("[data-hl]");
-    const fin = t => { hcDone(x); row.innerHTML = `<div class="msg ok">„${esc(showT(s))}“: ${t} Gilt nach der nächsten Nachtprüfung auf allen Geräten.</div>`; };
-    const fix = r => { store.set("fix:" + x.k, r); store.set("trk3:" + x.k, r); ghQueue("fix", x.k, { id: r.uri.split(":").pop(), name: r.name || "", artist: r.artist || "", album: r.album || "", date: r.date || "" }); fin("Version übernommen ✓"); };
+    const fin = (t, meta) => { hcDone(x, { ...meta, txt: t });
+      row.innerHTML = `<div class="msg ok hcOk"><span>„${esc(showT(s))}“: ${t}</span><button class="btn small sec" data-hu>↩ Rückgängig</button></div>`;
+      const tm = setTimeout(() => { row.classList.add("hcGone"); setTimeout(() => { row.remove(); hcCount(); hcDoneRefresh(); }, 350); }, 6000);
+      row.querySelector("[data-hu]").onclick = () => { clearTimeout(tm); hcUndo(x.k + "|" + x.typ); renderHc(); }; };
+    const fix = r => { const id = r.uri.split(":").pop(); store.set("fix:" + x.k, r); store.set("trk3:" + x.k, r); ghQueue("fix", x.k, { id, name: r.name || "", artist: r.artist || "", album: r.album || "", date: r.date || "" }); fin("Version übernommen ✓", { was: "fix", id }); };
     row.querySelector("[data-hp]")?.addEventListener("click", () => hcPlay(x.v.id).catch(e => log.textContent = friendlyErr(e).d || e.message));
     row.querySelector("[data-hlok]")?.addEventListener("click", async () => {
       const id = (row.querySelector("[data-hlink]").value.match(/track[\/:]([A-Za-z0-9]{22})/) || [])[1];
@@ -2712,7 +2748,7 @@ async function renderHc(force){
       fix(r); });
     row.querySelector("[data-hok]")?.addEventListener("click", () => fix({ uri: "spotify:track:" + x.v.id, name: x.v.name, artist: x.v.artist, album: x.v.album, date: x.v.date }));
     row.querySelector("[data-hn]")?.addEventListener("click", async () => { if (!await ask(`„${showT(s)}“ aus allen Spielen entfernen, weil es den Song bei Spotify nicht gibt?`)) return;
-      store.set("nospot:" + x.k, true); store.del("fix:" + x.k); ghQueue("nospot", x.k); fin("als „gibt es nicht bei Spotify“ markiert."); });
+      store.set("nospot:" + x.k, true); store.del("fix:" + x.k); ghQueue("nospot", x.k); fin("als „gibt es nicht bei Spotify“ markiert.", { was: "nospot" }); });
     row.querySelector("[data-hs]")?.addEventListener("click", async () => {
       if (!sp.tok()) return log.textContent = "Zum Suchen erst bei Spotify anmelden.";
       log.textContent = "Suche …";
@@ -2722,10 +2758,10 @@ async function renderHc(force){
         log.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => hcPlay(it[+b.dataset.sp].id).catch(e => alert(friendlyErr(e).d || e.message)));
         log.querySelectorAll("[data-ss]").forEach(b => b.onclick = () => { const tr = it[+b.dataset.ss]; fix({ uri: tr.uri, name: tr.name, artist: tr.artists.map(a => a.name).join(", "), album: tr.album?.name || "", date: tr.album?.release_date || "" }); });
       } catch(e) { log.textContent = friendlyErr(e).d || e.message; } });
-    row.querySelector("[data-hj]")?.addEventListener("click", () => { ghQueue("jahr", x.k, x.v.wir); fin(`Jahr ${x.v.wir} bestätigt ✓`); });
+    row.querySelector("[data-hj]")?.addEventListener("click", () => { ghQueue("jahr", x.k, x.v.wir); fin(`Jahr ${x.v.wir} bestätigt ✓`, { was: "jahr", y: x.v.wir }); });
     row.querySelector("[data-hc]")?.addEventListener("click", () => { const y = +row.querySelector("[data-hy]").value;
       if (!Number.isInteger(y) || y < 1900 || y > new Date().getFullYear()) return log.textContent = "Bitte ein gültiges Jahr eintragen.";
-      ghQueue("jahr", x.k, y); fin(`Jahr auf ${y} korrigiert ✓ (die Auswertung trägt es ein).`); });
+      ghQueue("jahr", x.k, y); fin(`Jahr auf ${y} korrigiert ✓ (die Auswertung trägt es ein).`, { was: "jahr", y }); });
   });
 }
 document.querySelector('[data-fold="pruefung"]')?.addEventListener("toggle", e => { if (e.target.open) renderHc(true); });

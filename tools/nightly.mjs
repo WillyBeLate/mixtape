@@ -55,6 +55,8 @@ async function gh(path, opt = {}){
   if (!r.ok) throw new Error("GitHub " + r.status + " " + path);
   return r.status === 204 ? null : r.json();
 }
+// Stand vor den App-Korrekturen – für „Rückgängig“
+const ORIG = { ids: { ...SPOTIFY_IDS }, nos: new Set(NOSPOT), sp: structuredClone(pruefen.spotify), j: structuredClone(pruefen.jahr), hj: { ...HAND_JAHR } };
 if (process.env.GH_TOKEN) {
   // Alle offenen Meldungen, älteste zuerst – so gewinnt bei mehreren Korrekturen zum selben Song die neueste
   const iss = [];
@@ -66,7 +68,7 @@ if (process.env.GH_TOKEN) {
     const m = (it.body || "").match(/```json\s*([\s\S]*?)```/);
     let d = null; try { d = m && JSON.parse(m[1]); } catch(e) {}
     if (!d || typeof d !== "object") { sum.bad.push(it.number); continue; }      // unlesbar → Workflow schließt mit Hinweis
-    const vorher = sum.fix + sum.nospot + (sum.tvfix || 0) + (sum.jahr || 0);
+    const vorher = sum.fix + sum.nospot + (sum.tvfix || 0) + (sum.jahr || 0) + (sum.undo || 0);
     for (const [k, v] of Object.entries(d.fix || {})) {
       if (!v?.id || !/^[A-Za-z0-9]{22}$/.test(v.id)) continue;
       SPOTIFY_IDS[k] = v.id; NOSPOT.delete(k); delete pruefen.spotify[k]; sum.fix++;
@@ -83,7 +85,20 @@ if (process.env.GH_TOKEN) {
       if (y === s[2]) delete pruefen.jahr[k];
       else pruefen.jahr[k] = { wir: s[2], hand: y, status: `von Hand geprüft: richtiges Jahr ist ${y} – in daten.js ändern`, seit: pruefen.jahr[k]?.seit || HEUTE };
     }
-    if (sum.fix + sum.nospot + (sum.tvfix || 0) + (sum.jahr || 0) === vorher) { sum.bad.push(it.number); continue; }  // nichts Gültiges drin
+    // Zurückgenommene Entscheidungen (App → „Rückgängig“): Stand vor der Entscheidung wiederherstellen, Fall kommt wieder zu Willy
+    for (const [k, u] of Object.entries(d.undo && typeof d.undo === "object" ? d.undo : {})) {
+      const s = SONGS.find(x => key(x) === k); if (!s || !u || !["s", "j"].includes(u.typ)) continue;
+      if (u.typ === "s") {
+        if (u.nospot) { NOSPOT.delete(k); delete pruefen.ersatz[k]; }
+        else { if (ORIG.ids[k] !== undefined && ORIG.ids[k] !== u.id) SPOTIFY_IDS[k] = ORIG.ids[k]; else delete SPOTIFY_IDS[k]; if (ORIG.nos.has(k)) NOSPOT.add(k); }
+        pruefen.spotify[k] = ORIG.sp[k] || { status: "neu suchen", jahr: s[2], abgelehnt: [], seit: HEUTE, runden: 2 };
+      } else {
+        if (ORIG.hj[k] !== undefined && ORIG.hj[k] !== u.y) HAND_JAHR[k] = ORIG.hj[k]; else delete HAND_JAHR[k];
+        pruefen.jahr[k] = ORIG.j[k] || { wir: s[2], mb: null, status: "Von Hand-Entscheidung zurückgenommen – Jahr per Quelle prüfen", seit: HEUTE, runden: 2 };
+      }
+      sum.undo = (sum.undo || 0) + 1;
+    }
+    if (sum.fix + sum.nospot + (sum.tvfix || 0) + (sum.jahr || 0) + (sum.undo || 0) === vorher) { sum.bad.push(it.number); continue; }  // nichts Gültiges drin
     sum.issues.push(it.number);
   }
 }
@@ -152,7 +167,7 @@ if (spTok) {
     if (Date.now() > spDeadline) break;
     const alt = pruefen.spotify[key(s)], wieder = alt?.status === "neu suchen";
     const abgelehnt = [...new Set([...(alt?.abgelehnt || []), ...(wieder && alt.id ? [alt.id] : [])])];
-    const extra = { ...(abgelehnt.length ? { abgelehnt } : {}), seit: alt?.seit || HEUTE, versuche: (alt?.versuche || 0) + 1 };
+    const extra = { ...(abgelehnt.length ? { abgelehnt } : {}), seit: alt?.seit || HEUTE, versuche: (alt?.versuche || 0) + 1, ...(alt?.runden ? { runden: alt.runden, zuletzt: alt.zuletzt } : {}) };
     try {
       const b = await spSearch(s);
       if (!b) { pruefen.spotify[key(s)] = { status: "nicht gefunden", jahr: s[2], ...extra }; sum.review++; }
@@ -261,6 +276,7 @@ if (sum.fix) parts.push(`${sum.fix} Korrekturen`);
 if (sum.nospot) parts.push(`${sum.nospot} ohne Spotify`);
 if (sum.tvfix) parts.push(`${sum.tvfix} Titelmelodien`);
 if (sum.jahr) parts.push(`${sum.jahr} Jahre von Hand`);
+if (sum.undo) parts.push(`${sum.undo} zurückgenommen`);
 if (sum.neu) parts.push(`${sum.neu} neu gefunden`);
 if (sum.tv) parts.push(`${sum.tv} Melodien zur Auswahl`);
 if (sum.mb) parts.push(`${sum.mb} Jahre geprüft`);
