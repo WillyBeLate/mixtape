@@ -4,6 +4,10 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.25.4", d: "2026-12-02", e: [
+    ["fix", "Nachtprüfung ausgewertet: 39 Jahre per Quelle geprüft (36 bestätigt, 3 korrigiert), 4 Spotify-Versionen übernommen (Sehnsucht, Usseewa, I Wish It Could Be Christmas Everyday, Silver Bells)"],
+    ["fix", "Korrigiert: Sehnsucht (Purple Schulz) 1983, Whiskey Glasses 2016, Need a Favor 2022"],
+  ]},
   { v: "0.25.3", d: "2026-12-01", e: [
     ["fix", "Nachtprüfung ausgewertet: 16 Spotify-Versionen übernommen, 14 falsche Versionen (Remix, Live, Duett-Neuaufnahme) abgelehnt, 2 Jahre korrigiert (Eiszeit 1981, Voilà 2020)"],
     ["fix", "3 doppelte Songs entfernt (Tri Tra Trullala = Herbergsvater, Fred vom Jupiter, Hepsi Senin mi? = Şıkıdım)"],
