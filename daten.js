@@ -3315,6 +3315,7 @@ const SONGS = [
   ["Here You Come Again", "Dolly Parton", 1977, "US", "country"],
   ["Ich möcht' so gern Dave Dudley hör'n", "Truck Stop", 1977, "DE", "country"],
   ["The Dance", "Garth Brooks", 1989, "US", "country"],
+  ["A Better Man", "Clint Black", 1989, "US", "country"],
   ["That Don't Impress Me Much", "Shania Twain", 1997, "CA", "country"],
   ["From This Moment On", "Shania Twain", 1997, "CA", "country"],
   ["Somebody Like You", "Keith Urban", 2002, "AU", "country"],
@@ -3324,7 +3325,7 @@ const SONGS = [
   ["Country Girl (Shake It for Me)", "Luke Bryan", 2011, "US", "country"],
   ["Blown Away", "Carrie Underwood", 2012, "US", "country"],
   ["Follow Your Arrow", "Kacey Musgraves", 2013, "US", "country"],
-  ["Beautiful Crazy", "Luke Combs", 2017, "US", "country"],
+  ["Beautiful Crazy", "Luke Combs", 2018, "US", "country"],
   ["Heaven", "Kane Brown", 2017, "US", "country"],
   ["Tequila", "Dan + Shay", 2018, "US", "country"],
   ["Whiskey Glasses", "Morgan Wallen", 2016, "US", "country"],
@@ -3385,6 +3386,8 @@ const PRUEFEN = {
 
 // Manuell bestätigt (Jahr gegen Quellen geprüft) – die Jahres-Prüfung meldet sie nicht mehr.
 const BESTAETIGT = new Set([
+  // Auswertung Nachtprüfung (03.12.2026)
+  "Beautiful Crazy|Luke Combs",
   // Auswertung Nachtprüfung (01.12.2026)
   "Herbergsvater|Joachim Witt",
   "Late Goodbye|Poets of the Fall",

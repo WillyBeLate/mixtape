@@ -4,6 +4,11 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.26.1", d: "2026-12-03", e: [
+    ["fix", "Nachtprüfung ausgewertet: 18 Spotify-Versionen übernommen (u. a. Gurenge, Polyrhythm, Yoru ni Kakeru, Hinterm Horizont, Der Afro von Paul Breitner, Christmas Eve/Sarajevo 12/24), 6 falsche Versionen abgelehnt"],
+    ["neu", "4 neue Titelmelodien: O.C., California, The White Lotus, Wednesday, The Last of Us"],
+    ["fix", "Korrigiert: Beautiful Crazy (Luke Combs) 2018; Geschwisterliebe und The Dance gibt es nicht bei Spotify – neu: A Better Man (Clint Black, 1989)"],
+  ]},
   { v: "0.26.0", d: "2026-12-02", e: [
     ["neu", "Von Hand prüfen: Nach jeder Entscheidung gibt es „↩ Rückgängig“ – bestätigte Songs verschwinden nach ein paar Sekunden aus der Liste"],
     ["neu", "Von Hand prüfen: Unter „Erledigt“ kannst du Entscheidungen der letzten 10 Tage einzeln zurücknehmen – auch wenn sie schon gesendet wurden"],
