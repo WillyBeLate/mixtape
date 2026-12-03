@@ -4,6 +4,10 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.27.0", d: "2026-12-03", e: [
+    ["neu", "Neue Künstler-Kategorien Eminem und Die Toten Hosen – erscheinen, sobald je 20 Songs geprüft sind"],
+    ["neu", "157 neue Songs: Hits in Deutschland, Hip-Hop & Rap (Deutschrap), Schlager, Türkei, Polen, Finnland, NDW, Lady Gaga und Rihanna; 55 vorhandene Songs zusätzlich in passende Kategorien einsortiert"],
+  ]},
   { v: "0.26.1", d: "2026-12-03", e: [
     ["fix", "Nachtprüfung ausgewertet: 18 Spotify-Versionen übernommen (u. a. Gurenge, Polyrhythm, Yoru ni Kakeru, Hinterm Horizont, Der Afro von Paul Breitner, Christmas Eve/Sarajevo 12/24), 6 falsche Versionen abgelehnt"],
     ["neu", "4 neue Titelmelodien: O.C., California, The White Lotus, Wednesday, The Last of Us"],
