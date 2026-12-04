@@ -4,6 +4,12 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.27.1", d: "2026-12-04", e: [
+    ["fix", "Nachtprüfung ausgewertet: 17 Spotify-Versionen übernommen (u. a. Shake That, Wort zum Sonntag, Trofea, Hammerhart, Schlechtes Vorbild, Lang lebe der Tod), 2 falsche Versionen abgelehnt (Du kannst nicht immer 17 sein, Schatzi schenk mir ein Foto)"],
+    ["neu", "10 neue Titelmelodien: Bluey, Gravity Falls, Final Fantasy VII, Kingdom Hearts, World of Warcraft, Halo, Portal, Assassin's Creed II, Angry Birds, Minecraft"],
+    ["fix", "Jahre korrigiert: u. a. Wort zum Sonntag 1986, Sascha … ein aufrechter Deutscher 1992, Warum werde ich nicht satt? 1999, Nieznajomy 2013, Son of the Blue Sky 1992, Hier kommt Kurt 1989, Lang lebe der Tod 2016 (16 Songs)"],
+    ["neu", "Ersatz für Geschwisterliebe: Für immer (Die Ärzte, 1986)"],
+  ]},
   { v: "0.27.0", d: "2026-12-03", e: [
     ["neu", "Neue Künstler-Kategorien Eminem und Die Toten Hosen – erscheinen, sobald je 20 Songs geprüft sind"],
     ["neu", "157 neue Songs: Hits in Deutschland, Hip-Hop & Rap (Deutschrap), Schlager, Türkei, Polen, Finnland, NDW, Lady Gaga und Rihanna; 55 vorhandene Songs zusätzlich in passende Kategorien einsortiert"],

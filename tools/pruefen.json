@@ -1975,40 +1975,6 @@
    "runden": 4,
    "zuletzt": "2026-12-04"
   },
-  "Shake That|Eminem": {
-   "status": "unsicher",
-   "id": "0fGh0trRN1xz3s41r7V5ce",
-   "name": "Shake That",
-   "artist": "Eminem, Nate Dogg",
-   "album": "Curtain Call: The Hits (Deluxe Edition)",
-   "date": "2005-12-06",
-   "typ": "compilation",
-   "jahr": 2005,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Wort zum Sonntag|Die Toten Hosen": {
-   "status": "unsicher",
-   "id": "0GlcPRepv9pz4PfhRf8HxY",
-   "name": "Wort zum Sonntag",
-   "artist": "Die Toten Hosen",
-   "album": "Damenwahl (Deluxe-Edition mit Bonus-Tracks)",
-   "date": "1986-08-25",
-   "typ": "album",
-   "jahr": 1988,
-   "flags": [
-    "Spotify-Album von 1986 – älter als unser Jahr 1988"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
   "Kein Alkohol (ist auch keine Lösung)|Die Toten Hosen": {
    "status": "unsicher",
    "id": "3Rr1CJW6dW9MYNOsOruhby",
@@ -2020,23 +1986,6 @@
    "jahr": 1993,
    "flags": [
     "nur spätere Ausgabe (2002)"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Warum werde ich nicht satt?|Die Toten Hosen": {
-   "status": "unsicher",
-   "id": "27LdC1EUN0VfVVf9G85DV8",
-   "name": "Warum werde ich nicht satt?",
-   "artist": "Die Toten Hosen",
-   "album": "Unsterblich (Deluxe-Edition mit Bonus-Tracks)",
-   "date": "1999-12-06",
-   "typ": "album",
-   "jahr": 2004,
-   "flags": [
-    "Spotify-Album von 1999 – älter als unser Jahr 2004"
    ],
    "seit": "2026-12-04",
    "versuche": 1,
@@ -2068,60 +2017,9 @@
    "runden": 1,
    "zuletzt": "2026-12-04"
   },
-  "Cuppa|Tarkan": {
-   "status": "unsicher",
-   "id": "3nZfl2Ge5xUb6qJIkgTPQX",
-   "name": "Cuppa",
-   "artist": "Tarkan",
-   "album": "Cuppa",
-   "date": "2016-07-14",
-   "typ": "single",
-   "jahr": 2017,
-   "flags": [
-    "Spotify-Album von 2016 – älter als unser Jahr 2017"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
   "Chciałbym umrzeć z miłości|Myslovitz": {
    "status": "nicht gefunden",
    "jahr": 2002,
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "My Słowianie|Donatan & Cleo": {
-   "status": "unsicher",
-   "id": "0D3IR7N3U05AESlL3jR5Gr",
-   "name": "My Słowianie",
-   "artist": "Donatan, Cleo",
-   "album": "My Słowianie",
-   "date": "2013-11-04",
-   "typ": "single",
-   "jahr": 2014,
-   "flags": [
-    "Spotify-Album von 2013 – älter als unser Jahr 2014"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Trofea|Dawid Podsiadło": {
-   "status": "unsicher",
-   "id": "3pe05XBTPu2wpWwkVPzuUX",
-   "name": "Trofea",
-   "artist": "Dawid Podsiadło",
-   "album": "Małomiasteczkowy",
-   "date": "2018-10-19",
-   "typ": "album",
-   "jahr": 2015,
-   "flags": [
-    "nur spätere Ausgabe (2018)"
-   ],
    "seit": "2026-12-04",
    "versuche": 1,
    "runden": 1,
@@ -2162,108 +2060,6 @@
    "runden": 1,
    "zuletzt": "2026-12-04"
   },
-  "Scenariusz dla moich sąsiadów|Myslovitz": {
-   "status": "unsicher",
-   "id": "2AmealVVZqRStMZVNyAByN",
-   "name": "Scenariusz dla moich sąsiadów",
-   "artist": "Myslovitz",
-   "album": "Z rozmyślań przy śniadaniu",
-   "date": "1997",
-   "typ": "album",
-   "jahr": 2002,
-   "flags": [
-    "Spotify-Album von 1997 – älter als unser Jahr 2002"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Nieznajomy|Dawid Podsiadło": {
-   "status": "unsicher",
-   "id": "0T834caxBOTYDzCa5iLhwy",
-   "name": "Nieznajomy",
-   "artist": "Dawid Podsiadło",
-   "album": "Comfort and Happiness",
-   "date": "2013-05-27",
-   "typ": "album",
-   "jahr": 2022,
-   "flags": [
-    "Spotify-Album von 2013 – älter als unser Jahr 2022"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Son of the Blue Sky|Wilki": {
-   "status": "unsicher",
-   "id": "4c8ElBFDPpfhE6oq4XdnDm",
-   "name": "Son Of The Blue Sky",
-   "artist": "Wilki",
-   "album": "Wilki",
-   "date": "1992-05-08",
-   "typ": "album",
-   "jahr": 2002,
-   "flags": [
-    "Spotify-Album von 1992 – älter als unser Jahr 2002"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Sie sieht mich nicht|Xavier Naidoo": {
-   "status": "unsicher",
-   "id": "3a3PdavN2xzZTe9TtmnNyE",
-   "name": "Sie sieht mich nicht",
-   "artist": "Xavier Naidoo",
-   "album": "Nicht von dieser Welt",
-   "date": "2008-05-30",
-   "typ": "album",
-   "jahr": 1999,
-   "flags": [
-    "nur spätere Ausgabe (2008)"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Wie soll ein Mensch das ertragen|Philipp Poisel": {
-   "status": "unsicher",
-   "id": "5BLPBtjnKTwIEAHzbignsX",
-   "name": "Wie soll ein Mensch das ertragen",
-   "artist": "Philipp Poisel",
-   "album": "Bis nach Toulouse + Eiserner Steg",
-   "date": "2010",
-   "typ": "album",
-   "jahr": 2008,
-   "flags": [
-    "nur spätere Ausgabe (2010)"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Sky and Sand|Paul Kalkbrenner": {
-   "status": "unsicher",
-   "id": "3ZSqMer9RLSglvi18bWXYV",
-   "name": "Sky and Sand",
-   "artist": "Paul Kalkbrenner, Fritz Kalkbrenner",
-   "album": "Berlin Calling (The Soundtrack by Paul Kalkbrenner)",
-   "date": "2013-07-12",
-   "typ": "album",
-   "jahr": 2008,
-   "flags": [
-    "nur spätere Ausgabe (2013)"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
   "Hier kommt Kurt|Frank Zander": {
    "status": "unsicher",
    "id": "6RE97TNubJ4EMkoULibMLw",
@@ -2298,93 +2094,8 @@
    "runden": 1,
    "zuletzt": "2026-12-04"
   },
-  "Hammerhart|Absolute Beginner": {
-   "status": "unsicher",
-   "id": "0LxKGciKtDGXZ7B7t6NqWZ",
-   "name": "Hammerhart",
-   "artist": "Beginner",
-   "album": "Bambule",
-   "date": "1998-11-09",
-   "typ": "album",
-   "jahr": 2003,
-   "flags": [
-    "Spotify-Album von 1998 – älter als unser Jahr 2003"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Schlechtes Vorbild|Sido": {
-   "status": "unsicher",
-   "id": "5bNDEwqT51nXFojsaK3Ilh",
-   "name": "Schlechtes Vorbild",
-   "artist": "Sido",
-   "album": "Ich (Premium Edition)",
-   "date": "2006-12-01",
-   "typ": "album",
-   "jahr": 2008,
-   "flags": [
-    "Spotify-Album von 2006 – älter als unser Jahr 2008"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Lang lebe der Tod|Casper": {
-   "status": "unsicher",
-   "id": "0QR17iEdrDUbLtxkJe9kBW",
-   "name": "Lang lebe der Tod (feat. Blixa Bargeld, Dagobert & Sizarr)",
-   "artist": "Casper, Blixa Bargeld, Dagobert, Sizarr",
-   "album": "Lang lebe der Tod (feat. Blixa Bargeld, Dagobert & Sizarr)",
-   "date": "2016-06-27",
-   "typ": "single",
-   "jahr": 2017,
-   "flags": [
-    "Spotify-Album von 2016 – älter als unser Jahr 2017"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Erfolg ist kein Glück|Kontra K": {
-   "status": "unsicher",
-   "id": "4xuVfUXkHe1YZZZWNICGcV",
-   "name": "Erfolg ist kein Glück",
-   "artist": "Kontra K",
-   "album": "Aus dem Schatten ins Licht",
-   "date": "2015-02-06",
-   "typ": "album",
-   "jahr": 2016,
-   "flags": [
-    "Spotify-Album von 2015 – älter als unser Jahr 2016"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Ich hab geträumt von dir|Matthias Reim": {
-   "status": "unsicher",
-   "id": "5cjBbaEfhMW5387Nl7fHzN",
-   "name": "Ich hab' geträumt von dir - 2020 Remaster",
-   "artist": "Matthias Reim",
-   "album": "Reim (Expanded Edition)",
-   "date": "2020-07-31",
-   "typ": "album",
-   "jahr": 1990,
-   "flags": [
-    "nur spätere Ausgabe (2020)"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
   "Schatzi schenk mir ein Foto|Mickie Krause": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "5nzYv5jym3f9Pj4z279SUy",
    "name": "Schatzi schenk mir ein Foto",
    "artist": "Mickie Krause, KO&KO",
@@ -2398,7 +2109,10 @@
    "seit": "2026-12-04",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-12-04"
+   "zuletzt": "2026-12-04",
+   "abgelehnt": [
+    "5nzYv5jym3f9Pj4z279SUy"
+   ]
   },
   "Blau blüht der Enzian|Heino": {
    "status": "unsicher",
@@ -2418,7 +2132,7 @@
    "zuletzt": "2026-12-04"
   },
   "Du kannst nicht immer 17 sein|Chris Roberts": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7jgVmI5mzkHov8IwEJe3Ar",
    "name": "Du Kannst Nicht Immer 17 Sein",
    "artist": "Chris Roberts, Claudia Roberts",
@@ -2432,7 +2146,10 @@
    "seit": "2026-12-04",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-12-04"
+   "zuletzt": "2026-12-04",
+   "abgelehnt": [
+    "7jgVmI5mzkHov8IwEJe3Ar"
+   ]
   },
   "Adios Amor|Andy Borg": {
    "status": "unsicher",
@@ -2561,68 +2278,11 @@
    "runden": 5,
    "zuletzt": "2026-12-04"
   },
-  "Guilty Conscience|Eminem": {
-   "wir": 1999,
-   "mb": 1998,
-   "datum": "1998",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "The Way I Am|Eminem": {
-   "wir": 2000,
-   "mb": 1999,
-   "datum": "1999-12-31",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Cleanin' Out My Closet|Eminem": {
-   "wir": 2002,
-   "mb": 2001,
-   "datum": "2001",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "3 a.m.|Eminem": {
-   "wir": 2009,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Wort zum Sonntag|Die Toten Hosen": {
-   "wir": 1988,
-   "mb": 1986,
-   "datum": "1986-08-25",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
   "Kein Alkohol (ist auch keine Lösung)|Die Toten Hosen": {
    "wir": 1993,
    "mb": 2002,
    "datum": "2002-03-08",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Sascha … ein aufrechter Deutscher|Die Toten Hosen": {
-   "wir": 1993,
-   "mb": 2009,
-   "datum": "2009",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Warum werde ich nicht satt?|Die Toten Hosen": {
-   "wir": 2004,
-   "mb": 1999,
-   "datum": "1999-12-06",
    "seit": "2026-12-04",
    "runden": 1,
    "zuletzt": "2026-12-04"
@@ -2636,93 +2296,10 @@
    "runden": 1,
    "zuletzt": "2026-12-04"
   },
-  "Bu Gece|Tarkan": {
-   "wir": 1997,
-   "mb": 1999,
-   "datum": "1999",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Cuppa|Tarkan": {
-   "wir": 2017,
-   "mb": 2016,
-   "datum": "2016-07-14",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Raining Men|Rihanna": {
-   "wir": 2010,
-   "mb": 2009,
-   "datum": "2009",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "My Słowianie|Donatan & Cleo": {
-   "wir": 2014,
-   "mb": 2013,
-   "datum": "2013-11-04",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Trofea|Dawid Podsiadło": {
-   "wir": 2015,
-   "mb": 2018,
-   "datum": "2018-10-19",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
   "Color of Your Life|Michał Szpak": {
    "wir": 2016,
    "mb": 2015,
    "datum": "2015-11-13",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Gaja|Justyna Steczkowska": {
-   "wir": 2025,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Scenariusz dla moich sąsiadów|Myslovitz": {
-   "wir": 2002,
-   "mb": 1997,
-   "datum": "1997-10-06",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Nieznajomy|Dawid Podsiadło": {
-   "wir": 2022,
-   "mb": 2013,
-   "datum": "2013-06-07",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Son of the Blue Sky|Wilki": {
-   "wir": 2002,
-   "mb": 1992,
-   "datum": "1992-05-08",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Wie soll ein Mensch das ertragen|Philipp Poisel": {
-   "wir": 2008,
-   "mb": 2010,
-   "datum": "2010-08-06",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-04",
    "runden": 1,
    "zuletzt": "2026-12-04"
@@ -2735,51 +2312,10 @@
    "runden": 1,
    "zuletzt": "2026-12-04"
   },
-  "Hier kommt Kurt|Frank Zander": {
-   "wir": 1990,
-   "mb": 1989,
-   "datum": "1989-12",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
   "Be My Lover|La Bouche": {
    "wir": 1995,
    "mb": 1994,
    "datum": "1994-09-19",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Hammerhart|Absolute Beginner": {
-   "wir": 2003,
-   "mb": 1998,
-   "datum": "1998-11-10",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Weck mich auf|Samy Deluxe": {
-   "wir": 2001,
-   "mb": 2006,
-   "datum": "2006-01",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Schlechtes Vorbild|Sido": {
-   "wir": 2008,
-   "mb": 2006,
-   "datum": "2006-12-01",
-   "seit": "2026-12-04",
-   "runden": 1,
-   "zuletzt": "2026-12-04"
-  },
-  "Erfolg ist kein Glück|Kontra K": {
-   "wir": 2016,
-   "mb": 2015,
-   "datum": "2015-02-06",
    "seit": "2026-12-04",
    "runden": 1,
    "zuletzt": "2026-12-04"
@@ -2795,16 +2331,7 @@
   }
  },
  "luecken": {},
- "ersatz": {
-  "Geschwisterliebe|Die Ärzte": {
-   "jahr": 1986,
-   "land": "DE",
-   "kategorien": "aerzte",
-   "rette": null,
-   "kuenstler": null,
-   "seit": "2026-12-03"
-  }
- },
+ "ersatz": {},
  "tv": {
   "tv:Das A-Team": {
    "serie": "Das A-Team",
@@ -4498,55 +4025,6 @@
    ],
    "seit": "2026-12-04"
   },
-  "kids:Gravity Falls": {
-   "serie": "Gravity Falls",
-   "titel": "Gravity Falls",
-   "komponist": "",
-   "jahr": 2012,
-   "kandidaten": [
-    {
-     "id": "7yf8RcnW6dcoAFf5qyHXre",
-     "name": "Gravity Falls Main Title Theme",
-     "artist": "Brad Breeck",
-     "album": "Gravity Falls (Original Soundtrack)",
-     "date": "2024-01-12",
-     "score": 6
-    },
-    {
-     "id": "12jnnXbCDmbGsdTyfkCh5r",
-     "name": "Gravity Falls Main Theme (From \"Gravity Falls\")",
-     "artist": "Geek Music",
-     "album": "Gravity Falls Main Theme (From \"Gravity Falls\")",
-     "date": "2021-02-22",
-     "score": 6
-    },
-    {
-     "id": "2ecLelPKFUWqtVwoAcl7K2",
-     "name": "Gravity Falls Main Theme (From \"Gravity Falls\")",
-     "artist": "Just Disney",
-     "album": "Gravity Falls Main Theme (From \"Gravity Falls\")",
-     "date": "2022-09-22",
-     "score": 6
-    },
-    {
-     "id": "6Ay2DqMNmsTnl24U90K6ze",
-     "name": "Gravity Falls Theme Song",
-     "artist": "NateWantsToBattle",
-     "album": "Gravity Falls Theme Song",
-     "date": "2015-11-02",
-     "score": 6
-    },
-    {
-     "id": "2UEaNN6JKM14HtJo9rODeb",
-     "name": "Gravity Falls Main Theme - Epic Version",
-     "artist": "L'Orchestra Cinematique",
-     "album": "From Sketch To Symphony: Epic Animated Collection",
-     "date": "2025-10-24",
-     "score": 6
-    }
-   ],
-   "seit": "2026-12-04"
-  },
   "kids:Der kleine Drache Kokosnuss": {
    "serie": "Der kleine Drache Kokosnuss",
    "titel": "Drache Kokosnuss",
@@ -4600,55 +4078,6 @@
      "album": "Danser sur tes mots (Version deluxe)",
      "date": "2019-10-18",
      "score": 3
-    }
-   ],
-   "seit": "2026-12-04"
-  },
-  "kids:Bluey": {
-   "serie": "Bluey",
-   "titel": "Bluey",
-   "komponist": "",
-   "jahr": 2018,
-   "kandidaten": [
-    {
-     "id": "5cYNCZOYRnKoNtsBlX1Xc1",
-     "name": "Bluey Titelsong (German Version)",
-     "artist": "Bluey, Joff Bush",
-     "album": "Bluey Titelsong (German Version)",
-     "date": "2023-12-01",
-     "score": 8
-    },
-    {
-     "id": "4lw1mvXBfxG2eDVSKGid55",
-     "name": "BLUEY – Titellied - Deutsche Version",
-     "artist": "Kids Superstars, Elisa Mammoliti",
-     "album": "BLUEY – Titellied (Deutsche Version)",
-     "date": "2025-12-12",
-     "score": 8
-    },
-    {
-     "id": "3ABoIhUlvJZp2ZDlfeThP7",
-     "name": "Bluey Theme Tune (Instrument Parade)",
-     "artist": "Bluey",
-     "album": "Bluey the Album (Music from the Original TV Series)",
-     "date": "2021-01-22",
-     "score": 6
-    },
-    {
-     "id": "2egUyU70y4lFpAh4wsOCjx",
-     "name": "Bluey Theme Tune",
-     "artist": "Alexandre Alekhine",
-     "album": "The Bluey Bedtime Collection",
-     "date": "2024-10-26",
-     "score": 6
-    },
-    {
-     "id": "7yHvoN35wXur0Sg177iztZ",
-     "name": "Bluey Theme Tune",
-     "artist": "Little Songbird",
-     "album": "Bluey Lullabies",
-     "date": "2026-04-17",
-     "score": 6
     }
    ],
    "seit": "2026-12-04"
@@ -4898,55 +4327,6 @@
    ],
    "seit": "2026-12-04"
   },
-  "games:Final Fantasy VII": {
-   "serie": "Final Fantasy VII",
-   "titel": "One-Winged Angel",
-   "komponist": "Nobuo Uematsu",
-   "jahr": 1997,
-   "kandidaten": [
-    {
-     "id": "02hiFgacAzz7zGl5EF53eo",
-     "name": "One-Winged Angel",
-     "artist": "Nobuo Uematsu",
-     "album": "FINAL FANTASY VII Original Soundtrack",
-     "date": "1997-02-10",
-     "score": 8
-    },
-    {
-     "id": "7GBP9vqKB9o9wcQrkblICD",
-     "name": "One​-​Winged Angel (Final Fantasy VII)",
-     "artist": "Nobuo Uematsu",
-     "album": "Distant Worlds: Music from Final Fantasy",
-     "date": "2007-12-04",
-     "score": 8
-    },
-    {
-     "id": "0BAWoUYQ9YPIn5DuBRnbcE",
-     "name": "Advent: One-Winged Angel",
-     "artist": "Nobuo Uematsu",
-     "album": "FINAL FANTASY VII ADVENT CHILDREN Original Soundtrack",
-     "date": "2005-09-28",
-     "score": 8
-    },
-    {
-     "id": "4qkvEXVQACWb4ePNw1JFOZ",
-     "name": "One-Winged Angel - Reborn - FF7 Rebirth OST Ver.",
-     "artist": "植松 伸夫",
-     "album": "FINAL FANTASY VII REBIRTH Original Soundtrack",
-     "date": "2024-04-10",
-     "score": 8
-    },
-    {
-     "id": "63l0QvbKTWEl3jANkN4Bi9",
-     "name": "FFVII REMAKE: One-Winged Angel - Rebirth",
-     "artist": "植松 伸夫, Masashi Hamauzu, 西木 康智",
-     "album": "FINAL FANTASY VII REMAKE Original Soundtrack",
-     "date": "1997",
-     "score": 8
-    }
-   ],
-   "seit": "2026-12-04"
-  },
   "games:Animal Crossing": {
    "serie": "Animal Crossing",
    "titel": "Title Theme",
@@ -4992,153 +4372,6 @@
      "album": "Songs of Hyrule, Vol. 1",
      "date": "2026-10-22",
      "score": 6
-    }
-   ],
-   "seit": "2026-12-04"
-  },
-  "games:Halo": {
-   "serie": "Halo",
-   "titel": "Halo",
-   "komponist": "Martin O'Donnell",
-   "jahr": 2001,
-   "kandidaten": [
-    {
-     "id": "4Mt1dC4CKBK8NrtrMAxCoS",
-     "name": "Opening Suite (From \"Halo: Combat Evolved\")",
-     "artist": "Martin O'Donnell, Michael Salvatori, London Music Works, Antonin Roux",
-     "album": "Music from Galactic Frontiers",
-     "date": "2025-05-02",
-     "score": 11
-    },
-    {
-     "id": "6DhcuZbi4FW28RLicWNmmx",
-     "name": "Halo",
-     "artist": "Halo, Martin O'Donnell, Michael Salvatori",
-     "album": "Halo: Combat Evolved (Original Soundtrack)",
-     "date": "2002-06-11",
-     "score": 8
-    },
-    {
-     "id": "3q81uuMbxNCZ3QrgR1BqE2",
-     "name": "Halo 3: One Final Effort",
-     "artist": "Martin O'Donnell, Michael Salvatori, Andrew Skeet, London Philharmonic Orchestra",
-     "album": "The Greatest Video Game Music",
-     "date": "2011-11-18",
-     "score": 8
-    },
-    {
-     "id": "2bFmCmjGw8GBqNCLnnr9a1",
-     "name": "Halo Reborn",
-     "artist": "Halo, Martin O'Donnell, Michael Salvatori",
-     "album": "Halo 3 (Original Soundtrack)",
-     "date": "2007-11-20",
-     "score": 8
-    },
-    {
-     "id": "1lY2fL7o1g7tVuWs1i2cjj",
-     "name": "Halo (From \"Halo: Combat Evolved\")",
-     "artist": "Martin O'Donnell, Michael Salvatori, London Music Works, Antonin Roux",
-     "album": "Music from Galactic Frontiers",
-     "date": "2025-05-02",
-     "score": 8
-    }
-   ],
-   "seit": "2026-12-04"
-  },
-  "games:Kingdom Hearts": {
-   "serie": "Kingdom Hearts",
-   "titel": "Simple and Clean",
-   "komponist": "Hikaru Utada",
-   "jahr": 2002,
-   "kandidaten": [
-    {
-     "id": "2G8tfTExxzpRKssKzKwDYV",
-     "name": "Simple And Clean",
-     "artist": "Hikaru Utada",
-     "album": "COLORS",
-     "date": "2003-01-29",
-     "score": 8
-    },
-    {
-     "id": "74ZhWPdUHlVjFmXFD2JOVv",
-     "name": "Simple And Clean",
-     "artist": "Hikaru Utada",
-     "album": "DEEP RIVER",
-     "date": "2002-06-19",
-     "score": 8
-    },
-    {
-     "id": "5obU0c9t9qIfz9HYbcvsha",
-     "name": "Simple And Clean (Re-Recording)",
-     "artist": "Hikaru Utada",
-     "album": "Simple And Clean (Re-Recording)",
-     "date": "2024-05-22",
-     "score": 8
-    },
-    {
-     "id": "0Dr9LqhTKQOPYB3e5O8H3e",
-     "name": "Kingdom Hearts Theme I (Simple and Clean)",
-     "artist": "Dillon Forst",
-     "album": "Kingdom Hearts",
-     "date": "2020-05-06",
-     "score": 6
-    },
-    {
-     "id": "1cz04J3YFiRnGIZ33y01Vm",
-     "name": "Simple and Clean (From \"Kingdom Hearts\")",
-     "artist": "Utada Hikaru, Sixth Station Trio, Unplugged",
-     "album": "Video Games Unplugged™",
-     "date": "2026-06-23",
-     "score": 3
-    }
-   ],
-   "seit": "2026-12-04"
-  },
-  "games:World of Warcraft": {
-   "serie": "World of Warcraft",
-   "titel": "Legends of Azeroth",
-   "komponist": "Jason Hayes",
-   "jahr": 2004,
-   "kandidaten": [
-    {
-     "id": "2JG96LwEOFV8abjHEdAydj",
-     "name": "Legends of Azeroth (Main Title)",
-     "artist": "Jason Hayes, World of Warcraft, Blizzard Entertainment",
-     "album": "World of Warcraft Original Soundtrack",
-     "date": "2004-11-23",
-     "score": 11
-    },
-    {
-     "id": "2uenSIfnUbLYY7iJA4t1Be",
-     "name": "Elwynn Forest",
-     "artist": "Jason Hayes, World of Warcraft, Blizzard Entertainment",
-     "album": "World of Warcraft Original Soundtrack",
-     "date": "2004-11-23",
-     "score": 5
-    },
-    {
-     "id": "7AxlKxMALBDhC3FHqnRfZ6",
-     "name": "Echoes of the Past",
-     "artist": "Jason Hayes, World of Warcraft, Blizzard Entertainment",
-     "album": "World of Warcraft Original Soundtrack",
-     "date": "2004-11-23",
-     "score": 5
-    },
-    {
-     "id": "5MG1MzU1tljmrJZx3JOGC9",
-     "name": "Tavern",
-     "artist": "Jason Hayes, World of Warcraft, Blizzard Entertainment",
-     "album": "World of Warcraft Original Soundtrack",
-     "date": "2004-11-23",
-     "score": 5
-    },
-    {
-     "id": "4ph6qlDd270yijzgYV74Xj",
-     "name": "Teldrassil",
-     "artist": "Jason Hayes, World of Warcraft, Blizzard Entertainment",
-     "album": "World of Warcraft Original Soundtrack",
-     "date": "2004-11-23",
-     "score": 5
     }
    ],
    "seit": "2026-12-04"
@@ -5237,202 +4470,6 @@
      "album": "Wii U Mii Maker Theme",
      "date": "2012",
      "score": 3
-    }
-   ],
-   "seit": "2026-12-04"
-  },
-  "games:Portal": {
-   "serie": "Portal",
-   "titel": "Still Alive",
-   "komponist": "Jonathan Coulton",
-   "jahr": 2007,
-   "kandidaten": [
-    {
-     "id": "76jLguvP9uwjwYpApKUNvW",
-     "name": "Still Alive",
-     "artist": "Jonathan Coulton, GLaDOS",
-     "album": "The Orange Box (Original Soundtrack)",
-     "date": "2007-11-01",
-     "score": 8
-    },
-    {
-     "id": "4YpI5UjONYlE5SKMHEErzA",
-     "name": "Still Alive",
-     "artist": "Jonathan Coulton",
-     "album": "Best. Concert. Ever.",
-     "date": "2009-06-30",
-     "score": 8
-    },
-    {
-     "id": "5frWy8HS4dg27103si2hMe",
-     "name": "Still Alive (feat. Sara Quin)",
-     "artist": "Jonathan Coulton, Sara Quin",
-     "album": "Artificial Heart",
-     "date": "2011-09-20",
-     "score": 8
-    },
-    {
-     "id": "3xxJzVRKmYegGC35JIwsow",
-     "name": "Portal - Still Alive",
-     "artist": "Jonathan Coulton, Myrra Malmberg, Orphei Drängar, MOD",
-     "album": "The Greatest Video Game Music III - Choral Edition",
-     "date": "2016-01-29",
-     "score": 8
-    },
-    {
-     "id": "0hA5MjT4ldJRCmoBkO5wNJ",
-     "name": "Portal: Still Alive",
-     "artist": "Jonathan Coulton, Andrew Skeet, John Evans, Leo Abrahams, Sarah Covey, Simon Little, Tim Weller, Tom Cawley, London Philharmonic Orchestra",
-     "album": "Gaming Music",
-     "date": "2022-05-07",
-     "score": 8
-    }
-   ],
-   "seit": "2026-12-04"
-  },
-  "games:Assassin's Creed II": {
-   "serie": "Assassin's Creed II",
-   "titel": "Ezio's Family",
-   "komponist": "Jesper Kyd",
-   "jahr": 2009,
-   "kandidaten": [
-    {
-     "id": "05UMQXFCsa9oPnLgfJHVyF",
-     "name": "Ezio's Family",
-     "artist": "Jesper Kyd, Assassin's Creed",
-     "album": "Assassin's Creed 2 (Original Game Soundtrack)",
-     "date": "2009-11-16",
-     "score": 8
-    },
-    {
-     "id": "3eIt75m9R3tr9N1mfPzd3Q",
-     "name": "Ezio's Family - Ascending to Valhalla (feat. Einar Selvik)",
-     "artist": "Jesper Kyd, Assassin's Creed, Einar Selvik",
-     "album": "Assassin's Creed Valhalla (Original Game Soundtrack)",
-     "date": "2020-11-13",
-     "score": 8
-    },
-    {
-     "id": "22ZRskHarzRNN3yLYlcXEp",
-     "name": "Ezio's Family",
-     "artist": "Jesper Kyd, Assassin's Creed",
-     "album": "Assassin's Creed: The Best of Jesper Kyd",
-     "date": "2016-09-30",
-     "score": 8
-    },
-    {
-     "id": "3cNebXHCMpNlBnZhq2BV7J",
-     "name": "Ezio's Family (From \"Assassin's Creed\")",
-     "artist": "Jesper Kyd, Danish National Symphony Orchestra, Eimear Noone",
-     "album": "Gaming in Symphony",
-     "date": "2019-04-19",
-     "score": 8
-    },
-    {
-     "id": "0MEmn31MAFqAK6q9suf1mD",
-     "name": "Ezio's Family (From \"Assassin's Creed 2\")",
-     "artist": "Jesper Kyd, London Music Works",
-     "album": "The Essential Games Music Collection Vol.1",
-     "date": "2011-12-05",
-     "score": 8
-    }
-   ],
-   "seit": "2026-12-04"
-  },
-  "games:Angry Birds": {
-   "serie": "Angry Birds",
-   "titel": "Angry Birds Theme",
-   "komponist": "Ari Pulkkinen",
-   "jahr": 2009,
-   "kandidaten": [
-    {
-     "id": "0umfaFH9whLN1JwyGw8ZyL",
-     "name": "Angry Birds Theme",
-     "artist": "Ari Pulkkinen",
-     "album": "Angry Birds (Original Game Soundtrack) [Extended Edition]",
-     "date": "2009",
-     "score": 11
-    },
-    {
-     "id": "7jLZSvpajRfVfUSQsKMmtE",
-     "name": "Angry Birds Theme - 2015 Version",
-     "artist": "Ari Pulkkinen, David Schweitzer",
-     "album": "Angry Birds (Original Game Soundtrack) [Extended Edition]",
-     "date": "2009",
-     "score": 11
-    },
-    {
-     "id": "3ssiJHcJDcjr7gEeYKFnbj",
-     "name": "Angry Birds Theme",
-     "artist": "Ari Pulkkinen, La Pietà, Angèle Dubeau",
-     "album": "Game Music",
-     "date": "2012-10-23",
-     "score": 11
-    },
-    {
-     "id": "1M9v8wOuJpqVUa5WirUwK0",
-     "name": "Angry Birds Trilogy Theme - From Angry Birds Trilogy",
-     "artist": "Ari Pulkkinen",
-     "album": "Angry Birds Trilogy Theme (From Angry Birds Trilogy)",
-     "date": "2012",
-     "score": 8
-    },
-    {
-     "id": "2Aq7zCYfNpb2Q7AkVbMKzk",
-     "name": "Angry Birds: Main Theme",
-     "artist": "Ari Pulkkinen, Andrew Skeet, London Philharmonic Orchestra",
-     "album": "The Greatest Video Game Music",
-     "date": "2011-11-18",
-     "score": 8
-    }
-   ],
-   "seit": "2026-12-04"
-  },
-  "games:Minecraft": {
-   "serie": "Minecraft",
-   "titel": "Sweden",
-   "komponist": "C418",
-   "jahr": 2011,
-   "kandidaten": [
-    {
-     "id": "716HpbfSkMkU7TwQsJlhHT",
-     "name": "Sweden",
-     "artist": "C418",
-     "album": "Minecraft - Volume Alpha",
-     "date": "2011-03-04",
-     "score": 8
-    },
-    {
-     "id": "1MQaf3bRMI3hZrSCrsBr86",
-     "name": "Minecraft - Sweden",
-     "artist": "C418, MOD",
-     "album": "Video Games Anthems",
-     "date": "2019-12-20",
-     "score": 8
-    },
-    {
-     "id": "1FSMutE5cWipZVo7Y9EA65",
-     "name": "Minecraft - Sweden",
-     "artist": "C418, MOD",
-     "album": "The Greatest Video Game Music III - Choral Edition",
-     "date": "2016-01-29",
-     "score": 8
-    },
-    {
-     "id": "4iXkhdO1s4x1aleZNowIJ0",
-     "name": "Minecraft",
-     "artist": "C418",
-     "album": "Minecraft - Volume Alpha",
-     "date": "2011-03-04",
-     "score": 5
-    },
-    {
-     "id": "6VK8OMA2FhX4KoS3QCH7rL",
-     "name": "Aria Math",
-     "artist": "C418",
-     "album": "Minecraft - Volume Beta",
-     "date": "2013-11-09",
-     "score": 5
     }
    ],
    "seit": "2026-12-04"
