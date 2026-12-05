@@ -4,6 +4,11 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.28.0", d: "2026-12-05", e: [
+    ["neu", "Neue Kategorien: Skandinavien, Kinder- & Jugend-Hits (90er/2000er) und TikTok-Hits"],
+    ["neu", "Neue Künstler-Kategorie Bruno Mars (inkl. Silk Sonic und Duetten)"],
+    ["neu", "209 neue Songs, dazu rund 190 vorhandene Songs zusätzlich in passende Kategorien einsortiert; Deutschsprachige Hits aufgestockt (auch Austropop und Schweizer Mundart)"],
+  ]},
   { v: "0.27.5", d: "2026-12-05", e: [
     ["fix", "Zahlen und Zahlwörter gelten jetzt als gleich („17“ = „siebzehn“ = „seventeen“) – die Suche findet so auch Originale wie „Du kannst nicht immer siebzehn sein“"],
   ]},
