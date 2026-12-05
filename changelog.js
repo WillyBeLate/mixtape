@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.27.1", d: "2026-12-05", e: [
+    ["change", "Von Hand prüfen: Alle offenen Songs stehen jetzt direkt in der Liste statt nur 12 auf einmal"],
+  ]},
   { v: "0.27.2", d: "2026-12-05", e: [
     ["fix", "Nachtprüfung ausgewertet: 5 Spotify-Versionen übernommen (Kein Alkohol, Feiern im Regen, Color of Your Life, Gaja, Se bastasse una canzone), 1 falsche Version abgelehnt (Daddy DJ – Remix)"],
     ["neu", "21 neue Titelmelodien: Skyrim, The Last of Us, Undertale, Doom, God of War, Rapunzel, Vaiana, Die Eiskönigin 2, Zwei glorreiche Halunken, Spiel mir das Lied vom Tod, Der Pate, Rocky, Das Boot, Beverly Hills Cop, Zurück in die Zukunft, Top Gun, Schindlers Liste, Gladiator, Amélie, Der Herr der Ringe, Fluch der Karibik"],

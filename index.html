@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.27.2"></script>
-<script src="regeln.js?v=0.27.2"></script>
-<script src="changelog.js?v=0.27.2"></script>
-<script src="geprueft.js?v=0.27.2"></script>
-<script src="ids.js?v=0.27.2"></script>
+<script src="daten.js?v=0.27.1"></script>
+<script src="regeln.js?v=0.27.1"></script>
+<script src="changelog.js?v=0.27.1"></script>
+<script src="geprueft.js?v=0.27.1"></script>
+<script src="ids.js?v=0.27.1"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -845,7 +845,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.27.2";
+const APP_VERSION = "0.27.1";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -2729,7 +2729,7 @@ async function renderHc(force){
   el.innerHTML = `<div class="panel" style="border:1px solid #ffb02088"><b><span class=dw data-dw=search></span> Von Hand prüfen (<span id="hcN">${L.length}</span>)</b>
     <div class="small">${hcAll ? "Alle offenen Fälle – auch die, an denen die Nachtprüfung noch arbeitet." : `Diese Songs konnte die Nachtprüfung in ${HC_TAGE} Runden nicht eindeutig zuordnen.`} Bis du entscheidest, sind sie in keinem Spiel.${tok ? "" : " <b>Ohne GitHub-Schlüssel (unten) gilt deine Entscheidung nur auf diesem Handy.</b>"}</div>
     <div class="small" style="margin-top:4px">✓ = gefundene Version passt · ✕ = Song gibt's bei Spotify nicht, fliegt raus · oder eine andere Version suchen bzw. den Spotify-Link einfügen.</div>
-    <div id="hcRows">${L.slice(0, 12).map(one).join("")}</div>${L.length > 12 ? `<div class="small" style="margin-top:8px">… und <span id="hcRest">${L.length - 12}</span> weitere – erscheinen beim nächsten Öffnen.</div>` : ""}${more}${hcDoneHtml()}</div>`;
+    <div id="hcRows">${L.map(one).join("")}</div>${more}${hcDoneHtml()}</div>`;
   hcDoneBind(el);
   $("#hcAllBtn")?.addEventListener("click", () => { hcAll = true; renderHc(); });
   el.querySelectorAll("[data-hi]").forEach(row => {
