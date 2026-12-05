@@ -2987,7 +2987,8 @@ const SPOTIFY_IDS = {
   "Vermissen|Juju": "1SSzM044DUbVpYNNHWIhYJ",
   "Bläulich|Apache 207": "57tck8MCxkY6tcQC6VhahR",
   "Warum hast du nicht nein gesagt|Roland Kaiser": "4omRd4BJaHglIrmJeUttJl",
-  "Ich sterb für dich|Vanessa Mai": "4gwkdd1guJt8Y265DEhtMR"
+  "Ich sterb für dich|Vanessa Mai": "4gwkdd1guJt8Y265DEhtMR",
+  "Für immer|Die Ärzte": "4KjaTWMUoujSMIotHuRiM5"
 };
 // Von euch über „Falscher Song“ als „gibt es bei Spotify nicht“ gemeldet – ist in keinem Spiel mehr
 const NICHT_BEI_SPOTIFY = ["Ein Augenblick|Peter Fox", "Herr Sorge|Die Ärzte", "Weil du nur einmal lebst|Peter Fox", "Geschwisterliebe|Die Ärzte", "The Dance|Garth Brooks"];
