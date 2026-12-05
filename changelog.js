@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.27.3", d: "2026-12-05", e: [
+    ["fix", "„Die immer lacht“: jetzt die Originalversion von Kerstin Ott statt des Stereoact-Remixes"],
+  ]},
   { v: "0.27.2", d: "2026-12-05", e: [
     ["fix", "„Mustafa“ von Bob Azzam heißt jetzt richtig „Mustapha“ (wie bei Spotify)"],
     ["fix", "Länderflaggen für Ägypten und Senegal ergänzt"],

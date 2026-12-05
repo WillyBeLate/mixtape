@@ -2655,7 +2655,6 @@ const MB_GEPRUEFT = {
   "Du kannst nicht immer siebzehn sein|Chris Roberts": [1974, 1974],
   "Ich bin wie du|Marianne Rosenberg": [1976, 1975],
   "Manchmal möchte ich schon mit dir|Roland Kaiser": [1982, 1982],
-  "Die immer lacht|Stereoact": [2016, 2016],
   "Pack die Badehose ein|Conny Froboess": [1951, null],
   "Souvenirs, Souvenirs|Bill Ramsey": [1959, 1987],
   "Kriminal-Tango|Hazy Osterwald Sextett": [1959, 1975],

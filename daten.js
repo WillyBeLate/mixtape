@@ -2839,7 +2839,7 @@ const SONGS = [
   ["Du kannst nicht immer siebzehn sein", "Chris Roberts", 1974, "DE", "schlager"],
   ["Ich bin wie du", "Marianne Rosenberg", 1975, "DE", "schlager"],
   ["Manchmal möchte ich schon mit dir", "Roland Kaiser", 1982, "DE", "schlager"],
-  ["Die immer lacht", "Stereoact", 2016, "DE", "schlager"],
+  ["Die immer lacht", "Kerstin Ott", 2016, "DE", "schlager"],
   ["Pack die Badehose ein", "Conny Froboess", 1951, "DE", "schlager"],
   ["Souvenirs, Souvenirs", "Bill Ramsey", 1959, "US", "schlager"],
   ["Kriminal-Tango", "Hazy Osterwald Sextett", 1959, "CH", "schlager"],
