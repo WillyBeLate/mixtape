@@ -3668,6 +3668,7 @@ const BESTAETIGT = new Set([
   "Mamas Don't Let Your Babies Grow Up to Be Cowboys|Waylon Jennings & Willie Nelson",
   "A te|Jovanotti",
   // von Hand per Quelle geprüft (29.11.2026)
+  "Lovers (Live a Little Longer)|ABBA",
   "Eiszeit|Ideal",
   "Voilà|Barbara Pravi",
   "Kids|MGMT",

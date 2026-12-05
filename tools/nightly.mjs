@@ -139,7 +139,7 @@ async function spSearch(s){
     const j = await spotify(`/search?type=track&limit=10&market=DE&q=${encodeURIComponent(q)}`);
     const own = cleanTitle(t).toLowerCase();
     const items = (j?.tracks?.items || []).filter(tr => !SYNC_FALSCH.has(tr.id) && !nein.has(tr.id) &&
-      !BAD.test(tr.name.toLowerCase().replace(own, "")) && !BAD.test((tr.album?.name || "").toLowerCase().replace(own, "")) &&
+      !BAD.test(tr.name.toLowerCase().replace(t.toLowerCase(), "").replace(own, "")) && !BAD.test((tr.album?.name || "").toLowerCase().replace(t.toLowerCase(), "").replace(own, "")) &&
       tr.artists.some(ar => norm(ar.name).includes(norm(a)) || norm(a).includes(norm(ar.name))) &&
       (norm(tr.name).includes(norm(cleanTitle(t))) || core(tr.name).includes(core(t))) && (!opt.mit || tr.artists.some(ar => norm(ar.name).includes(norm(opt.mit)))));
     if (!items.length) { await sleep(250); continue; }

@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.27.4", d: "2026-12-05", e: [
+    ["fix", "Songs mit „Live“ im eigenen Titel (z. B. ABBA – Lovers (Live a Little Longer)) wurden fälschlich als Live-Aufnahme aussortiert und deshalb bei Spotify nicht gefunden"],
+  ]},
   { v: "0.27.3", d: "2026-12-05", e: [
     ["fix", "„Die immer lacht“: jetzt die Originalversion von Kerstin Ott statt des Stereoact-Remixes"],
   ]},
