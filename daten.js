@@ -3410,7 +3410,7 @@ const SONGS = [
   // hosen
   ["Opel-Gang", "Die Toten Hosen", 1983, "DE", "hosen hosen"],
   ["Wort zum Sonntag", "Die Toten Hosen", 1986, "DE", "hosen hosen"],
-  ["Kein Alkohol (ist auch keine Lösung)", "Die Toten Hosen", 1993, "DE", "hosen hosen"],
+  ["Kein Alkohol (ist auch keine Lösung)", "Die Toten Hosen", 2002, "DE", "hosen hosen"],
   ["Wünsch DIR was", "Die Toten Hosen", 1993, "DE", "hosen hosen"],
   ["Sascha … ein aufrechter Deutscher", "Die Toten Hosen", 1992, "DE", "hosen hosen"],
   ["Willkommen in Deutschland", "Die Toten Hosen", 1993, "DE", "hosen hosen"],
@@ -3423,7 +3423,7 @@ const SONGS = [
   ["Alles was war", "Die Toten Hosen", 2008, "DE", "hosen hosen"],
   ["Ballast der Republik", "Die Toten Hosen", 2012, "DE", "hosen hosen"],
   ["Laune der Natur", "Die Toten Hosen", 2017, "DE", "hosen hosen"],
-  ["Feiern im Regen", "Die Toten Hosen", 2017, "DE", "hosen hosen"],
+  ["Feiern im Regen", "Die Toten Hosen", 2019, "DE", "hosen hosen"],
   // tuerkei
   ["Bu Gece", "Tarkan", 1997, "TR", "tuerkei"],
   ["Adımı Kalbine Yaz", "Tarkan", 2010, "TR", "tuerkei"],
@@ -3465,7 +3465,7 @@ const SONGS = [
   ["Trofea", "Dawid Podsiadło", 2018, "PL", "polen"],
   ["W dobrą stronę", "Dawid Podsiadło", 2015, "PL", "polen"],
   ["Naucz mnie", "Sarsa", 2015, "PL", "polen"],
-  ["Color of Your Life", "Michał Szpak", 2016, "PL", "polen"],
+  ["Color of Your Life", "Michał Szpak", 2015, "PL", "polen"],
   ["Fire of Love (Pali się)", "Tulia", 2019, "PL", "polen"],
   ["River", "Ochman", 2022, "PL", "polen"],
   ["Gaja", "Justyna Steczkowska", 2024, "PL", "polen"],
@@ -3499,7 +3499,7 @@ const SONGS = [
   ["Wie soll ein Mensch das ertragen", "Philipp Poisel", 2010, "DE", "dehits"],
   ["Sky and Sand", "Paul Kalkbrenner", 2008, "DE", "dehits"],
   ["She Moves (Far Away)", "Alle Farben", 2014, "DE", "dehits"],
-  ["Auf das, was da noch kommt", "Max Giesinger", 2019, "DE", "dehits"],
+  ["Auf das, was da noch kommt", "Max Giesinger", 2018, "DE", "dehits"],
   ["Control", "Zoe Wees", 2020, "DE", "dehits"],
   ["Hier kommt Kurt", "Frank Zander", 1989, "DE", "dehits schlager"],
   ["Big in Japan", "Alphaville", 1984, "DE", "dehits"],
@@ -3558,6 +3558,11 @@ const PRUEFEN = {
 
 // Manuell bestätigt (Jahr gegen Quellen geprüft) – die Jahres-Prüfung meldet sie nicht mehr.
 const BESTAETIGT = new Set([
+  // Auswertung Nachtprüfung (05.12.2026)
+  "Kein Alkohol (ist auch keine Lösung)|Die Toten Hosen",
+  "Feiern im Regen|Die Toten Hosen",
+  "Color of Your Life|Michał Szpak",
+  "Auf das, was da noch kommt|Max Giesinger",
   // Auswertung Nachtprüfung (04.12.2026)
   "Wort zum Sonntag|Die Toten Hosen",
   "Sascha … ein aufrechter Deutscher|Die Toten Hosen",

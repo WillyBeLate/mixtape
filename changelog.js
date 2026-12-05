@@ -4,6 +4,11 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.27.2", d: "2026-12-05", e: [
+    ["fix", "Nachtprüfung ausgewertet: 5 Spotify-Versionen übernommen (Kein Alkohol, Feiern im Regen, Color of Your Life, Gaja, Se bastasse una canzone), 1 falsche Version abgelehnt (Daddy DJ – Remix)"],
+    ["neu", "21 neue Titelmelodien: Skyrim, The Last of Us, Undertale, Doom, God of War, Rapunzel, Vaiana, Die Eiskönigin 2, Zwei glorreiche Halunken, Spiel mir das Lied vom Tod, Der Pate, Rocky, Das Boot, Beverly Hills Cop, Zurück in die Zukunft, Top Gun, Schindlers Liste, Gladiator, Amélie, Der Herr der Ringe, Fluch der Karibik"],
+    ["fix", "Jahre korrigiert: Kein Alkohol (ist auch keine Lösung) 2002, Feiern im Regen 2019, Color of Your Life 2015, Auf das, was da noch kommt 2018"],
+  ]},
   { v: "0.27.1", d: "2026-12-04", e: [
     ["fix", "Nachtprüfung ausgewertet: 17 Spotify-Versionen übernommen (u. a. Shake That, Wort zum Sonntag, Trofea, Hammerhart, Schlechtes Vorbild, Lang lebe der Tod), 2 falsche Versionen abgelehnt (Du kannst nicht immer 17 sein, Schatzi schenk mir ein Foto)"],
     ["neu", "10 neue Titelmelodien: Bluey, Gravity Falls, Final Fantasy VII, Kingdom Hearts, World of Warcraft, Halo, Portal, Assassin's Creed II, Angry Birds, Minecraft"],
