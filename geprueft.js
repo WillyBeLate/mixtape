@@ -2079,7 +2079,7 @@ const MB_GEPRUEFT = {
   "Apache|The Shadows": [1960, 1960],
   "Wonderland by Night|Bert Kaempfert": [1959, 1959],
   "Ramona|Blue Diamonds": [1960, 1964],
-  "Mustafa|Bob Azzam": [1960, null],
+  "Mustapha|Bob Azzam": [1960, null],
   "Chain Gang|Sam Cooke": [1960, 1960],
   "Shakin' All Over|Johnny Kidd & the Pirates": [1960, 1972],
   "Runaway|Del Shannon": [1961, 1965],

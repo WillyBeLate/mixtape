@@ -2251,7 +2251,7 @@ const SONGS = [
   ["Apache", "The Shadows", 1960, "GB", "rock"],
   ["Wonderland by Night", "Bert Kaempfert", 1959, "DE", "global dehits"],
   ["Ramona", "Blue Diamonds", 1960, "NL", "dehits schlager deutsch"],
-  ["Mustafa", "Bob Azzam", 1960, "EG", "dehits"],
+  ["Mustapha", "Bob Azzam", 1960, "EG", "dehits"],
   ["Chain Gang", "Sam Cooke", 1960, "US", "global"],
   ["Shakin' All Over", "Johnny Kidd & the Pirates", 1960, "GB", "rock"],
   ["Runaway", "Del Shannon", 1961, "US", "global rock"],
@@ -3739,7 +3739,7 @@ const BESTAETIGT = new Set([
   "Mary's Boy Child – Oh My Lord|Boney M.",
   "Harper Valley P.T.A.|Jeannie C. Riley",
   "Piccolo grande amore|Claudio Baglioni",
-  "Mustafa|Bob Azzam",
+  "Mustapha|Bob Azzam",
   "Doo Wop (That Thing)|Ms. Lauryn Hill",
   "Get Up (I Feel Like Being a) Sex Machine|James Brown",
   "Pick Up the Pieces|Average White Band",
@@ -3966,7 +3966,7 @@ const LAENDER = {
   AU: "Australien", JM: "Jamaika", TT: "Trinidad und Tobago", CO: "Kolumbien",
   PR: "Puerto Rico", BB: "Barbados", KR: "Südkorea", JP: "Japan", PH: "Philippinen", PL: "Polen", HU: "Ungarn", IN: "Indien", NZ: "Neuseeland", BE: "Belgien",
   RO: "Rumänien", CU: "Kuba", NG: "Nigeria", MS: "Montserrat", BR: "Brasilien", MD: "Moldau", BS: "Bahamas", IS: "Island", EE: "Estland", RS: "Serbien", RU: "Russland", AZ: "Aserbaidschan", ZA: "Südafrika",
-  HR: "Kroatien", AM: "Armenien", LV: "Lettland", CY: "Zypern", MX: "Mexiko", AR: "Argentinien", DO: "Dominikanische Republik"
+  HR: "Kroatien", AM: "Armenien", LV: "Lettland", CY: "Zypern", MX: "Mexiko", AR: "Argentinien", DO: "Dominikanische Republik", EG: "Ägypten", SN: "Senegal"
 };
 
 // =====================================================================
@@ -4332,7 +4332,7 @@ const FILMTHEMEN = [
 //  (Top-Hits des Jahres, gemischt mit Genres und deutschen Hits). Format "Titel|Interpret".
 // =====================================================================
 const RETTE_8 = {
-  1960: ["It's Now or Never|Elvis Presley", "The Twist|Chubby Checker", "Cathy's Clown|The Everly Brothers", "Only the Lonely|Roy Orbison", "Ein Schiff wird kommen|Lale Andersen", "Da sprach der alte Häuptling der Indianer|Gus Backus", "Ich will keine Schokolade|Trude Herr", "Itsy Bitsy Teenie Weenie Yellow Polkadot Bikini|Brian Hyland", "Save the Last Dance for Me|The Drifters", "Wonderful World|Sam Cooke", "Are You Lonesome Tonight?|Elvis Presley", "Georgia on My Mind|Ray Charles", "Apache|The Shadows", "Wir wollen niemals auseinandergehn|Heidi Brühl", "Ramona|Blue Diamonds", "Mustafa|Bob Azzam", "Chain Gang|Sam Cooke", "Shakin' All Over|Johnny Kidd & the Pirates", "Il cielo in una stanza|Mina", "Tom Pillibi|Jacqueline Boyer"],
+  1960: ["It's Now or Never|Elvis Presley", "The Twist|Chubby Checker", "Cathy's Clown|The Everly Brothers", "Only the Lonely|Roy Orbison", "Ein Schiff wird kommen|Lale Andersen", "Da sprach der alte Häuptling der Indianer|Gus Backus", "Ich will keine Schokolade|Trude Herr", "Itsy Bitsy Teenie Weenie Yellow Polkadot Bikini|Brian Hyland", "Save the Last Dance for Me|The Drifters", "Wonderful World|Sam Cooke", "Are You Lonesome Tonight?|Elvis Presley", "Georgia on My Mind|Ray Charles", "Apache|The Shadows", "Wir wollen niemals auseinandergehn|Heidi Brühl", "Ramona|Blue Diamonds", "Mustapha|Bob Azzam", "Chain Gang|Sam Cooke", "Shakin' All Over|Johnny Kidd & the Pirates", "Il cielo in una stanza|Mina", "Tom Pillibi|Jacqueline Boyer"],
   1961: ["Stand by Me|Ben E. King", "Can't Help Falling in Love|Elvis Presley", "Hit the Road Jack|Ray Charles", "Runaround Sue|Dion", "Crazy|Patsy Cline", "Moon River|Audrey Hepburn", "Weiße Rosen aus Athen|Nana Mouskouri", "Schöner fremder Mann|Connie Francis", "Babysitter-Boogie|Ralf Bendix", "Pigalle|Bill Ramsey", "Runaway|Del Shannon", "Blue Moon|The Marcels", "Let's Twist Again|Chubby Checker", "Please Mr. Postman|The Marvelettes", "Big Bad John|Jimmy Dean", "Take Good Care of My Baby|Bobby Vee", "Unchain My Heart|Ray Charles", "The Lion Sleeps Tonight|The Tokens", "Sukiyaki|Kyu Sakamoto", "Nous les amoureux|Jean-Claude Pascal"],
   1962: ["Return to Sender|Elvis Presley", "Twist and Shout|The Isley Brothers", "Love Me Do|The Beatles", "The Loco-Motion|Little Eva", "Junge, komm bald wieder|Freddy Quinn", "Zwei kleine Italiener|Conny Froboess", "Sherry|The Four Seasons", "James Bond Theme|Monty Norman Orchestra", "Sealed with a Kiss|Brian Hyland", "Monster Mash|Bobby \"Boris\" Pickett", "Surfin' Safari|The Beach Boys", "Quando quando quando|Tony Renis", "Happy Days Are Here Again|Barbra Streisand", "I Can't Stop Loving You|Ray Charles", "Big Girls Don't Cry|The Four Seasons", "Telstar|The Tornados", "Speedy Gonzales|Pat Boone", "Breaking Up Is Hard to Do|Neil Sedaka", "Let's Dance|Chris Montez", "Do You Love Me|The Contours"],
   1963: ["She Loves You|The Beatles", "I Want to Hold Your Hand|The Beatles", "Be My Baby|The Ronettes", "Surfin' U.S.A.|The Beach Boys", "Ring of Fire|Johnny Cash", "Schuld war nur der Bossa Nova|Manuela", "Rote Lippen soll man küssen|Cliff Richard", "The Pink Panther Theme|Henry Mancini", "Ich will 'nen Cowboy als Mann|Gitte", "Wipe Out|The Surfaris", "Summer Holiday|Cliff Richard", "Blue Velvet|Bobby Vinton", "Cuore|Rita Pavone", "Charade|Henry Mancini", "Louie Louie|The Kingsmen", "Da Doo Ron Ron|The Crystals", "Blowin' in the Wind|Peter, Paul and Mary", "Heat Wave|Martha and the Vandellas", "Then He Kissed Me|The Crystals", "Blue Bayou|Roy Orbison"],
