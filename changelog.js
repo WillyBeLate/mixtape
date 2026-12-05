@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.27.5", d: "2026-12-05", e: [
+    ["fix", "Zahlen und Zahlwörter gelten jetzt als gleich („17“ = „siebzehn“ = „seventeen“) – die Suche findet so auch Originale wie „Du kannst nicht immer siebzehn sein“"],
+  ]},
   { v: "0.27.4", d: "2026-12-05", e: [
     ["fix", "Songs mit „Live“ im eigenen Titel (z. B. ABBA – Lovers (Live a Little Longer)) wurden fälschlich als Live-Aufnahme aussortiert und deshalb bei Spotify nicht gefunden"],
   ]},

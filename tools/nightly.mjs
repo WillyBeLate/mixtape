@@ -105,7 +105,17 @@ if (process.env.GH_TOKEN) {
 
 // ---------- 2) Spotify ----------
 const BAD = /\b(live|remix|mixed|karaoke|instrumental|cover|tribute|re-?record(ed|ing)?|taylor'?s version|acoustic|unplugged|demo|sped up|slowed|nightcore|orchestral|symphonic|edit by|8-bit|lullaby|neuaufnahme|neu aufgenommen|en directo|version \d{4}|\d{4} version|anniversary edition|après ski edition)\b/i;
-const norm = s => s.toLowerCase().replace(/ł/g, "l").replace(/ß/g, "ss").replace(/&/g, " and ").replace(/\bund\b/g, " and ").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+// Zahlwörter ↔ Ziffern („siebzehn“ = „17“, „Seventeen“ = „17“) – damit Titel mit Zahl und Zahlwort zusammenpassen
+const NUMW = { null: 0, eins: 1, zwei: 2, drei: 3, vier: 4, fuenf: 5, "fünf": 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, "zwölf": 12, zwoelf: 12, dreizehn: 13, vierzehn: 14,
+  "fünfzehn": 15, fuenfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20, "dreißig": 30, dreissig: 30, vierzig: 40, "fünfzig": 50, fuenfzig: 50, sechzig: 60, siebzig: 70, achtzig: 80, neunzig: 90, hundert: 100,
+  zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17,
+  eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100 };
+const NUM_RE = new RegExp("(?<![\\p{L}])(" + Object.keys(NUMW).sort((a, b) => b.length - a.length).join("|") + ")(?![\\p{L}])", "giu");
+const numDig = s => s.replace(NUM_RE, w => String(NUMW[w.toLowerCase()]));
+const DE_W = ["null","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf","dreizehn","vierzehn","fünfzehn","sechzehn","siebzehn","achtzehn","neunzehn","zwanzig"];
+const EN_W = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
+const numWord = (s, L) => s.replace(/\b(\d{1,2})\b/g, d => L[+d] ?? d);
+const norm = s => numDig(s).toLowerCase().replace(/ł/g, "l").replace(/ß/g, "ss").replace(/&/g, " and ").replace(/\bund\b/g, " and ").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
 // Kern eines Titels: ohne Klammern und ohne Zusatz nach „ - “ (z. B. „ - Remastered 2016“, „ - Single Version“)
 const core = t => norm(cleanTitle(t.replace(/\s[-–]\s.*$/, "")));
 // Versionshinweise im Spotify-Titel (Remaster ist ok – gleiche Aufnahme)
@@ -135,6 +145,7 @@ async function spSearch(s){
   const alt = pruefen.spotify[key(s)], nein = new Set([...(alt?.abgelehnt || []), ...(alt?.status === "neu suchen" && alt.id ? [alt.id] : [])]);
   const tries = [`track:${cleanTitle(t)} artist:${a}`, `${cleanTitle(t)} ${a}`];
   if (/ß/.test(t)) tries.push(`${cleanTitle(t).replace(/ß/g, "ss")} ${a}`);
+  if (/\b\d{1,2}\b/.test(cleanTitle(t))) tries.push(`${numWord(cleanTitle(t), DE_W)} ${a}`, `${numWord(cleanTitle(t), EN_W)} ${a}`);   // „17“ ↔ „siebzehn“
   for (const q of tries) {
     const j = await spotify(`/search?type=track&limit=10&market=DE&q=${encodeURIComponent(q)}`);
     const own = cleanTitle(t).toLowerCase();
