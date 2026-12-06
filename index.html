@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.28.2"></script>
-<script src="regeln.js?v=0.28.2"></script>
-<script src="changelog.js?v=0.28.2"></script>
-<script src="geprueft.js?v=0.28.2"></script>
-<script src="ids.js?v=0.28.2"></script>
+<script src="daten.js?v=0.28.3"></script>
+<script src="regeln.js?v=0.28.3"></script>
+<script src="changelog.js?v=0.28.3"></script>
+<script src="geprueft.js?v=0.28.3"></script>
+<script src="ids.js?v=0.28.3"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -845,7 +845,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.28.2";
+const APP_VERSION = "0.28.3";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -4359,7 +4359,7 @@ function exPoker(box){
     $("#pkOk").onclick = () => {
       ex.bets.push({ i, y, b }); p.chips -= b; delete ex._y;
       const nx = alive[alive.indexOf(i) + 1];
-      if (nx == null) { ex.phase = "reveal"; exStop();
+      if (nx == null) { ex.phase = "reveal";
         const pot = ex.bets.reduce((a, x) => a + x.b, 0), best = Math.min(...ex.bets.map(x => Math.abs(x.y - s.y)));
         const win = ex.bets.filter(x => Math.abs(x.y - s.y) === best), bonus = best === 0 ? pot : 0, share = Math.floor((pot + bonus) / win.length);
         win.forEach(x => P[x.i].chips += share); P.forEach(q => { if (q.chips <= 0) q.out = true; });
@@ -4923,7 +4923,7 @@ const PJ = {
     const tl = [{ k: a, y: exS(a).y }, { k: b, y: exS(b).y }].sort((x, y) => x.y - y.y); olSave(); await PJ.round(1, tl); },
   async round(r, tl){ const h = olHost(); h.song = h.deck.pop(); olSave();
     await olPatch({ phase: "play", round: r, tl, pick: null, rev: null }); exPlay(h.song); },
-  async reveal(st, P){ const h = olHost(); if (!h.song || !olOnce("pj" + st.round)) return; exStop();
+  async reveal(st, P){ const h = olHost(); if (!h.song || !olOnce("pj" + st.round)) return;
     const k = h.song, y = exS(k).y, tl = st.tl || [], picks = olIn(st, "pick"), ok = {}, lbl = {}, up = {};
     for (const [id, x] of Object.entries(picks)) { ok[id] = olOk(tl, x.i, y); lbl[id] = olGapLbl(tl, x.i); if (ok[id]) up[`players/${id}/pts`] = (st.players[id].pts || 0) + 1; }
     const [nt, j] = olIns(tl, k, y);
@@ -4952,7 +4952,7 @@ const SPR = {
   async round(r){ const h = olHost(); h.song = h.deck.pop(); const opts = olChoices(h.song, h.deck.slice(-60)); h.ok = opts.indexOf(h.song); olSave();
     await olPatch({ phase: "play", round: r, stage: 0, opts, ans: null, rev: null }); SPR.play(0); },
   play(k){ const s = SPR_ST()[k]; exPlay(olHost().song, { pos: 0, stopMs: s[0] * 1000 }); },
-  async reveal(st, P, win){ const h = olHost(); if (!olOnce("spr" + st.round)) return; exStop();
+  async reveal(st, P, win){ const h = olHost(); if (!olOnce("spr" + st.round)) return;
     const pts = win ? (SPR_ST()[st.ans[win].k] || SPR_ST()[0])[1] : 0, up = { phase: "reveal", rev: { k: h.song, ok: h.ok, win: win || null, pts } };
     if (win) up[`players/${win}/pts`] = (st.players[win].pts || 0) + pts;
     await olPatch(up); },
@@ -4984,7 +4984,7 @@ const SPR = {
 const POK = {
   async start(st, P){ const h = olHost(); h.deck = olPool(); olSave(); const up = {}; P.forEach(p => { up[`players/${p.id}/chips`] = 10; up[`players/${p.id}/out`] = null; }); await olPatch(up); await POK.round(1); },
   async round(r){ const h = olHost(); h.song = h.deck.pop(); olSave(); await olPatch({ phase: "play", round: r, bet: null, rev: null }); exPlay(h.song); },
-  async reveal(st, P){ const h = olHost(); if (!olOnce("pok" + st.round)) return; exStop();
+  async reveal(st, P){ const h = olHost(); if (!olOnce("pok" + st.round)) return;
     const y = exS(h.song).y, bets = Object.entries(olIn(st, "bet")), pot = bets.reduce((a, [, x]) => a + x.b, 0);
     const best = Math.min(...bets.map(([, x]) => Math.abs(x.y - y))), win = bets.filter(([, x]) => Math.abs(x.y - y) === best).map(([id]) => id);
     const bonus = best === 0 ? pot : 0, share = win.length ? Math.floor((pot + bonus) / win.length) : 0, up = { phase: "reveal", rev: { k: h.song, best, win, share, bonus: !!bonus } };
@@ -5019,7 +5019,7 @@ const DJO = {
   async start(st, P){ const h = olHost(); h.deck = olPool(); olSave(); await DJO.round(1, P); },
   async round(r, P){ const h = olHost(); h.song = h.deck.pop(); olSave();
     await olPatch({ phase: "dj", round: r, dj: P[(r - 1) % P.length].id, secret: { k: h.song }, claim: null, vote: null, rev: null }); },
-  async reveal(st, P){ if (!olOnce("dj" + st.round)) return; exStop();
+  async reveal(st, P){ if (!olOnce("dj" + st.round)) return;
     const y = exS(st.secret.k).y, truth = st.claim === y, votes = olIn(st, "vote"), up = { phase: "reveal", rev: { truth } }; let fooled = 0;
     for (const [id, v] of Object.entries(votes)) { if (v.v === truth) up[`players/${id}/pts`] = (st.players[id].pts || 0) + 1; else fooled++; }
     up[`players/${st.dj}/pts`] = (st.players[st.dj].pts || 0) + fooled; up.rev.fooled = fooled; await olPatch(up); },
@@ -5092,7 +5092,7 @@ const DUEL = {
     P.forEach(p => { const k = h.deck.pop(); up[`players/${p.id}/tl`] = [{ k, y: exS(k).y }]; up[`players/${p.id}/m`] = 2; }); await olPatch(up); await DUEL.round(1, P[0].id); },
   async round(r, turn){ const h = olHost(); h.song = h.deck.pop(); const opts = olChoices(h.song, h.deck.slice(-60)); h.ok = opts.indexOf(h.song); olSave();
     await olPatch({ phase: "play", round: r, turn, opts, pick: null, steal: null, tit: null, rev: null }); exPlay(h.song); },
-  async reveal(st, P){ const h = olHost(); if (!olOnce("du" + st.round)) return; exStop();
+  async reveal(st, P){ const h = olHost(); if (!olOnce("du" + st.round)) return;
     const k = h.song, y = exS(k).y, a = st.turn, o = P.find(p => p.id !== a)?.id, pa = st.players[a], po = st.players[o], ta = pa.tl || [], up = { phase: "reveal" };
     const pick = st.pick, steal = st.steal?.r === st.round ? st.steal : null, ok = olOk(ta, pick.i, y); let stolen = false;
     if (ok) up[`players/${a}/tl`] = olIns(ta, k, y)[0];
@@ -5136,7 +5136,7 @@ const WUN = {
     h.offers = Object.fromEntries(offers.map(c => [c.id, zsKey(pickW(byYearCat[c.id][y].filter(s => !h.used.includes(zsKey(s)))))])); h.song = null; olSave();
     const act = P[ti % P.length].id, ch = P[(ti + P.length - 1) % P.length].id;
     await olPatch({ phase: "choose", round: r, ti, turn: act, chooser: ch, offers: offers.map(c => c.id), choice: null, pick: null, rev: null, ...(tl ? { tl } : {}) }); },
-  async reveal(st, P){ const h = olHost(); if (!olOnce("wu" + st.round)) return; exStop();
+  async reveal(st, P){ const h = olHost(); if (!olOnce("wu" + st.round)) return;
     const k = h.song, y = exS(k).y, tl = st.tl || [], ok = olOk(tl, st.pick.i, y), up = { phase: "reveal", rev: { k, ok, c: st.choice?.c, i: st.pick.i } };
     h.used.push(k); olSave();
     if (ok) { const [nt, j] = olIns(tl, k, y); up.tl = nt; up.rev.j = j; up[`players/${st.turn}/pts`] = (st.players[st.turn].pts || 0) + 1; }
@@ -5169,7 +5169,7 @@ const TVQ = {
     for (const k of exShuf(h.deck)) { if (names.length >= 4) break; const s = exS(k).serie; if (!names.includes(s)) names.push(s); }
     const opts = exShuf(names); h.ok = opts.indexOf(x.serie); olSave();
     await olPatch({ phase: "play", round: r, opts, ans: null, rev: null }); exPlay(h.song, { pos: 0 }); },
-  async reveal(st, P, win){ const h = olHost(); if (!olOnce("tv" + st.round)) return; exStop();
+  async reveal(st, P, win){ const h = olHost(); if (!olOnce("tv" + st.round)) return;
     const up = { phase: "reveal", rev: { k: h.song, ok: h.ok, win: win || null } }; if (win) up[`players/${win}/pts`] = (st.players[win].pts || 0) + 1; await olPatch(up); },
   render(box, st, P, host){
     const Z = st.cfg?.v || 10, ans = olIn(st, "ans"), mine = ans[blPid()], rv = st.rev || {}, h0 = olHost(), W = tvW((st.cfg?.sets?.length > 1 ? "mix" : st.cfg?.sets?.[0] || "tv") + ":");

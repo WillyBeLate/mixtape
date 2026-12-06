@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.28.3", d: "2026-12-06", e: [
+    ["change", "Alle Online-Modi (u. a. Wunschkonzert, Duell, Poker, Sprint, DJ, Titelmelodien) und Song-Poker zu Hause: Der Song läuft nach dem Auflösen weiter, bis der nächste startet oder er zu Ende ist"],
+  ]},
   { v: "0.28.2", d: "2026-12-06", e: [
     ["change", "Zeitstrahl (online): Zwischen zwei Karten mit demselben Jahr gibt es keine eigene Lücke mehr"],
     ["change", "Zeitstrahl online: Der Song läuft nach dem Einordnen weiter, bis der nächste Zug startet oder er zu Ende ist"],
