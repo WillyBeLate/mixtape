@@ -4,6 +4,10 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.31.0", d: "2026-12-07", e: [
+    ["neu", "Neue Kategorie Französische Hits – 100 Songs auf Französisch, von Édith Piaf und Joe Dassin bis Stromae, Indila und Angèle (erscheint, sobald 20 geprüft sind)"],
+    ["neu", "138 weitere neue Songs: alle deutschen ESC-Beiträge seit 2002, Skandinavien, Italienisch, K-Pop und mehr"],
+  ]},
   { v: "0.30.3", d: "2026-12-07", e: [
     ["neu", "95 neue Songs für die kleinsten Kategorien: Eminem, Lady Gaga, Bruno Mars (inkl. Silk Sonic), Die Toten Hosen, Rihanna, Türkei, Finnland, Weihnachten und einzelne Künstler-Albumtracks"],
   ]},
