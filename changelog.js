@@ -4,6 +4,13 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.29.0", d: "2026-12-06", e: [
+    ["neu", "Intro-Sprint online neu: Der Song läuft 15 Sekunden, alle raten gleichzeitig mit einer gemeinsamen Uhr. Punkte nach eigener Zeit: bis 3 s 3, bis 7 s 2, bis 15 s 1 – falsch oder zu spät 0"],
+    ["neu", "Wunschkonzert: 5 Kategorien groß untereinander zur Auswahl; wer dran ist, sieht die gewählte Kategorie; nach dem Auflösen steht der eigene Tipp da, falsche Lücke wird rot markiert"],
+    ["neu", "Online-Raum: Wer versehentlich auf Regeln, Karten oder Einstellungen tippt, bleibt im Raum – unten erscheint „Zurück in den Online-Raum“, und „Spiel“ führt auch zurück. Die Musik läuft weiter"],
+    ["change", "Duell, Wunschkonzert und Der DJ lügt online: „Nächster Zug“ drückt die Person, die dran war"],
+    ["change", "Duell online: eigener Tipp und Klau-Versuch werden beim Auflösen angezeigt"],
+  ]},
   { v: "0.28.3", d: "2026-12-06", e: [
     ["change", "Alle Online-Modi (u. a. Wunschkonzert, Duell, Poker, Sprint, DJ, Titelmelodien) und Song-Poker zu Hause: Der Song läuft nach dem Auflösen weiter, bis der nächste startet oder er zu Ende ist"],
   ]},

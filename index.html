@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.28.3"></script>
-<script src="regeln.js?v=0.28.3"></script>
-<script src="changelog.js?v=0.28.3"></script>
-<script src="geprueft.js?v=0.28.3"></script>
-<script src="ids.js?v=0.28.3"></script>
+<script src="daten.js?v=0.29.0"></script>
+<script src="regeln.js?v=0.29.0"></script>
+<script src="changelog.js?v=0.29.0"></script>
+<script src="geprueft.js?v=0.29.0"></script>
+<script src="ids.js?v=0.29.0"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -75,6 +75,7 @@
   .reveal .meta{font-size:13px;color:var(--muted);margin-top:12px}
   .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#120a24ee;backdrop-filter:blur(8px);display:flex;
     padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #ffffff14}
+  .olBackBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:999px;padding:11px 18px;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(90deg,#ff5fa2,#8b5cf6);box-shadow:0 6px 20px #0008;cursor:pointer;white-space:nowrap}
   .nav button{flex:1;background:none;border:0;color:#a99cc9;font-size:12px;padding:6px;cursor:pointer}
   .nav button svg{display:block;width:26px;height:26px;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:1.7;
     stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
@@ -287,6 +288,9 @@
   .score .tm.two{flex-wrap:wrap;justify-content:flex-end}.score .tm.two .tn{flex:1 1 100%}
   .hcI{padding:10px 0;border-top:1px solid #ffffff1f}.hcI .fixit{border:0;padding:6px 0}.hcA{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.hcA .btn{width:auto;margin:0}
   .hcI input[type=number]{width:90px;padding:8px 10px}
+  .sprClock{text-align:center;margin:8px 0 12px}.sprNum{font-size:56px;font-weight:900;line-height:1;background:linear-gradient(90deg,#ffd23f,#ff5fa2);-webkit-background-clip:text;background-clip:text;color:transparent}.sprNum.low{background:none;color:#ff4d6d}.sprBar{height:10px;border-radius:99px;background:#ffffff1a;overflow:hidden;margin:8px 0 6px}.sprBar i{display:block;height:100%;background:linear-gradient(90deg,#9be15d,#ffd23f,#ff5fa2);transition:width .2s linear}
+  .wuCats{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}.wuCat{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:18px;border:1px solid #ffffff22;background:#ffffff12;color:#fff;font-size:18px;font-weight:700;text-align:left;cursor:pointer}.wuCat:active{transform:scale(.98);background:#ffffff22}.wuCat .dot{flex:none}
+  .wuGot{display:flex;align-items:center;gap:12px;margin:8px 0;padding:12px 14px;border-radius:16px;background:#ffffff12;border:1px solid #ffd23f55}.wuGot b{font-size:17px}.wuGot .dot{flex:none}
   .hcI{transition:opacity .35s}.hcGone{opacity:0}.hcOk{display:flex;align-items:center;gap:8px;justify-content:space-between}.hcOk .btn,.hcDn .btn{width:auto;margin:0;flex:none}.hcDn .fixit>div{flex:1}.hcDn summary{cursor:pointer;padding:4px 0}
   .fixit{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #ffffff14}
   .fixit>div{flex:1;min-width:0}.fixit span{color:#cfc6e8;font-size:12px}.fixit .btn{margin:0}
@@ -845,7 +849,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.28.3";
+const APP_VERSION = "0.29.0";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -3215,7 +3219,8 @@ function show(v){
   if (v === "rette") rsRender();
   if (v === "zeitsprung") zsRender();
   if (v === "extra") exRender();
-  if (v !== "extra" && typeof exNow !== "undefined" && exNow) { exStop(); clearTimeout(exMemoT); }
+  if (v !== "extra" && typeof exNow !== "undefined" && exNow && !olActive()) { exStop(); clearTimeout(exMemoT); }   // im Online-Raum läuft die Musik weiter
+  olBackBar(v);
   if (v === "game") { renderMixLine(); renderTvBox(); }
   window.scrollTo(0, 0);
 }
@@ -3230,10 +3235,19 @@ function renderMixLine(){
 $("#mixEye").addEventListener("click", () => { store.set("hideMix", !store.get("hideMix", false)); renderMixLine(); });
 
 // Reiter „Spiel“: läuft eine Runde, geht's dorthin zurück – sonst zur Auswahl von Modus & Mix
-function openSpiel(){ if (!state.running) return show("setup"); state.current ? restorePlay() : show("game"); }
+// Läuft ein Online-Raum, führt „Spiel“ immer zurück in den Raum
+const olActive = () => typeof bl !== "undefined" && !!bl.code && !!ex && OL_GAMES.includes(ex.game);
+function openSpiel(){ if (olActive()) return show("extra"); if (!state.running) return show("setup"); state.current ? restorePlay() : show("game"); }
 document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => b.dataset.v === "spiel" ? openSpiel() : show(b.dataset.v)));
 // Hauptmenü: Runde bleibt erhalten und lässt sich dort mit „Weiterspielen“ fortsetzen
 document.addEventListener("click", e => { if (!e.target.closest("[data-home]")) return; stopScanner(); show("setup"); });
+// Hinweis über der Leiste: zurück in den laufenden Online-Raum
+function olBackBar(v){
+  let el = document.getElementById("olBackBar");
+  if (!olActive() || v === "extra") { el?.remove(); return; }
+  if (!el) { el = document.createElement("button"); el.id = "olBackBar"; el.className = "olBackBar"; el.onclick = () => show("extra"); document.body.appendChild(el); }
+  el.innerHTML = `<span class=dw data-dw=wifi></span> Zurück in den Online-Raum ${esc(bl.code)}`;
+}
 function renderResume(){
   const g = state.game;
   const op = modeDef().app.ohnePunkte;
@@ -4129,8 +4143,8 @@ const EX_DEF = {
     info: ["Der Zeitstrahl – nur digital und jeder am eigenen Handy.", "Ein Handy eröffnet einen Raum und spielt die Musik, die anderen treten mit dem Code bei. Alle sehen denselben Zeitstrahl. Jeder hat verdeckte Handkarten. Wer dran ist, hört einen Song aus seiner Hand und legt ihn an die passende Stelle. Richtig: Die Karte bleibt im Zeitstrahl. Falsch: Sie fliegt raus und du ziehst eine neue. Wer zuerst keine Karten mehr hat, gewinnt."] },
   pj: { name: "Punktejagd online", wer: "2–8 Personen", sub: "alle legen gleichzeitig", min: 2, opt: { vals: [10, 18, 25], unit: "Songs", def: 18 },
     info: ["Alle legen gleichzeitig – verdeckt am eigenen Handy.", "Ein Song läuft, jeder tippt die Lücke im gemeinsamen Zeitstrahl, in die er gehört. Wer richtig liegt, bekommt einen Punkt. Danach kommt die Karte an ihren Platz."] },
-  spr: { name: "Intro-Sprint online", wer: "2–10 Personen", sub: "wer erkennt's zuerst?", min: 2, opt: { vals: [10, 15, 20], unit: "Punkte", def: 15 },
-    info: ["Erst ein paar Sekunden, dann mehr.", "Der Song läuft kurz an, jeder sieht vier Antworten. Wer zuerst richtig tippt, bekommt die Punkte der Stufe – je früher, desto mehr. Falsch getippt heißt: raus für diesen Song."] },
+  spr: { name: "Intro-Sprint online", wer: "2–10 Personen", sub: "15 Sekunden, alle gleichzeitig", min: 2, opt: { vals: [10, 15, 20], unit: "Punkte", def: 15 },
+    info: ["15 Sekunden – wer erkennt den Song am schnellsten?", "Der Song läuft 15 Sekunden, alle sehen dieselben vier Antworten und dieselbe Uhr. Jeder tippt einmal: richtig bis 3 Sekunden gibt 3 Punkte, bis 7 Sekunden 2, bis 15 Sekunden 1. Falsch oder zu spät: 0."] },
   pok: { name: "Zeit-Poker online", wer: "2–8 Personen", sub: "verdeckt tippen & setzen", min: 2, opt: { vals: [6, 8, 12], unit: "Songs", def: 8 },
     info: ["Tippen, setzen, bluffen – jeder am eigenen Handy.", "Jeder tippt verdeckt ein Jahr und setzt Chips. Wer am nächsten dran ist, gewinnt den Pot, bei genau richtig verdoppelt die Bank."] },
   djo: { name: "Der DJ lügt online", wer: "2–8 Personen", sub: "Wahrheit oder Lüge?", min: 2, opt: { vals: [1, 2, 3], unit: "× DJ", def: 2 },
@@ -4876,7 +4890,7 @@ const olIns = (tl, k, y) => { const t = [...tl]; let j = t.findIndex(c => c.y > 
 // Zeitstrahl mit Lücken. o.click: Lücken antippbar · o.mark(j): Text in der Lücke · o.hi: Index der neuen Karte
 function olLine(tl, o = {}){
   const row = (c, j) => !exS(c.k) ? "" : `<div class="zlRow ${o.hi === j ? "zlNew" : ""}"><b>${c.y}</b><span>${esc(showT(exS(c.k)))} · ${esc(showA(exS(c.k)))}</span></div>`;
-  const gap = j => o.mark?.(j) ? `<div class="zlGap on">${o.mark(j)}</div>` : o.click && !olSame(tl, j) ? `<button class="zlGap" data-gap="${j}">hier einordnen</button>` : `<div class="zlSp"></div>`;
+  const gap = j => o.bad?.(j) ? `<div class="zlGap bad">${o.bad(j)}</div>` : o.mark?.(j) ? `<div class="zlGap on">${o.mark(j)}</div>` : o.click && !olSame(tl, j) ? `<button class="zlGap" data-gap="${j}">hier einordnen</button>` : `<div class="zlSp"></div>`;
   return `<div class="zlLine">${tl.map((c, j) => gap(j) + row(c, j)).join("")}${gap(tl.length)}</div>`;
 }
 // Antwortauswahl (Songs oder Texte). o.mine: gewählter Index · o.ok: richtiger Index (nach Auflösen)
@@ -4884,6 +4898,14 @@ function olOpts(list, o = {}){
   return `<div class="olOpts">${list.map((x, j) => { const s = typeof x === "string" && !exS(x) ? null : exS(x);
     const cls = o.ok != null ? (j === o.ok ? "good" : j === o.mine ? "badc" : "") : j === o.mine ? "on" : "";
     return `<button class="rsOpt ${cls}" data-opt="${j}" ${o.lock ? "disabled" : ""}><div class="tx"><b>${esc(s ? showT(s) : String(x))}</b>${s ? `<span>${esc(showA(s))}</span>` : ""}</div></button>`; }).join("")}</div>`;
+}
+// „Nächster Zug“ drückt die Person, die dran war (wer: id). Der Host nur, wenn diese Person nicht mehr im Raum ist.
+// Mitspieler schreiben next = Runde in den Raum, das Host-Handy führt den Zug dann aus.
+const olNextBtn = (st, host, wer, label) => wer === blPid() || (host && !st.players?.[wer]) ? `<button class="btn" id="olNext">${label}</button>`
+  : `<div class="small" style="text-align:center;margin:10px 0">${olName(st, wer)} startet den nächsten Zug</div>`;
+function olNextBind(st, host, go, tag){
+  $("#olNext")?.addEventListener("click", () => { $("#olNext").disabled = true; if (host) go(); else olPatch({ next: st.round }).catch(() => { $("#olNext").disabled = false; }); });
+  if (host && st.phase === "reveal" && st.next === st.round && olOnce(tag + "next" + st.round)) go();
 }
 const olRank = (P, val) => [...P].sort((a, b) => val(b) - val(a));
 // Online: uneinholbar? → „Ergebnis“ statt nächster Runde; early wird im Raum gespeichert und am Ende angezeigt
@@ -4947,35 +4969,53 @@ const PJ = {
 
 // ---------- Intro-Sprint online: kurze Ausschnitte, vier Antworten, wer zuerst richtig tippt ----------
 const SPR_ST = () => SPIELMODI.find(m => m.id === "sprint")?.app.stufen || [[3, 3], [7, 2], [15, 1]];
+// Intro-Sprint online: 15 Sekunden für alle gleichzeitig, eine gemeinsame Uhr. Punkte nach Zeit der eigenen richtigen Antwort.
+const SPR_MAX = 15;
+const SPR_PTS = sec => { const S = SPR_ST(); for (const [s, p] of S) if (sec <= s) return p; return 0; };   // ≤3 s: 3 · ≤7 s: 2 · ≤15 s: 1 · danach 0
 const SPR = {
   async start(){ const h = olHost(); h.deck = olPool(); olSave(); await SPR.round(1); },
   async round(r){ const h = olHost(); h.song = h.deck.pop(); const opts = olChoices(h.song, h.deck.slice(-60)); h.ok = opts.indexOf(h.song); olSave();
-    await olPatch({ phase: "play", round: r, stage: 0, opts, ans: null, rev: null }); SPR.play(0); },
-  play(k){ const s = SPR_ST()[k]; exPlay(olHost().song, { pos: 0, stopMs: s[0] * 1000 }); },
-  async reveal(st, P, win){ const h = olHost(); if (!olOnce("spr" + st.round)) return;
-    const pts = win ? (SPR_ST()[st.ans[win].k] || SPR_ST()[0])[1] : 0, up = { phase: "reveal", rev: { k: h.song, ok: h.ok, win: win || null, pts } };
-    if (win) up[`players/${win}/pts`] = (st.players[win].pts || 0) + pts;
+    await olPatch({ phase: "play", round: r, stage: null, start: SVT, opts, ans: null, rev: null }); exPlay(h.song, { pos: 0, stopMs: SPR_MAX * 1000 }); },
+  async reveal(st, P){ const h = olHost(); if (!olOnce("spr" + st.round)) return; clearTimeout(bl.sprT);
+    const ans = olIn(st, "ans"), res = {}, up = { phase: "reveal", rev: { k: h.song, ok: h.ok, res } };
+    for (const p of P) { const a = ans[p.id]; if (!a) { res[p.id] = { o: -1, s: null, pts: 0 }; continue; }
+      const sec = Math.max(0, ((a.t || 0) - (st.start || 0)) / 1000), right = a.o === h.ok, pts = right ? SPR_PTS(sec) : 0;
+      res[p.id] = { o: a.o, s: Math.round(sec * 10) / 10, pts, ok: right };
+      if (pts) up[`players/${p.id}/pts`] = (st.players[p.id].pts || 0) + pts; }
     await olPatch(up); },
   render(box, st, P, host){
-    const Z = st.cfg?.v || 15, S = SPR_ST(), k = Math.min(S.length - 1, Math.max(0, Math.floor(Number(st.stage) || 0))), ans = olIn(st, "ans"), mine = ans[blPid()], rv = st.rev || {}, h0 = olHost();
+    const Z = st.cfg?.v || 15, ans = olIn(st, "ans"), mine = ans[blPid()], rv = st.rev || {}, me = blPid();
+    clearInterval(bl.sprIv);
+    // gemeinsame Uhr: Start der Runde (Server-Zeit) – lokal ab dem ersten Sehen der Runde gezählt
+    bl.sprSeen ??= {}; const key = bl.code + "|" + st.round; if (st.phase === "play" && !bl.sprSeen[key]) bl.sprSeen[key] = Date.now();
+    const t0 = bl.sprSeen[key] || Date.now(), left = () => Math.max(0, SPR_MAX - (Date.now() - t0) / 1000);
     let h = exTop(st.phase === "end" ? "Spiel vorbei" : `Song ${st.round} · bis ${Z} Punkte`) + olScore(P, st);
-    if (st.phase === "play") h += `<div class="panel" style="text-align:center"><b>Stufe ${k + 1}: ${S[k][0]} Sekunden</b><div class="small">richtig jetzt: ${S[k][1]} ${S[k][1] === 1 ? "Punkt" : "Punkte"} · jeder hat einen Versuch pro Song</div></div>`
-      + olPlayBtn(host, h0.song) + `<div id="exMsg"></div>`
-      + (mine ? `<div class="panel small" style="text-align:center">Antwort abgegeben – warte auf die Auflösung</div>` : "")
+    if (st.phase === "play") h += `<div class="sprClock"><div class="sprNum" id="sprNum">${Math.ceil(left())}</div><div class="sprBar"><i id="sprBar" style="width:${left() / SPR_MAX * 100}%"></i></div>
+        <div class="small" id="sprPts">${mine ? `Antwort abgegeben – warte auf die anderen (${Object.keys(ans).length}/${P.length})` : `Jetzt richtig: ${SPR_PTS(SPR_MAX - left())} ${SPR_PTS(SPR_MAX - left()) === 1 ? "Punkt" : "Punkte"}`}</div></div>`
+      + olPlayBtn(host, olHost().song) + `<div id="exMsg"></div>`
       + olOpts(st.opts || [], { mine: mine?.o, lock: !!mine })
-      + (host ? (k < S.length - 1 ? `<button class="btn sec" id="spMore">Länger hören (${S[k + 1][0]} s · ${S[k + 1][1]} ${S[k + 1][1] === 1 ? "Punkt" : "Punkte"})</button>` : "") + `<button class="btn sec" id="spRev">Auflösen</button>` : "");
-    else if (st.phase === "reveal") h += `<div class="zsRes ${rv.win ? "ok" : "no"}"><div class="zsV">${rv.win ? `${olName(st, rv.win)} wusste es! +${rv.pts}` : "Niemand hat's erkannt"}</div>${rv.k ? exCard(rv.k) : ""}</div>`
-      + olOpts(st.opts || [], { ok: rv.ok, mine: mine?.o, lock: true }) + `<div id="exMsg"></div>`
-      + (host ? `<button class="btn" id="spNext">${P.some(p => (p.pts || 0) >= Z) ? "Ergebnis" : "Nächster Song →"}</button>` : "");
+      + `<div class="small" style="text-align:center;margin-top:6px">Alle raten gleichzeitig · bis 3 s: 3 Punkte · bis 7 s: 2 · bis 15 s: 1 · falsch oder zu spät: 0</div>`
+      + (host ? `<button class="btn sec" id="spRev">Auflösen</button>` : "");
+    else if (st.phase === "reveal") { const R = rv.res || {}, my = R[me];
+      h += `<div class="zsRes ${my?.pts ? "ok" : "no"}"><div class="zsV">${my ? (my.pts ? `✓ Richtig nach ${my.s} s – +${my.pts}` : my.o < 0 ? "Keine Antwort" : `✗ Falsch (nach ${my.s} s)`) : "Aufgelöst"}</div>${rv.k ? exCard(rv.k) : ""}</div>`
+        + `<div class="panel">${[...P].sort((a, b) => (R[b.id]?.pts || 0) - (R[a.id]?.pts || 0) || (R[a.id]?.s ?? 99) - (R[b.id]?.s ?? 99)).map(p => { const x = R[p.id] || {};
+          return `<div class="row" style="padding:4px 0"><span>${olTag(P, st, p.id)}</span><span class="small">${x.o == null || x.o < 0 ? "keine Antwort" : (x.ok ? "richtig" : "falsch") + ` · ${x.s} s`}${x.pts ? ` · <b style="color:#9be15d">+${x.pts}</b>` : ""}</span></div>`; }).join("")}</div>`
+        + olOpts(st.opts || [], { ok: rv.ok, mine: mine?.o, lock: true }) + `<div id="exMsg"></div>`
+        + (host ? `<button class="btn" id="spNext">${P.some(p => (p.pts || 0) >= Z) ? "Ergebnis" : "Nächster Song →"}</button>` : ""); }
     else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte");
-    box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { opts: null, ans: null, rev: null });
-    box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { if (mine || st.phase !== "play") return; box.querySelectorAll("[data-opt]").forEach(x => x.disabled = true); b.classList.add("on"); olPut(`ans/${blPid()}`, { o: +b.dataset.opt, t: SVT, r: st.round, k }); });
-    $("#spMore")?.addEventListener("click", async () => { await olPatch({ stage: k + 1 }); SPR.play(k + 1); });
-    $("#spRev")?.addEventListener("click", () => SPR.reveal(st, P, null));
+    box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { opts: null, ans: null, rev: null, start: null });
+    box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { if (mine || st.phase !== "play" || left() <= 0) return; box.querySelectorAll("[data-opt]").forEach(x => x.disabled = true); b.classList.add("on"); olPut(`ans/${me}`, { o: +b.dataset.opt, t: SVT, r: st.round }); });
+    $("#spRev")?.addEventListener("click", () => SPR.reveal(st, P));
     $("#spNext")?.addEventListener("click", () => P.some(p => (p.pts || 0) >= Z) ? olPatch({ phase: "end" }) : SPR.round(st.round + 1));
-    if (host && st.phase === "play") {   // erste richtige Antwort gewinnt; haben alle falsch getippt: auflösen
-      const right = Object.entries(ans).filter(([, a]) => a.o === h0.ok && a.t).sort((a, b) => a[1].t - b[1].t)[0];
-      if (right) SPR.reveal(st, P, right[0]); else if (Object.keys(ans).length >= P.length) SPR.reveal(st, P, null);
+    if (st.phase === "play") {
+      bl.sprIv = setInterval(() => { const l = left(), n = $("#sprNum"), b = $("#sprBar"), pt = $("#sprPts");
+        if (!n) return clearInterval(bl.sprIv); n.textContent = Math.ceil(l); b.style.width = (l / SPR_MAX * 100) + "%"; n.classList.toggle("low", l <= 3);
+        if (pt && !mine) pt.textContent = l > 0 ? `Jetzt richtig: ${SPR_PTS(SPR_MAX - l)} ${SPR_PTS(SPR_MAX - l) === 1 ? "Punkt" : "Punkte"}` : "Zeit ist um";
+        if (l <= 0) { clearInterval(bl.sprIv); box.querySelectorAll("[data-opt]").forEach(x => x.disabled = true); } }, 200);
+      if (host) {   // alle haben geantwortet oder die Zeit ist um (+1 s Puffer für späte Antworten)
+        if (Object.keys(ans).length >= P.length) SPR.reveal(st, P);
+        else { clearTimeout(bl.sprT); bl.sprT = setTimeout(() => { if (bl.st?.phase === "play" && bl.st.round === st.round) SPR.reveal(bl.st, blPlayers()); }, Math.max(0, left() * 1000) + 1000); }
+      }
     }
   },
 };
@@ -5018,7 +5058,7 @@ const POK = {
 const DJO = {
   async start(st, P){ const h = olHost(); h.deck = olPool(); olSave(); await DJO.round(1, P); },
   async round(r, P){ const h = olHost(); h.song = h.deck.pop(); olSave();
-    await olPatch({ phase: "dj", round: r, dj: P[(r - 1) % P.length].id, secret: { k: h.song }, claim: null, vote: null, rev: null }); },
+    await olPatch({ phase: "dj", round: r, dj: P[(r - 1) % P.length].id, secret: { k: h.song }, claim: null, vote: null, rev: null, next: null }); },
   async reveal(st, P){ if (!olOnce("dj" + st.round)) return;
     const y = exS(st.secret.k).y, truth = st.claim === y, votes = olIn(st, "vote"), up = { phase: "reveal", rev: { truth } }; let fooled = 0;
     for (const [id, v] of Object.entries(votes)) { if (v.v === truth) up[`players/${id}/pts`] = (st.players[id].pts || 0) + 1; else fooled++; }
@@ -5041,13 +5081,13 @@ const DJO = {
     } else if (st.phase === "reveal") h += `<div class="zsRes ${rv.truth ? "ok" : "no"}"><div class="zsV">${rv.truth ? "✓ Das war die Wahrheit!" : `Gelogen! Gesagt: ${st.claim}`}</div>${exCard(st.secret.k)}</div>
       <div class="panel">${others.map(p => `<div class="row" style="padding:4px 0"><span>${olTag(P, st, p.id)}</span><span class="small">${votes[p.id] ? (votes[p.id].v ? "glaubte es" : "rief „Gelogen!“") + (votes[p.id].v === rv.truth ? ` · <b style="color:#9be15d">+1</b>` : " · reingelegt") : "keine Wahl"}</span></div>`).join("")}
         <div class="row" style="padding:4px 0"><span>${olTag(P, st, st.dj)} (DJ)</span><span class="small">${rv.fooled ? `<b style="color:#9be15d">+${rv.fooled}</b> fürs Reinlegen` : "niemanden reingelegt"}</span></div></div><div id="exMsg"></div>`
-      + (host ? `<button class="btn" id="djNext2">${st.round >= R || olGone(P, R - st.round, Math.max(1, P.length - 1)) ? "Ergebnis" : "Nächster DJ →"}</button>` : "");
+      + olNextBtn(st, host, st.dj, st.round >= R || olGone(P, R - st.round, Math.max(1, P.length - 1)) ? "Ergebnis" : "Nächster DJ →");
     else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte");
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { secret: null, claim: null, vote: null, rev: null });
     box.querySelectorAll("[data-cl]").forEach(b => b.onclick = () => olPatch({ claim: +b.dataset.cl, phase: "vote" }).catch(() => {}));
     box.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { box.querySelectorAll("[data-v]").forEach(x => x.disabled = true); olPut(`vote/${blPid()}`, { v: b.dataset.v === "1", r: st.round }); });
     $("#djRev2")?.addEventListener("click", () => DJO.reveal(st, P));
-    $("#djNext2")?.addEventListener("click", () => { const g = st.round < R && olGone(P, R - st.round, Math.max(1, P.length - 1)); st.round >= R || g ? olPatch(g ? olEarly(g, st.round, R) : { phase: "end" }) : DJO.round(st.round + 1, P); });
+    olNextBind(st, host, () => { const g = st.round < R && olGone(P, R - st.round, Math.max(1, P.length - 1)); st.round >= R || g ? olPatch(g ? olEarly(g, st.round, R) : { phase: "end" }) : DJO.round(st.round + 1, P); }, "dj");
     if (host && st.phase === "vote" && olOnce("djplay" + st.round)) exPlay(st.secret.k);
     if (host && st.phase === "vote" && Object.keys(votes).length >= others.length) DJO.reveal(st, P);
   },
@@ -5091,7 +5131,7 @@ const DUEL = {
   async start(st, P){ const h = olHost(); h.deck = olPool(); olSave(); const up = {};
     P.forEach(p => { const k = h.deck.pop(); up[`players/${p.id}/tl`] = [{ k, y: exS(k).y }]; up[`players/${p.id}/m`] = 2; }); await olPatch(up); await DUEL.round(1, P[0].id); },
   async round(r, turn){ const h = olHost(); h.song = h.deck.pop(); const opts = olChoices(h.song, h.deck.slice(-60)); h.ok = opts.indexOf(h.song); olSave();
-    await olPatch({ phase: "play", round: r, turn, opts, pick: null, steal: null, tit: null, rev: null }); exPlay(h.song); },
+    await olPatch({ phase: "play", round: r, turn, opts, pick: null, steal: null, tit: null, rev: null, next: null }); exPlay(h.song); },
   async reveal(st, P){ const h = olHost(); if (!olOnce("du" + st.round)) return;
     const k = h.song, y = exS(k).y, a = st.turn, o = P.find(p => p.id !== a)?.id, pa = st.players[a], po = st.players[o], ta = pa.tl || [], up = { phase: "reveal" };
     const pick = st.pick, steal = st.steal?.r === st.round ? st.steal : null, ok = olOk(ta, pick.i, y); let stolen = false;
@@ -5100,7 +5140,7 @@ const DUEL = {
     let mo = po.m ?? 2, ma = pa.m ?? 2; if (steal && steal.i >= 0) mo--;
     const tit = olIn(st, "tit"); if (tit[a]?.o === h.ok) ma = Math.min(5, ma + 1); if (tit[o]?.o === h.ok) mo = Math.min(5, mo + 1);
     up[`players/${a}/m`] = ma; up[`players/${o}/m`] = Math.max(0, mo);
-    up.rev = { k, y, ok, stolen, steal: steal?.i ?? -1, pick: pick.i, okOpt: h.ok, tit: Object.fromEntries(Object.entries(tit).map(([id, x]) => [id, x.o === h.ok])) };
+    up.rev = { k, y, ok, stolen, steal: steal?.i ?? -1, pick: pick.i, lbl: olGapLbl(ta, pick.i), slbl: steal && steal.i >= 0 ? olGapLbl(ta, steal.i) : null, okOpt: h.ok, tit: Object.fromEntries(Object.entries(tit).map(([id, x]) => [id, x.o === h.ok])) };
     await olPatch(up); },
   render(box, st, P, host){
     const Z = st.cfg?.v || 10, me = blPid(), a = st.turn, act = a === me, o = P.find(p => p.id !== a)?.id, ta = st.players[a]?.tl || [], rv = st.rev || {};
@@ -5112,16 +5152,17 @@ const DUEL = {
       if (!act && !steal) h += (st.players[me]?.m ?? 2) > 0 ? `<div class="panel small"><b>Klauen?</b> Tippe die Lücke, in die der Song wirklich gehört – oder <button class="btn sec small" id="duNo" style="width:auto;margin:4px 0 0">nicht klauen</button></div>` : `<button class="btn sec" id="duNo">Keine Marke – weiter</button>`;
       h += `<div class="small zsLbl">Zeitstrahl von ${olName(st, a)}</div>` + olLine(ta, { click: act ? !pick : !steal && (st.players[me]?.m ?? 2) > 0, mark: j => pick?.i === j ? `${olName(st, a)} legt hierhin` : steal?.i === j && !act ? "dein Klau" : "" });
       h += `<div class="panel"><b>Titel & Interpret?</b> <span class="small">richtig = +1 Marke (höchstens 5)</span>${olOpts(st.opts || [], { mine: myT?.o, lock: !!myT })}</div>`;
-    } else if (st.phase === "reveal" && rv.k) h += `<div class="zsRes ${rv.ok ? "ok" : "no"}"><div class="zsV">${rv.ok ? `✓ ${olName(st, a)} liegt richtig` : rv.stolen ? `Geklaut! ${olName(st, o)} bekommt die Karte` : "✗ Daneben – Karte ist raus"}</div>${exCard(rv.k)}</div>`
+    } else if (st.phase === "reveal" && rv.k) h += `<div class="zsRes ${rv.ok ? "ok" : "no"}"><div class="zsV">${rv.ok ? `✓ ${olName(st, a)} liegt richtig` : rv.stolen ? `Geklaut! ${olName(st, o)} bekommt die Karte` : "✗ Daneben – Karte ist raus"}</div>${exCard(rv.k)}`
+        + (rv.lbl ? `<div class="small" style="text-align:center;margin-top:6px">${act ? "Dein Tipp" : olName(st, a) + " hat gelegt"}: <b>${esc(rv.lbl)}</b>${rv.slbl ? ` · ${act ? olName(st, o) + " wollte klauen" : "Dein Klau"}: <b>${esc(rv.slbl)}</b>` : ""}</div>` : "") + `</div>`
       + `<div class="panel small">${P.map(p => `${olTag(P, st, p.id)} Titel: ${rv.tit?.[p.id] === undefined ? "–" : rv.tit[p.id] ? "✓ +1 Marke" : "✗"}`).join(" · ")}</div><div id="exMsg"></div>`
-      + (host ? `<button class="btn" id="duNext">${P.some(p => (p.tl || []).length >= Z) ? "Ergebnis" : "Nächster Zug →"}</button>` : "")
-      + P.map(p => `<div class="small zsLbl">Zeitstrahl von ${olName(st, p.id)}</div>` + olLine(p.tl || [])).join("");
+      + olNextBtn(st, host, a, P.some(p => (p.tl || []).length >= Z) ? "Ergebnis" : "Nächster Zug →")
+      + P.map(p => `<div class="small zsLbl">Zeitstrahl von ${olName(st, p.id)}</div>` + olLine(p.tl || [], p.id === a && !rv.ok && !rv.stolen ? { bad: j => j === rv.pick ? `${rv.y} gehört nicht hierhin` : "" } : {})).join("");
     else if (st.phase === "end") h += olEnd(P, st, p => (p.tl || []).length, "Karten") + P.map(p => `<div class="small zsLbl">Zeitstrahl von ${olName(st, p.id)}</div>` + olLine(p.tl || [])).join("");
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { opts: null, pick: null, steal: null, tit: null, rev: null });
     box.querySelectorAll("[data-gap]").forEach(b => b.onclick = () => { box.querySelectorAll("[data-gap]").forEach(x => x.disabled = true); olPut(act ? "pick" : "steal", { i: +b.dataset.gap, r: st.round }); });
     $("#duNo")?.addEventListener("click", () => olPut("steal", { i: -1, r: st.round }));
     box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { if (myT || st.phase !== "play") return; box.querySelectorAll("[data-opt]").forEach(x => x.disabled = true); olPut(`tit/${me}`, { o: +b.dataset.opt, r: st.round }); });
-    $("#duNext")?.addEventListener("click", () => P.some(p => (p.tl || []).length >= Z) ? olPatch({ phase: "end" }) : DUEL.round(st.round + 1, o));
+    olNextBind(st, host, () => P.some(p => (p.tl || []).length >= Z) ? olPatch({ phase: "end" }) : DUEL.round(st.round + 1, o), "du");
     if (host && st.phase === "play" && pick && steal) DUEL.reveal(st, P);
   },
 };
@@ -5132,12 +5173,15 @@ const WUN = {
     await WUN.round(1, P, 0, [{ k, y: exS(k).y }]); },
   async round(r, P, ti, tl){ const h = olHost(), years = [...new Set(ACTIVE.map(s => s.y))], ys = exShuf(years);
     let y, offers = [];
-    for (const cand of ys) { offers = exShuf(KATEGORIEN.filter(c => (byYearCat[c.id]?.[cand] || []).some(s => !h.used.includes(zsKey(s))))).slice(0, 3); if (offers.length >= 2) { y = cand; break; } }
+    let best = null;   // ein Jahr mit möglichst 5 Kategorien zur Auswahl
+    for (const cand of ys) { const o = exShuf(KATEGORIEN.filter(c => (byYearCat[c.id]?.[cand] || []).some(s => !h.used.includes(zsKey(s))))).slice(0, 5);
+      if (!best || o.length > best[1].length) best = [cand, o]; if (o.length >= 5) break; }
+    if (best && best[1].length >= 2) { y = best[0]; offers = best[1]; }
     h.offers = Object.fromEntries(offers.map(c => [c.id, zsKey(pickW(byYearCat[c.id][y].filter(s => !h.used.includes(zsKey(s)))))])); h.song = null; olSave();
     const act = P[ti % P.length].id, ch = P[(ti + P.length - 1) % P.length].id;
-    await olPatch({ phase: "choose", round: r, ti, turn: act, chooser: ch, offers: offers.map(c => c.id), choice: null, pick: null, rev: null, ...(tl ? { tl } : {}) }); },
+    await olPatch({ phase: "choose", round: r, ti, turn: act, chooser: ch, offers: offers.map(c => c.id), choice: null, pick: null, rev: null, next: null, ...(tl ? { tl } : {}) }); },
   async reveal(st, P){ const h = olHost(); if (!olOnce("wu" + st.round)) return;
-    const k = h.song, y = exS(k).y, tl = st.tl || [], ok = olOk(tl, st.pick.i, y), up = { phase: "reveal", rev: { k, ok, c: st.choice?.c, i: st.pick.i } };
+    const k = h.song, y = exS(k).y, tl = st.tl || [], ok = olOk(tl, st.pick.i, y), up = { phase: "reveal", rev: { k, ok, y, c: st.choice?.c, i: st.pick.i, lbl: olGapLbl(tl, st.pick.i) } };
     h.used.push(k); olSave();
     if (ok) { const [nt, j] = olIns(tl, k, y); up.tl = nt; up.rev.j = j; up[`players/${st.turn}/pts`] = (st.players[st.turn].pts || 0) + 1; }
     await olPatch(up); },
@@ -5145,17 +5189,19 @@ const WUN = {
     const Z = st.cfg?.v || 10, me = blPid(), act = st.turn === me, isCh = st.chooser === me, tl = st.tl || [], rv = st.rev || {}, pick = st.pick?.r === st.round ? st.pick : null;
     const done = (st.ti + 1) % P.length === 0 && P.some(p => (p.pts || 0) >= Z);   // erst am Ende einer Runde – jeder war gleich oft dran
     let h = exTop(st.phase === "end" ? "Spiel vorbei" : `${olName(st, st.turn)} ist dran · bis ${Z} Karten`) + olScore(P, st, p => (p.pts || 0) + " Karten", st.turn);
-    if (st.phase === "choose") h += isCh ? `<div class="rsYear"><div class="w">Du suchst für ${olName(st, st.turn)} die Kategorie aus – verdeckt:</div></div><div class="chips" style="justify-content:center">${(st.offers || []).map(c => `<button data-wc="${c}">${esc(CAT[c]?.name || c)}</button>`).join("")}</div>`
+    if (st.phase === "choose") h += isCh ? `<div class="rsYear"><div class="w">Du suchst für ${olName(st, st.turn)} die Kategorie aus – verdeckt:</div></div><div class="wuCats">${(st.offers || []).map(c => `<button class="wuCat" data-wc="${c}">${CAT[c] ? catDot(CAT[c]) : ""}<span>${esc(CAT[c]?.name || c)}</span></button>`).join("")}</div>`
       : exHid(`${olName(st, st.chooser)} wählt die Kategorie …`, act ? "Gleich läuft dein Song" : "");
-    else if (st.phase === "play") h += exHid(act ? "Du bist dran – Song läuft …" : `${olName(st, st.turn)} ordnet ein`, act ? (pick ? "Gelegt – gleich wird aufgelöst" : "Tippe die Lücke im Zeitstrahl") : isCh ? `Du hast „${esc(CAT[st.choice?.c]?.name || "")}“ gewählt` : "") + olPlayBtn(host, olHost().song) + `<div id="exMsg"></div>`
+    else if (st.phase === "play") h += exHid(act ? "Du bist dran – Song läuft …" : `${olName(st, st.turn)} ordnet ein`, act ? (pick ? "Gelegt – gleich wird aufgelöst" : "Tippe die Lücke im Zeitstrahl") : isCh ? `Du hast „${esc(CAT[st.choice?.c]?.name || "")}“ gewählt` : "")
+      + (act && CAT[st.choice?.c] ? `<div class="wuGot">${catDot(CAT[st.choice.c])}<div><div class="small">${olName(st, st.chooser)} hat für dich gewählt:</div><b>${esc(CAT[st.choice.c].name)}</b></div></div>` : "")
+      + olPlayBtn(host, olHost().song) + `<div id="exMsg"></div>`
       + olLine(tl, { click: act && !pick, mark: j => pick?.i === j ? `${olName(st, st.turn)} legt hierhin` : "" });
-    else if (st.phase === "reveal" && rv.k) h += `<div class="zsRes ${rv.ok ? "ok" : "no"}"><div class="zsV">${rv.ok ? `✓ Richtig – die Karte zählt für ${olName(st, st.turn)}` : "✗ Daneben – Karte ist raus"}</div>${exCard(rv.k)}<div class="small" style="text-align:center;margin-top:6px">Kategorie: ${esc(CAT[rv.c]?.name || "")}</div></div><div id="exMsg"></div>`
-      + (host ? `<button class="btn" id="wuNext">${done ? "Ergebnis" : "Nächster Zug →"}</button>` : "") + olLine(tl, { hi: rv.j });
+    else if (st.phase === "reveal" && rv.k) h += `<div class="zsRes ${rv.ok ? "ok" : "no"}"><div class="zsV">${rv.ok ? `✓ Richtig – die Karte zählt für ${olName(st, st.turn)}` : "✗ Daneben – Karte ist raus"}</div>${exCard(rv.k)}<div class="small" style="text-align:center;margin-top:6px">${act ? "Dein Tipp" : olName(st, st.turn) + " hat gelegt"}: <b>${esc(rv.lbl || "")}</b> · Kategorie: ${esc(CAT[rv.c]?.name || "")}</div></div><div id="exMsg"></div>`
+      + olNextBtn(st, host, st.turn, done ? "Ergebnis" : "Nächster Zug →") + olLine(tl, rv.ok ? { hi: rv.j } : { bad: j => j === rv.i ? `${rv.y ?? ""} gehört nicht hierhin` : "" });
     else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Karten") + olLine(tl);
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { tl: null, offers: null, choice: null, pick: null, rev: null });
     box.querySelectorAll("[data-wc]").forEach(b => b.onclick = () => olPatch({ choice: { c: b.dataset.wc }, phase: "play" }).catch(() => {}));
     box.querySelectorAll("[data-gap]").forEach(b => b.onclick = () => { box.querySelectorAll("[data-gap]").forEach(x => x.disabled = true); olPut("pick", { i: +b.dataset.gap, r: st.round }); });
-    $("#wuNext")?.addEventListener("click", () => done ? olPatch({ phase: "end" }) : WUN.round(st.round + 1, P, st.ti + 1));
+    olNextBind(st, host, () => done ? olPatch({ phase: "end" }) : WUN.round(st.round + 1, P, st.ti + 1), "wu");
     if (host && st.phase === "play" && olOnce("wuplay" + st.round)) { const h0 = olHost(); h0.song = h0.offers?.[st.choice?.c]; olSave(); if (h0.song) exPlay(h0.song); }
     if (host && st.phase === "play" && pick) WUN.reveal(st, P);
   },
