@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.30.1", d: "2026-12-07", e: [
+    ["fix", "Intro-Sprint: Kachel und Regeln zeigen jetzt „1–10 Personen“, weil es auch solo geht"],
+  ]},
   { v: "0.30.0", d: "2026-12-06", e: [
     ["neu", "Intro-Sprint solo: Im Spielmodus Intro-Sprint gibt es jetzt „Solo“ – 10 Songs, je 15 Sekunden gegen die Uhr, Punkte nach Tempo, mit Rekord"],
     ["fix", "Intro-Sprint online: Die Uhr startet erst, wenn der Song wirklich läuft. Ein noch laufender alter Song wird vor dem neuen sofort angehalten – so konnte man vorher den vorigen Song hören und falsch tippen (z. B. 99 Luftballons)"],

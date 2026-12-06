@@ -221,9 +221,9 @@ const SPIELMODI = [
     ],
   },
   {
-    id: "sprint", name: "Intro-Sprint", spieler: "2–10 Personen oder Teams", neu: true,
+    id: "sprint", name: "Intro-Sprint", spieler: "1–10 Personen oder Teams", neu: true,
     kurz: "Erst {s1} Sekunden, dann {s2}, dann {s3}: Wer früher richtig liegt, bekommt mehr Punkte.",
-    app: { typ: "sprint", ziel: 15, marken: null, teams: [2, 10], stufen: [ [3, 3], [7, 2], [15, 1] ], namen: "Team",
+    app: { typ: "sprint", ziel: 15, marken: null, teams: [1, 10], stufen: [ [3, 3], [7, 2], [15, 1] ], namen: "Team",
       aktionen: [ { label: "Erkannt", jeder: true, p: "stufe" }, { label: "Jahr exakt", jeder: true, p: 1 } ] },
     material: ["alle Jahreskarten"],
     vorbereitung: [
