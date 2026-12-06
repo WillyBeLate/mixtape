@@ -99,7 +99,7 @@ if (process.env.GH_TOKEN) {
       sum.undo = (sum.undo || 0) + 1;
     }
     if (sum.fix + sum.nospot + (sum.tvfix || 0) + (sum.jahr || 0) + (sum.undo || 0) === vorher) { sum.bad.push(it.number); continue; }  // nichts Gültiges drin
-    sum.issues.push(it.number);
+    sum.issues.push(it.number + ":" + it.updated_at);
   }
 }
 

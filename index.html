@@ -1328,7 +1328,7 @@ $("#devPickBtn").addEventListener("click", () => openDevPicker("#devPickBox"));
 const BK_SECRET = ["tok", "pkce", "ghTok"];
 // Gehört nur zu diesem Gerät (Spotify-Gerät, offene Online-Räume, Stille-Track, Kontingent) – wird nicht gesichert
 // und beim Laden einer Sicherung auf diesem Gerät beibehalten.
-const BK_DEVICE = ["myPhone", "lastDev", "blitzPid", "blitzRoom", "blitzSong", "blitzRnd", "zonHost", "olHost", "blitzHosted", "silentOk", "silentTry2", "spQuota", "fbUrl"];
+const BK_DEVICE = ["ghIss", "myPhone", "lastDev", "blitzPid", "blitzRoom", "blitzSong", "blitzRnd", "zonHost", "olHost", "blitzHosted", "silentOk", "silentTry2", "spQuota", "fbUrl"];
 const BK_SKIP = [...BK_SECRET, ...BK_DEVICE];
 async function backupNow(){
   store.set("bkLast", Date.now());
@@ -2626,16 +2626,32 @@ async function ghFlush(){
   if (!tok || ghBusy || !nQ(qq)) { renderGh(); return; }
   ghBusy = true;
   try {
-    const n = nQ(qq), tvf = qq.tvfix || {}, jr = qq.jahr || {}, un = qq.undo || {};
-    const body = `Automatisch aus der App gesendet (${new Date().toLocaleString("de-DE")}, Version ${APP_VERSION}).\n\n` +
-      Object.entries(qq.fix).map(([k, v]) => `- ✅ ${k} → ${v.name || ""} · ${v.artist || ""}`).join("\n") + (qq.nospot.length ? "\n" + qq.nospot.map(k => `- 🚫 ${k} (gibt es bei Spotify nicht)`).join("\n") : "") +
-      (Object.keys(tvf).length ? "\n" + Object.entries(tvf).map(([k, v]) => `- 📺 ${k} → ${v.name || ""} · ${v.artist || ""}`).join("\n") : "") +
-      (Object.keys(jr).length ? "\n" + Object.entries(jr).map(([k, v]) => `- 📅 ${k} → Jahr ${v} (von Hand geprüft)`).join("\n") : "") +
-      (Object.keys(un).length ? "\n" + Object.keys(un).map(k => `- ↩️ ${k} (Entscheidung zurückgenommen)`).join("\n") : "") +
-      "\n\n```json\n" + JSON.stringify({ v: 1, fix: qq.fix, nospot: qq.nospot, tvfix: tvf, jahr: jr, undo: un }) + "\n```";
-    const r = await fetch(`https://api.github.com/repos/${GH_REPO}/issues`, { method: "POST",
-      headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
-      body: JSON.stringify({ title: `[mixtape-auto] ${n} Korrektur${n === 1 ? "" : "en"}`, body }) });
+    const n = nQ(qq), H = { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
+    // Alles eines Tages kommt in EIN Issue (Sammelmeldung) – sonst gibt es pro Entscheidung eine GitHub-Mail
+    const heute = new Date().toISOString().slice(0, 10), iss = store.get("ghIss", null);
+    let alt = null;
+    if (iss?.day === heute) { const g = await fetch(`https://api.github.com/repos/${GH_REPO}/issues/${iss.nr}`, { headers: H }).catch(() => null);
+      const j = g?.ok ? await g.json() : null; if (j?.state === "open") { const m = (j.body || "").match(/```json\s*([\s\S]*?)```/); try { alt = m ? JSON.parse(m[1]) : null; } catch(e) {} } }
+    const D = alt ? { fix: { ...(alt.fix || {}) }, nospot: [...(alt.nospot || [])], tvfix: { ...(alt.tvfix || {}) }, jahr: { ...(alt.jahr || {}) }, undo: { ...(alt.undo || {}) } } : { fix: {}, nospot: [], tvfix: {}, jahr: {}, undo: {} };
+    for (const [k, v] of Object.entries(qq.fix || {})) { D.fix[k] = v; D.nospot = D.nospot.filter(x => x !== k); delete D.undo[k]; }
+    for (const k of qq.nospot || []) { if (!D.nospot.includes(k)) D.nospot.push(k); delete D.fix[k]; delete D.undo[k]; }
+    for (const [k, v] of Object.entries(qq.tvfix || {})) D.tvfix[k] = v;
+    for (const [k, v] of Object.entries(qq.jahr || {})) { D.jahr[k] = v; delete D.undo[k]; }
+    for (const [k, v] of Object.entries(qq.undo || {})) {   // noch nicht verarbeitete Entscheidung aus demselben Sammel-Issue → einfach wieder streichen
+      const hatte = v.typ === "j" ? k in D.jahr : (k in D.fix || D.nospot.includes(k));
+      if (hatte) { if (v.typ === "j") delete D.jahr[k]; else { delete D.fix[k]; D.nospot = D.nospot.filter(x => x !== k); } } else D.undo[k] = v; }
+    const tvf = qq.tvfix || {}, jr = qq.jahr || {}, un = qq.undo || {};
+    const nAll = Object.keys(D.fix).length + D.nospot.length + Object.keys(D.tvfix).length + Object.keys(D.jahr).length + Object.keys(D.undo).length;
+    const body = `Automatisch aus der App gesendet (zuletzt ${new Date().toLocaleString("de-DE")}, Version ${APP_VERSION}). Sammelmeldung für ${heute}.\n\n` +
+      Object.entries(D.fix).map(([k, v]) => `- ✅ ${k} → ${v.name || ""} · ${v.artist || ""}`).join("\n") + (D.nospot.length ? "\n" + D.nospot.map(k => `- 🚫 ${k} (gibt es bei Spotify nicht)`).join("\n") : "") +
+      (Object.keys(D.tvfix).length ? "\n" + Object.entries(D.tvfix).map(([k, v]) => `- 📺 ${k} → ${v.name || ""} · ${v.artist || ""}`).join("\n") : "") +
+      (Object.keys(D.jahr).length ? "\n" + Object.entries(D.jahr).map(([k, v]) => `- 📅 ${k} → Jahr ${v} (von Hand geprüft)`).join("\n") : "") +
+      (Object.keys(D.undo).length ? "\n" + Object.keys(D.undo).map(k => `- ↩️ ${k} (Entscheidung zurückgenommen)`).join("\n") : "") +
+      "\n\n```json\n" + JSON.stringify({ v: 1, ...D }) + "\n```";
+    const title = `[mixtape-auto] ${heute}: ${nAll} Korrektur${nAll === 1 ? "" : "en"}`;
+    const r = alt ? await fetch(`https://api.github.com/repos/${GH_REPO}/issues/${iss.nr}`, { method: "PATCH", headers: H, body: JSON.stringify({ title, body }) })
+                  : await fetch(`https://api.github.com/repos/${GH_REPO}/issues`, { method: "POST", headers: H, body: JSON.stringify({ title, body }) });
+    if (r.ok && !alt) { const j = await r.json().catch(() => null); if (j?.number) store.set("ghIss", { nr: j.number, day: heute }); }
     if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "Schlüssel ungültig oder ohne Recht auf Issues" : "GitHub " + r.status);
     // Nur das Gesendete aus der Warteschlange nehmen – was währenddessen dazukam, bleibt für den nächsten Versand
     const cur = store.get("ghQ", null) || { fix: {}, nospot: [] };

@@ -66,9 +66,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for n in $(cat tools/.issues 2>/dev/null); do
-            gh issue comment "$n" -R "${{ github.repository }}" -b "✅ Übernommen in der nächtlichen Prüfung." || true
-            gh issue close "$n" -R "${{ github.repository }}" || true
+          # Nur schließen, wenn das Issue seit dem Lesen nicht mehr ergänzt wurde (Sammelmeldung) – sonst bleibt es für die nächste Nacht offen
+          for e in $(cat tools/.issues 2>/dev/null); do
+            n="${e%%:*}"; u="${e#*:}"
+            jetzt=$(gh api "repos/${{ github.repository }}/issues/$n" --jq .updated_at 2>/dev/null || echo "")
+            if [ "$n" = "$u" ] || [ "$jetzt" = "$u" ]; then gh issue close "$n" -R "${{ github.repository }}" || true; else echo "Issue $n wurde zwischendurch ergänzt – bleibt offen"; fi
           done
           for n in $(cat tools/.bad 2>/dev/null); do
             gh issue comment "$n" -R "${{ github.repository }}" -b "⚠️ Diese Meldung konnte nicht gelesen werden (kein gültiger Korrektur-Block). Bitte in der App erneut über „Falscher Song?“ melden." || true
