@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.30.2", d: "2026-12-07", e: [
+    ["change", "Regeln zum Intro-Sprint: Solo- und Online-Variante ohne Karten erwähnt"],
+  ]},
   { v: "0.30.1", d: "2026-12-07", e: [
     ["fix", "Intro-Sprint: Kachel und Regeln zeigen jetzt „1–10 Personen“, weil es auch solo geht"],
   ]},

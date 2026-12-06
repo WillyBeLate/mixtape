@@ -228,6 +228,7 @@ const SPIELMODI = [
     material: ["alle Jahreskarten"],
     vorbereitung: [
       "Spielt einzeln oder in Teams. Mischt die Jahreskarten und legt sie mit dem QR-Code nach oben bereit.",
+      "Ohne Karten geht es auch: Im Mix-Schritt „Solo“ wählen (allein gegen die Uhr, 15 Sekunden pro Song, vier Antworten) oder „Online“ (jeder am eigenen Handy, alle raten gleichzeitig).",
     ],
     ablauf: [
       "Scannt die oberste Karte. Mixtape spielt nur die ersten {s1} Sekunden des Songs und stoppt dann.",
