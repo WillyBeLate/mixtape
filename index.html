@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.28.1"></script>
-<script src="regeln.js?v=0.28.1"></script>
-<script src="changelog.js?v=0.28.1"></script>
-<script src="geprueft.js?v=0.28.1"></script>
-<script src="ids.js?v=0.28.1"></script>
+<script src="daten.js?v=0.28.2"></script>
+<script src="regeln.js?v=0.28.2"></script>
+<script src="changelog.js?v=0.28.2"></script>
+<script src="geprueft.js?v=0.28.2"></script>
+<script src="ids.js?v=0.28.2"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -845,7 +845,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.28.1";
+const APP_VERSION = "0.28.2";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -4804,17 +4804,17 @@ async function zonResolve(st){
   const y = exS(k).y, ok = (i === 0 || tl[i - 1].y <= y) && (i >= tl.length || y <= tl[i].y);
   hand.shift(); let draw = false;
   if (ok) tl.splice(i, 0, { k, y }); else if (z.deck.length) { hand.push(z.deck.pop()); draw = true; }
-  zonSave(); exStop();
+  zonSave();   // Song läuft weiter, bis der nächste startet oder er zu Ende ist
   const up = { phase: "reveal", tl, reveal: { k, y, i, ok, who, draw }, left: z.deck.length, [`players/${who}/hand`]: hand.length };
   if (!hand.length) up.win = who;
   try { await fb(bl.code, "PATCH", up); } catch(e) {} bl.zbusy = false;
 }
 async function zonNext(st, P){
   bl.z ??= zonLoad(); const z = bl.z; if (!z) return;
-  if (st.win) return fb(bl.code, "PATCH", { phase: "end" }).catch(() => {});
+  if (st.win) return fb(bl.code, "PATCH", { phase: "end", next: null }).catch(() => {});
   const ids = P.map(p => p.id); let n = ids[(ids.indexOf(st.turn) + 1) % ids.length];
   for (let t = 0; t < ids.length && !(z.hands[n] || []).length; t++) n = ids[(ids.indexOf(n) + 1) % ids.length];
-  try { await fb(bl.code, "PATCH", { phase: "play", round: (st.round || 0) + 1, turn: n, pick: null, reveal: null }); exPlay(z.hands[n][0]); } catch(e) {}
+  try { await fb(bl.code, "PATCH", { phase: "play", round: (st.round || 0) + 1, turn: n, pick: null, reveal: null, next: null }); exPlay(z.hands[n][0]); } catch(e) {}
 }
 function zonRender(box, st, P, host){
   const me = blPid(), act = st.turn === me, actP = st.players?.[st.turn], tl = st.tl || [], rv = st.reveal || {};
@@ -4822,7 +4822,7 @@ function zonRender(box, st, P, host){
   const score = `<div class="zsPl ex">${P.map(p => `<div class="zsP ${p.id === st.turn ? "on" : ""}" style="--c:${col(p.id)}"><b>${esc(p.n)}${p.id === st.host ? " <span class=dw data-dw=music></span>" : ""}</b><span>${p.hand ?? "–"} ${(p.hand ?? 0) === 1 ? "Karte" : "Karten"}</span></div>`).join("")}</div>`;
   const pend = st.phase === "play" && st.pick?.r === st.round ? st.pick.i : -1;
   const row = (c, j) => !exS(c.k) ? "" : `<div class="zlRow ${st.phase !== "play" && rv.ok && j === rv.i ? "zlNew" : ""}"><b>${c.y}</b><span>${esc(showT(exS(c.k)))} · ${esc(showA(exS(c.k)))}</span></div>`;
-  const gap = j => st.phase === "play" && act && pend < 0 ? `<button class="zlGap" data-gap="${j}">hier einordnen</button>`
+  const gap = j => olSame(tl, j) && pend !== j && !(st.phase !== "play" && !rv.ok && rv.i === j) ? `<div class="zlSp"></div>` : st.phase === "play" && act && pend < 0 ? `<button class="zlGap" data-gap="${j}">hier einordnen</button>`
     : pend === j ? `<div class="zlGap on">${esc(actP?.n || "")} legt hierhin …</div>`
     : st.phase !== "play" && !rv.ok && rv.i === j ? `<div class="zlGap bad">${rv.y} gehört nicht hierhin</div>` : `<div class="zlSp"></div>`;
   const line = `<div class="zlLine">${tl.map((c, j) => gap(j) + row(c, j)).join("")}${gap(tl.length)}</div>`;
@@ -4834,7 +4834,7 @@ function zonRender(box, st, P, host){
   else head = `<div class="panel" style="text-align:center"><div style="font-size:44px"><span class=dw data-dw=trophy></span></div><h2 style="margin:6px 0">${esc(st.players?.[st.win]?.n || "?")} gewinnt!</h2><div class="small">Keine Karten mehr auf der Hand.</div></div>`;
   box.innerHTML = exTop(st.phase === "end" ? "Spiel vorbei" : `Zug ${st.round} · Stapel: ${st.left ?? "?"}`) + score + head + `<div id="exMsg"></div>
     ${st.win && st.phase === "reveal" ? `<div class="msg ok" style="text-align:center">${esc(st.players?.[st.win]?.n || "")} hat keine Karten mehr!</div>` : ""}
-    ${host && st.phase === "reveal" ? `<button class="btn" id="zlNext">${st.win ? "Ergebnis" : "Nächster Zug →"}</button>` : ""}
+    ${st.phase === "reveal" && (act || (host && !st.players?.[st.turn])) ? `<button class="btn" id="zlNext">${st.win ? "Ergebnis" : "Nächster Zug →"}</button>` : st.phase === "reveal" ? `<div class="small" style="text-align:center;margin:8px 0">${esc(actP?.n || "")} startet den nächsten Zug</div>` : ""}
     ${host && st.phase === "end" ? `<button class="btn" id="zlAgain">Nochmal – gleiche Leute</button>` : ""}
     <div class="small zsLbl">Zeitstrahl (${tl.length} ${tl.length === 1 ? "Karte" : "Karten"})</div>${line}
     <button class="btn sec" id="blQuit">${st.phase === "end" ? "Fertig – Raum " + (host ? "schließen" : "verlassen") : host ? "Raum schließen" : "Raum verlassen"}</button>`;
@@ -4842,7 +4842,7 @@ function zonRender(box, st, P, host){
   box.querySelectorAll("[data-gap]").forEach(b => b.onclick = async () => {
     box.querySelectorAll("[data-gap]").forEach(x => x.disabled = true);
     try { await fb(`${bl.code}/pick`, "PUT", { i: +b.dataset.gap, r: st.round }); } catch(e) { $("#exMsg").innerHTML = `<div class="msg warn">${esc(e.message)}</div>`; box.querySelectorAll("[data-gap]").forEach(x => x.disabled = false); } });
-  $("#zlNext")?.addEventListener("click", () => zonNext(st, P));
+  $("#zlNext")?.addEventListener("click", () => { $("#zlNext").disabled = true; host ? zonNext(st, P) : fb(bl.code, "PATCH", { next: st.round }).catch(() => { $("#zlNext").disabled = false; }); });
   $("#zlAgain")?.addEventListener("click", () => fb(bl.code, "PATCH", { phase: "lobby", round: 0, tl: null, pick: null, reveal: null, win: null }).catch(() => {}));
   $("#blQuit")?.addEventListener("click", async () => {
     const fertig = st.phase === "end";                                  // Spiel vorbei: ohne Rückfrage raus, danach zur Startseite
@@ -4851,6 +4851,7 @@ function zonRender(box, st, P, host){
     if (fertig) { store.del("olHost"); store.del("zonHost"); blLeave(); blClose(); return show("setup"); }
     store.del("zonHost"); blLeave(); blRender(box); });
   if (host && st.phase === "play" && pend >= 0) zonResolve(st);
+  if (host && st.phase === "reveal" && st.next === st.round && olOnce("zonNext" + st.round)) zonNext(st, P);   // Mitspieler hat „Nächster Zug“ gedrückt
 }
 
 // =====================================================================
@@ -4868,12 +4869,14 @@ const olName = (st, id) => esc(st.players?.[id]?.n || "?");
 const olTag = (P, st, id) => `<span class="rsWho rsMe" style="--c:${olCol(P, id)}">${olName(st, id)}</span>`;
 const olScore = (P, st, val = p => p.pts || 0, on = null) => `<div class="zsPl ex">${P.map(p => `<div class="zsP ${p.id === (on ?? blPid()) ? "on" : ""} ${p.out ? "out" : ""}" style="--c:${olCol(P, p.id)}"><b>${esc(p.n)}${p.id === st.host ? " <span class=dw data-dw=music></span>" : ""}</b><span>${val(p)}</span></div>`).join("")}</div>`;
 const olGapLbl = (tl, j) => !tl.length ? "irgendwo" : j === 0 ? "vor " + tl[0].y : j >= tl.length ? "nach " + tl.at(-1).y : `zwischen ${tl[j - 1].y} und ${tl[j].y}`;
+// Zwischen zwei Karten mit demselben Jahr gibt es keine eigene Lücke (davor/danach ist gleichwertig)
+const olSame = (tl, j) => j > 0 && j < tl.length && tl[j - 1].y === tl[j].y;
 const olOk = (tl, j, y) => (j === 0 || tl[j - 1].y <= y) && (j >= tl.length || y <= tl[j].y);
 const olIns = (tl, k, y) => { const t = [...tl]; let j = t.findIndex(c => c.y > y); if (j < 0) j = t.length; t.splice(j, 0, { k, y }); return [t, j]; };
 // Zeitstrahl mit Lücken. o.click: Lücken antippbar · o.mark(j): Text in der Lücke · o.hi: Index der neuen Karte
 function olLine(tl, o = {}){
   const row = (c, j) => !exS(c.k) ? "" : `<div class="zlRow ${o.hi === j ? "zlNew" : ""}"><b>${c.y}</b><span>${esc(showT(exS(c.k)))} · ${esc(showA(exS(c.k)))}</span></div>`;
-  const gap = j => o.click ? `<button class="zlGap" data-gap="${j}">hier einordnen</button>` : o.mark?.(j) ? `<div class="zlGap on">${o.mark(j)}</div>` : `<div class="zlSp"></div>`;
+  const gap = j => o.mark?.(j) ? `<div class="zlGap on">${o.mark(j)}</div>` : o.click && !olSame(tl, j) ? `<button class="zlGap" data-gap="${j}">hier einordnen</button>` : `<div class="zlSp"></div>`;
   return `<div class="zlLine">${tl.map((c, j) => gap(j) + row(c, j)).join("")}${gap(tl.length)}</div>`;
 }
 // Antwortauswahl (Songs oder Texte). o.mine: gewählter Index · o.ok: richtiger Index (nach Auflösen)

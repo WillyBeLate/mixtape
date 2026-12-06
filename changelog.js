@@ -4,6 +4,11 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.28.2", d: "2026-12-06", e: [
+    ["change", "Zeitstrahl (online): Zwischen zwei Karten mit demselben Jahr gibt es keine eigene Lücke mehr"],
+    ["change", "Zeitstrahl online: Der Song läuft nach dem Einordnen weiter, bis der nächste Zug startet oder er zu Ende ist"],
+    ["change", "Zeitstrahl online: „Nächster Zug“ drückt die Person, die gerade dran war – nicht mehr der Host"],
+  ]},
   { v: "0.28.1", d: "2026-12-06", e: [
     ["change", "Entscheidungen aus „Von Hand prüfen“ und „Falscher Song?“ landen pro Tag in einer einzigen Sammelmeldung – statt einer GitHub-Mail pro Song gibt es höchstens eine pro Nacht"],
   ]},
