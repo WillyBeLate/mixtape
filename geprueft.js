@@ -1090,7 +1090,6 @@ const MB_GEPRUEFT = {
   "Midnight City|M83": [2011, 2011],
   "Little Talks|Of Monsters and Men": [2011, 2011],
   "Breezeblocks|alt-J": [2012, 2012],
-  "Song für Liam|Kraftklub": [2012, null],
   "Chocolate|The 1975": [2013, 2013],
   "Take Me to Church|Hozier": [2013, 2013],
   "Cigarette Daydreams|Cage the Elephant": [2013, 2013],

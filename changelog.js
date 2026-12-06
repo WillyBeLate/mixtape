@@ -4,6 +4,13 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.28.1", d: "2026-12-06", e: [
+    ["fix", "Nachtprüfung ausgewertet: 32 Spotify-Versionen übernommen (u. a. Grace Kelly, Lollipop, Boten Anna, I Follow Rivers, Hollaback Girl, Il ragazzo della via Gluck, Pretty Paper), 5 falsche Versionen abgelehnt (Beggin – Remake 2024, Moonlight Shadow – W&W-Neuauflage, Der blaue Planet – Orchesterfassung, Wunder gescheh'n und Liebe ist – Kinderversionen)"],
+    ["fix", "Jahre korrigiert: Down in the Past 2004, Hollaback Girl 2004, Rock My Life 2002, Ich will nicht nach Berlin 2011, Chicago 2006, Wolke 7 2012, Nothin' on You 2009, Mama Said 2014, Little Bit 2007, Someday at Christmas 1966, Rette mich (Tokio Hotel) 2005"],
+    ["neu", "5 neue Filmmelodien: Jäger des verlorenen Schatzes, E.T., Sherlock Holmes, Inception, Interstellar"],
+    ["neu", "Ersatz für Songs, die es nicht bei Spotify gibt: Rez (Underworld), Grauschleier (Fehlfarben), Besuchen Sie Europa (Geier Sturzflug), Als ich den Punk erfand... (Die Ärzte)"],
+    ["fix", "Doppelten Eintrag „Song für Liam“ entfernt"],
+  ]},
   { v: "0.28.0", d: "2026-12-05", e: [
     ["neu", "Neue Kategorien: Skandinavien, Kinder- & Jugend-Hits (90er/2000er) und TikTok-Hits"],
     ["neu", "Neue Künstler-Kategorie Bruno Mars (inkl. Silk Sonic und Duetten)"],
