@@ -4,6 +4,10 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.30.0", d: "2026-12-06", e: [
+    ["neu", "Intro-Sprint solo: Im Spielmodus Intro-Sprint gibt es jetzt „Solo“ – 10 Songs, je 15 Sekunden gegen die Uhr, Punkte nach Tempo, mit Rekord"],
+    ["fix", "Intro-Sprint online: Die Uhr startet erst, wenn der Song wirklich läuft. Ein noch laufender alter Song wird vor dem neuen sofort angehalten – so konnte man vorher den vorigen Song hören und falsch tippen (z. B. 99 Luftballons)"],
+  ]},
   { v: "0.29.0", d: "2026-12-06", e: [
     ["neu", "Intro-Sprint online neu: Der Song läuft 15 Sekunden, alle raten gleichzeitig mit einer gemeinsamen Uhr. Punkte nach eigener Zeit: bis 3 s 3, bis 7 s 2, bis 15 s 1 – falsch oder zu spät 0"],
     ["neu", "Wunschkonzert: 5 Kategorien groß untereinander zur Auswahl; wer dran ist, sieht die gewählte Kategorie; nach dem Auflösen steht der eigene Tipp da, falsche Lücke wird rot markiert"],
