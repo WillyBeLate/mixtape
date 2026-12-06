@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.30.3", d: "2026-12-07", e: [
+    ["neu", "95 neue Songs für die kleinsten Kategorien: Eminem, Lady Gaga, Bruno Mars (inkl. Silk Sonic), Die Toten Hosen, Rihanna, Türkei, Finnland, Weihnachten und einzelne Künstler-Albumtracks"],
+  ]},
   { v: "0.30.2", d: "2026-12-07", e: [
     ["change", "Regeln zum Intro-Sprint: Solo- und Online-Variante ohne Karten erwähnt"],
   ]},
