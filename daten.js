@@ -2779,6 +2779,7 @@ const SONGS = [
   ["Wszystko czego dziś chcę", "Izabela Trojanowska", 1981, "PL", "polen"],
   ["Cykady na Cykladach", "Maanam", 1983, "PL", "polen"],
   ["Telefony", "Republika", 1983, "PL", "polen"],
+  ["Śmierć w bikini", "Republika", 1983, "PL", "polen"],
   ["Whisky", "Dżem", 1983, "PL", "polen"],
   ["Jaka róża, taki cierń", "Edyta Geppert", 1984, "PL", "polen"],
   ["Szklana pogoda", "Lombard", 1984, "PL", "polen"],
@@ -3872,7 +3873,7 @@ const SONGS = [
   ["Dilli Düdük", "Tarkan", 2007, "TR", "tuerkei"],
   // finnland
   ["Nothing Else Matters", "Apocalyptica", 1998, "FI", "finnland"],
-  ["Uprocking Beats", "Bomfunk MC's", 1999, "FI", "finnland"],
+  ["Uprocking Beats", "Bomfunk MC's", 1998, "FI", "finnland"],
   ["Buried Alive by Love", "HIM", 2003, "FI", "finnland"],
   ["Rip Out the Wings of a Butterfly", "HIM", 2005, "FI", "finnland"],
   ["Sail Away", "The Rasmus", 2005, "FI", "finnland"],
@@ -4041,6 +4042,8 @@ const PRUEFEN = {
 
 // Manuell bestätigt (Jahr gegen Quellen geprüft) – die Jahres-Prüfung meldet sie nicht mehr.
 const BESTAETIGT = new Set([
+  // Auswertung Nachtprüfung (08.12.2026)
+  "Uprocking Beats|Bomfunk MC's",
   // Auswertung Nachtprüfung (07.12.2026)
   "Abschied|Die Ärzte",
   "Schönen Gruß, auf Wiederseh'n|Die Toten Hosen",

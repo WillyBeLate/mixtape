@@ -551,7 +551,7 @@
    "zuletzt": "2026-12-08"
   },
   "Der blaue Planet|Karat": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7DjLOelPgEYGJlbIbyqmRt",
    "name": "Der blaue Planet feat. Karat - DJ Jauche Rework",
    "artist": "DJ Jauche, Karat",
@@ -564,7 +564,8 @@
    ],
    "abgelehnt": [
     "0KdDcIuGaisziLQAnlLMWV",
-    "0Dj4rORktu1dHmKCvaDubY"
+    "0Dj4rORktu1dHmKCvaDubY",
+    "7DjLOelPgEYGJlbIbyqmRt"
    ],
    "seit": "2026-12-06",
    "versuche": 3,
@@ -715,7 +716,7 @@
    "zuletzt": "2026-12-08"
   },
   "L'Été indien|Joe Dassin": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7MyEgZwQC45D6fnZ7HxuFr",
    "name": "L'été indien",
    "artist": "Hélène Ségara, Joe Dassin",
@@ -727,7 +728,8 @@
     "nur spätere Ausgabe (2013)"
    ],
    "abgelehnt": [
-    "01I1E3QvW34OMSBFMVyDuW"
+    "01I1E3QvW34OMSBFMVyDuW",
+    "7MyEgZwQC45D6fnZ7HxuFr"
    ],
    "seit": "2026-12-07",
    "versuche": 2,
@@ -751,46 +753,6 @@
    "runden": 2,
    "zuletzt": "2026-12-08"
   },
-  "Voyage, voyage|Desireless": {
-   "status": "unsicher",
-   "id": "2d8D7uk3tbAThjRkdfrx9c",
-   "name": "Voyage voyage",
-   "artist": "Desireless",
-   "album": "François",
-   "date": "1989-01-02",
-   "typ": "album",
-   "jahr": 1986,
-   "flags": [
-    "nur spätere Ausgabe (1989)"
-   ],
-   "abgelehnt": [
-    "6B7wYqT8cSGpfjSbbGSCDr"
-   ],
-   "seit": "2026-12-07",
-   "versuche": 2,
-   "runden": 2,
-   "zuletzt": "2026-12-08"
-  },
-  "On ira tous au paradis|Michel Polnareff": {
-   "status": "unsicher",
-   "id": "58bRgUVRgeHrrGfqR7v96k",
-   "name": "On ira tous au paradis",
-   "artist": "Michel Polnareff",
-   "album": "Best Of 2003",
-   "date": "2003-01-01",
-   "typ": "compilation",
-   "jahr": 1972,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "abgelehnt": [
-    "3kBGCpqIHfDcwAizgt90ro"
-   ],
-   "seit": "2026-12-07",
-   "versuche": 2,
-   "runden": 2,
-   "zuletzt": "2026-12-08"
-  },
   "Rockollection|Laurent Voulzy": {
    "status": "unsicher",
    "id": "5malKsHoNFj6KKcEzQrovt",
@@ -805,26 +767,6 @@
    ],
    "abgelehnt": [
     "5oDuys0a1afZDeaG1cDszA"
-   ],
-   "seit": "2026-12-07",
-   "versuche": 2,
-   "runden": 2,
-   "zuletzt": "2026-12-08"
-  },
-  "Aïcha|Khaled": {
-   "status": "unsicher",
-   "id": "0iUfdffYMExkR6S3kD3mMx",
-   "name": "Aïcha",
-   "artist": "Khaled",
-   "album": "Best Of",
-   "date": "2007-01-01",
-   "typ": "compilation",
-   "jahr": 1996,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "abgelehnt": [
-    "6PZkVSlivtN5VJRqfSo4S2"
    ],
    "seit": "2026-12-07",
    "versuche": 2,
@@ -1012,14 +954,6 @@
    "runden": 2,
    "zuletzt": "2026-12-08"
   },
-  "Uprocking Beats|Bomfunk MC's": {
-   "wir": 1999,
-   "mb": 1998,
-   "datum": "1998-12-17",
-   "seit": "2026-12-07",
-   "runden": 2,
-   "zuletzt": "2026-12-08"
-  },
   "Doop|Doop": {
    "wir": 1994,
    "mb": 1993,
@@ -1043,14 +977,6 @@
    "jahr": 1992,
    "land": "AT",
    "kategorien": "udo",
-   "rette": [],
-   "kuenstler": [],
-   "seit": "2026-12-06"
-  },
-  "Telefony|Republika": {
-   "jahr": 1983,
-   "land": "PL",
-   "kategorien": "polen",
    "rette": [],
    "kuenstler": [],
    "seit": "2026-12-06"
@@ -1612,55 +1538,6 @@
     }
    ],
    "seit": "2026-11-30"
-  },
-  "kids:Captain Future": {
-   "serie": "Captain Future",
-   "titel": "Captain Future",
-   "komponist": "Christian Bruhn",
-   "jahr": 1978,
-   "kandidaten": [
-    {
-     "id": "41tJrtF4DAYJO5sq9QBV3w",
-     "name": "Captain Future (Main Theme)",
-     "artist": "Christian Bruhn, TV Friends Forever",
-     "album": "TV Friends Forever - Der Original Sound Track: Captain Future",
-     "date": "2009-08-18",
-     "score": 11
-    },
-    {
-     "id": "5XvC1gshUgw9aR4Yp0NNRc",
-     "name": "Captain Future - Main Theme",
-     "artist": "Todd Canedy, Günther Gebauer, Mats Björklund, Kristian Schulze, Christian Bruhn, Erika Bruhn",
-     "album": "Happy Birthday Christian Bruhn (Seine Grössten Hits Für Kids!)",
-     "date": "2019-10-10",
-     "score": 11
-    },
-    {
-     "id": "6avlNwQhMiWoo8WcuOM0TT",
-     "name": "Captain Future (Titellied, Main Song)",
-     "artist": "Orchester Christian Bruhn, Christian Bruhn",
-     "album": "TV Friends Forever - TV Hits For Kids",
-     "date": "2009-04-21",
-     "score": 11
-    },
-    {
-     "id": "7gzubxo5KPDuTMx7pFyQPg",
-     "name": "Captain Future: Titellied",
-     "artist": "Orchester Christian Bruhn",
-     "album": "Kinderfilmhits",
-     "date": "2005-11-04",
-     "score": 11
-    },
-    {
-     "id": "5AdGdRGe2nhwVrRaEj67DJ",
-     "name": "Captain Future - Titellied, Main Song",
-     "artist": "Orchester Christian Bruhn, Christian Bruhn",
-     "album": "Weihnachtsspass Mit Pippi & Friends - TV Friends Forever",
-     "date": "2010-10-15",
-     "score": 11
-    }
-   ],
-   "seit": "2026-12-03"
   },
   "kids:Die Fraggles": {
    "serie": "Die Fraggles",

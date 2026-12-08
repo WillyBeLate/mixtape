@@ -4,6 +4,10 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.31.2", d: "2026-12-08", e: [
+    ["fix", "Nachtprüfung ausgewertet: Spotify-Versionen für Voyage, voyage, Aïcha und On ira tous au paradis übernommen, Titelmelodie von Captain Future ergänzt; Remix von Der blaue Planet und Duett-Version von L'Été indien abgelehnt"],
+    ["fix", "Jahr korrigiert: Uprocking Beats (Bomfunk MC's) 1998; neuer Song Śmierć w bikini (Republika) als Ersatz für Telefony"],
+  ]},
   { v: "0.31.1", d: "2026-12-07", e: [
     ["fix", "Nachtprüfung ausgewertet: 32 Spotify-Versionen übernommen (u. a. La Vie en rose, Non, je ne regrette rien, Ne me quitte pas, Comme d'habitude, Les lacs du Connemara, Mistral gagnant, Beggin, Märchenprinz, Rez), 10 falsche Versionen abgelehnt (Live-, Remix-, Duett- und Neuaufnahmen, z. B. Que je t'aime, Aïcha, Voyage, voyage, Rockollection)"],
     ["fix", "Jahre korrigiert: Abschied (Die Ärzte) 2019, Schönen Gruß, auf Wiederseh'n 1990, Kayıp 2010, Dilli Düdük 2007, Nothing Else Matters (Apocalyptica) 1998, Jour 1 2014, Pookie 2018, Pas là 2014, Stargazing 2017, Märchenprinz 1985, Der blaue Planet 1981"],
