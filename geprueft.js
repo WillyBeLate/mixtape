@@ -3769,6 +3769,7 @@ const MB_GEPRUEFT = {
   "Black Mamba|aespa": [2020, 2020],
   "Doop|Doop": [1994, 1993],
   "The Hampsterdance Song|Hampton the Hampster": [2000, 2000],
+  "Śmierć w bikini|Republika": [1983, 1982],
 };
 // Von Hand in der App geprüfte Jahre („Von Hand prüfen“) – gilt als bestätigt, wenn es zum Jahr in daten.js passt
 const HAND_JAHR = {
