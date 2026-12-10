@@ -191,25 +191,8 @@
    "runden": 11,
    "zuletzt": "2026-12-10"
   },
-  "Una storia importante|Eros Ramazzotti": {
-   "status": "unsicher",
-   "id": "61VptdUUGBeSFPGnJD5z8p",
-   "name": "Una storia importante",
-   "artist": "Eros Ramazzotti",
-   "album": "Nuovi Eroi",
-   "date": "1984",
-   "typ": "album",
-   "jahr": 1985,
-   "flags": [
-    "Spotify-Album von 1984 – älter als unser Jahr 1985"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 10,
-   "zuletzt": "2026-12-10"
-  },
   "I maschi|Gianna Nannini": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "5GAxoV21KUXNxnaZleN8xl",
    "name": "I Maschi",
    "artist": "Gianna Nannini",
@@ -223,7 +206,10 @@
    "seit": "2026-12-01",
    "versuche": 1,
    "runden": 10,
-   "zuletzt": "2026-12-10"
+   "zuletzt": "2026-12-10",
+   "abgelehnt": [
+    "5GAxoV21KUXNxnaZleN8xl"
+   ]
   },
   "Strani amori|Laura Pausini": {
    "status": "unsicher",
@@ -236,23 +222,6 @@
    "jahr": 1994,
    "flags": [
     "Spotify-Album von 1993 – älter als unser Jahr 1994"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 10,
-   "zuletzt": "2026-12-10"
-  },
-  "Il cielo è sempre più blu|Rino Gaetano": {
-   "status": "unsicher",
-   "id": "2C4DwZKxkzv3HHNZq1mm5v",
-   "name": "Ma il cielo è sempre più blu",
-   "artist": "Rino Gaetano",
-   "album": "I Successi",
-   "date": "2008-12-25",
-   "typ": "album",
-   "jahr": 1975,
-   "flags": [
-    "nur spätere Ausgabe (2008)"
    ],
    "seit": "2026-12-01",
    "versuche": 1,
@@ -483,26 +452,6 @@
    "runden": 7,
    "zuletzt": "2026-12-10"
   },
-  "Schatzi schenk mir ein Foto|Mickie Krause": {
-   "status": "unsicher",
-   "id": "2ErV9Ro6zZMwOmQvqynCs8",
-   "name": "Schatzi schenk mir ein Foto",
-   "artist": "Mickie Krause",
-   "album": "Schatzi schenk mir ein Foto",
-   "date": "2010-01-01",
-   "typ": "single",
-   "jahr": 2006,
-   "flags": [
-    "nur spätere Ausgabe (2010)"
-   ],
-   "abgelehnt": [
-    "5nzYv5jym3f9Pj4z279SUy"
-   ],
-   "seit": "2026-12-04",
-   "versuche": 2,
-   "runden": 7,
-   "zuletzt": "2026-12-10"
-  },
   "Das rote Pferd|Markus Becker": {
    "status": "unsicher",
    "id": "5bAYcyOEQP8vuQFK7fPWcc",
@@ -551,7 +500,7 @@
    "zuletzt": "2026-12-10"
   },
   "Der blaue Planet|Karat": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "6cgRkwDCoc50G1m8daECxO",
    "name": "Blue Planet (Der blaue Planet) - Englische Version",
    "artist": "Karat",
@@ -566,7 +515,8 @@
    "abgelehnt": [
     "0KdDcIuGaisziLQAnlLMWV",
     "0Dj4rORktu1dHmKCvaDubY",
-    "7DjLOelPgEYGJlbIbyqmRt"
+    "7DjLOelPgEYGJlbIbyqmRt",
+    "6cgRkwDCoc50G1m8daECxO"
    ],
    "seit": "2026-12-06",
    "versuche": 4,
@@ -737,23 +687,6 @@
    "runden": 4,
    "zuletzt": "2026-12-10"
   },
-  "Ça plane pour moi|Plastic Bertrand": {
-   "status": "unsicher",
-   "id": "4sf4Lq52b2iCoAgpge7a9g",
-   "name": "Ca Plane Pour Moi",
-   "artist": "Plastic Bertrand",
-   "album": "Plastic Bertrand",
-   "date": "1998",
-   "typ": "album",
-   "jahr": 1977,
-   "flags": [
-    "nur spätere Ausgabe (1998)"
-   ],
-   "seit": "2026-12-07",
-   "versuche": 1,
-   "runden": 4,
-   "zuletzt": "2026-12-10"
-  },
   "Rockollection|Laurent Voulzy": {
    "status": "unsicher",
    "id": "5malKsHoNFj6KKcEzQrovt",
@@ -809,23 +742,6 @@
    "seit": "2026-12-07",
    "versuche": 1,
    "runden": 4,
-   "zuletzt": "2026-12-10"
-  },
-  "Śmierć w bikini|Republika": {
-   "status": "unsicher",
-   "id": "4DoLXcmKky3tWmRKu188p9",
-   "name": "Śmierć W Bikini",
-   "artist": "Republika",
-   "album": "Nowe Sytuacje",
-   "date": "2001-05-26",
-   "typ": "album",
-   "jahr": 1983,
-   "flags": [
-    "nur spätere Ausgabe (2001)"
-   ],
-   "seit": "2026-12-09",
-   "versuche": 1,
-   "runden": 2,
    "zuletzt": "2026-12-10"
   }
  },
@@ -936,15 +852,6 @@
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-11-30",
    "runden": 11,
-   "zuletzt": "2026-12-10"
-  },
-  "Schatzi schenk mir ein Foto|Mickie Krause": {
-   "wir": 2006,
-   "mb": 2010,
-   "datum": "2010-11-19",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-04",
-   "runden": 7,
    "zuletzt": "2026-12-10"
   },
   "Ham kummst|Seiler und Speer": {

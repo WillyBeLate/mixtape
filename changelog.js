@@ -4,6 +4,10 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.31.3", d: "2026-12-10", e: [
+    ["fix", "Nachtprüfung ausgewertet: Spotify-Versionen für Śmierć w bikini, Una storia importante, Il cielo è sempre più blu, Ça plane pour moi und Schatzi schenk mir ein Foto übernommen; Neuaufnahme von I maschi (Album Perle) und englische Version von Der blaue Planet abgelehnt"],
+    ["fix", "Jahr korrigiert: Schatzi schenk mir ein Foto (Mickie Krause) 2010"],
+  ]},
   { v: "0.31.2", d: "2026-12-08", e: [
     ["fix", "Nachtprüfung ausgewertet: Spotify-Versionen für Voyage, voyage, Aïcha und On ira tous au paradis übernommen, Titelmelodie von Captain Future ergänzt; Remix von Der blaue Planet und Duett-Version von L'Été indien abgelehnt"],
     ["fix", "Jahr korrigiert: Uprocking Beats (Bomfunk MC's) 1998; neuer Song Śmierć w bikini (Republika) als Ersatz für Telefony"],

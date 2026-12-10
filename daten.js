@@ -3553,7 +3553,7 @@ const SONGS = [
   // schlager
   ["Warum hast du nicht nein gesagt", "Roland Kaiser", 2014, "DE", "schlager"],
   ["Ich hab geträumt von dir", "Matthias Reim", 1990, "DE", "schlager"],
-  ["Schatzi schenk mir ein Foto", "Mickie Krause", 2006, "DE", "schlager"],
+  ["Schatzi schenk mir ein Foto", "Mickie Krause", 2010, "DE", "schlager"],
   ["Ich sterb für dich", "Vanessa Mai", 2016, "DE", "schlager"],
   ["Blau blüht der Enzian", "Heino", 1972, "DE", "schlager"],
   ["Du kannst nicht immer 17 sein", "Chris Roberts", 1974, "DE", "schlager"],
@@ -4042,6 +4042,8 @@ const PRUEFEN = {
 
 // Manuell bestätigt (Jahr gegen Quellen geprüft) – die Jahres-Prüfung meldet sie nicht mehr.
 const BESTAETIGT = new Set([
+  // Auswertung Nachtprüfung (10.12.2026)
+  "Schatzi schenk mir ein Foto|Mickie Krause",
   // Auswertung Nachtprüfung (08.12.2026)
   "Uprocking Beats|Bomfunk MC's",
   // Auswertung Nachtprüfung (07.12.2026)
