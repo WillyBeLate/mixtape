@@ -3870,7 +3870,6 @@ const SONGS = [
   ["Nothing Else Matters", "Apocalyptica", 1998, "FI", "finnland"],
   ["Uprocking Beats", "Bomfunk MC's", 1998, "FI", "finnland"],
   ["Buried Alive by Love", "HIM", 2003, "FI", "finnland"],
-  ["Wings of a Butterfly", "HIM", 2005, "FI", "finnland"],
   ["Sail Away", "The Rasmus", 2005, "FI", "finnland"],
   ["Noise", "Nightwish", 2020, "FI", "finnland"],
   // xmas

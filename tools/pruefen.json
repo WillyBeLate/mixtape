@@ -221,14 +221,6 @@
    "versuche": 1,
    "runden": 6,
    "zuletzt": "2026-12-12"
-  },
-  "Wings of a Butterfly|HIM": {
-   "status": "neu suchen",
-   "jahr": 2005,
-   "seit": "2026-12-07",
-   "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-12"
   }
  },
  "jahr": {
@@ -2566,11 +2558,5 @@
    ],
    "seit": "2026-12-05"
   }
- },
- "doppelt": {
-  "6GCoU8KQVCuNf4AirkndjB": [
-   "Wings of a Butterfly|HIM",
-   "Wings of a Butterfly|HIM"
-  ]
  }
 }
