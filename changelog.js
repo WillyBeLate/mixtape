@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.31.1", d: "2026-12-12", e: [
+    ["fix", "„Mamas Don't Let Your Babies Grow Up to Be Cowboys“ läuft jetzt in der Version von Willie Nelson (die Duett-Fassung gibt es bei Spotify nicht)"],
+  ]},
   { v: "0.31.3", d: "2026-12-10", e: [
     ["fix", "Nachtprüfung ausgewertet: Spotify-Versionen für Śmierć w bikini, Una storia importante, Il cielo è sempre più blu, Ça plane pour moi und Schatzi schenk mir ein Foto übernommen; Neuaufnahme von I maschi (Album Perle) und englische Version von Der blaue Planet abgelehnt"],
     ["fix", "Jahr korrigiert: Schatzi schenk mir ein Foto (Mickie Krause) 2010"],

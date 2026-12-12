@@ -3354,7 +3354,7 @@ const SONGS = [
   ["I Remember Everything", "Zach Bryan", 2023, "US", "country"],
   ["Rich Men North of Richmond", "Oliver Anthony", 2023, "US", "country"],
   ["Jackson", "Johnny Cash & June Carter", 1967, "US", "country"],
-  ["Mamas Don't Let Your Babies Grow Up to Be Cowboys", "Waylon Jennings & Willie Nelson", 1978, "US", "country"],
+  ["Mamas Don't Let Your Babies Grow Up to Be Cowboys", "Willie Nelson", 1978, "US", "country"],
   ["He Stopped Loving Her Today", "George Jones", 1980, "US", "country"],
   ["Cowboy Take Me Away", "Dixie Chicks", 1999, "US", "country"],
   ["Rocky Top", "The Osborne Brothers", 1967, "US", "country"],
@@ -4203,7 +4203,7 @@ const BESTAETIGT = new Set([
   "Für alle|Wind",
   "Mamma Maria|Ricchi e Poveri",
   "Il cielo è sempre più blu|Rino Gaetano",
-  "Mamas Don't Let Your Babies Grow Up to Be Cowboys|Waylon Jennings & Willie Nelson",
+  "Mamas Don't Let Your Babies Grow Up to Be Cowboys|Willie Nelson",
   "A te|Jovanotti",
   // von Hand per Quelle geprüft (29.11.2026)
   "Lovers (Live a Little Longer)|ABBA",

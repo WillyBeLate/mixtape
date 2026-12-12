@@ -3131,7 +3131,6 @@ const MB_GEPRUEFT = {
   "I Remember Everything|Zach Bryan": [2023, 2023],
   "Rich Men North of Richmond|Oliver Anthony": [2023, 2023],
   "Jackson|Johnny Cash & June Carter": [1967, 1967],
-  "Mamas Don't Let Your Babies Grow Up to Be Cowboys|Waylon Jennings & Willie Nelson": [1978, 1988],
   "He Stopped Loving Her Today|George Jones": [1980, 1980],
   "Cowboy Take Me Away|Dixie Chicks": [1999, 1999],
   "Rocky Top|The Osborne Brothers": [1967, 1967],
