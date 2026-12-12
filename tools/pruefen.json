@@ -37,15 +37,7 @@
   },
   "Pişman Değilim|Semicenk": {
    "status": "nicht gefunden",
-   "jahr": 2021,
-   "seit": "2026-11-28",
-   "versuche": 1,
-   "runden": 13,
-   "zuletzt": "2026-12-12"
-  },
-  "Racing into the Night|YOASOBI": {
-   "status": "nicht gefunden",
-   "jahr": 2019,
+   "jahr": 2023,
    "seit": "2026-11-28",
    "versuche": 1,
    "runden": 13,
@@ -127,36 +119,12 @@
    "runden": 13,
    "zuletzt": "2026-12-12"
   },
-  "Bi' Tek Ben Anlarım|Gülşen": {
-   "status": "nicht gefunden",
-   "jahr": 2013,
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 13,
-   "zuletzt": "2026-12-12"
-  },
-  "Potato Fritz|Udo Jürgens": {
-   "status": "nicht gefunden",
-   "jahr": 1976,
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 13,
-   "zuletzt": "2026-12-12"
-  },
   "Everybody|Tanel Padar, Dave Benton & 2XL": {
    "status": "nicht gefunden",
    "jahr": 2001,
    "seit": "2026-12-01",
    "versuche": 1,
    "runden": 12,
-   "zuletzt": "2026-12-12"
-  },
-  "Bu Gece|Tarkan": {
-   "status": "nicht gefunden",
-   "jahr": 1997,
-   "seit": "2026-12-04",
-   "versuche": 1,
-   "runden": 9,
    "zuletzt": "2026-12-12"
   },
   "Chciałbym umrzeć z miłości|Myslovitz": {
@@ -337,14 +305,6 @@
    "status": "von Hand geprüft: richtiges Jahr ist 1981 – in daten.js ändern",
    "seit": "2026-11-29",
    "runden": 1,
-   "zuletzt": "2026-12-12"
-  },
-  "Bi' Tek Ben Anlarım|Gülşen": {
-   "wir": 2013,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-29",
-   "runden": 13,
    "zuletzt": "2026-12-12"
   },
   "Bungalow|Bilderbuch": {

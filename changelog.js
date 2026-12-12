@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.31.8", d: "2026-12-12", e: [
+    ["fix", "Songs auf echte Existenz geprüft: „Potato Fritz“ (ist ein Film, kein Udo-Song) und „Bi' Tek Ben Anlarım“ (nicht von Gülşen) entfernt; „Bu Gece“ = „Kır Zincirlerini“ und „Racing into the Night“ = englische Fassung von „Yoru ni Kakeru“ als Doppelte raus; „Pişman Değilim“ auf 2023 korrigiert"],
+  ]},
   { v: "0.31.7", d: "2026-12-12", e: [
     ["fix", "„Tumbe Tage“ (Herbert Grönemeyer) entfernt – den Song gibt es nicht"],
   ]},

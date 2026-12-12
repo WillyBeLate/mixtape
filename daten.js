@@ -1441,7 +1441,7 @@ const SONGS = [
   ["Geceler", "Ezhel", 2017, "TR", "tuerkei"],
   ["Aşkın Olayım", "Simge", 2017, "TR", "tuerkei"],
   ["Öyle Kolaysa", "Mabel Matiz", 2018, "TR", "tuerkei"],
-  ["Pişman Değilim", "Semicenk", 2021, "TR", "tuerkei", {mit:"Doğu Swag"}],
+  ["Pişman Değilim", "Semicenk", 2023, "TR", "tuerkei", {mit:"Doğu Swag"}],
   ["Tu vuò fà l'americano", "Renato Carosone", 1956, "IT", "italienisch sommer"],
   ["Marina", "Rocco Granata", 1959, "IT", "italienisch sommer"],
   ["Ciao ciao bambina (Piove)", "Domenico Modugno", 1959, "IT", "italienisch"],
@@ -2568,7 +2568,6 @@ const SONGS = [
   ["Kill This Love", "BLACKPINK", 2019, "KR", "kpop"],
   ["Pretender", "Official HIGE DANdism", 2019, "JP", "kpop"],
   ["Psycho", "Red Velvet", 2019, "KR", "kpop"],
-  ["Racing into the Night", "YOASOBI", 2019, "JP", "kpop"],
   ["God's Menu", "Stray Kids", 2020, "KR", "kpop"],
   ["How You Like That", "BLACKPINK", 2020, "KR", "kpop"],
   ["Kaikai Kitan", "Eve", 2020, "JP", "kpop"],
@@ -2882,7 +2881,6 @@ const SONGS = [
   ["Sen Ağlama", "Sezen Aksu", 1984, "TR", "tuerkei"],
   ["Hüp", "Tarkan", 2001, "TR", "tuerkei"],
   ["Kır Zincirlerini", "Tarkan", 1997, "TR", "tuerkei"],
-  ["Bi' Tek Ben Anlarım", "Gülşen", 2013, "TR", "tuerkei"],
   // ---------------- AUFSTOCKUNG 2 (29.11.2026) – Prüfung durch die Nachtprüfung ----------------
   // abba
   ["People Need Love", "ABBA", 1972, "SE", "abba"],
@@ -2940,7 +2938,6 @@ const SONGS = [
   ["Cry Cry Cry", "Coldplay", 2019, "GB", "coldplay"],
   ["All My Love", "Coldplay", 2024, "GB", "coldplay"],
   // udo
-  ["Potato Fritz", "Udo Jürgens", 1976, "AT", "udo"],
   ["Vier Stunden in der Woche", "Udo Jürgens", 1976, "AT", "udo"],
   ["Der Mann mit der Mütze", "Udo Jürgens", 1978, "AT", "udo"],
   ["Rhodos im Regen", "Udo Jürgens", 1979, "AT", "udo"],
@@ -3438,7 +3435,6 @@ const SONGS = [
   ["Laune der Natur", "Die Toten Hosen", 2017, "DE", "hosen hosen"],
   ["Feiern im Regen", "Die Toten Hosen", 2019, "DE", "hosen hosen"],
   // tuerkei
-  ["Bu Gece", "Tarkan", 1997, "TR", "tuerkei"],
   ["Adımı Kalbine Yaz", "Tarkan", 2010, "TR", "tuerkei"],
   ["Geççek", "Tarkan", 2022, "TR", "tuerkei"],
   ["Bir Derdim Var", "Mor ve Ötesi", 2004, "TR", "tuerkei"],
@@ -4123,7 +4119,6 @@ const BESTAETIGT = new Set([
   "3 a.m.|Eminem",
   "Raining Men|Rihanna",
   "Weck mich auf|Samy Deluxe",
-  "Bu Gece|Tarkan",
   "Für immer|Die Ärzte",
   // Auswertung Nachtprüfung (03.12.2026)
   "Beautiful Crazy|Luke Combs",
@@ -4299,7 +4294,6 @@ const BESTAETIGT = new Set([
   "Unravel|TK from Ling tosite sigure",
   "Lemon|Kenshi Yonezu",
   "Gurenge|LiSA",
-  "Racing into the Night|YOASOBI",
   "Kaikai Kitan|Eve",
   "Shinunoga E-Wa|Fujii Kaze",
   "Chasing Pavements|Adele",
