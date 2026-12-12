@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.31.5"></script>
-<script src="regeln.js?v=0.31.5"></script>
-<script src="changelog.js?v=0.31.5"></script>
-<script src="geprueft.js?v=0.31.5"></script>
-<script src="ids.js?v=0.31.5"></script>
+<script src="daten.js?v=0.31.6"></script>
+<script src="regeln.js?v=0.31.6"></script>
+<script src="changelog.js?v=0.31.6"></script>
+<script src="geprueft.js?v=0.31.6"></script>
+<script src="ids.js?v=0.31.6"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -849,7 +849,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.31.5";
+const APP_VERSION = "0.31.6";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -2783,7 +2783,12 @@ async function renderHc(force){
     row.querySelector("[data-hs]")?.addEventListener("click", async () => {
       if (!sp.tok()) return log.textContent = "Zum Suchen erst bei Spotify anmelden.";
       log.textContent = "Suche …";
-      try { const j = await sp.api(`/search?type=track&limit=8&market=DE&q=${encodeURIComponent(cleanTitle(s.t) + " " + s.a)}`), it = j?.tracks?.items || [];
+      try { // zusätzlich gezielt im Jahr des Originals suchen – Spotify zeigt sonst gern Jubiläums- und Best-of-Ausgaben zuerst
+        const [j1, j2] = await Promise.all([sp.api(`/search?type=track&limit=8&market=DE&q=${encodeURIComponent(cleanTitle(s.t) + " " + s.a)}`),
+          sp.api(`/search?type=track&limit=8&market=DE&q=${encodeURIComponent(`track:${cleanTitle(s.t)} artist:${s.a} year:${s.y - 1}-${s.y + 1}`)}`).catch(() => null)]);
+        const seen = new Set(), yr = tr => +(tr.album?.release_date || "0").slice(0, 4), nah = tr => Math.abs(yr(tr) - s.y) <= 1 ? 0 : 1;
+        const it = [...(j2?.tracks?.items || []), ...(j1?.tracks?.items || [])].filter(tr => !seen.has(tr.id) && seen.add(tr.id))
+          .sort((p, q) => nah(p) - nah(q) || (p.album?.release_date || "9").localeCompare(q.album?.release_date || "9")).slice(0, 10);
         log.innerHTML = it.length ? it.map((tr, n) => `<div class="fixit"><div><b>${esc(tr.name)}</b><br><span>${esc(tr.artists.map(a => a.name).join(", "))} · ${esc(tr.album?.name || "")} (${esc((tr.album?.release_date || "").slice(0, 4))})</span></div>
           <button class="btn small sec" data-sp="${n}" aria-label="Anhören">${IC_PLAY}</button><button class="btn small" data-ss="${n}" aria-label="Diese Version nehmen">✓</button></div>`).join("") : "Nichts gefunden.";
         log.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => hcPlay(it[+b.dataset.sp].id).catch(e => alert(friendlyErr(e).d || e.message)));

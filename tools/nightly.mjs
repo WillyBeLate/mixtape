@@ -146,22 +146,34 @@ async function spSearch(s){
   const tries = [`track:${cleanTitle(t)} artist:${a}`, `${cleanTitle(t)} ${a}`];
   if (/ß/.test(t)) tries.push(`${cleanTitle(t).replace(/ß/g, "ss")} ${a}`);
   if (/\b\d{1,2}\b/.test(cleanTitle(t))) tries.push(`${numWord(cleanTitle(t), DE_W)} ${a}`, `${numWord(cleanTitle(t), EN_W)} ${a}`);   // „17“ ↔ „siebzehn“
+  const own = cleanTitle(t).toLowerCase();
+  const passt = tr => !SYNC_FALSCH.has(tr.id) && !nein.has(tr.id) &&
+    !BAD.test(tr.name.toLowerCase().replace(t.toLowerCase(), "").replace(own, "")) && !BAD.test((tr.album?.name || "").toLowerCase().replace(t.toLowerCase(), "").replace(own, "")) &&
+    tr.artists.some(ar => norm(ar.name).includes(norm(a)) || norm(a).includes(norm(ar.name))) &&
+    (norm(tr.name).includes(norm(cleanTitle(t))) || core(tr.name).includes(core(t))) && (!opt.mit || tr.artists.some(ar => norm(ar.name).includes(norm(opt.mit))));
+  // Reihenfolge: exakt gleicher Titel vor „enthält den Titel“ (sonst gewinnt z. B. „Butterfly“ gegen „Butter“),
+  // ohne Versionshinweis, kein Sampler, dann die früheste Veröffentlichung
+  const ex = tr => core(tr.name) === core(t) ? 0 : 1, vs = tr => VERS.test(tr.name.replace(/remaster(ed)?( \d{4})?/i, "")) ? 1 : 0;
+  const sortiere = items => items.sort((x, y) => ex(x) - ex(y) || vs(x) - vs(y) || (x.album.album_type === "compilation") - (y.album.album_type === "compilation")
+    || (x.album.release_date || "9999").localeCompare(y.album.release_date || "9999"));
+  let items = [];
   for (const q of tries) {
     const j = await spotify(`/search?type=track&limit=10&market=DE&q=${encodeURIComponent(q)}`);
-    const own = cleanTitle(t).toLowerCase();
-    const items = (j?.tracks?.items || []).filter(tr => !SYNC_FALSCH.has(tr.id) && !nein.has(tr.id) &&
-      !BAD.test(tr.name.toLowerCase().replace(t.toLowerCase(), "").replace(own, "")) && !BAD.test((tr.album?.name || "").toLowerCase().replace(t.toLowerCase(), "").replace(own, "")) &&
-      tr.artists.some(ar => norm(ar.name).includes(norm(a)) || norm(a).includes(norm(ar.name))) &&
-      (norm(tr.name).includes(norm(cleanTitle(t))) || core(tr.name).includes(core(t))) && (!opt.mit || tr.artists.some(ar => norm(ar.name).includes(norm(opt.mit)))));
-    if (!items.length) { await sleep(250); continue; }
-    // Reihenfolge: exakt gleicher Titel vor „enthält den Titel“ (sonst gewinnt z. B. „Butterfly“ gegen „Butter“),
-    // ohne Versionshinweis, kein Sampler, dann die früheste Veröffentlichung
-    const ex = tr => core(tr.name) === core(t) ? 0 : 1, vs = tr => VERS.test(tr.name.replace(/remaster(ed)?( \d{4})?/i, "")) ? 1 : 0;
-    items.sort((x, y) => ex(x) - ex(y) || vs(x) - vs(y) || (x.album.album_type === "compilation") - (y.album.album_type === "compilation")
-      || (x.album.release_date || "9999").localeCompare(y.album.release_date || "9999"));
-    return items[0];
+    items = (j?.tracks?.items || []).filter(passt);
+    if (items.length) break;
+    await sleep(250);
   }
-  return null;
+  // Nur eine spätere Ausgabe gefunden (oder gar nichts)? Spotify zeigt bei Klassikern gern Jubiläums-/Best-of-Ausgaben zuerst –
+  // deshalb gezielt im Jahr des Originals nachsuchen (±1 Jahr) und das Original bevorzugen.
+  const spaet = tr => +(tr.album?.release_date || "9999").slice(0, 4) > s[2] + 1;
+  sortiere(items);
+  if (!items.length || spaet(items[0])) {
+    await sleep(250);
+    const j = await spotify(`/search?type=track&limit=10&market=DE&q=${encodeURIComponent(`track:${cleanTitle(t)} artist:${a} year:${s[2] - 1}-${s[2] + 1}`)}`);
+    const imJahr = (j?.tracks?.items || []).filter(passt).filter(tr => !spaet(tr));
+    if (imJahr.length) return sortiere(imJahr)[0];
+  }
+  return items[0] || null;
 }
 if (process.env.SPOTIFY_CLIENT_ID && process.env.SPOTIFY_CLIENT_SECRET) {
   const r = await fetch("https://accounts.spotify.com/api/token", { method: "POST",
@@ -173,14 +185,22 @@ if (process.env.SPOTIFY_CLIENT_ID && process.env.SPOTIFY_CLIENT_SECRET) {
 if (spTok) {
   // Zuerst abgelehnte Treffer („neu suchen“) erneut suchen, dann neue Songs ohne ID
   const neu = SONGS.filter(s => pruefen.spotify[key(s)]?.status === "neu suchen" && !NOSPOT.has(key(s)));
-  const todo = [...neu, ...SONGS.filter(s => !inlineId(s) && !SPOTIFY_IDS[key(s)] && !NOSPOT.has(key(s)) && !pruefen.spotify[key(s)])].slice(0, MAX_SPOTIFY);
+  // Offene Fälle, bei denen nur eine spätere Ausgabe gefunden wurde: einmal gezielt im Original-Jahr nachsuchen
+  const spaetFall = SONGS.filter(s => { const c = pruefen.spotify[key(s)]; return c?.status === "unsicher" && !c.jahrsuche && (c.flags || []).some(f => /spätere Ausgabe|nur auf Sampler/.test(f)) && !NOSPOT.has(key(s)); });
+  const todo = [...neu, ...SONGS.filter(s => !inlineId(s) && !SPOTIFY_IDS[key(s)] && !NOSPOT.has(key(s)) && !pruefen.spotify[key(s)]), ...spaetFall].slice(0, MAX_SPOTIFY);
   for (const s of todo) {
     if (Date.now() > spDeadline) break;
-    const alt = pruefen.spotify[key(s)], wieder = alt?.status === "neu suchen";
+    const alt = pruefen.spotify[key(s)], wieder = alt?.status === "neu suchen", nach = alt?.status === "unsicher";
     const abgelehnt = [...new Set([...(alt?.abgelehnt || []), ...(wieder && alt.id ? [alt.id] : [])])];
     const extra = { ...(abgelehnt.length ? { abgelehnt } : {}), seit: alt?.seit || HEUTE, versuche: (alt?.versuche || 0) + 1, ...(alt?.runden ? { runden: alt.runden, zuletzt: alt.zuletzt } : {}) };
     try {
       const b = await spSearch(s);
+      if (nach) {   // Nachsuche im Original-Jahr: nur übernehmen, wenn jetzt alles passt – sonst bleibt der Fall wie er war
+        const f = b ? flags(s, b) : ["–"];
+        if (b && !f.length) { SPOTIFY_IDS[key(s)] = b.id; delete pruefen.spotify[key(s)]; sum.ids++; sum.neu = (sum.neu || 0) + 1; }
+        else alt.jahrsuche = HEUTE;
+        await sleep(350); continue;
+      }
       if (!b) { pruefen.spotify[key(s)] = { status: "nicht gefunden", jahr: s[2], ...extra }; sum.review++; }
       else { const f = flags(s, b);
         if (!f.length) { SPOTIFY_IDS[key(s)] = b.id; delete pruefen.spotify[key(s)]; sum.ids++; if (wieder) sum.neu++; }

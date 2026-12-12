@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.31.6", d: "2026-12-12", e: [
+    ["fix", "Spotify-Suche bevorzugt jetzt das Original: Findet sie nur eine spätere Ausgabe (Jubiläum, Best-of), sucht sie gezielt im Jahr des Originals nach – in der Nachtprüfung und bei „Andere Version suchen“. Offene Fälle mit „nur spätere Ausgabe“ werden heute Nacht einmal so nachgeprüft"],
+  ]},
   { v: "0.31.5", d: "2026-12-12", e: [
     ["change", "Reiter wechseln: Regeln, Karten, Einstellungen und Spiel merken sich, wo du warst – beim Zurückwechseln landest du wieder an derselben Stelle"],
   ]},
