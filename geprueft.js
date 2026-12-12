@@ -3771,5 +3771,12 @@ const MB_GEPRUEFT = {
 };
 // Von Hand in der App geprüfte Jahre („Von Hand prüfen“) – gilt als bestätigt, wenn es zum Jahr in daten.js passt
 const HAND_JAHR = {
-
+  "Einmal wenn du gehst|Udo Jürgens": 1977,
+  "Whisky|Dżem": 1983,
+  "Angela|Udo Jürgens": 1983,
+  "Paris, einfach so nur zum Spaß|Udo Jürgens": 1980,
+  "Ham kummst|Seiler und Speer": 2015,
+  "Bungalow|Bilderbuch": 2016,
+  "Doop|Doop": 1994,
+  "Pogo in Togo|United Balls": 1981,
 };

@@ -51,22 +51,6 @@
    "runden": 13,
    "zuletzt": "2026-12-12"
   },
-  "Wszystko czego dziś chcę|Izabela Trojanowska": {
-   "status": "unsicher",
-   "id": "7Gykqx9u74ZTSJtZxUzNQk",
-   "name": "Wszystko czego dziś chcę",
-   "artist": "Izabela Trojanowska",
-   "album": "Komu więcej, komu mniej (The Best)",
-   "date": "2006-05-18",
-   "typ": "album",
-   "jahr": 1981,
-   "flags": [
-    "nur spätere Ausgabe (2006)"
-   ],
-   "seit": "2026-11-28",
-   "runden": 13,
-   "zuletzt": "2026-12-12"
-  },
   "Jaka róża, taki cierń|Edyta Geppert": {
    "status": "nicht gefunden",
    "jahr": 1984,
@@ -114,7 +98,8 @@
    "seit": "2026-11-29",
    "versuche": 1,
    "runden": 13,
-   "zuletzt": "2026-12-12"
+   "zuletzt": "2026-12-12",
+   "jahrsuche": "2026-12-12"
   },
   "Jesteś szalona|Boys": {
    "status": "unsicher",
@@ -131,24 +116,8 @@
    "seit": "2026-11-29",
    "versuche": 1,
    "runden": 13,
-   "zuletzt": "2026-12-12"
-  },
-  "Warszawa|T.Love": {
-   "status": "unsicher",
-   "id": "5lFmuFUZM6vF36fzjnJZSu",
-   "name": "Warszawa",
-   "artist": "T.Love",
-   "album": "Pocisk miłości",
-   "date": "1991-10-11",
-   "typ": "album",
-   "jahr": 1997,
-   "flags": [
-    "Spotify-Album von 1991 – älter als unser Jahr 1997"
-   ],
-   "seit": "2026-11-29",
-   "versuche": 1,
-   "runden": 13,
-   "zuletzt": "2026-12-12"
+   "zuletzt": "2026-12-12",
+   "jahrsuche": "2026-12-12"
   },
   "Kır Zincirlerini|Tarkan": {
    "status": "nicht gefunden",
@@ -174,204 +143,11 @@
    "runden": 13,
    "zuletzt": "2026-12-12"
   },
-  "Buddy Holly's Brille|Die Ärzte": {
-   "status": "unsicher",
-   "id": "6rJZE13msMWCiNz2DrXDCR",
-   "name": "Buddy Holly's Brille",
-   "artist": "Die Ärzte",
-   "album": "Ist Das Alles? - 13 Höhepunkte Mit Den Ärzten",
-   "date": "1987-10-09",
-   "typ": "album",
-   "jahr": 1985,
-   "flags": [
-    "nur spätere Ausgabe (1987)"
-   ],
-   "seit": "2026-11-30",
-   "versuche": 1,
-   "runden": 13,
-   "zuletzt": "2026-12-12"
-  },
-  "I maschi|Gianna Nannini": {
-   "status": "unsicher",
-   "id": "45rSoXoYphGtG2ItIkmXux",
-   "name": "I maschi",
-   "artist": "Ornella Vanoni, Gianna Nannini",
-   "album": "Un pugno di stelle",
-   "date": "2018-02-09",
-   "typ": "album",
-   "jahr": 1987,
-   "flags": [
-    "nur spätere Ausgabe (2018)"
-   ],
-   "abgelehnt": [
-    "5GAxoV21KUXNxnaZleN8xl",
-    "765oSxmw4x07o2WO98hreY"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 3,
-   "runden": 12,
-   "zuletzt": "2026-12-12"
-  },
-  "Strani amori|Laura Pausini": {
-   "status": "unsicher",
-   "id": "4gXSgEQeLRwCmpa6foSspX",
-   "name": "Strani amori",
-   "artist": "Laura Pausini",
-   "album": "Laura Pausini",
-   "date": "1993-04-23",
-   "typ": "album",
-   "jahr": 1994,
-   "flags": [
-    "Spotify-Album von 1993 – älter als unser Jahr 1994"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 12,
-   "zuletzt": "2026-12-12"
-  },
-  "Una lunga storia d'amore|Gino Paoli": {
-   "status": "unsicher",
-   "id": "0PGNNd8F5UK5jW3fdNEmIa",
-   "name": "Una lunga storia d'amore - Remastered",
-   "artist": "Gino Paoli",
-   "album": "Canzoni Eterne (Remastered)",
-   "date": "2018-09-15",
-   "typ": "compilation",
-   "jahr": 1984,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "abgelehnt": [
-    "23eRv7bWaCD1E0aHHQvNem"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 2,
-   "runden": 12,
-   "zuletzt": "2026-12-12"
-  },
-  "Vivo cantando|Salomé": {
-   "status": "unsicher",
-   "id": "6sNBII0cmX3INmNvPgF0Tg",
-   "name": "Vivo cantando",
-   "artist": "Salomé",
-   "album": "Todo Lo Mejor",
-   "date": "2003-05-30",
-   "typ": "album",
-   "jahr": 1969,
-   "flags": [
-    "nur spätere Ausgabe (2003)"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 12,
-   "zuletzt": "2026-12-12"
-  },
-  "De troubadour|Lenny Kuhr": {
-   "status": "unsicher",
-   "id": "3RvcX49qTFuMl83EFyIcqT",
-   "name": "De Troubadour",
-   "artist": "Lenny Kuhr",
-   "album": "Eurovision Song Contest 2022",
-   "date": "2022-05-13",
-   "typ": "compilation",
-   "jahr": 1969,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 12,
-   "zuletzt": "2026-12-12"
-  },
-  "Theater|Katja Ebstein": {
-   "status": "unsicher",
-   "id": "0AwEdicbbKKAoB7ft7pJWI",
-   "name": "Theater",
-   "artist": "Katja Ebstein",
-   "album": "Wunder gibt es immer wieder",
-   "date": "1994-07-04",
-   "typ": "album",
-   "jahr": 1980,
-   "flags": [
-    "nur spätere Ausgabe (1994)"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 12,
-   "zuletzt": "2026-12-12"
-  },
   "Everybody|Tanel Padar, Dave Benton & 2XL": {
    "status": "nicht gefunden",
    "jahr": 2001,
    "seit": "2026-12-01",
    "versuche": 1,
-   "runden": 12,
-   "zuletzt": "2026-12-12"
-  },
-  "Rocky Top|The Osborne Brothers": {
-   "status": "unsicher",
-   "id": "6se4sK4ZbkNgOJUkmszbxX",
-   "name": "Rocky Top",
-   "artist": "The Osborne Brothers",
-   "album": "From Rocky Top to Muddy Bottom: The Songs of Boudleaux and Felice Bryant",
-   "date": "2008-05-30",
-   "typ": "album",
-   "jahr": 1967,
-   "flags": [
-    "nur spätere Ausgabe (2008)"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 12,
-   "zuletzt": "2026-12-12"
-  },
-  "Let It Snow! Let It Snow! Let It Snow!|Michael Bublé": {
-   "status": "nicht gefunden",
-   "jahr": 2003,
-   "seit": "2026-12-01",
-   "versuche": 1,
-   "runden": 12,
-   "zuletzt": "2026-12-12"
-  },
-  "Someday at Christmas|Stevie Wonder": {
-   "status": "unsicher",
-   "id": "6HGXQoBTTERK8E6Ls8IRaG",
-   "name": "Someday At Christmas",
-   "artist": "Stevie Wonder",
-   "album": "Christmas Time",
-   "date": "2024-11-22",
-   "typ": "single",
-   "jahr": 1966,
-   "flags": [
-    "nur spätere Ausgabe (2024)"
-   ],
-   "abgelehnt": [
-    "11DkvqLOQ7e5sgOtxReAt5",
-    "6qhKuKyIKlmlpppSqgKywz"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 3,
-   "runden": 12,
-   "zuletzt": "2026-12-12"
-  },
-  "All Alone on Christmas|Darlene Love": {
-   "status": "unsicher",
-   "id": "5LcXgvFrPx26X8ZexNMT0s",
-   "name": "All Alone on Christmas",
-   "artist": "Darlene Love",
-   "album": "Christmas Voices",
-   "date": "2016-09-09",
-   "typ": "compilation",
-   "jahr": 1992,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "abgelehnt": [
-    "7e8F3GrWIgoqI92iBqVYrJ",
-    "2uM8Mv5XG9Ve2YeigM71a5"
-   ],
-   "seit": "2026-12-01",
-   "versuche": 3,
    "runden": 12,
    "zuletzt": "2026-12-12"
   },
@@ -419,188 +195,11 @@
    "runden": 9,
    "zuletzt": "2026-12-12"
   },
-  "Das rote Pferd|Markus Becker": {
-   "status": "unsicher",
-   "id": "5bAYcyOEQP8vuQFK7fPWcc",
-   "name": "Das rote Pferd",
-   "artist": "Markus Becker",
-   "album": "Das rote Pferd",
-   "date": "2022-07-26",
-   "typ": "single",
-   "jahr": 2006,
-   "flags": [
-    "nur spätere Ausgabe (2022)"
-   ],
-   "seit": "2026-12-06",
-   "versuche": 1,
-   "runden": 7,
-   "zuletzt": "2026-12-12"
-  },
-  "I'm a Gummy Bear (The Gummy Bear Song)|Gummibär": {
-   "status": "nicht gefunden",
-   "jahr": 2007,
-   "seit": "2026-12-06",
-   "versuche": 1,
-   "runden": 7,
-   "zuletzt": "2026-12-12"
-  },
-  "Moonlight Shadow|Groove Coverage": {
-   "status": "unsicher",
-   "id": "2bd1FeFKgVACAUhcuyf9cC",
-   "name": "Moonlight Shadow - Original Mix",
-   "artist": "Groove Coverage",
-   "album": "Moonlight Shadow",
-   "date": "2006",
-   "typ": "single",
-   "jahr": 2002,
-   "flags": [
-    "nur spätere Ausgabe (2006)",
-    "Versionshinweis im Titel"
-   ],
-   "abgelehnt": [
-    "0R2KmlsyojxoYG8wxcd5XX",
-    "6jvLNRg5VakXaYgbdKMIuX"
-   ],
-   "seit": "2026-12-06",
-   "versuche": 3,
-   "runden": 7,
-   "zuletzt": "2026-12-12"
-  },
-  "Der blaue Planet|Karat": {
-   "status": "nicht gefunden",
-   "jahr": 1981,
-   "abgelehnt": [
-    "0KdDcIuGaisziLQAnlLMWV",
-    "0Dj4rORktu1dHmKCvaDubY",
-    "7DjLOelPgEYGJlbIbyqmRt",
-    "6cgRkwDCoc50G1m8daECxO"
-   ],
-   "seit": "2026-12-06",
-   "versuche": 5,
-   "runden": 7,
-   "zuletzt": "2026-12-12"
-  },
-  "Geiles Leben|Glasperlenspiel": {
-   "status": "unsicher",
-   "id": "7bolFIVYrui4h98GEK0MIK",
-   "name": "Geiles Leben",
-   "artist": "Glasperlenspiel",
-   "album": "Kleine Freunde - Viel Glück",
-   "date": "2017-09-29",
-   "typ": "compilation",
-   "jahr": 2015,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-06",
-   "versuche": 1,
-   "runden": 7,
-   "zuletzt": "2026-12-12"
-  },
-  "So lang man Träume noch leben kann|Münchener Freiheit": {
-   "status": "unsicher",
-   "id": "3vNXmhNyfiFyBRLTfVeXmi",
-   "name": "So lang'man Träume noch leben kann",
-   "artist": "Münchener Freiheit",
-   "album": "Mehr (Limited Edition)",
-   "date": "2013-10-25",
-   "typ": "album",
-   "jahr": 1987,
-   "flags": [
-    "nur spätere Ausgabe (2013)"
-   ],
-   "seit": "2026-12-06",
-   "versuche": 1,
-   "runden": 7,
-   "zuletzt": "2026-12-12"
-  },
-  "Liebe ist|Nena": {
-   "status": "nicht gefunden",
-   "jahr": 2005,
-   "abgelehnt": [
-    "77vcVtz6QwC1aiBMs9EncF"
-   ],
-   "seit": "2026-12-06",
-   "versuche": 2,
-   "runden": 7,
-   "zuletzt": "2026-12-12"
-  },
-  "Besuchen Sie Europa (solange es noch steht)|Geier Sturzflug": {
-   "status": "unsicher",
-   "id": "3cPEd8CgH9TLcMJ4IhQN0E",
-   "name": "Besuchen Sie Europa",
-   "artist": "Geier Sturzflug",
-   "album": "Die Geier fliegen tief!",
-   "date": "2005-05-31",
-   "typ": "album",
-   "jahr": 1983,
-   "flags": [
-    "nur spätere Ausgabe (2005)"
-   ],
-   "seit": "2026-12-07",
-   "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-12"
-  },
   "Rip Out the Wings of a Butterfly|HIM": {
    "status": "nicht gefunden",
    "jahr": 2005,
    "seit": "2026-12-07",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-12"
-  },
-  "Cold December Night|Michael Bublé": {
-   "status": "unsicher",
-   "id": "5fK33ZxPK0xEOkJ9h7zl0J",
-   "name": "Cold December Night",
-   "artist": "Michael Bublé",
-   "album": "Weihnachten",
-   "date": "2024-12-05",
-   "typ": "album",
-   "jahr": 2011,
-   "flags": [
-    "nur spätere Ausgabe (2024)"
-   ],
-   "seit": "2026-12-07",
-   "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-12"
-  },
-  "Les Champs-Élysées|Joe Dassin": {
-   "status": "unsicher",
-   "id": "57tINxkO8YQa6Eh5h4YFh2",
-   "name": "Les Champs-Elysées",
-   "artist": "Joe Dassin",
-   "album": "Joe Dassin Éternel... (Edition deluxe)",
-   "date": "2022-11-04",
-   "typ": "album",
-   "jahr": 1969,
-   "flags": [
-    "nur spätere Ausgabe (2022)"
-   ],
-   "seit": "2026-12-07",
-   "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-12"
-  },
-  "Que je t'aime|Johnny Hallyday": {
-   "status": "unsicher",
-   "id": "34W4lfSgpoDXivk3vnkVyj",
-   "name": "Que je t'aime",
-   "artist": "Johnny Hallyday",
-   "album": "Que je t'aime (50ème anniversaire)",
-   "date": "2019-09-06",
-   "typ": "single",
-   "jahr": 1969,
-   "flags": [
-    "nur spätere Ausgabe (2019)"
-   ],
-   "abgelehnt": [
-    "2KrYPWHkLhAmmedvsmGD16"
-   ],
-   "seit": "2026-12-07",
-   "versuche": 2,
    "runden": 6,
    "zuletzt": "2026-12-12"
   },
@@ -623,27 +222,8 @@
    "seit": "2026-12-07",
    "versuche": 3,
    "runden": 6,
-   "zuletzt": "2026-12-12"
-  },
-  "Rockollection|Laurent Voulzy": {
-   "status": "unsicher",
-   "id": "5malKsHoNFj6KKcEzQrovt",
-   "name": "Rockollection",
-   "artist": "Laurent Voulzy",
-   "album": "Florilège",
-   "date": "2020-12-04",
-   "typ": "album",
-   "jahr": 1977,
-   "flags": [
-    "nur spätere Ausgabe (2020)"
-   ],
-   "abgelehnt": [
-    "5oDuys0a1afZDeaG1cDszA"
-   ],
-   "seit": "2026-12-07",
-   "versuche": 2,
-   "runden": 6,
-   "zuletzt": "2026-12-12"
+   "zuletzt": "2026-12-12",
+   "jahrsuche": "2026-12-12"
   },
   "L'hymne de nos campagnes|Tryo": {
    "status": "nicht gefunden",
@@ -702,33 +282,16 @@
   },
   "Einmal wenn du gehst|Udo Jürgens": {
    "wir": 1978,
-   "mb": 1969,
-   "datum": "1969",
+   "hand": 1977,
+   "status": "von Hand geprüft: richtiges Jahr ist 1977 – in daten.js ändern",
    "seit": "2026-11-29",
-   "runden": 13,
-   "zuletzt": "2026-12-12"
-  },
-  "Angela|Udo Jürgens": {
-   "wir": 1983,
-   "mb": 1969,
-   "datum": "1969",
-   "seit": "2026-11-29",
-   "runden": 13,
+   "runden": 1,
    "zuletzt": "2026-12-12"
   },
   "Telefony|Republika": {
    "wir": 1983,
    "mb": 1991,
    "datum": "1991",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29",
-   "runden": 13,
-   "zuletzt": "2026-12-12"
-  },
-  "Whisky|Dżem": {
-   "wir": 1983,
-   "mb": 1985,
-   "datum": "1985-10",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-11-29",
    "runden": 13,
@@ -770,10 +333,10 @@
   },
   "Pogo in Togo|United Balls": {
    "wir": 1982,
-   "mb": 1980,
-   "datum": "1980",
+   "hand": 1981,
+   "status": "von Hand geprüft: richtiges Jahr ist 1981 – in daten.js ändern",
    "seit": "2026-11-29",
-   "runden": 13,
+   "runden": 1,
    "zuletzt": "2026-12-12"
   },
   "Bi' Tek Ben Anlarım|Gülşen": {
@@ -784,37 +347,12 @@
    "runden": 13,
    "zuletzt": "2026-12-12"
   },
-  "Paris, einfach so nur zum Spaß|Udo Jürgens": {
-   "wir": 1980,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-11-30",
-   "runden": 13,
-   "zuletzt": "2026-12-12"
-  },
-  "Ham kummst|Seiler und Speer": {
-   "wir": 2015,
-   "mb": 2014,
-   "datum": "2014-09-26",
-   "seit": "2026-12-06",
-   "runden": 7,
-   "zuletzt": "2026-12-12"
-  },
   "Bungalow|Bilderbuch": {
    "wir": 2015,
-   "mb": 2017,
-   "datum": "2017-01-06",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
+   "hand": 2016,
+   "status": "von Hand geprüft: richtiges Jahr ist 2016 – in daten.js ändern",
    "seit": "2026-12-06",
-   "runden": 7,
-   "zuletzt": "2026-12-12"
-  },
-  "Doop|Doop": {
-   "wir": 1994,
-   "mb": 1993,
-   "datum": "1993",
-   "seit": "2026-12-07",
-   "runden": 6,
+   "runden": 1,
    "zuletzt": "2026-12-12"
   },
   "Śmierć w bikini|Republika": {
@@ -851,6 +389,30 @@
    "rette": [],
    "kuenstler": [],
    "seit": "2026-12-06"
+  },
+  "I maschi|Gianna Nannini": {
+   "jahr": 1987,
+   "land": "IT",
+   "kategorien": "italienisch",
+   "rette": [],
+   "kuenstler": [],
+   "seit": "2026-12-12"
+  },
+  "Moonlight Shadow|Groove Coverage": {
+   "jahr": 2002,
+   "land": "DE",
+   "kategorien": "kidshits",
+   "rette": [],
+   "kuenstler": [],
+   "seit": "2026-12-12"
+  },
+  "Liebe ist|Nena": {
+   "jahr": 2005,
+   "land": "DE",
+   "kategorien": "deutsch",
+   "rette": [],
+   "kuenstler": [],
+   "seit": "2026-12-12"
   }
  },
  "tv": {
