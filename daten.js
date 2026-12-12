@@ -3367,7 +3367,7 @@ const SONGS = [
   ["Buy Dirt", "Jordan Davis", 2021, "US", "country"],
   // xmas
   ["I'll Be Home for Christmas", "Bing Crosby", 1943, "US", "xmas"],
-  ["Merry Christmas Baby", "Charles Brown", 1947, "US", "xmas"],
+  ["Merry Christmas Baby", "Charles Brown & Johnny Moore's 3 Blazers", 1947, "US", "xmas"],
   ["Silver Bells", "Bing Crosby", 1950, "US", "xmas"],
   ["The Christmas Waltz", "Frank Sinatra", 1954, "US", "xmas"],
   ["Santa Claus Is Back in Town", "Elvis Presley", 1957, "US", "xmas"],
@@ -4185,7 +4185,7 @@ const BESTAETIGT = new Set([
   "Blood Sweat & Tears|BTS",
   "Dalla Dalla|ITZY",
   "I'll Never Love Again|Lady Gaga",
-  "Merry Christmas Baby|Charles Brown",
+  "Merry Christmas Baby|Charles Brown & Johnny Moore's 3 Blazers",
   "I Wish It Could Be Christmas Everyday|Wizzard",
   "Silver Bells|Bing Crosby",
   "That Don't Impress Me Much|Shania Twain",

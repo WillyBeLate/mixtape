@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.31.2", d: "2026-12-12", e: [
+    ["fix", "„Merry Christmas Baby“: Interpret jetzt „Charles Brown & Johnny Moore's 3 Blazers“ wie bei Spotify, Version übernommen"],
+  ]},
   { v: "0.31.1", d: "2026-12-12", e: [
     ["fix", "„Mamas Don't Let Your Babies Grow Up to Be Cowboys“ läuft jetzt in der Version von Willie Nelson (die Duett-Fassung gibt es bei Spotify nicht)"],
   ]},

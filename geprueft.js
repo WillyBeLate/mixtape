@@ -3142,7 +3142,7 @@ const MB_GEPRUEFT = {
   "Humble and Kind|Tim McGraw": [2015, 2015],
   "Buy Dirt|Jordan Davis": [2021, 2021],
   "I'll Be Home for Christmas|Bing Crosby": [1943, 1943],
-  "Merry Christmas Baby|Charles Brown": [1947, 1950],
+  "Merry Christmas Baby|Charles Brown & Johnny Moore's 3 Blazers": [1947, 1950],
   "Silver Bells|Bing Crosby": [1950, 1988],
   "The Christmas Waltz|Frank Sinatra": [1954, 1954],
   "Santa Claus Is Back in Town|Elvis Presley": [1957, 1957],
