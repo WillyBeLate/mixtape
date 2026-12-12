@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.31.5", d: "2026-12-12", e: [
+    ["change", "Reiter wechseln: Regeln, Karten, Einstellungen und Spiel merken sich, wo du warst – beim Zurückwechseln landest du wieder an derselben Stelle"],
+  ]},
   { v: "0.31.4", d: "2026-12-12", e: [
     ["fix", "Nena – „Wunder gescheh'n“: Titel genau wie bei Spotify geschrieben"],
   ]},

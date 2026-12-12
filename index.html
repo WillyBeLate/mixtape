@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.31.4"></script>
-<script src="regeln.js?v=0.31.4"></script>
-<script src="changelog.js?v=0.31.4"></script>
-<script src="geprueft.js?v=0.31.4"></script>
-<script src="ids.js?v=0.31.4"></script>
+<script src="daten.js?v=0.31.5"></script>
+<script src="regeln.js?v=0.31.5"></script>
+<script src="changelog.js?v=0.31.5"></script>
+<script src="geprueft.js?v=0.31.5"></script>
+<script src="ids.js?v=0.31.5"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -849,7 +849,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.31.4";
+const APP_VERSION = "0.31.5";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -3203,7 +3203,19 @@ function reloadSafe(v){ return !["game", "play", "rette", "zeitsprung", "extra"]
 // Neuladen wegen Update: merkt sich (nur für diesen einen Start), dass man im selben Reiter weitermachen soll
 const appReload = () => { try { sessionStorage.setItem("mtUpd", "1"); } catch(_) {} location.reload(); };
 function maybeReload(){ if (reloadSafe(curView)) appReload(); else needReload = true; }
+// Scroll-Position je Reiter merken: Wer zwischen Regeln, Karten, Einstellungen und Spiel wechselt, landet wieder an derselben Stelle
+const SCROLL_KEEP = ["rules", "cards", "data", "setup"];
+let scrollMem = (() => { try { return JSON.parse(sessionStorage.getItem("mtScroll") || "{}"); } catch(e) { return {}; } })();
+function scrollSave(){ if (typeof curView === "undefined" || !curView) return; scrollMem[curView] = Math.round(window.scrollY); try { sessionStorage.setItem("mtScroll", JSON.stringify(scrollMem)); } catch(e) {} }
+window.addEventListener("scroll", () => { clearTimeout(scrollSave.t); scrollSave.t = setTimeout(scrollSave, 150); }, { passive: true });
+function scrollRestore(v){
+  const y = (SCROLL_KEEP.includes(v) || (v === "extra" && olActive())) ? scrollMem[v] || 0 : 0;
+  window.scrollTo(0, y); if (!y) return;
+  // Inhalte (z. B. Song-Prüfung, Statistik) laden teils verzögert – kurz nachziehen
+  [80, 300, 800].forEach(ms => setTimeout(() => { if (curView === v && Math.abs(window.scrollY - y) > 4 && document.documentElement.scrollHeight > y) window.scrollTo(0, y); }, ms));
+}
 function show(v){
+  scrollSave();
   if (needReload && reloadSafe(v)) { store.set("lastView", v); appReload(); return; }
   curView = v; store.set("lastView", v); keepAwake(awakeView(v));
   if (v === "game") renderHistory();
@@ -3222,7 +3234,7 @@ function show(v){
   if (v !== "extra" && typeof exNow !== "undefined" && exNow && !olActive()) { exStop(); clearTimeout(exMemoT); }   // im Online-Raum läuft die Musik weiter
   olBackBar(v);
   if (v === "game") { renderMixLine(); renderTvBox(); }
-  window.scrollTo(0, 0);
+  scrollRestore(v);
 }
 // Mix im Scan-Bildschirm per Auge verstecken (z. B. wenn ein Team ihn heimlich gewählt hat)
 const EYE_OPEN = `<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
