@@ -163,14 +163,6 @@
    "runden": 9,
    "zuletzt": "2026-12-12"
   },
-  "Rip Out the Wings of a Butterfly|HIM": {
-   "status": "nicht gefunden",
-   "jahr": 2005,
-   "seit": "2026-12-07",
-   "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-12"
-  },
   "L'Été indien|Joe Dassin": {
    "status": "unsicher",
    "id": "1Ggj10R2dFrBj9LjQscvDz",
@@ -225,6 +217,14 @@
   "Miss Kiss Kiss Bang|Alex Christensen & Oscar Loya": {
    "status": "nicht gefunden",
    "jahr": 2009,
+   "seit": "2026-12-07",
+   "versuche": 1,
+   "runden": 6,
+   "zuletzt": "2026-12-12"
+  },
+  "Wings of a Butterfly|HIM": {
+   "status": "neu suchen",
+   "jahr": 2005,
    "seit": "2026-12-07",
    "versuche": 1,
    "runden": 6,
@@ -2566,5 +2566,11 @@
    ],
    "seit": "2026-12-05"
   }
+ },
+ "doppelt": {
+  "6GCoU8KQVCuNf4AirkndjB": [
+   "Wings of a Butterfly|HIM",
+   "Wings of a Butterfly|HIM"
+  ]
  }
 }

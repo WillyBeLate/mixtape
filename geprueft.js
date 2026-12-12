@@ -3617,7 +3617,7 @@ const MB_GEPRUEFT = {
   "Nothing Else Matters|Apocalyptica": [1996, 1998],
   "Uprocking Beats|Bomfunk MC's": [1999, 1998],
   "Buried Alive by Love|HIM": [2003, 2003],
-  "Rip Out the Wings of a Butterfly|HIM": [2005, 2005],
+  "Wings of a Butterfly|HIM": [2005, 2005],
   "Sail Away|The Rasmus": [2005, 2005],
   "Noise|Nightwish": [2020, 2020],
   "Last Christmas|Taylor Swift": [2007, 2007],
