@@ -3515,7 +3515,7 @@ const SPOTIFY_IDS = {
   "Schatzi schenk mir ein Foto|Mickie Krause": "2ErV9Ro6zZMwOmQvqynCs8",
   "Mamas Don't Let Your Babies Grow Up to Be Cowboys|Willie Nelson": "2SSHYzoxRsFosKl81KRFz7",
   "Merry Christmas Baby|Charles Brown & Johnny Moore's 3 Blazers": "5nj3Z2A1DnkLNO3Z3rEYww",
-  "Wunder geschehn|Nena": "5PfiBaZ2e21dKtWclGRYOy"
+  "Wunder gescheh'n|Nena": "5PfiBaZ2e21dKtWclGRYOy"
 };
 // Von euch über „Falscher Song“ als „gibt es bei Spotify nicht“ gemeldet – ist in keinem Spiel mehr
 const NICHT_BEI_SPOTIFY = ["Ein Augenblick|Peter Fox", "Herr Sorge|Die Ärzte", "Weil du nur einmal lebst|Peter Fox", "Geschwisterliebe|Die Ärzte", "The Dance|Garth Brooks", "Die Antwort bin ich|Die Ärzte", "Kolorowe jarmarki|Maryla Rodowicz", "Bettina, zieh dir bitte etwas an|Fred Sonnenschein", "Die immer lacht|Stereoact", "Carpe diem|Udo Jürgens", "Telefony|Republika", "Kebabträume|Fehlfarben", "Die Liebe meines Lebens (Für immer du)|Claudia Jung", "Café del Mar|Energy 52"];

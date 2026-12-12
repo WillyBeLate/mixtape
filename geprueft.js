@@ -3512,7 +3512,7 @@ const MB_GEPRUEFT = {
   "Ba-Ba-Banküberfall|Erste Allgemeine Verunsicherung": [1985, 1985],
   "Märchenprinz|Erste Allgemeine Verunsicherung": [1987, 1985],
   "So lang man Träume noch leben kann|Münchener Freiheit": [1987, 1987],
-  "Wunder geschehn|Nena": [1989, 2003],
+  "Wunder gescheh'n|Nena": [1989, 2003],
   "Millionär|Die Prinzen": [1991, 1991],
   "Gabi und Klaus|Die Prinzen": [1991, 1991],
   "W. Nuss vo Bümpliz|Patent Ochsner": [1997, 1997],

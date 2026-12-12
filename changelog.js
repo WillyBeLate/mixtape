@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.31.4", d: "2026-12-12", e: [
+    ["fix", "Nena – „Wunder gescheh'n“: Titel genau wie bei Spotify geschrieben"],
+  ]},
   { v: "0.31.3", d: "2026-12-12", e: [
     ["fix", "Nena – „Wunder geschehn“: Titel wie im Original geschrieben, Spotify-Version übernommen"],
   ]},

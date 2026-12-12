@@ -3754,7 +3754,7 @@ const SONGS = [
   ["Ba-Ba-Banküberfall", "Erste Allgemeine Verunsicherung", 1985, "AT", "deutsch"],
   ["Märchenprinz", "Erste Allgemeine Verunsicherung", 1985, "AT", "deutsch"],
   ["So lang man Träume noch leben kann", "Münchener Freiheit", 1987, "DE", "deutsch"],
-  ["Wunder geschehn", "Nena", 1989, "DE", "deutsch"],
+  ["Wunder gescheh'n", "Nena", 1989, "DE", "deutsch"],
   ["Millionär", "Die Prinzen", 1991, "DE", "deutsch"],
   ["Gabi und Klaus", "Die Prinzen", 1991, "DE", "deutsch"],
   ["W. Nuss vo Bümpliz", "Patent Ochsner", 1997, "CH", "deutsch"],
@@ -4094,7 +4094,7 @@ const BESTAETIGT = new Set([
   "Just the Two of Us|Grover Washington Jr.",
   "Johnny Walker|Marius Müller-Westernhagen",
   "Andrea Doria|Udo Lindenberg",
-  "Wunder geschehn|Nena",
+  "Wunder gescheh'n|Nena",
   "Bring en hei|Baschi",
   // Auswertung Nachtprüfung (05.12.2026)
   "Kein Alkohol (ist auch keine Lösung)|Die Toten Hosen",
