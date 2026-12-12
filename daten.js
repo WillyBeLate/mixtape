@@ -3786,7 +3786,6 @@ const SONGS = [
   ["Red", "Taylor Swift", 2012, "US", "tswift"],
   ["The Archer", "Taylor Swift", 2019, "US", "tswift"],
   // groenemeyer
-  ["Tumbe Tage", "Herbert Grönemeyer", 2018, "DE", "groenemeyer"],
   // aerzte
   ["Abschied", "Die Ärzte", 2019, "DE", "aerzte"],
   // hosen

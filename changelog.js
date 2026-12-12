@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.31.7", d: "2026-12-12", e: [
+    ["fix", "„Tumbe Tage“ (Herbert Grönemeyer) entfernt – den Song gibt es nicht"],
+  ]},
   { v: "0.31.6", d: "2026-12-12", e: [
     ["fix", "Spotify-Suche bevorzugt jetzt das Original: Findet sie nur eine spätere Ausgabe (Jubiläum, Best-of), sucht sie gezielt im Jahr des Originals nach – in der Nachtprüfung und bei „Andere Version suchen“. Offene Fälle mit „nur spätere Ausgabe“ werden heute Nacht einmal so nachgeprüft"],
   ]},

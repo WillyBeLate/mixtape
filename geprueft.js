@@ -3542,7 +3542,6 @@ const MB_GEPRUEFT = {
   "Picture to Burn|Taylor Swift": [2006, 2008],
   "Red|Taylor Swift": [2012, 2012],
   "The Archer|Taylor Swift": [2019, 2019],
-  "Tumbe Tage|Herbert Grönemeyer": [2018, null],
   "Abschied|Die Ärzte": [2021, 2019],
   "Kauf MICH!|Die Toten Hosen": [1993, 1993],
   "Schönen Gruß, auf Wiederseh'n|Die Toten Hosen": [1996, 1990],
