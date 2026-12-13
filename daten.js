@@ -4381,9 +4381,8 @@ const SONGS = [
   ["T' Materiaal", "Don Melody Club", 2023, "NL", "covers", "0cTxoVGU0fA8nQrOWMjoXA"],
   ["Nobel", "Touré Kunda", 2000, "SN", "covers", "1Mvio8ySoLlcorNWsBJ5SU"],
   ["Tvoj Svijet", "Brazil", 1990, "HR", "covers", "2AC8keIs9BULEOw72pe1oD"],
-  ["Gloria", "Laura Branigan", 1982, "US", "covers"],
   ["Pregherò", "Adriano Celentano", 1962, "IT", "covers italienisch"],
-  ["Sono bugiarda", "Caterina Caselli", 1967, "IT", "covers italienisch"],
+  ["Sono bugiarda", "Caterina Caselli", 1967, "IT", "covers italienisch", "0k8eOaIilE57CdWKuyqNZp"],
   ["Rock el Casbah", "Rachid Taha", 2004, "DZ", "covers"],
   ["Hotel California", "Gipsy Kings", 1990, "FR", "covers latino"],
   ["Olen suomalainen", "Kari Tapio", 1983, "FI", "covers"],
@@ -4392,7 +4391,6 @@ const SONGS = [
   ["Da dou ron ron", "Johnny Hallyday", 1963, "FR", "covers franz"],
   ["Le Loco-motion", "Sylvie Vartan", 1962, "FR", "covers franz"],
   ["Cette année-là", "Claude François", 1976, "FR", "covers franz"],
-  ["Sukiyaki", "A Taste of Honey", 1980, "US", "covers"],
   ["Volare", "Gipsy Kings", 1989, "FR", "covers italienisch"],
   ["Sognando la California", "Dik Dik", 1966, "IT", "covers italienisch"],
   ["Senza luce", "Dik Dik", 1967, "IT", "covers italienisch"],
@@ -4405,6 +4403,13 @@ const SONGS = [
   ["La Plaga", "Los Teen Tops", 1960, "MX", "covers latino"],
   ["El rock de la cárcel", "Los Teen Tops", 1960, "MX", "covers latino"],
   ["Hiedra venenosa", "Los Rebeldes del Rock", 1960, "MX", "covers latino"],
+  ["Vivo sarai", "Eva Eva Eva", 1978, "IT", "covers italienisch", "2StLwKcI9wreel3XEzljbl"],
+  ["Marie douceur, Marie colère", "Marie Laforêt", 1966, "FR", "covers franz", "5dBZ5rtq2josn3F5De2R7r"],
+  ["Tutto nero", "Caterina Caselli", 1966, "IT", "covers italienisch", "1wtV8yZYhn230nY9zTs7KB"],
+  ["Comme des pierres qui roulent", "Hugues Aufray", 1965, "FR", "covers franz", "1a9bTyU3M5BZ9nyxbzDZSI"],
+  ["C'est ma fête", "Richard Anthony", 1963, "FR", "covers franz", "5DBVLrYDT6oUUlNswXWo7J"],
+  ["Est-ce que tu le sais ?", "Sylvie Vartan", 1962, "FR", "covers franz", "5lX9hDt9VR2KDQBbGR75zF"],
+  ["Oon voimissain", "Virve Rosti", 1979, "FI", "covers", "3Wp90QvJG5xzuPeFemC7O0"],
 ];
 // =====================================================================
 //  PRÜFLISTE: Songs mit unsicherem Jahr.
@@ -4419,6 +4424,13 @@ const PRUEFEN = {
 // Manuell bestätigt (Jahr gegen Quellen geprüft) – die Jahres-Prüfung meldet sie nicht mehr.
 const BESTAETIGT = new Set([
   // Internationale Covers – Jahr des Covers per Quelle geprüft (13.12.2026)
+  "Vivo sarai|Eva Eva Eva",
+  "Marie douceur, Marie colère|Marie Laforêt",
+  "Tutto nero|Caterina Caselli",
+  "Comme des pierres qui roulent|Hugues Aufray",
+  "C'est ma fête|Richard Anthony",
+  "Est-ce que tu le sais ?|Sylvie Vartan",
+  "Oon voimissain|Virve Rosti",
   "Sognando la California|Dik Dik",
   "Senza luce|Dik Dik",
   "Bang Bang|Equipe 84",
@@ -4441,7 +4453,6 @@ const BESTAETIGT = new Set([
   "T' Materiaal|Don Melody Club",
   "Nobel|Touré Kunda",
   "Tvoj Svijet|Brazil",
-  "Gloria|Laura Branigan",
   "Pregherò|Adriano Celentano",
   "Sono bugiarda|Caterina Caselli",
   "Rock el Casbah|Rachid Taha",
@@ -4451,7 +4462,6 @@ const BESTAETIGT = new Set([
   "Viens danser le twist|Johnny Hallyday",
   "Le Loco-motion|Sylvie Vartan",
   "Cette année-là|Claude François",
-  "Sukiyaki|A Taste of Honey",
   "Volare|Gipsy Kings",
   // Auswertung Nachtprüfung (10.12.2026)
   "Schatzi schenk mir ein Foto|Mickie Krause",
@@ -5294,7 +5304,6 @@ const COVERSONGS = [
   ["Be Thankful for What You Got – William DeVaughn", "T' Materiaal", "Don Melody Club", 2023, "NL", "0cTxoVGU0fA8nQrOWMjoXA", "Niederländisch", 1974],
   ["In the Air Tonight – Phil Collins", "Nobel", "Touré Kunda", 2000, "SN", "1Mvio8ySoLlcorNWsBJ5SU", "Wolof", 1981],
   ["Mad World – Tears for Fears", "Tvoj Svijet", "Brazil", 1990, "HR", "2AC8keIs9BULEOw72pe1oD", "Kroatisch", 1982],
-  ["Gloria – Umberto Tozzi", "Gloria", "Laura Branigan", 1982, "US", null, "Englisch", 1979],
   ["Stand by Me – Ben E. King", "Pregherò", "Adriano Celentano", 1962, "IT", null, "Italienisch", 1961],
   ["I'm a Believer – The Monkees", "Sono bugiarda", "Caterina Caselli", 1967, "IT", null, "Italienisch", 1966],
   ["Rock the Casbah – The Clash", "Rock el Casbah", "Rachid Taha", 2004, "DZ", null, "Arabisch", 1982],
@@ -5305,7 +5314,6 @@ const COVERSONGS = [
   ["Da Doo Ron Ron – The Crystals", "Da dou ron ron", "Johnny Hallyday", 1963, "FR", null, "Französisch", 1963],
   ["The Loco-Motion – Little Eva", "Le Loco-motion", "Sylvie Vartan", 1962, "FR", null, "Französisch", 1962],
   ["December, 1963 (Oh, What a Night) – The Four Seasons", "Cette année-là", "Claude François", 1976, "FR", null, "Französisch", 1975],
-  ["Ue o Muite Arukō (Sukiyaki) – Kyu Sakamoto", "Sukiyaki", "A Taste of Honey", 1980, "US", null, "Englisch", 1961],
   ["Nel blu dipinto di blu (Volare) – Domenico Modugno", "Volare", "Gipsy Kings", 1989, "FR", null, "Italienisch", 1958],
   // Aufstockung 13.12.2026 – Japanisch, Türkisch, Spanisch, Italienisch
   ["California Dreamin' – The Mamas & the Papas", "Sognando la California", "Dik Dik", 1966, "IT", null, "Italienisch", 1965],
@@ -5321,6 +5329,25 @@ const COVERSONGS = [
   ["Jailhouse Rock – Elvis Presley", "El rock de la cárcel", "Los Teen Tops", 1960, "MX", null, "Spanisch", 1957],
   ["Poison Ivy – The Coasters", "Hiedra venenosa", "Los Rebeldes del Rock", 1960, "MX", null, "Spanisch", 1959],
   ["Yellow Submarine – The Beatles", "Submarino amarillo", "Los Mustang", 0, "ES", null, "Spanisch", 1966],
+  // Aus Willys zweiter Playlist (13.12.2026) – nur echte Cover in anderer Sprache, Original = bekannte Fassung
+  ["Stayin' Alive – Bee Gees", "Vivo sarai", "Eva Eva Eva", 1978, "IT", "2StLwKcI9wreel3XEzljbl", "Italienisch", 1977],
+  ["Paint It Black – The Rolling Stones", "Marie douceur, Marie colère", "Marie Laforêt", 1966, "FR", "5dBZ5rtq2josn3F5De2R7r", "Französisch", 1966],
+  ["Paint It Black – The Rolling Stones", "Tutto nero", "Caterina Caselli", 1966, "IT", "1wtV8yZYhn230nY9zTs7KB", "Italienisch", 1966],
+  ["Like a Rolling Stone – Bob Dylan", "Comme des pierres qui roulent", "Hugues Aufray", 1965, "FR", "1a9bTyU3M5BZ9nyxbzDZSI", "Französisch", 1965],
+  ["It's My Party – Lesley Gore", "C'est ma fête", "Richard Anthony", 1963, "FR", "5DBVLrYDT6oUUlNswXWo7J", "Französisch", 1963],
+  ["What'd I Say – Ray Charles", "Est-ce que tu le sais ?", "Sylvie Vartan", 1962, "FR", "5lX9hDt9VR2KDQBbGR75zF", "Französisch", 1959],
+  ["I Will Survive – Gloria Gaynor", "Oon voimissain", "Virve Rosti", 1979, "FI", "3Wp90QvJG5xzuPeFemC7O0", "Finnisch", 1978],
+  ["These Boots Are Made for Walkin' – Nancy Sinatra", "Ces bottes sont faites pour marcher", "Eileen", 0, "FR", "3YagVqK6nD7lz7T6knjKVy", "Französisch", 1966],
+  ["Call Me – Blondie", "Soita mulle", "Mona Carita", 0, "FI", "6yaDBT5FqjAjzA7H2ikCFI", "Finnisch", 1980],
+  ["Kids in America – Kim Wilde", "Kaupungin lapset", "Mona Carita", 0, "FI", "6tZbHiItNT4ca8m1v1zxVR", "Finnisch", 1981],
+  ["Lady Marmalade – Labelle", "Pigallelle jonoon vaan", "Cascade", 0, "FI", "5xW2YpQuBqCXlDnfVEq3CD", "Finnisch", 1974],
+  ["Ring My Bell – Anita Ward", "Soita kelloain", "Virve Rosti", 0, "FI", "2zWO7mYFZXldv2yVug5dIV", "Finnisch", 1979],
+  ["Wake Me Up Before You Go-Go – Wham!", "Riisu pois jo arkipaita", "Virve Rosti", 0, "FI", "72xnZx7JlEVEKqd4WGxZOh", "Finnisch", 1984],
+  ["You're the One That I Want – John Travolta & Olivia Newton-John", "Mono esy, mono esy", "Bessy Argyraki & Paschalis", 0, "GR", "29NtQsKqUySh8FBmF8AFhJ", "Griechisch", 1978],
+  ["Stayin' Alive – Bee Gees", "Pio dynata", "Bessy Argyraki", 0, "GR", "0joaIVHQJDM86K1AhxUEIF", "Griechisch", 1977],
+  ["Total Eclipse of the Heart – Bonnie Tyler", "Eclipse total del amor", "Lissette", 0, "CU", "4UFlWyUXUots8pCHclBy9A", "Spanisch", 1983],
+  ["Happy Together – The Turtles", "Juntos y felices", "Los Johnny Jets", 0, "MX", "38swuacij4V1sodrmsvZwK", "Spanisch", 1967],
+  ["The Sweetest Taboo – Sade", "Tabu", "Vânia Bastos", 0, "BR", "0jMfkJnN8qkXYHj22GkNUq", "Portugiesisch", 1985],
 ];
 
 // =====================================================================

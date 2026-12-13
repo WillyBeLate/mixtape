@@ -230,8 +230,9 @@ function tvScore(tr, x){
   return sc + (tr.popularity || 0) / 50;
 }
 if (spTok && MAX_TV > 0) {
-  const offen = Object.entries(ctx.TVLISTEN).flatMap(([pre, arr]) => arr.map(r => ({ i: pre + ":" + r[0], pre, serie: r[0], t: r[1], a: r[2], y: r[3], sid: r[5] })))
-    .filter(x => !x.sid && !ctx.TV_IDS[x.i] && !pruefen.tv[x.i]).slice(0, MAX_TV);
+  const offen = Object.entries(ctx.TVLISTEN).flatMap(([pre, arr]) => arr.map(r => ({ i: pre === "cover" ? `cover:${r[0]}|${r[1]}` : pre + ":" + r[0], pre, serie: r[0], t: r[1], a: r[2], y: r[3], sid: r[5] })))
+    // Cover mit Jahr stehen auch in SONGS (Kategorie „covers“) – deren ID sucht die normale Prüfung, hier nur die reinen Quiz-Cover
+    .filter(x => !x.sid && !(x.pre === "cover" && x.y) && !ctx.TV_IDS[x.i] && !pruefen.tv[x.i]).slice(0, MAX_TV);
   for (const x of offen) {
     if (Date.now() > spDeadline + 5 * 60e3) break;
     try {

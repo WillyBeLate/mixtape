@@ -4,6 +4,11 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.32.2", d: "2026-12-13", e: [
+    ["neu", "Cover-Quiz: 18 weitere Cover aus eurer Playlist – u. a. Marie Laforêt und Caterina Caselli (Paint It Black), Hugues Aufray (Like a Rolling Stone), Eva Eva Eva (Stayin' Alive), Virve Rosti, Mona Carita und Bessy Argyraki"],
+    ["change", "Nur noch echte Cover: Laura Branigans „Gloria“ und „Sukiyaki“ von A Taste of Honey sind raus – dort ist das bekannte englische Lied selbst das Cover"],
+    ["fix", "Cover-Quiz: Zwei Cover desselben Originals (z. B. zweimal „Bang Bang“) kommen sich bei der Spotify-Zuordnung nicht mehr in die Quere"],
+  ]},
   { v: "0.32.1", d: "2026-12-13", e: [
     ["neu", "Cover-Quiz: 13 weitere Cover – Japanisch (The Timers, Asami Kobayashi, Wink), Türkisch (Ajda Pekkan), Spanisch (Los Teen Tops, Los Mustang), Italienisch (Dik Dik, Equipe 84) und Sheila. Jedes Original per Quelle als älter belegt"],
   ]},
