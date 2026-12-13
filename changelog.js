@@ -5,7 +5,7 @@
 // =====================================================================
 const CHANGELOG = [
   { v: "0.31.11", d: "2026-12-13", e: [
-    ["t", "x"],
+    ["fix", "Polnische Hits: Jahre korrigiert – „Szklana pogoda“ und „Przeżyj to sam“ (Lombard) 1983, „Warszawa“ (T.Love) 1990, „Śmierć w bikini“ (Republika) 1983 bestätigt"],
   ]},
   { v: "0.31.10", d: "2026-12-13", e: [
     ["fix", "„Miss Kiss Kiss Bang“: Interpret heißt „Alex Swings Oscar Sings!“ (= Alex Christensen & Oscar Loya) – die Nachtprüfung sucht den Song neu"],
@@ -177,143 +177,143 @@ const CHANGELOG = [
   { v: "0.23.0", d: "2026-11-30", e: [
     ["neu", "Neue Künstler-Kategorie: Madonna (57 Songs von „Everybody“ 1982 bis „Medellín“ 2019). Sie erscheint, sobald 20 Songs die Nachtprüfung bestanden haben."],
   ]},
-  { v: "0.22.1", d: "2026-12-13", e: [
+  { v: "0.22.1", d: "2026-11-28", e: [
     ["fix", "Online-Spiele: Wer aus dem Mix ein Online-Spiel startet, landet nicht mehr in einem alten Raum (z. B. Jahres-Blitz statt Zeitstrahl) – der alte Raum wird verlassen."],
     ["fix", "Melodien-Quiz online heißt jetzt nach der gewählten Quelle, z. B. „Disney-Quiz online“."],
     ["change", "Nach dem Spiel: „Fertig“ (oder Zurück) verlässt den Raum bzw. schließt ihn als Host für alle – beim nächsten Online-Spiel hängt man nicht mehr im alten Raum."],
     ["change", "Ist „Online“ gewählt, verschwinden Teams und „Spielen bis“ – online spielt jeder unter seinem Namen mit, die Punkte stellt ihr im Raum ein."],
   ]},
-  { v: "0.22.0", d: "2026-12-13", e: [
+  { v: "0.22.0", d: "2026-11-28", e: [
     ["neu", "Aufgestockt (rund 180 neue Songs): ABBA, Queen, Coldplay, Udo Jürgens, Grönemeyer und Die Ärzte auf je 50–60 Songs, Finnland 65, Polen 63, Türkei 45, Electro & EDM auf 103 und Spanisch & Latino auf 112. Die neuen Songs kommen nach der Nachtprüfung ins Spiel."],
   ]},
-  { v: "0.21.4", d: "2026-12-13", e: [
+  { v: "0.21.4", d: "2026-11-28", e: [
     ["fix", "Prüfliste von Hand durchgesehen: 12 Spotify-Versionen bestätigt, 57 Jahre per Quelle bestätigt bzw. korrigiert – u. a. „Steh auf, wenn du am Boden bist“ (2002), „Bonnie & Clyde“ (1996), „Land unter“ (1993), „194 Länder“ (2018), „Cuba“ (1978)."],
   ]},
-  { v: "0.21.3", d: "2026-12-13", e: [
+  { v: "0.21.3", d: "2026-11-28", e: [
     ["change", "„Von Hand prüfen“ zählt jetzt Prüfrunden: Ein Song wird jede Nacht einmal geprüft – kommt er nach 3 Runden nicht durch, landet er bei dir."],
     ["fix", "Nachtprüfung findet die richtige Spotify-Version zuverlässiger (exakter Titel vor ähnlichem, z. B. „Butter“ statt „Butterfly“; „&“ und „und“ gleich; Neuaufnahmen und Live-Versionen werden ausgeschlossen)."],
   ]},
-  { v: "0.21.2", d: "2026-12-13", e: [
+  { v: "0.21.2", d: "2026-11-28", e: [
     ["fix", "Song-Prüfung: Der Stand zeigt jetzt richtig, was spielbar ist, was noch auf die Nachtprüfung wartet und was auf der Prüfliste steht."],
   ]},
-  { v: "0.21.1", d: "2026-12-13", e: [
+  { v: "0.21.1", d: "2026-11-28", e: [
     ["change", "„Von Hand prüfen“ (Liste und Hinweis auf der Startseite) erscheint nur noch auf Geräten mit erweiterten Einstellungen."],
   ]},
-  { v: "0.21.0", d: "2026-12-13", e: [
+  { v: "0.21.0", d: "2026-11-28", e: [
     ["neu", "„Von Hand prüfen“: Songs, die die Nachtprüfung seit 3 Tagen nicht eindeutig zuordnen kann, erscheinen unter Einstellungen → Song-Prüfung (und als Hinweis auf der Startseite). Dort Version anhören und bestätigen, eine andere suchen, „gibt es nicht“ wählen oder das Jahr bestätigen bzw. korrigieren."],
   ]},
   { v: "0.20.1", d: "2026-11-29", e: [
     ["change", "Nachtprüfung ausgewertet: 46 Songs mit geprüfter Spotify-Version wieder im Spiel (u. a. „September“, „Diana“, „Children“, „Levels“ und mehrere Udo-Jürgens-Titel), 36 Jahreszahlen bestätigt, 16 Titelmelodien fest zugeordnet (u. a. Knight Rider, Miami Vice, Cheers, Twin Peaks)."],
     ["fix", "Jahreszahlen korrigiert: „Der Junge mit der Mundharmonika“ 1972, „Kleine Taschenlampe brenn'“ 1982, „Wonderland by Night“ 1959. „Tausendmal berührt“ war doppelt (= „1000 und 1 Nacht (Zoom!)“) und ist zusammengeführt. 47 falsche Aufnahmen (Remixe, Neuaufnahmen, falsche Songs) werden neu gesucht. „Rette 8“: Für 1960 und 1973 je ein Song ausgetauscht, weil sich das Jahr geändert hat."],
   ]},
-  { v: "0.20.0", d: "2026-12-13", e: [
+  { v: "0.20.0", d: "2026-11-28", e: [
     ["neu", "Kategorien aufgestockt (rund 200 neue Songs): Linkin Park, Grönemeyer, Die Ärzte, Udo Jürgens, Finnland, Polen und Türkei auf je 40+ Songs, NDW auf 51, Indie & Alternative auf 151, Schlager auf 113. Die neuen Songs kommen nach der Nachtprüfung ins Spiel."],
   ]},
-  { v: "0.19.8", d: "2026-12-13", e: [
+  { v: "0.19.8", d: "2026-11-28", e: [
     ["fix", "Startseite: Die Zeile „Spotify bereit / schläft“ hat ihren Platz jetzt von Anfang an („Spotify wird geprüft …“) – nichts rutscht mehr nach unten, wenn das Ergebnis kommt."],
   ]},
-  { v: "0.19.7", d: "2026-12-13", e: [
+  { v: "0.19.7", d: "2026-11-28", e: [
     ["change", "Neuigkeiten: Das Label „Neu“ heißt jetzt „New“."],
   ]},
-  { v: "0.19.6", d: "2026-12-13", e: [
+  { v: "0.19.6", d: "2026-11-28", e: [
     ["change", "Neuigkeiten: Das Label „Geändert“ heißt jetzt „Change“."],
   ]},
-  { v: "0.19.5", d: "2026-12-13", e: [
+  { v: "0.19.5", d: "2026-11-28", e: [
     ["neu", "13 weitere Udo-Jürgens-Singles (z. B. „Matador“, „Rot blüht der Mohn“, „Café Größenwahn“) – kommen nach der Nachtprüfung ins Spiel."],
   ]},
-  { v: "0.19.4", d: "2026-12-13", e: [
+  { v: "0.19.4", d: "2026-11-28", e: [
     ["change", "Einstellungen → Kategorien: Ausgeblendete Kategorien stehen weiterhin in der Übersicht, mit kurzem Hinweis, warum sie gerade nicht im Spiel sind."],
   ]},
-  { v: "0.19.3", d: "2026-12-13", e: [
+  { v: "0.19.3", d: "2026-11-28", e: [
     ["change", "Jede Zusatz- und Künstler-Kategorie braucht jetzt mindestens 20 geprüfte Songs, sonst bleibt sie vorerst ausgeblendet. Kategorien unter 20 werden von der Nachtprüfung aufgefüllt."],
     ["fix", "Neue Songs, für die MusicBrainz nur eine spätere Veröffentlichung kennt, werden vor der Freigabe zusätzlich per Quelle geprüft."],
   ]},
-  { v: "0.19.2", d: "2026-12-13", e: [
+  { v: "0.19.2", d: "2026-11-28", e: [
     ["change", "Kategorien mit zu wenigen geprüften Songs bleiben verborgen und erscheinen von selbst, sobald genug Songs die Nachtprüfung bestanden haben (mindestens 20 geprüfte Songs je Kategorie)."],
     ["fix", "Songs, die MusicBrainz gar nicht gefunden hat, gelten nicht mehr als geprüft – ihr Jahr wird erst bestätigt, bevor sie wieder ins Spiel kommen."],
   ]},
-  { v: "0.19.1", d: "2026-12-13", e: [
+  { v: "0.19.1", d: "2026-11-28", e: [
     ["fix", "Neue Songs sind erst spielbar, wenn die Nachtprüfung Spotify-Version und Jahr bestätigt hat – vorher kamen sie schon mit Spotify-Suche ins Spiel."],
   ]},
-  { v: "0.19.0", d: "2026-12-13", e: [
+  { v: "0.19.0", d: "2026-11-28", e: [
     ["neu", "Vier neue Zusatz-Kategorien: Disco & Funk (83 Songs), Electro & EDM (68), K-Pop & J-Pop (82) und Spanisch & Latino (75, nur Songs mit spanischem Text). Die neuen Songs prüft die Nachtprüfung in den nächsten Nächten (Spotify-Version und Jahr)."],
   ]},
-  { v: "0.18.1", d: "2026-12-13", e: [
+  { v: "0.18.1", d: "2026-11-28", e: [
     ["fix", "Namensfeld unter Einstellungen → Online-Spiele sieht jetzt aus wie die anderen Eingabefelder der App."],
   ]},
-  { v: "0.18.0", d: "2026-12-13", e: [
+  { v: "0.18.0", d: "2026-11-28", e: [
     ["neu", "Einladen statt Code abtippen: Im Warteraum eines Online-Spiels siehst du, wer im selben WLAN Mixtape offen hat – und frühere Mitspieler, die gerade online sind. Antippen → beim anderen erscheint eine Einladung, die 20 Sekunden lang angenommen oder abgelehnt werden kann."],
     ["neu", "Einstellungen → Online-Spiele: Namen festlegen, Sichtbarkeit für Einladungen an/aus und frühere Mitspieler verwalten."],
   ]},
-  { v: "0.17.6", d: "2026-12-13", e: [
+  { v: "0.17.6", d: "2026-11-28", e: [
     ["fix", "Der Hinweis „Neu für dich“ verschwindet nicht mehr, wenn sich die App beim Lesen aktualisiert: Solange er aufgeklappt ist, wartet das Update, und er gilt erst nach „Okay, gesehen“ als gelesen."],
   ]},
-  { v: "0.17.5", d: "2026-12-13", e: [
+  { v: "0.17.5", d: "2026-11-28", e: [
     ["fix", "Die Neuigkeiten verschwinden nicht mehr beim Lesen: Ein Update wird erst geladen, wenn du sie wieder zuklappst oder woanders hingehst."],
   ]},
-  { v: "0.17.4", d: "2026-12-13", e: [
+  { v: "0.17.4", d: "2026-11-28", e: [
     ["fix", "Verlauf (welche Songs zuletzt liefen) bleibt jetzt richtig, auch wenn Songs dazukommen oder wegfallen – vorher konnte er auf andere Songs verrutschen."],
     ["fix", "Updates kommen zuverlässiger an: kein unnötiges Neuladen beim ersten Öffnen, Update-Prüfung beim Zurückkehren in die App, sauberer Offline-Speicher."],
     ["fix", "Sicherung: Gerätespezifisches (Spotify-Gerät, offene Online-Räume) wird nicht mehr mitgesichert und beim Laden auf dem Handy behalten."],
     ["change", "Wer einen neuen Online-Raum eröffnet, räumt seinen alten automatisch auf."],
   ]},
-  { v: "0.17.3", d: "2026-12-13", e: [
+  { v: "0.17.3", d: "2026-11-28", e: [
     ["fix", "Zufälliger Startpunkt funktioniert jetzt auch bei Songs mit fester Aufnahme (vorher starteten die immer am Anfang)."],
     ["fix", "„Song nicht abspielbar“ erscheint nicht mehr fälschlich – die App schaut zweimal hin, bevor sie das meldet."],
     ["change", "Ist Spotifys Tageskontingent erschöpft, zieht die App automatisch nur Songs, die ohne Suche laufen – das Spiel geht einfach weiter. Die Geräteprüfung läuft dabei normal weiter."],
   ]},
-  { v: "0.17.2", d: "2026-12-13", e: [
+  { v: "0.17.2", d: "2026-11-28", e: [
     ["fix", "Nachtprüfung: Abgelehnte Spotify-Treffer werden automatisch neu gesucht (der falsche bleibt ausgeschlossen); doppelt vergebene Aufnahmen und Titelmelodien ohne feste Version werden erkannt und zur Prüfung vorgelegt."],
     ["fix", "Eine eigene „Falscher Song“-Korrektur gibt Songs mit unsicherem Jahr nicht mehr frei – die bleiben draußen, bis das Jahr geklärt ist."],
     ["change", "Kaputte Meldungen werden mit Hinweis geschlossen; mehrere Korrekturen zum selben Song: die neueste gewinnt."],
   ]},
-  { v: "0.17.1", d: "2026-12-13", e: [
+  { v: "0.17.1", d: "2026-11-28", e: [
     ["fix", "Sicherheit Online-Spiele: Alles, was aus der Online-Datenbank kommt, wird jetzt beim Empfang bereinigt – niemand kann über einen Raum fremden Code in die App einschleusen. Dazu passende, strengere Datenbank-Regeln."],
     ["fix", "Online-Spiele bleiben nicht mehr hängen, wenn ein Song fehlt oder Daten unvollständig sind."],
   ]},
-  { v: "0.17.0", d: "2026-12-13", e: [
+  { v: "0.17.0", d: "2026-11-28", e: [
     ["neu", "Viele Modi gibt es jetzt auch online – jeder spielt am eigenen Handy, ein Handy spielt die Musik: Punktejagd, Intro-Sprint, Duell-Zeitstrahl, Wunschkonzert, TV-, Kinder-, Spiele-, Disney- und Film-Quiz (Mix-Schritt bzw. vor dem Start „Online“ wählen) sowie Zeit-Poker, Der DJ lügt und Gedächtnis-Mixtape (in ihren Einstellungen „Online“ wählen)."],
     ["neu", "Online-Quizze: Jeder sieht vier Antworten auf seinem Handy – wer zuerst richtig tippt, bekommt den Punkt. Beim Intro-Sprint läuft der Song erst 3, dann 7, dann 15 Sekunden."],
     ["change", "Das Handy-Symbol auf den Kacheln zeigt, welche Modi online spielbar sind."],
   ]},
-  { v: "0.16.2", d: "2026-12-13", e: [
+  { v: "0.16.2", d: "2026-11-28", e: [
     ["change", "Spielmodus-Kacheln aufgeräumt: Stern, Karten- und Online-Symbol stehen immer gleich oben rechts, einzelne Kacheln gehen über die ganze Breite, und die vielen „NEU“-Schilder sind weg – Neues steht im Neu-für-dich-Hinweis."],
   ]},
-  { v: "0.16.1", d: "2026-12-13", e: [
+  { v: "0.16.1", d: "2026-11-28", e: [
     ["change", "Zeitstrahl online steckt jetzt im normalen Zeitstrahl: Im Mix-Schritt wählst du „Mit Jahreskarten“ oder „Online“. Dein Mix gilt dann auch online."],
     ["neu", "Neben dem Karten-Symbol zeigt ein Handy-Symbol, welche Modi sich online mit mehreren Handys spielen lassen."],
     ["change", "Die Gruppe „Extras: ohne Karten“ heißt jetzt einfach „Extras“."],
   ]},
-  { v: "0.16.0", d: "2026-12-13", e: [
+  { v: "0.16.0", d: "2026-11-28", e: [
     ["neu", "Zeitstrahl online: Der Zeitstrahl ganz ohne Karten, jeder am eigenen Handy. Alle sehen denselben Zeitstrahl, jeder hat verdeckte Handkarten. Wer dran ist, hört einen Song aus seiner Hand und legt ihn an die passende Stelle – falsch gelegt heißt: Karte raus, neue Karte ziehen. Wer zuerst keine Karten mehr hat, gewinnt."],
     ["neu", "Favoriten: Tippe auf den Stern einer Spielmodus-Kachel – deine Favoriten stehen dann ganz oben."],
   ]},
-  { v: "0.15.8", d: "2026-12-13", e: [
+  { v: "0.15.8", d: "2026-11-28", e: [
     ["change", "Jahres-Blitz: Punkte gibt es jetzt für jeden – genau richtig 5, ein Jahr daneben 3, bis drei Jahre daneben 1. Bei Punktgleichstand am Ende gewinnt, wer insgesamt schneller getippt hat."],
   ]},
-  { v: "0.15.7", d: "2026-12-13", e: [
+  { v: "0.15.7", d: "2026-11-28", e: [
     ["neu", "Jahres-Blitz ist eingerichtet und spielbereit."],
   ]},
-  { v: "0.15.6", d: "2026-12-13", e: [
+  { v: "0.15.6", d: "2026-11-28", e: [
     ["neu", "Neues Spiel unter Extras: Jahres-Blitz – jeder spielt am eigenen Handy. Ein Handy eröffnet einen Raum und spielt die Musik, die anderen treten mit dem Raum-Code bei und tippen gleichzeitig das Jahr. Am nächsten dran gibt einen Punkt, genau richtig drei, bei Gleichstand gewinnt der Schnellere."],
   ]},
-  { v: "0.15.5", d: "2026-12-13", e: [
+  { v: "0.15.5", d: "2026-11-28", e: [
     ["change", "Schnellerer Start: Der QR-Scanner wird erst kurz nach dem Start im Hintergrund geladen statt sofort."],
   ]},
-  { v: "0.15.4", d: "2026-12-13", e: [
+  { v: "0.15.4", d: "2026-11-28", e: [
     ["change", "Titelmelodien: Eure „Falscher Song?“-Korrekturen im TV-, Kinder-, Spiele-, Disney- und Film-Quiz gehen jetzt wie bei den Songs automatisch an die nächtliche Prüfung und gelten danach auf allen Geräten. Bisherige Korrekturen auf diesem Gerät werden einmal nachgesendet."],
   ]},
-  { v: "0.15.3", d: "2026-12-13", e: [
+  { v: "0.15.3", d: "2026-11-28", e: [
     ["change", "Über 100 Songs mit unklarer Spotify-Version sind geprüft und wieder im Spiel – darunter „Bailando“, „Taki Taki“, „Felicità“, „Heat Wave“ und „1000 und 1 Nacht (Zoom!)“."],
     ["change", "„Herr Sorge“ von den Ärzten und „Weil du nur einmal lebst“ von Peter Fox gibt es bei Spotify nicht – dafür sind jetzt „Ich, am Strand“ und „Ein Auge blau“ dabei. Statt „Ein Augenblick“ läuft „Schüttel deinen Speck“."],
     ["fix", "Jahre korrigiert (erste Veröffentlichung zählt): u. a. „Under the Bridge“ 1991, „What's Up?“ 1992, „Joy to the World“ 1970, „Treasure“ 2012, „The A Team“ 2010, „Picture“ 2001, „Lucille“ 1976, „Mädchen auf dem Pferd“ 2023 und mehrere Helene-Fischer-Songs."],
     ["neu", "Neue Songs füllen Lücken: „Shake Hands“ (Hits in Deutschland 1964), „Battle of the Heroes“ (Film 2005), „Sway“, „World in Motion“ und „Ecuador“ (Sommerhits 1954, 1990, 1997)."],
   ]},
-  { v: "0.15.2", d: "2026-12-13", e: [
+  { v: "0.15.2", d: "2026-11-28", e: [
     ["neu", "Einstellungen → App: Kurze Hilfe, wie das neue App-Icon auf Android und iPhone auf den Startbildschirm kommt."],
     ["change", "Playlist importieren: Bis 100 Songs reicht es, Claude den Link im Chat zu schicken. Den Import braucht ihr nur noch für größere, eigene Playlists – fremde Playlists gibt Spotify seit 2026 nicht mehr heraus."],
   ]},
-  { v: "0.15.1", d: "2026-12-13", e: [
+  { v: "0.15.1", d: "2026-11-28", e: [
     ["fix", "Schnelles Weitertippen startet keinen alten Song mehr. Beim Sprint stoppt ein verspäteter Timer nach „Auflösen“ den Song nicht mehr."],
     ["fix", "iPhone/iPad: Ist ein Song bei Spotify nicht abspielbar und läuft stattdessen nur die Stille, sagt Mixtape das jetzt, statt „Song läuft“ zu zeigen."],
     ["fix", "Klarere Meldungen: Abgelaufene Spotify-Anmeldung zeigt „Neu anmelden“, und nicht jeder Fehler heißt mehr „Keine Internetverbindung“."],
@@ -321,17 +321,17 @@ const CHANGELOG = [
     ["change", "Schnellerer Start bei schlechtem Empfang: Nach 3 Sekunden nimmt die App die gespeicherte Version. Nach Updates passen alle Dateien sicher zusammen."],
     ["change", "Spotify wird seltener im Hintergrund abgefragt (spart Akku), der Speicher wird geschont und der Browser gebeten, eure Daten nicht von selbst zu löschen."],
   ]},
-  { v: "0.15.0", d: "2026-12-13", e: [
+  { v: "0.15.0", d: "2026-11-28", e: [
     ["change", "Songs, bei denen die Spotify-Version oder das Jahr noch unsicher ist, sind in keinem Spiel mehr, bis die nächtliche Prüfung sie geklärt hat. Eine eigene „Falscher Song“-Korrektur macht einen Song sofort wieder spielbar."],
     ["neu", "Fehlt einer Main-Kategorie dadurch ein Jahr, ergänzt die nächtliche Prüfung automatisch einen passenden Song."],
     ["change", "Einstellungen → Song-Prüfung zeigt jetzt nur noch kurz den Stand: wie viele Songs noch ohne Jahres-Prüfung, ohne Spotify-ID oder in Prüfung sind. Die alten Prüf-Werkzeuge in der App sind weg – das erledigt alles die Nacht."],
     ["change", "Aufgeräumt: rund 230 Zeilen alter Code entfernt."],
   ]},
-  { v: "0.14.6", d: "2026-12-13", e: [
+  { v: "0.14.6", d: "2026-11-28", e: [
     ["change", "Sicherheit: Die Sicherungsdatei enthält die Spotify-Anmeldung und den GitHub-Schlüssel nicht mehr. Nach dem Laden einer Sicherung auf einem neuen Gerät einmal bei Spotify anmelden und den Schlüssel neu einfügen. Auf dem eigenen Gerät bleibt beides beim Laden erhalten."],
     ["change", "Sicherheit: Cover kommen nur noch direkt von Spotify. Die frühere iTunes-Suche hat fremden Code in die App geladen und ist entfernt."],
   ]},
-  { v: "0.14.5", d: "2026-12-13", e: [
+  { v: "0.14.5", d: "2026-11-28", e: [
     ["fix", "„Alle Neuigkeiten“ im Neu-für-dich-Hinweis öffnet jetzt wirklich die Neuigkeiten."],
     ["fix", "iPhone/iPad: Die verbesserte Spotify-Erkennung aus 0.14.2 greift jetzt auch, wenn auf dem Handy noch kein Gerät gemerkt ist."],
     ["change", "Läuft eine Runde, fragt Mixtape vor dem Moduswechsel, vor +/− Team und vor „Los geht’s“ nach, statt die Punkte still zurückzusetzen."],
