@@ -27,7 +27,7 @@ vm.runInContext(rd("daten.js") + rd("ids.js") + rd("geprueft.js") +
   ";this.SONGS=SONGS;this.KATEGORIEN=KATEGORIEN;this.PRUEFEN=typeof PRUEFEN!=='undefined'?PRUEFEN:{};this.RETTE_8=typeof RETTE_8!=='undefined'?RETTE_8:{};this.KUENSTLER_10=typeof KUENSTLER_10!=='undefined'?KUENSTLER_10:{};this.SPOTIFY_IDS=SPOTIFY_IDS;this.MB_GEPRUEFT=MB_GEPRUEFT;this.BESTAETIGT=typeof BESTAETIGT!=='undefined'?BESTAETIGT:new Set();this.HAND_JAHR=typeof HAND_JAHR!=='undefined'?HAND_JAHR:{};" +
   "this.NICHT_BEI_SPOTIFY=typeof NICHT_BEI_SPOTIFY!=='undefined'?NICHT_BEI_SPOTIFY:[];this.TV_IDS=typeof TV_IDS!=='undefined'?TV_IDS:{};" +
   "this.SYNC_FALSCH_IDS=typeof SYNC_FALSCH_IDS!=='undefined'?SYNC_FALSCH_IDS:null;" +
-  "this.TVLISTEN={tv:typeof TVTHEMEN!=='undefined'?TVTHEMEN:[],kids:typeof KINDERTHEMEN!=='undefined'?KINDERTHEMEN:[],games:typeof GAMETHEMEN!=='undefined'?GAMETHEMEN:[],disney:typeof DISNEYTHEMEN!=='undefined'?DISNEYTHEMEN:[],film:typeof FILMTHEMEN!=='undefined'?FILMTHEMEN:[]};", ctx);
+  "this.TVLISTEN={tv:typeof TVTHEMEN!=='undefined'?TVTHEMEN:[],kids:typeof KINDERTHEMEN!=='undefined'?KINDERTHEMEN:[],games:typeof GAMETHEMEN!=='undefined'?GAMETHEMEN:[],disney:typeof DISNEYTHEMEN!=='undefined'?DISNEYTHEMEN:[],film:typeof FILMTHEMEN!=='undefined'?FILMTHEMEN:[],cover:typeof COVERSONGS!=='undefined'?COVERSONGS:[]};", ctx);
 const { SONGS, SPOTIFY_IDS, MB_GEPRUEFT, BESTAETIGT } = ctx;
 const NOSPOT = new Set(ctx.NICHT_BEI_SPOTIFY);
 const html = rd("index.html");
@@ -213,7 +213,7 @@ if (spTok) {
 // ---------- 2b) Titelmelodien ohne feste ID: Kandidaten für die Auswertung sammeln ----------
 // Gleiche Suche/Bewertung wie in der App (resolveTV); Claude wählt danach aus und schreibt TV_IDS.
 const TV_NOGO = /\b(karaoke|cover|tribute|8-bit|lullaby|remix|live|piano|ringtone|hörspiel|horspiel|hörbuch|folge|teil \d+|kapitel|episode|party|tanz|mix|medley)\b/i;
-const TV_SUCH = { games: x => [`${x.serie} ${x.t}`, `${x.serie} soundtrack`, `${x.serie} theme`, x.t],
+const TV_SUCH = { cover: x => [`${x.t} ${x.a}`, x.t], games: x => [`${x.serie} ${x.t}`, `${x.serie} soundtrack`, `${x.serie} theme`, x.t],
   disney: x => [`${x.t} ${x.serie}`, `${x.t} deutsch`, x.t], film: x => [`${x.t} ${x.serie}`, `${x.serie} soundtrack`, `${x.serie} theme`] };
 const tvSuchStd = x => [`${x.serie} titellied`, `${x.serie} titelsong`, `${x.serie} intro deutsch`, `${x.t} titelsong`, x.serie];
 function tvScore(tr, x){

@@ -67,6 +67,8 @@ const KATEGORIEN = [
   // ---- Support · Besonderes ----
   { id: "onehit",   name: "One-Hit-Wonder",        typ: "support", gruppe: "Besonderes",
     regel: "Interpret hatte international nur diesen einen großen Hit" },
+  { id: "covers",   name: "Internationale Covers",  typ: "support", gruppe: "Besonderes",
+    regel: "Bekannte Hits als Cover in anderer Sprache – von Johnny Hallyday bis Laibach. Es zählt das Jahr des Covers" },
   { id: "kidshits", name: "Kinder- & Jugend-Hits", typ: "support", gruppe: "Besonderes",
     regel: "Was man als Kind und Teenie in den 90ern und 2000ern rauf und runter gehört hat – Schulhof-, Bravo- und Disney-Channel-Hits" },
   { id: "tiktok",   name: "TikTok-Hits",           typ: "support", gruppe: "Besonderes",
@@ -4366,6 +4368,32 @@ const SONGS = [
   ["Candle in the Wind", "Elton John", 1973, "GB", "balladen"],
   ["Don't Let the Sun Go Down on Me", "Elton John", 1974, "GB", "balladen"],
   ["Sorry Seems to Be the Hardest Word", "Elton John", 1976, "GB", "balladen"],
+  // ---------------- INTERNATIONALE COVERS (13.12.2026) – Jahr = Jahr des Covers ----------------
+  ["Ola Afta Pou Fovamai", "Alkistis Protopsalti", 2004, "GR", "covers", "5HgPPjy5Ox3oGObhmuRX2Q"],
+  ["Danse ta vie", "Sylvie Vartan", 1983, "FR", "covers franz", "4BdWT6sNT0ounJpi8V48uy"],
+  ["Geburt einer Nation", "Laibach", 1987, "SI", "covers", "4juiqgP5itU13oOrACPqAT"],
+  ["Gloria", "Mona Carita", 1983, "FI", "covers", "68Brvp1Vm4TwEFfmXfWdWq"],
+  ["Hai capito o no?", "Ron", 1983, "IT", "covers italienisch", "1xBMyLQh9cxjwRdwUqdLxC"],
+  ["Rokkibaby", "Rolf Bergström & Pyhimykset", 1974, "FI", "covers", "5QSVpE681VhS2IE53oX4GW"],
+  ["Kumbia Dark", "Kumbia Queers", 2007, "AR", "covers latino", "0Bgou6fXqT7G2lkAnTNjPc"],
+  ["Al Zman Saib", "Fadoul", 1971, "MA", "covers", "3NNbM0IgnkMIEiEQ2dNvU1"],
+  ["Sinfonía Agridulce", "Mexican Institute of Sound", 2009, "MX", "covers latino", "6mrw0V6xVSKJQRG2TYBc5u"],
+  ["T' Materiaal", "Don Melody Club", 2023, "NL", "covers", "0cTxoVGU0fA8nQrOWMjoXA"],
+  ["Nobel", "Touré Kunda", 2000, "SN", "covers", "1Mvio8ySoLlcorNWsBJ5SU"],
+  ["Tvoj Svijet", "Brazil", 1990, "HR", "covers", "2AC8keIs9BULEOw72pe1oD"],
+  ["Gloria", "Laura Branigan", 1982, "US", "covers"],
+  ["Pregherò", "Adriano Celentano", 1962, "IT", "covers italienisch"],
+  ["Sono bugiarda", "Caterina Caselli", 1967, "IT", "covers italienisch"],
+  ["Rock el Casbah", "Rachid Taha", 2004, "DZ", "covers"],
+  ["Hotel California", "Gipsy Kings", 1990, "FR", "covers latino"],
+  ["Olen suomalainen", "Kari Tapio", 1983, "FI", "covers"],
+  ["Noir c'est noir", "Johnny Hallyday", 1966, "FR", "covers franz"],
+  ["Viens danser le twist", "Johnny Hallyday", 1961, "FR", "covers franz"],
+  ["Da dou ron ron", "Johnny Hallyday", 1963, "FR", "covers franz"],
+  ["Le Loco-motion", "Sylvie Vartan", 1962, "FR", "covers franz"],
+  ["Cette année-là", "Claude François", 1976, "FR", "covers franz"],
+  ["Sukiyaki", "A Taste of Honey", 1980, "US", "covers"],
+  ["Volare", "Gipsy Kings", 1989, "FR", "covers italienisch"],
 ];
 // =====================================================================
 //  PRÜFLISTE: Songs mit unsicherem Jahr.
@@ -4379,6 +4407,30 @@ const PRUEFEN = {
 
 // Manuell bestätigt (Jahr gegen Quellen geprüft) – die Jahres-Prüfung meldet sie nicht mehr.
 const BESTAETIGT = new Set([
+  // Internationale Covers – Jahr des Covers per Quelle geprüft (13.12.2026)
+  "Gloria|Mona Carita",
+  "Rokkibaby|Rolf Bergström & Pyhimykset",
+  "Sinfonía Agridulce|Mexican Institute of Sound",
+  "Ola Afta Pou Fovamai|Alkistis Protopsalti",
+  "Danse ta vie|Sylvie Vartan",
+  "Geburt einer Nation|Laibach",
+  "Hai capito o no?|Ron",
+  "Kumbia Dark|Kumbia Queers",
+  "T' Materiaal|Don Melody Club",
+  "Nobel|Touré Kunda",
+  "Tvoj Svijet|Brazil",
+  "Gloria|Laura Branigan",
+  "Pregherò|Adriano Celentano",
+  "Sono bugiarda|Caterina Caselli",
+  "Rock el Casbah|Rachid Taha",
+  "Hotel California|Gipsy Kings",
+  "Olen suomalainen|Kari Tapio",
+  "Noir c'est noir|Johnny Hallyday",
+  "Viens danser le twist|Johnny Hallyday",
+  "Le Loco-motion|Sylvie Vartan",
+  "Cette année-là|Claude François",
+  "Sukiyaki|A Taste of Honey",
+  "Volare|Gipsy Kings",
   // Auswertung Nachtprüfung (10.12.2026)
   "Schatzi schenk mir ein Foto|Mickie Krause",
   // Auswertung Nachtprüfung (08.12.2026)
@@ -4835,7 +4887,7 @@ const LAENDER = {
   US: "USA", GB: "Großbritannien", DE: "Deutschland", AT: "Österreich", CH: "Schweiz",
   SE: "Schweden", DK: "Dänemark", NO: "Norwegen", FI: "Finnland", NL: "Niederlande",
   IE: "Irland", FR: "Frankreich", IT: "Italien", ES: "Spanien", PT: "Portugal",
-  GR: "Griechenland", TR: "Türkei", UA: "Ukraine", IL: "Israel", CA: "Kanada",
+  GR: "Griechenland", HK: "Hongkong", SI: "Slowenien", VN: "Vietnam", MA: "Marokko", DZ: "Algerien", TR: "Türkei", UA: "Ukraine", IL: "Israel", CA: "Kanada",
   AU: "Australien", JM: "Jamaika", TT: "Trinidad und Tobago", CO: "Kolumbien",
   PR: "Puerto Rico", BB: "Barbados", KR: "Südkorea", JP: "Japan", PH: "Philippinen", PL: "Polen", HU: "Ungarn", IN: "Indien", NZ: "Neuseeland", BE: "Belgien",
   RO: "Rumänien", CU: "Kuba", NG: "Nigeria", MS: "Montserrat", BR: "Brasilien", MD: "Moldau", BS: "Bahamas", IS: "Island", EE: "Estland", RS: "Serbien", RU: "Russland", AZ: "Aserbaidschan", ZA: "Südafrika",
@@ -5198,6 +5250,41 @@ const FILMTHEMEN = [
   ["Inception", "Time", "Hans Zimmer", 2010, "US"],
   ["The Avengers", "The Avengers", "Alan Silvestri", 2012, "US", "2exOqFZpfHpQE8E870qz1A"],
   ["Interstellar", "Cornfield Chase", "Hans Zimmer", 2014, "US"],
+];
+
+// =====================================================================
+//  COVER-QUIZ: internationale Cover in anderer Sprache hören, Original erraten
+//  Format: [Original („Titel – Interpret“), Cover-Titel, Cover-Interpret, Cover-Jahr (0 = unbekannt), Land, Spotify-ID oder null, Sprache, Original-Jahr]
+//  Nur Cover von nicht-deutschen Interpreten. Jedes Original per Quelle geprüft (13.12.2026).
+// =====================================================================
+const COVERSONGS = [
+  ["Nothing's Gonna Stop Us Now – Starship", "Gan Ai Gan Zuo", "George Lam", 0, "HK", "7IIPSGFMx23VEOljwlx91h", "Kantonesisch", 1987],
+  ["How You Remind Me – Nickelback", "Ola Afta Pou Fovamai", "Alkistis Protopsalti", 2004, "GR", "5HgPPjy5Ox3oGObhmuRX2Q", "Griechisch", 2001],
+  ["Flashdance… What a Feeling – Irene Cara", "Danse ta vie", "Sylvie Vartan", 1983, "FR", "4BdWT6sNT0ounJpi8V48uy", "Französisch", 1983],
+  ["One Vision – Queen", "Geburt einer Nation", "Laibach", 1987, "SI", "4juiqgP5itU13oOrACPqAT", "Deutsch", 1985],
+  ["Gloria – Umberto Tozzi", "Gloria", "Mona Carita", 1983, "FI", "68Brvp1Vm4TwEFfmXfWdWq", "Finnisch", 1979],
+  ["I Can't Go for That (No Can Do) – Daryl Hall & John Oates", "Hai capito o no?", "Ron", 1983, "IT", "1xBMyLQh9cxjwRdwUqdLxC", "Italienisch", 1981],
+  ["Rock Your Baby – George McCrae", "Rokkibaby", "Rolf Bergström & Pyhimykset", 1974, "FI", "5QSVpE681VhS2IE53oX4GW", "Finnisch", 1974],
+  ["Lovesong – The Cure", "Kumbia Dark", "Kumbia Queers", 2007, "AR", "0Bgou6fXqT7G2lkAnTNjPc", "Spanisch", 1989],
+  ["The Rain – Oran \"Juice\" Jones", "Chia Tay Trong Mưa", "Phương Thanh", 0, "VN", "6dUReDeVdaR3SKsIUmz25t", "Vietnamesisch", 1986],
+  ["All Right Now – Free", "Al Zman Saib", "Fadoul", 1971, "MA", "3NNbM0IgnkMIEiEQ2dNvU1", "Arabisch (Marokko)", 1970],
+  ["Bitter Sweet Symphony – The Verve", "Sinfonía Agridulce", "Mexican Institute of Sound", 2009, "MX", "6mrw0V6xVSKJQRG2TYBc5u", "Spanisch", 1997],
+  ["Be Thankful for What You Got – William DeVaughn", "T' Materiaal", "Don Melody Club", 2023, "NL", "0cTxoVGU0fA8nQrOWMjoXA", "Niederländisch", 1974],
+  ["In the Air Tonight – Phil Collins", "Nobel", "Touré Kunda", 2000, "SN", "1Mvio8ySoLlcorNWsBJ5SU", "Wolof", 1981],
+  ["Mad World – Tears for Fears", "Tvoj Svijet", "Brazil", 1990, "HR", "2AC8keIs9BULEOw72pe1oD", "Kroatisch", 1982],
+  ["Gloria – Umberto Tozzi", "Gloria", "Laura Branigan", 1982, "US", null, "Englisch", 1979],
+  ["Stand by Me – Ben E. King", "Pregherò", "Adriano Celentano", 1962, "IT", null, "Italienisch", 1961],
+  ["I'm a Believer – The Monkees", "Sono bugiarda", "Caterina Caselli", 1967, "IT", null, "Italienisch", 1966],
+  ["Rock the Casbah – The Clash", "Rock el Casbah", "Rachid Taha", 2004, "DZ", null, "Arabisch", 1982],
+  ["Hotel California – Eagles", "Hotel California", "Gipsy Kings", 1990, "FR", null, "Spanisch", 1976],
+  ["L'italiano – Toto Cutugno", "Olen suomalainen", "Kari Tapio", 1983, "FI", null, "Finnisch", 1983],
+  ["Black Is Black – Los Bravos", "Noir c'est noir", "Johnny Hallyday", 1966, "FR", null, "Französisch", 1966],
+  ["Let's Twist Again – Chubby Checker", "Viens danser le twist", "Johnny Hallyday", 1961, "FR", null, "Französisch", 1961],
+  ["Da Doo Ron Ron – The Crystals", "Da dou ron ron", "Johnny Hallyday", 1963, "FR", null, "Französisch", 1963],
+  ["The Loco-Motion – Little Eva", "Le Loco-motion", "Sylvie Vartan", 1962, "FR", null, "Französisch", 1962],
+  ["December, 1963 (Oh, What a Night) – The Four Seasons", "Cette année-là", "Claude François", 1976, "FR", null, "Französisch", 1975],
+  ["Ue o Muite Arukō (Sukiyaki) – Kyu Sakamoto", "Sukiyaki", "A Taste of Honey", 1980, "US", null, "Englisch", 1961],
+  ["Nel blu dipinto di blu (Volare) – Domenico Modugno", "Volare", "Gipsy Kings", 1989, "FR", null, "Italienisch", 1958],
 ];
 
 // =====================================================================

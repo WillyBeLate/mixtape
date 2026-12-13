@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.31.12"></script>
-<script src="regeln.js?v=0.31.12"></script>
-<script src="changelog.js?v=0.31.12"></script>
-<script src="geprueft.js?v=0.31.12"></script>
-<script src="ids.js?v=0.31.12"></script>
+<script src="daten.js?v=0.32.0"></script>
+<script src="regeln.js?v=0.32.0"></script>
+<script src="changelog.js?v=0.32.0"></script>
+<script src="geprueft.js?v=0.32.0"></script>
+<script src="ids.js?v=0.32.0"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -443,6 +443,8 @@
   .spck{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:#fff;color:#1a8f45;font:900 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px #0004}
   .seg{display:flex;gap:4px;background:#ffffff1f;border:1px solid #ffffff2e;border-radius:16px;padding:4px}
   .seg button{flex:1;border:0;background:none;color:#e4dcf7;font:600 14px system-ui,sans-serif;padding:11px 8px;border-radius:12px;cursor:pointer;line-height:1.2}
+  .cvWahl{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+  .cvOpt{text-align:left;font-size:15px;padding:13px 14px;line-height:1.25}
   .seg button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 14px #ff5fa244}
   select option{background:#2a1858;color:#fff}
   /* ===== Design-Auffrischung 0.9.18: heller, weicher, besser lesbar =====
@@ -849,7 +851,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.31.12";
+const APP_VERSION = "0.32.0";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -966,6 +968,7 @@ const FLG_H = (...c) => c.map((x, i) => `<rect y="${i * 20 / c.length}" width="3
 const FLG_V = (...c) => c.map((x, i) => `<rect x="${i * 30 / c.length}" width="${30 / c.length + .1}" height="20" fill="${x}"/>`).join("");
 const FLG_N = (bg, cr, inner) => `<rect width="30" height="20" fill="${bg}"/><path d="M0 10h30M11 0v20" stroke="${cr}" stroke-width="${inner ? 5 : 4}"/>${inner ? `<path d="M0 10h30M11 0v20" stroke="${inner}" stroke-width="2.4"/>` : ""}`;
 const FLG_UJ = `<rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/>`;
+const FLG_STAR = (cx, cy, r, fill, stroke) => `<path d="${Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .4 : r; return (i ? "L" : "M") + (cx + rr * Math.cos(a)).toFixed(2) + " " + (cy + rr * Math.sin(a)).toFixed(2); }).join("")}z" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="1"` : ""}/>`;
 const FLAGS = {
   // weitere Länder (vereinfachte Flaggen)
   PR: `${FLG_H("#ed0000", "#fff", "#ed0000", "#fff", "#ed0000")}<path d="M0 0l13 10L0 20z" fill="#0050f0"/><circle cx="4.6" cy="10" r="1.8" fill="#fff"/>`,
@@ -983,6 +986,11 @@ const FLAGS = {
   PH: `<rect width="30" height="10" fill="#0038a8"/><rect y="10" width="30" height="10" fill="#ce1126"/><path d="M0 0l15 10L0 20z" fill="#fff"/><circle cx="5" cy="10" r="2" fill="#fcd116"/>`,
   CY: `<rect width="30" height="20" fill="#fff"/><path d="M8 9c3-3 9-4 14-2l-2 3c-4 1-8 1-12-1z" fill="#d57800"/><path d="M11 14c2 1 6 1 8 0" stroke="#4e5b31" stroke-width="1.2" fill="none"/>`,
   MS: `<g transform="scale(.5)">${FLG_UJ}</g><rect width="30" height="20" fill="#012169" style="clip-path:polygon(50% 0,100% 0,100% 100%,0 100%,0 50%,50% 50%)"/><path d="M19 6h6v6c0 2-3 4-3 4s-3-2-3-4z" fill="#00a2e8" stroke="#fff" stroke-width=".6"/>`,
+  HK: `<rect width="30" height="20" fill="#de2910"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="15" cy="7" rx="1.6" ry="3" fill="#fff" transform="rotate(${a} 15 10)"/>`).join("")}`,
+  SI: `${FLG_H("#fff", "#005da4", "#ed1c24")}<path d="M6 4h6v5c0 2.4-3 4-3 4s-3-1.6-3-4z" fill="#005da4" stroke="#ed1c24" stroke-width=".6"/>`,
+  VN: `<rect width="30" height="20" fill="#da251d"/>${FLG_STAR(15, 10, 5, "#ff0")}`,
+  MA: `<rect width="30" height="20" fill="#c1272d"/>${FLG_STAR(15, 10, 5, "none", "#006233")}`,
+  DZ: `${FLG_V("#006633", "#fff")}<path d="M16.5 5a5 5 0 1 0 0 10a4 4 0 1 1 0-10z" fill="#d21034"/>${FLG_STAR(18.2, 10, 2.2, "#d21034")}`,
   DE: FLG_H("#000", "#dd0000", "#ffce00"), AT: FLG_H("#ed2939", "#fff", "#ed2939"), NL: FLG_H("#ae1c28", "#fff", "#21468b"), RU: FLG_H("#fff", "#0039a6", "#d52b1e"),
   HU: FLG_H("#cd2a3e", "#fff", "#436f4d"), UA: FLG_H("#0057b7", "#ffd700"), PL: FLG_H("#fff", "#dc143c"), CO: `<rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/>`,
   FR: FLG_V("#0055a4", "#fff", "#ef4135"), IT: FLG_V("#009246", "#fff", "#ce2b37"), IE: FLG_V("#169b62", "#fff", "#ff883e"), BE: FLG_V("#000", "#fdda24", "#ef3340"), RO: FLG_V("#002b7f", "#fcd116", "#ce1126"),
@@ -1572,6 +1580,19 @@ function reveal(){
     state.forceCat = null;
   }
   const s = c.song;
+  if (s.tv && s.i.startsWith("cover:")) {
+    const pk = c.coverPick, ok = pk != null && pk === s.serie;
+    $("#revealBox").innerHTML = `<div class="reveal"><div class="tvimg" id="tvImg"></div>${pk != null ? `<div style="margin:0 0 12px;padding:8px 12px;border-radius:12px;font-weight:800;font-size:16px;background:${ok ? "#d9f7e4" : "#fde2e2"};color:${ok ? "#0b7a35" : "#b3261e"}">${ok ? "✓ Richtig!" : "✗ Dein Tipp: " + esc(pk)}</div>` : ""}<div class="meta" style="margin:0 0 6px">Das Original</div>
+      <div class="t" style="font-size:26px;margin:0">${esc(s.serie)}</div><div class="meta">${s.oy ? "aus " + s.oy : ""}</div>
+      <div class="meta" style="margin:14px 0 4px">Gehört hast du das Cover</div>
+      <div class="a" style="margin-top:0">„${esc(s.t)}“ · ${esc(s.a)}</div>
+      <div class="meta">${flag(s.land)} ${s.spr ? "auf " + esc(s.spr) : ""}${s.y ? " · " + s.y : ""}</div>
+      <button class="btn small sec" id="fixBtn" style="margin-top:12px"><span class=dw data-dw=music></span> Falscher Song? Richtige Version wählen</button></div><div id="fixBox"></div><div id="awardBox"></div>`;
+    $("#fixBtn").onclick = () => openTvPicker();
+    tvImage(s, c.uri).then(u => { const box = $("#tvImg"); if (u && box && state.current === c) box.innerHTML = `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`; });
+    $("#revealBtn").style.display = "none"; $("#nextBtn").style.display = "block";
+    c.stage = 9; c.done = true; renderModeBox(); renderScore(); return;
+  }
   if (s.tv) {
     $("#revealBox").innerHTML = `<div class="reveal"><div class="tvimg" id="tvImg"></div><div class="meta" style="margin:0 0 6px">${tvW(s).die}</div>
       <div class="t" style="font-size:28px;margin:0">${esc(s.serie)}</div>
@@ -2037,7 +2058,22 @@ function renderModeBox(){
     h += `<button class="btn" id="stfNext">${lbl}</button>`;
     if (c.stage > 0) h += `<button class="btn sec" id="stfDrop">Staffelstab gefallen – alles auflösen</button>`;
   }
+  // Cover-Quiz mit Auswahl: vier Originale, eins davon stimmt
+  if (c.song?.tv && c.song.i.startsWith("cover:") && store.get("coverWahl", true) && c.stage !== 9) {
+    if (!c.coverOpts) {
+      const others = exShuf([...new Set(TV_DATEN.cover.liste.map(x => x.serie).filter(x => x !== c.song.serie))]).slice(0, 3);
+      c.coverOpts = exShuf([c.song.serie, ...others]); saveCur();
+    }
+    h += `<div class="cvWahl"><div class="small" style="margin-bottom:6px">Welches Original steckt dahinter?</div>${c.coverOpts.map((o, k) => `<button class="btn sec cvOpt" data-cv="${k}">${esc(o)}</button>`).join("")}</div>`;
+  }
   box.innerHTML = h;
+  box.querySelectorAll("[data-cv]").forEach(b => b.onclick = () => {
+    const pick = c.coverOpts[+b.dataset.cv]; c.coverPick = pick;
+    if (pick === c.song.serie && state.game.teams.length === 1) {        // allein: Punkt gibt's automatisch
+      pushUndo("Cover erkannt"); c.awards ??= {}; c.awards["0:0"] = [[0, 1, 0]]; applyEff(0, 1, 0, 1); saveGame();
+    }
+    reveal();
+  });
   $("#revealBtn").style.display = c.stage === 9 || typ === "staffel" ? "none" : "block";
   const err = e => e.nodevice ? showWake("Spotify schläft gerade.", () => sprintPlay(c.stage)) : msg("#playMsg", "err", esc(e.message));
   $("#sprNext")?.addEventListener("click", () => sprintPlay(c.stage + 1).catch(err));
@@ -2184,6 +2220,9 @@ const MODE_ICON = {
     ${SPARK(42, 9, 1.4, "#ffd23f")}${SPARK(6, 12, 1.3, "#ff6fb5")}`, "#ff6fb5"),
   film: MI(`<rect x="6" y="20" width="36" height="22" rx="3" stroke="url(#miC)" stroke-width="2.4"/><path d="M6 13l34-7 1.4 6-34 7z" stroke="url(#miA)" stroke-width="2.2"/>
     <path d="M14 11.4l4 5.6M23 9.6l4 5.6M32 7.8l4 5.6" stroke="#ff4fb0" stroke-width="2"/><path d="M6 27h36" stroke="#3ee8ff" stroke-width="1.4"/><path d="M21 31v7l6-3.5z" fill="#ffd23f" stroke="none"/>`, "#3ee8ff"),
+  cover: MI(`<circle cx="14" cy="28" r="10" stroke="url(#miA)" stroke-width="2.4"/><circle cx="14" cy="28" r="2.6" stroke="#ff4fb0" stroke-width="1.8"/>
+    <circle cx="34" cy="20" r="10" stroke="url(#miC)" stroke-width="2.4"/><circle cx="34" cy="20" r="2.6" stroke="#3ee8ff" stroke-width="1.8"/>
+    <path d="M20 9c4-4 9-4 12-2M29 4l3 3-4 2" stroke="#ffd23f" stroke-width="2"/>${NOTE(38, 34, "#9be15d", .9)}`, "#ff4fb0"),
   zeitsprung: MI(`<circle cx="24" cy="26" r="15" stroke="url(#miC)" stroke-width="2.4"/><path d="M24 17v9l6 4" stroke="#b06cff" stroke-width="2.2"/><path d="M20 6h8M24 6v5" stroke="#3ee8ff" stroke-width="2.2"/>
     <path d="M42 14v12M38 18l4-4 4 4" stroke="#9be15d" stroke-width="2.4"/><path d="M6 24v12M2 32l4 4 4-4" stroke="#ff4fb0" stroke-width="2.4"/>`, "#3ee8ff"),
   blind: MI(`<rect x="4" y="30" width="7" height="12" rx="1.5" stroke="#ff4fb0" stroke-width="2"/><rect x="13" y="24" width="7" height="18" rx="1.5" stroke="#ffb23d" stroke-width="2"/><rect x="22" y="18" width="7" height="24" rx="1.5" stroke="#ffd23f" stroke-width="2"/><rect x="31" y="12" width="7" height="30" rx="1.5" stroke="#9be15d" stroke-width="2" stroke-dasharray="3 2.4"/>
@@ -2244,7 +2283,7 @@ function showModeInfo(id){
 // Online-Varianten nutzen das Icon ihres Originals
 Object.entries({ pj: "punktejagd", spr: "sprint", duel: "duell", wun: "wunsch", tvq: "tv", pok: "poker", djo: "dj", memo2: "memo" }).forEach(([a, b]) => { if (!MODE_ICON[a]) Object.defineProperty(MODE_ICON, a, { get: () => MODE_ICON[b], enumerable: false }); });
 // Modi, die es auch online gibt (Spielmodus-ID → Online-Spiel). Online wählt man im Mix-Schritt.
-const MODE_ONLINE = { zeitstrahl: "zon", punktejagd: "pj", sprint: "spr", duell: "duel", wunsch: "wun", tv: "tvq", kids: "tvq", games: "tvq", disney: "tvq", film: "tvq", sondermix: "tvq" };
+const MODE_ONLINE = { zeitstrahl: "zon", punktejagd: "pj", sprint: "spr", duell: "duel", wunsch: "wun", tv: "tvq", kids: "tvq", games: "tvq", disney: "tvq", film: "tvq", cover: "tvq", sondermix: "tvq" };
 const EX_ONLINE = { poker: "pok", dj: "djo", memo: "memo2" };   // Extras mit Online-Variante (Umschalter in ihren Einstellungen)
 const NEU_IDS = [];   // „NEU“-Schild auf Kacheln (z. B. ["blitz"]) – Neuigkeiten stehen sonst im Neu-für-dich-Hinweis
 const EX_ONLY_MIX = ["sprsolo", "zon", "pj", "spr", "pok", "djo", "memo2", "duel", "wun", "tvq"];   // keine eigene Kachel – erreichbar über den Spielmodus
@@ -2286,7 +2325,7 @@ function renderModePanel(){
     if (a.koop) return `<span class="ppl">${PG}alle</span>`;
     if (a.namen === "Spieler") return `<span class="ppl">${lo2 === 2 && hi2 === 2 ? P2 : PG}${lo2 === hi2 ? lo2 : lo2 + "–" + hi2} Personen</span>`;
     return `<span class="ppl">${PG}${lo2 === hi2 ? lo2 : lo2 + "–" + hi2} Teams</span>`; };
-  const kurzSp = x => x.app.typ === "tv" ? ({ games: "Spiele", disney: "Filme", film: "Filme", mix: "alles" }[x.app.daten] || "Serien") + " raten" : "";
+  const kurzSp = x => x.app.typ === "tv" ? ({ games: "Spiele", disney: "Filme", film: "Filme", cover: "Originale", mix: "alles" }[x.app.daten] || "Serien") + " raten" : "";
   // Kleine Info: braucht der Modus die gedruckten Jahreskarten?
   const CARD_IC = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="1.8" width="10" height="12.4" rx="1.8"/><path d="M5.8 5.5h4.4M5.8 8h4.4M5.8 10.5h2.6" stroke-linecap="round"/></svg>';
   const kart = need => need ? `<span class="mkt" title="Mit Jahreskarten" aria-label="Mit Jahreskarten">${CARD_IC}</span>` : "";
@@ -2443,7 +2482,7 @@ function printRules(){
 // =====================================================================
 // sid: eure übernommenen Korrekturen (TV_IDS in ids.js, schreibt die Nachtprüfung) haben Vorrang vor der ID in daten.js
 const mkTv = (arr, pre) => (arr || []).map((x, i) => ({ i: pre + ":" + x[0], serie:x[0], t:x[1], a:x[2], y:x[3], land:x[4],
-  sid: (typeof TV_IDS !== "undefined" && TV_IDS[pre + ":" + x[0]]) || x[5] || null, tv:true, opt:{} }));
+  sid: (typeof TV_IDS !== "undefined" && TV_IDS[pre + ":" + x[0]]) || x[5] || null, tv:true, opt:{}, spr: x[6] || null, oy: x[7] || null }));
 const TV_DATEN = {
   tv:   { name: "TV-Quiz · Serien-Titelmelodien", liste: mkTv(typeof TVTHEMEN !== "undefined" ? TVTHEMEN : [], "tv") },
   kids: { name: "Kinderserien-Quiz", liste: mkTv(typeof KINDERTHEMEN !== "undefined" ? KINDERTHEMEN : [], "kids") },
@@ -2451,6 +2490,8 @@ const TV_DATEN = {
           frage: "Welches Spiel ist das?", seit: "erschienen", next: "Nächste Spielmusik", such: x => [`${x.serie} ${x.t}`, `${x.serie} soundtrack`, `${x.serie} theme`, x.t] } },
   disney:{ name: "Disney-Quiz", liste: mkTv(typeof DISNEYTHEMEN !== "undefined" ? DISNEYTHEMEN : [], "disney"), w: { die: "Der Film", viele: "Filme",
           frage: "Welcher Disney-Film ist das?", seit: "Film von", next: "Nächster Disney-Song", such: x => [`${x.t} ${x.serie}`, `${x.t} deutsch`, x.t] } },
+  cover: { name: "Cover-Quiz", liste: mkTv(typeof COVERSONGS !== "undefined" ? COVERSONGS : [], "cover"), w: { die: "Das Original", viele: "Cover",
+          frage: "Welcher Song ist das im Original?", seit: "Cover von", next: "Nächstes Cover", such: x => [`${x.t} ${x.a}`, x.t] } },
   film: { name: "Filmmusik-Quiz", liste: mkTv(typeof FILMTHEMEN !== "undefined" ? FILMTHEMEN : [], "film"), w: { die: "Der Film", viele: "Filme",
           frage: "Welcher Film ist das?", seit: "Film von", next: "Nächste Filmmusik", such: x => [`${x.t} ${x.serie}`, `${x.serie} soundtrack`, `${x.serie} theme`] } },
 };
@@ -2472,7 +2513,7 @@ const tvList = () => { const d = modeDef().app.daten || "tv";
   if (!quotaOn()) return S;
   const Q = S.filter(x => x.sid || tvFix(x) || store.get("tv2:" + x.i, null));   // Kontingent leer → nur ohne Suche spielbare
   return Q.length ? Q : S; };
-const tvRange = l => [Math.min(...l.map(x => x.y)), Math.max(...l.map(x => x.y))];
+const tvRange = l => { const y = l.map(x => x.y).filter(Boolean); return [Math.min(...y), Math.max(...y)]; };
 function renderTvBox(){
   const tv = modeDef().app.typ === "tv";
   ["#reader", "#scanBtn", "#manPanel", "#scanMsg"].forEach(q => { const el = $(q); if (el) el.style.display = tv ? "none" : ""; });
@@ -2480,7 +2521,10 @@ function renderTvBox(){
   $("#v-game h1 span").textContent = tv ? modeDef().name : "Karte scannen";
   const L = tv ? tvList() : [], rg = tv ? tvRange(L) : [];
   const W = tvW((modeDef().app.daten || "tv") + ":");
-  $("#tvBox").innerHTML = tv ? `<button class="btn" id="tvNext">${IC_PLAY} ${W.next}</button><div class="small" style="text-align:center">${L.length} ${W.viele} von ${rg[0]} bis ${rg[1]}</div>` : "";
+  const cvOn = tv && (modeDef().app.daten === "cover" || (modeDef().app.daten === "mix" && sonderSel().includes("cover"))), wahl = store.get("coverWahl", true);
+  $("#tvBox").innerHTML = tv ? `<button class="btn" id="tvNext">${IC_PLAY} ${W.next}</button><div class="small" style="text-align:center">${L.length} ${W.viele} von ${rg[0]} bis ${rg[1]}</div>${cvOn ? `
+    <div class="seg" style="margin-top:10px"><button class="${wahl ? "on" : ""}" data-cw="1">4 Originale zur Auswahl</button><button class="${wahl ? "" : "on"}" data-cw="0">Frei raten</button></div>` : ""}` : "";
+  document.querySelectorAll("[data-cw]").forEach(b => b.onclick = () => { store.set("coverWahl", b.dataset.cw === "1"); renderTvBox(); renderModeBox(); });
   $("#tvNext")?.addEventListener("click", playTV);
 }
 // Titelmelodie finden: 1) von euch festgelegt  2) fest in daten.js hinterlegt  3) Suche mit Bewertung
@@ -2557,7 +2601,7 @@ async function tvImage(x, uri){
   const key = "tvimg:" + x.i, have = store.get(key, undefined);
   if (have !== undefined) return have;
   const h = TV_BILD_HINT[x.i.split(":")[0]] || TV_BILD_HINT.tv; let url = null, failed = false;
-  try { url = await wikiImg("de", `${x.serie} ${h[0]}`) || await wikiImg("en", `${x.serie} ${h[1]}`); } catch(e) { failed = true; }
+  if (!x.i.startsWith("cover:")) try { url = await wikiImg("de", `${x.serie} ${h[0]}`) || await wikiImg("en", `${x.serie} ${h[1]}`); } catch(e) { failed = true; }
   if (!url && uri) try { const r = await fetch("https://open.spotify.com/oembed?url=" + encodeURIComponent("https://open.spotify.com/track/" + uri.split(":").pop())); url = (await r.json())?.thumbnail_url || null; } catch(e) {}
   if (url || !failed) store.set(key, url);              // Netzfehler nicht als „kein Bild“ merken
   return url;
@@ -4236,7 +4280,7 @@ function exBindPl(){ $("#exPl")?.addEventListener("click", e => { const k = e.cu
 
 // ---------- Gemeinsame Bausteine ----------
 // Titel: beim Melodien-Quiz nach Quelle (Disney-Quiz online …), sonst der Modusname
-const TVQ_NAME = { tv: "TV-Quiz", kids: "Kinderserien-Quiz", games: "Videospiel-Quiz", disney: "Disney-Quiz", film: "Filmmusik-Quiz" };
+const TVQ_NAME = { tv: "TV-Quiz", kids: "Kinderserien-Quiz", games: "Videospiel-Quiz", disney: "Disney-Quiz", film: "Filmmusik-Quiz", cover: "Cover-Quiz" };
 function exTitle(){
   if (ex.game !== "tvq") return EX_DEF[ex.game].name;
   const sets = (typeof bl !== "undefined" && bl.st?.cfg?.sets) || ex.sets || ["tv"];
@@ -5291,7 +5335,7 @@ const TVQ = {
       + olPlayBtn(host, h0.song) + `<div id="exMsg"></div>` + olOpts(st.opts || [], { mine: mine?.o, lock: !!mine })
       + (host ? `<button class="btn sec" id="tvAgain">Nochmal von vorn</button><button class="btn sec" id="tvRev">Auflösen</button>` : "");
     else if (st.phase === "reveal" && exS(rv.k)) { const x = exS(rv.k); h += `<div class="zsRes ${rv.win ? "ok" : "no"}"><div class="zsV">${rv.win ? `${olName(st, rv.win)} hat's erkannt! +1` : "Niemand hat's erkannt"}</div>
-        <div class="zsCard"><div class="tx"><b>${esc(x.serie)}</b><span>${esc(x.t)}${x.a ? " · " + esc(x.a) : ""} · ${W.seit} ${x.y}</span></div></div></div>`
+        <div class="zsCard"><div class="tx"><b>${esc(x.serie)}</b><span>${esc(x.t)}${x.a ? " · " + esc(x.a) : ""}${x.spr ? " · auf " + esc(x.spr) : ""}${x.y ? ` · ${W.seit} ${x.y}` : ""}</span></div></div></div>`
       + olOpts(st.opts || [], { ok: rv.ok, mine: mine?.o, lock: true }) + `<div id="exMsg"></div>` + (host ? `<button class="btn" id="tvNext2">${P.some(p => (p.pts || 0) >= Z) ? "Ergebnis" : (W.next || "Nächste Melodie") + " →"}</button>` : ""); }
     else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte");
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { opts: null, ans: null, rev: null });

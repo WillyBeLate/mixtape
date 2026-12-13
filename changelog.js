@@ -4,6 +4,13 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.32.0", d: "2026-12-13", e: [
+    ["neu", "Cover-Quiz: Ein Welthit läuft als Cover in anderer Sprache – erkennt ihr das Original? Mit „4 Originale zur Auswahl“ oder „Frei raten“, allein oder in Teams. Beim Auflösen: Original mit Jahr, Cover mit Sprache und Land"],
+    ["neu", "27 internationale Cover – eure Playlist plus Hallyday, Celentano, Laibach, Kari Tapio, Gipsy Kings u. a. Jedes Original per Quelle geprüft"],
+    ["neu", "Cover-Quiz auch im Melodien-Quiz online (vier Antworten, wer zuerst) und im Extra-Mix"],
+    ["neu", "Neue Kategorie „Internationale Covers“ für die Jahres-Modi – es zählt das Jahr des Covers. Wird sichtbar, sobald 20 Songs geprüft sind"],
+    ["neu", "Flaggen für Hongkong, Slowenien, Vietnam, Marokko und Algerien"],
+  ]},
   { v: "0.31.12", d: "2026-12-13", e: [
     ["neu", "337 neue Songs für die Hauptkategorien: Globale Hits (+155), Balladen & Lovesongs (+113), Sommerhits (+34), Film & Soundtrack (+27), Hits in Deutschland (+8) – spielbar nach der Nachtprüfung"],
   ]},
