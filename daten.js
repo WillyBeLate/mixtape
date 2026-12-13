@@ -2792,7 +2792,7 @@ const SONGS = [
   ["Warszawa", "T.Love", 1990, "PL", "polen"],
   ["Nie ma fal", "Dawid Podsiadło", 2018, "PL", "polen"],
   // tuerkei
-  ["Bambaşka Biri", "Ajda Pekkan", 1979, "TR", "tuerkei"],
+  ["Bambaşka Biri", "Ajda Pekkan", 1979, "TR", "tuerkei covers"],
   ["Ele Güne Karşı", "MFÖ", 1984, "TR", "tuerkei"],
   ["Didai Didai Dai", "MFÖ", 1985, "TR", "tuerkei"],
   ["Gülpembe", "Barış Manço", 1981, "TR", "tuerkei"],
@@ -4394,6 +4394,17 @@ const SONGS = [
   ["Cette année-là", "Claude François", 1976, "FR", "covers franz"],
   ["Sukiyaki", "A Taste of Honey", 1980, "US", "covers"],
   ["Volare", "Gipsy Kings", 1989, "FR", "covers italienisch"],
+  ["Sognando la California", "Dik Dik", 1966, "IT", "covers italienisch"],
+  ["Senza luce", "Dik Dik", 1967, "IT", "covers italienisch"],
+  ["Bang Bang", "Equipe 84", 1966, "IT", "covers italienisch"],
+  ["Bang-bang", "Sheila", 1966, "FR", "covers franz"],
+  ["デイ・ドリーム・ビリーバー", "THE TIMERS", 1989, "JP", "covers"],
+  ["雨音はショパンの調べ", "Asami Kobayashi", 1984, "JP", "covers"],
+  ["愛が止まらない ～Turn It into Love～", "Wink", 1988, "JP", "covers"],
+  ["İki Yabancı", "Ajda Pekkan", 1967, "TR", "covers"],
+  ["La Plaga", "Los Teen Tops", 1960, "MX", "covers latino"],
+  ["El rock de la cárcel", "Los Teen Tops", 1960, "MX", "covers latino"],
+  ["Hiedra venenosa", "Los Rebeldes del Rock", 1960, "MX", "covers latino"],
 ];
 // =====================================================================
 //  PRÜFLISTE: Songs mit unsicherem Jahr.
@@ -4408,6 +4419,17 @@ const PRUEFEN = {
 // Manuell bestätigt (Jahr gegen Quellen geprüft) – die Jahres-Prüfung meldet sie nicht mehr.
 const BESTAETIGT = new Set([
   // Internationale Covers – Jahr des Covers per Quelle geprüft (13.12.2026)
+  "Sognando la California|Dik Dik",
+  "Senza luce|Dik Dik",
+  "Bang Bang|Equipe 84",
+  "Bang-bang|Sheila",
+  "デイ・ドリーム・ビリーバー|THE TIMERS",
+  "雨音はショパンの調べ|Asami Kobayashi",
+  "愛が止まらない ～Turn It into Love～|Wink",
+  "İki Yabancı|Ajda Pekkan",
+  "La Plaga|Los Teen Tops",
+  "El rock de la cárcel|Los Teen Tops",
+  "Hiedra venenosa|Los Rebeldes del Rock",
   "Gloria|Mona Carita",
   "Rokkibaby|Rolf Bergström & Pyhimykset",
   "Sinfonía Agridulce|Mexican Institute of Sound",
@@ -5285,6 +5307,20 @@ const COVERSONGS = [
   ["December, 1963 (Oh, What a Night) – The Four Seasons", "Cette année-là", "Claude François", 1976, "FR", null, "Französisch", 1975],
   ["Ue o Muite Arukō (Sukiyaki) – Kyu Sakamoto", "Sukiyaki", "A Taste of Honey", 1980, "US", null, "Englisch", 1961],
   ["Nel blu dipinto di blu (Volare) – Domenico Modugno", "Volare", "Gipsy Kings", 1989, "FR", null, "Italienisch", 1958],
+  // Aufstockung 13.12.2026 – Japanisch, Türkisch, Spanisch, Italienisch
+  ["California Dreamin' – The Mamas & the Papas", "Sognando la California", "Dik Dik", 1966, "IT", null, "Italienisch", 1965],
+  ["A Whiter Shade of Pale – Procol Harum", "Senza luce", "Dik Dik", 1967, "IT", null, "Italienisch", 1967],
+  ["Bang Bang (My Baby Shot Me Down) – Cher", "Bang Bang", "Equipe 84", 1966, "IT", null, "Italienisch", 1966],
+  ["Bang Bang (My Baby Shot Me Down) – Cher", "Bang-bang", "Sheila", 1966, "FR", null, "Französisch", 1966],
+  ["Daydream Believer – The Monkees", "デイ・ドリーム・ビリーバー", "THE TIMERS", 1989, "JP", null, "Japanisch", 1967],
+  ["I Like Chopin – Gazebo", "雨音はショパンの調べ", "Asami Kobayashi", 1984, "JP", null, "Japanisch", 1983],
+  ["Turn It into Love – Kylie Minogue", "愛が止まらない ～Turn It into Love～", "Wink", 1988, "JP", null, "Japanisch", 1988],
+  ["Strangers in the Night – Frank Sinatra", "İki Yabancı", "Ajda Pekkan", 1967, "TR", null, "Türkisch", 1966],
+  ["I Will Survive – Gloria Gaynor", "Bambaşka Biri", "Ajda Pekkan", 1979, "TR", null, "Türkisch", 1978],
+  ["Good Golly, Miss Molly – Little Richard", "La Plaga", "Los Teen Tops", 1960, "MX", null, "Spanisch", 1958],
+  ["Jailhouse Rock – Elvis Presley", "El rock de la cárcel", "Los Teen Tops", 1960, "MX", null, "Spanisch", 1957],
+  ["Poison Ivy – The Coasters", "Hiedra venenosa", "Los Rebeldes del Rock", 1960, "MX", null, "Spanisch", 1959],
+  ["Yellow Submarine – The Beatles", "Submarino amarillo", "Los Mustang", 0, "ES", null, "Spanisch", 1966],
 ];
 
 // =====================================================================

@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.32.1", d: "2026-12-13", e: [
+    ["neu", "Cover-Quiz: 13 weitere Cover – Japanisch (The Timers, Asami Kobayashi, Wink), Türkisch (Ajda Pekkan), Spanisch (Los Teen Tops, Los Mustang), Italienisch (Dik Dik, Equipe 84) und Sheila. Jedes Original per Quelle als älter belegt"],
+  ]},
   { v: "0.32.0", d: "2026-12-13", e: [
     ["neu", "Cover-Quiz: Ein Welthit läuft als Cover in anderer Sprache – erkennt ihr das Original? Mit „4 Originale zur Auswahl“ oder „Frei raten“, allein oder in Teams. Beim Auflösen: Original mit Jahr, Cover mit Sprache und Land"],
     ["neu", "27 internationale Cover – eure Playlist plus Hallyday, Celentano, Laibach, Kari Tapio, Gipsy Kings u. a. Jedes Original per Quelle geprüft"],
