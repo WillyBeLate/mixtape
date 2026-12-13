@@ -52,27 +52,27 @@
    "zuletzt": "2026-12-12"
   },
   "Szklana pogoda|Lombard": {
-   "status": "nicht gefunden",
-   "jahr": 1984,
+   "status": "neu suchen",
+   "jahr": 1983,
    "abgelehnt": [
     "4FLlgvEWdbAasguGfMKu49",
     "2oODkOddHfufp4LS9iky1W"
    ],
    "seit": "2026-11-28",
    "versuche": 2,
-   "runden": 12,
+   "runden": 0,
    "zuletzt": "2026-12-12"
   },
   "Przeżyj to sam|Lombard": {
-   "status": "nicht gefunden",
-   "jahr": 1985,
+   "status": "neu suchen",
+   "jahr": 1983,
    "abgelehnt": [
     "5aiqXGnweyx8PDvQ2SxTqc",
     "2ntukXVr6AF1YkWyOGZIvb"
    ],
    "seit": "2026-11-28",
    "versuche": 2,
-   "runden": 12,
+   "runden": 0,
    "zuletzt": "2026-12-12"
   },
   "Zawsze tam gdzie ty|Lady Pank": {
@@ -266,31 +266,6 @@
    "runden": 13,
    "zuletzt": "2026-12-12"
   },
-  "Szklana pogoda|Lombard": {
-   "wir": 1984,
-   "mb": 1991,
-   "datum": "1991",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-11-29",
-   "runden": 13,
-   "zuletzt": "2026-12-12"
-  },
-  "Przeżyj to sam|Lombard": {
-   "wir": 1985,
-   "mb": 1983,
-   "datum": "1983",
-   "seit": "2026-11-29",
-   "runden": 13,
-   "zuletzt": "2026-12-12"
-  },
-  "Warszawa|T.Love": {
-   "wir": 1997,
-   "mb": 1991,
-   "datum": "1991",
-   "seit": "2026-11-29",
-   "runden": 13,
-   "zuletzt": "2026-12-12"
-  },
   "Pogo in Togo|United Balls": {
    "wir": 1982,
    "hand": 1981,
@@ -305,14 +280,6 @@
    "status": "von Hand geprüft: richtiges Jahr ist 2016 – in daten.js ändern",
    "seit": "2026-12-06",
    "runden": 1,
-   "zuletzt": "2026-12-12"
-  },
-  "Śmierć w bikini|Republika": {
-   "wir": 1983,
-   "mb": 1982,
-   "datum": "1982-09",
-   "seit": "2026-12-09",
-   "runden": 4,
    "zuletzt": "2026-12-12"
   }
  },
