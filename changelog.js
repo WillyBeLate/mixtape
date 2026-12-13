@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.31.12", d: "2026-12-13", e: [
+    ["neu", "337 neue Songs für die Hauptkategorien: Globale Hits (+155), Balladen & Lovesongs (+113), Sommerhits (+34), Film & Soundtrack (+27), Hits in Deutschland (+8) – spielbar nach der Nachtprüfung"],
+  ]},
   { v: "0.31.11", d: "2026-12-13", e: [
     ["fix", "Polnische Hits: Jahre korrigiert – „Szklana pogoda“ und „Przeżyj to sam“ (Lombard) 1983, „Warszawa“ (T.Love) 1990, „Śmierć w bikini“ (Republika) 1983 bestätigt"],
   ]},
