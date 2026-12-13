@@ -3728,7 +3728,7 @@ const MB_GEPRUEFT = {
   "Run & Hide|Gracia": [2005, 2005],
   "No No Never|Texas Lightning": [2006, 2006],
   "Disappear|No Angels": [2008, 2008],
-  "Miss Kiss Kiss Bang|Alex Christensen & Oscar Loya": [2009, null],
+  "Miss Kiss Kiss Bang|Alex Swings Oscar Sings!": [2009, null],
   "Standing Still|Roman Lob": [2012, 2012],
   "Glorious|Cascada": [2013, 2013],
   "Is It Right|Elaiza": [2014, 2013],

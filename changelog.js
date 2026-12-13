@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.31.10", d: "2026-12-13", e: [
+    ["fix", "„Miss Kiss Kiss Bang“: Interpret heißt „Alex Swings Oscar Sings!“ (= Alex Christensen & Oscar Loya) – die Nachtprüfung sucht den Song neu"],
+  ]},
   { v: "0.31.9", d: "2026-12-12", e: [
     ["fix", "HIM: „Rip Out the Wings of a Butterfly“ ist derselbe Song wie „Wings of a Butterfly“, der schon spielbar drin ist – Doppelten entfernt"],
   ]},
