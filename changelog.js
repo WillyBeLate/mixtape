@@ -4,6 +4,7 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.32.4", d: "2026-12-13", e: [["neu", "Online-Modi, in denen alle gleichzeitig raten (Intro-Sprint, Jahres-Blitz, Punktejagd, Zeit-Poker, Melodien-/Cover-Quiz, Gedächtnis-Mixtape): Nach dem Auflösen drückt jeder „Bereit“. Angezeigt wird z. B. „2 von 3 Spielern bereit“ – sind alle bereit, startet der nächste Song automatisch"], ["neu", "Der Host kann zur Not mit „Nicht warten – jetzt weiter“ ohne die anderen starten"]] },
   { v: "0.32.3", d: "2026-12-13", e: [
     ["fix", "Online: „Nochmal – gleiche Leute“ hing in allen Modi – die zweite Partie ließ sich nicht auflösen, beim Intro-Sprint lief keine Uhr. Jede Partie im Raum zählt jetzt neu"],
     ["neu", "Intro-Sprint, Melodien-Quiz und Gedächtnis-Mixtape online: Nach dem Auflösen stehen unter jeder Antwort die Namen, wer sie gewählt hat"],

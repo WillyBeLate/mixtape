@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.32.3"></script>
-<script src="regeln.js?v=0.32.3"></script>
-<script src="changelog.js?v=0.32.3"></script>
-<script src="geprueft.js?v=0.32.3"></script>
-<script src="ids.js?v=0.32.3"></script>
+<script src="daten.js?v=0.32.4"></script>
+<script src="regeln.js?v=0.32.4"></script>
+<script src="changelog.js?v=0.32.4"></script>
+<script src="geprueft.js?v=0.32.4"></script>
+<script src="ids.js?v=0.32.4"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -852,7 +852,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.32.3";
+const APP_VERSION = "0.32.4";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -4820,7 +4820,7 @@ function blRender(box){
       (rv.k && RS_BY.has(rv.k) ? `<div class="zsRes ok"><div class="zsV">${top && top[1] ? `${esc(st.players?.[top[0]]?.n || "?")} ${top[1] === 5 ? "trifft genau! +5" : top[1] === 3 ? "nur 1 Jahr daneben +3" : "nah dran +1"}` : Object.keys(g).length ? "Niemand nah genug dran" : "Niemand hat getippt"}</div>${exCard(rv.k)}</div>` : "") +
       (end ? "" : `<div class="panel">${rows.map(({ p, gs }) => `<div class="row" style="padding:5px 0"><span><span class="rsWho rsMe" style="--c:${EX_COL[P.indexOf(p) % 6]}">${esc(p.n)}</span></span><span class="small">${gs ? `<b>${gs.y}</b> · ${Math.abs(gs.y - rv.y) === 0 ? "genau" : Math.abs(gs.y - rv.y) + " J. daneben"} · ${Math.max(0, (gs.t - st.start) / 1000).toFixed(1)} s` : "kein Tipp"}${rp[p.id] ? ` · <b style="color:#9be15d">+${rp[p.id]}</b>` : ""}</span></div>`).join("")}</div>`) +
       score + `<div id="exMsg"></div>` +
-      (host ? (end ? `<button class="btn" id="blAgain">Nochmal – gleiche Leute</button>` : `<button class="btn" id="blNext">${st.round >= R || olGone(P, R - st.round, 5) ? "Ergebnis" : "Nächster Song →"}</button>`) : `<div class="panel small" style="text-align:center">${end ? "Der Host kann eine neue Runde starten." : "Gleich kommt der nächste Song …"}</div>`) +
+      (end ? (host ? `<button class="btn" id="blAgain">Nochmal – gleiche Leute</button>` : `<div class="panel small" style="text-align:center">Der Host kann eine neue Runde starten.</div>`) : olReadyBtn(st, P, host, st.round >= R || olGone(P, R - st.round, 5) ? "Ergebnis" : "Nächster Song →")) +
       `<button class="btn sec" id="blQuit">${st.phase === "end" ? "Fertig – Raum " + (host ? "schließen" : "verlassen") : host ? "Raum schließen" : "Raum verlassen"}</button>`;
     rsCovers(box);
   }
@@ -4837,8 +4837,8 @@ function blRender(box){
     blLeave(); blRender(box); });
   box.querySelectorAll("[data-kick]").forEach(b => b.onclick = () => fb(`${bl.code}/players/${b.dataset.kick}`, "DELETE").catch(() => {}));
   $("#blGo")?.addEventListener("click", () => st.game === "zon" ? zonStart() : OL[st.game] ? OL[st.game].start(st, P) : blRound(1));
-  $("#blNext")?.addEventListener("click", () => { const g = st.round < R && olGone(P, R - st.round, 5);
-    st.round >= R || g ? fb(bl.code, "PATCH", g ? olEarly(g, st.round, R) : { phase: "end" }).then(exStop).catch(() => {}) : blRound(st.round + 1); });
+  olReadyBind(st, P, host, () => { const g = st.round < R && olGone(P, R - st.round, 5);
+    st.round >= R || g ? fb(bl.code, "PATCH", g ? olEarly(g, st.round, R) : { phase: "end" }).then(exStop).catch(() => {}) : blRound(st.round + 1); }, "bl");
   $("#blAgain")?.addEventListener("click", () => { const up = { phase: "lobby", round: 0, g: olG() + 1, guess: null, reveal: null, early: null }; P.forEach(p => { up[`players/${p.id}/pts`] = 0; up[`players/${p.id}/zt`] = 0; }); fb(bl.code, "PATCH", up).catch(() => {}); });
   $("#blRev")?.addEventListener("click", blReveal);
   // Host löst automatisch auf, sobald alle getippt haben
@@ -5025,6 +5025,21 @@ function olNextBind(st, host, go, tag){
   $("#olNext")?.addEventListener("click", () => { $("#olNext").disabled = true; if (host) go(); else olPatch({ next: st.round }).catch(() => { $("#olNext").disabled = false; }); });
   if (host && st.phase === "reveal" && st.next === st.round && olOnce(tag + "next" + st.round)) go();
 }
+// Weiter nach dem Auflösen (Modi, in denen alle gleichzeitig raten): jeder drückt „Bereit“.
+// Sind alle im Raum bereit, startet das Host-Handy die nächste Runde. Der Host kann zur Not ohne Wartende weiter.
+const olRdyK = st => olG() + "|" + st.round;
+const olRdyN = (st, P) => P.filter(p => st.rdy?.[p.id] === olRdyK(st)).length;
+const olReadyBtn = (st, P, host, label) => { const me = st.rdy?.[blPid()] === olRdyK(st), n = olRdyN(st, P);
+  return `<button class="btn" id="olRdy" ${me ? "disabled" : ""}>${me ? "✓ Bereit – warte auf die anderen" : "Bereit – " + label}</button>`
+    + `<div class="small" style="text-align:center;margin:-2px 0 8px">${n} von ${P.length} ${P.length === 1 ? "Spieler" : "Spielern"} bereit</div>`
+    + (host && n < P.length && P.length > 1 ? `<button class="btn sec small" id="olRdyGo">Nicht warten – jetzt weiter</button>` : ""); };
+function olReadyBind(st, P, host, go, tag, ph = "reveal"){
+  if (st.phase !== ph) return;
+  const fire = () => { if (olOnce(tag + "rdy" + st.round)) go(); };
+  $("#olRdy")?.addEventListener("click", e => { e.target.disabled = true; olPut(`rdy/${blPid()}`, olRdyK(st)); });
+  $("#olRdyGo")?.addEventListener("click", fire);
+  if (host && olRdyN(st, P) >= P.length) fire();
+}
 const olRank = (P, val) => [...P].sort((a, b) => val(b) - val(a));
 // Online: uneinholbar? → „Ergebnis“ statt nächster Runde; early wird im Raum gespeichert und am Ende angezeigt
 const olGone = (P, left, maxPer) => exDecided(P.map(p => ({ n: p.n, v: p.pts || 0 })), left, maxPer);
@@ -5075,12 +5090,12 @@ const PJ = {
       + olPlayBtn(host, olHost().song) + `<div id="exMsg"></div>` + (host ? `<button class="btn sec" id="pjRev">Auflösen${n < P.length ? ` (${n}/${P.length} getippt)` : ""}</button>` : "")
       + olLine(tl, { click: !mine, mark: j => mine?.i === j ? "dein Tipp" : "" });
     else if (st.phase === "reveal" && rv.k) h += `<div class="zsRes ok">${exCard(rv.k)}</div><div class="panel">${P.map(p => `<div class="row" style="padding:4px 0"><span>${olTag(P, st, p.id)}</span><span class="small">${rv.lbl?.[p.id] ? esc(rv.lbl[p.id]) + (rv.ok?.[p.id] ? ` · <b style="color:#9be15d">+1</b>` : " · daneben") : "kein Tipp"}</span></div>`).join("")}</div>`
-      + `<div id="exMsg"></div>` + (host ? `<button class="btn" id="pjNext">${st.round >= R || olGone(P, R - st.round, 1) ? "Ergebnis" : "Nächster Song →"}</button>` : "") + olLine(tl, { hi: rv.j });
+      + `<div id="exMsg"></div>` + olReadyBtn(st, P, host, st.round >= R || olGone(P, R - st.round, 1) ? "Ergebnis" : "Nächster Song →") + olLine(tl, { hi: rv.j });
     else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte") + olLine(tl);
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { tl: null, pick: null, rev: null });
     box.querySelectorAll("[data-gap]").forEach(b => b.onclick = () => { box.querySelectorAll("[data-gap]").forEach(x => x.disabled = true); olPut(`pick/${blPid()}`, { i: +b.dataset.gap, r: st.round }); });
     $("#pjRev")?.addEventListener("click", () => PJ.reveal(st, P));
-    $("#pjNext")?.addEventListener("click", () => { const g = st.round < R && olGone(P, R - st.round, 1); st.round >= R || g ? olPatch(g ? olEarly(g, st.round, R) : { phase: "end" }) : PJ.round(st.round + 1, st.tl); });
+    olReadyBind(st, P, host, () => { const g = st.round < R && olGone(P, R - st.round, 1); st.round >= R || g ? olPatch(g ? olEarly(g, st.round, R) : { phase: "end" }) : PJ.round(st.round + 1, st.tl); }, "pj");
     if (host && st.phase === "play" && n >= P.length) PJ.reveal(st, P);
   },
 };
@@ -5122,12 +5137,12 @@ const SPR = {
         + `<div class="panel">${[...P].sort((a, b) => (R[b.id]?.pts || 0) - (R[a.id]?.pts || 0) || (R[a.id]?.s ?? 99) - (R[b.id]?.s ?? 99)).map(p => { const x = R[p.id] || {};
           return `<div class="row" style="padding:4px 0"><span>${olTag(P, st, p.id)}</span><span class="small">${x.o == null || x.o < 0 ? "keine Antwort" : (x.ok ? "richtig" : "falsch") + ` · ${x.s} s`}${x.pts ? ` · <b style="color:#9be15d">+${x.pts}</b>` : ""}</span></div>`; }).join("")}</div>`
         + olOpts(st.opts || [], { ok: rv.ok, mine: mine?.o, lock: true, who: olWho(P, st, id => R[id]?.o) }) + `<div id="exMsg"></div>`
-        + (host ? `<button class="btn" id="spNext">${P.some(p => (p.pts || 0) >= Z) ? "Ergebnis" : "Nächster Song →"}</button>` : ""); }
+        + olReadyBtn(st, P, host, P.some(p => (p.pts || 0) >= Z) ? "Ergebnis" : "Nächster Song →"); }
     else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte");
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { opts: null, ans: null, rev: null, start: null });
     box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { if (mine || st.phase !== "play" || left() <= 0) return; box.querySelectorAll("[data-opt]").forEach(x => x.disabled = true); b.classList.add("on"); olPut(`ans/${me}`, { o: +b.dataset.opt, t: SVT, r: st.round }); });
     $("#spRev")?.addEventListener("click", () => SPR.reveal(st, P));
-    $("#spNext")?.addEventListener("click", () => P.some(p => (p.pts || 0) >= Z) ? olPatch({ phase: "end" }) : SPR.round(st.round + 1));
+    olReadyBind(st, P, host, () => P.some(p => (p.pts || 0) >= Z) ? olPatch({ phase: "end" }) : SPR.round(st.round + 1), "sp");
     if (st.phase === "play") {
       bl.sprIv = setInterval(() => { const l = left(), n = $("#sprNum"), b = $("#sprBar"), pt = $("#sprPts");
         if (!n) return clearInterval(bl.sprIv); n.textContent = Math.ceil(l); b.style.width = (l / SPR_MAX * 100) + "%"; n.classList.toggle("low", l <= 3);
@@ -5163,14 +5178,14 @@ const POK = {
       + (host ? `<button class="btn sec" id="pkRev">Auflösen (${n}/${alive.length})</button>` : "");
     else if (st.phase === "reveal" && exS(rv.k)) { h += `<div class="zsRes ok"><div class="zsV">${rv.bonus ? "Volltreffer! Die Bank verdoppelt den Pot" : `Am nächsten dran: ${rv.best} Jahr${rv.best === 1 ? "" : "e"}`}</div>${exCard(rv.k)}</div>
       <div class="panel">${Object.entries(bets).map(([id, x]) => `<div class="row" style="padding:4px 0"><span>${olTag(P, st, id)}</span><span class="small">tippt <b>${x.y}</b> · setzt ${x.b}${rv.win?.includes(id) ? ` · <b style="color:#9be15d">+${rv.share}</b>` : ""}</span></div>`).join("")}</div><div id="exMsg"></div>`
-      + (host ? `<button class="btn" id="pkNext">${st.round >= R || P.filter(p => !p.out).length < 2 ? "Ergebnis" : "Nächster Song →"}</button>` : ""); }
+      + olReadyBtn(st, P, host, st.round >= R || P.filter(p => !p.out).length < 2 ? "Ergebnis" : "Nächster Song →"); }
     else if (st.phase === "end") h += olEnd(P, st, p => p.chips ?? 0, "Chips");
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { bet: null, rev: null });
     olBindYear(box, "pkV2");
     box.querySelectorAll("#pkB2 button").forEach(x => x.onclick = () => { bl.b = +x.dataset.b; box.querySelectorAll("#pkB2 button").forEach(z => z.classList.toggle("on", z === x)); });
     $("#pkGo")?.addEventListener("click", e => { e.target.disabled = true; olPut(`bet/${blPid()}`, { y: bl.y, b: Math.min(bl.b || 1, me?.chips ?? 10), r: st.round }); });
     $("#pkRev")?.addEventListener("click", () => POK.reveal(st, P));
-    $("#pkNext")?.addEventListener("click", () => st.round >= R || P.filter(p => !p.out).length < 2 ? olPatch({ phase: "end" }) : POK.round(st.round + 1));
+    olReadyBind(st, P, host, () => st.round >= R || P.filter(p => !p.out).length < 2 ? olPatch({ phase: "end" }) : POK.round(st.round + 1), "pk");
     if (host && st.phase === "play" && n >= alive.length && n) POK.reveal(st, P);
   },
 };
@@ -5236,13 +5251,13 @@ const MEMO = {
       h += `<div class="rsYear"><div class="w"><b>${esc(st.q || "")}</b></div></div>`
         + olOpts(opts, { mine: mine ? opts.indexOf(mine.k) : undefined, ok: done ? opts.indexOf(rv.a) : undefined, lock: !!mine || done, who: done ? olWho(P, st, id => ans[id] ? opts.indexOf(ans[id].k) : -1) : null })
         + (done ? `<div class="panel small">${P.map(p => `${olTag(P, st, p.id)} ${ans[p.id] ? (ans[p.id].k === rv.a ? "✓" : "✗") : "–"}`).join(" ")}</div>` : `<div class="small" style="text-align:center">${n}/${P.length} haben geantwortet</div>`)
-        + `<div id="exMsg"></div>` + (host ? (done ? `<button class="btn" id="mmNext">${st.round >= Q || olGone(P, Q - st.round, 1) ? "Ergebnis" : "Nächste Frage →"}</button>` : `<button class="btn sec" id="mmRev">Auflösen</button>`) : "");
+        + `<div id="exMsg"></div>` + (done ? olReadyBtn(st, P, host, st.round >= Q || olGone(P, Q - st.round, 1) ? "Ergebnis" : "Nächste Frage →") : host ? `<button class="btn sec" id="mmRev">Auflösen</button>` : "");
     } else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "richtig");
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { i: null, q: null, opts: null, ans: null, rev: null });
     $("#mmGo")?.addEventListener("click", MEMO.listen);
     box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { if (mine || st.phase !== "q") return; box.querySelectorAll("[data-opt]").forEach(x => x.disabled = true); olPut(`ans/${blPid()}`, { k: opts[+b.dataset.opt], t: SVT, r: st.round }); });
     $("#mmRev")?.addEventListener("click", () => MEMO.reveal(st, P));
-    $("#mmNext")?.addEventListener("click", () => { const g = st.round < Q && olGone(P, Q - st.round, 1); st.round >= Q || g ? olPatch(g ? olEarly(g, st.round, Q) : { phase: "end" }) : MEMO.ask(st.round + 1); });
+    olReadyBind(st, P, host, () => { const g = st.round < Q && olGone(P, Q - st.round, 1); st.round >= Q || g ? olPatch(g ? olEarly(g, st.round, Q) : { phase: "end" }) : MEMO.ask(st.round + 1); }, "mm", "qrev");
     if (host && st.phase === "q" && n >= P.length) MEMO.reveal(st, P);
   },
 };
@@ -5346,13 +5361,13 @@ const TVQ = {
       + (host ? `<button class="btn sec" id="tvAgain">Nochmal von vorn</button><button class="btn sec" id="tvRev">Auflösen</button>` : "");
     else if (st.phase === "reveal" && exS(rv.k)) { const x = exS(rv.k); h += `<div class="zsRes ${rv.win ? "ok" : "no"}"><div class="zsV">${rv.win ? `${olName(st, rv.win)} hat's erkannt! +1` : "Niemand hat's erkannt"}</div>
         <div class="zsCard"><div class="tx"><b>${esc(x.serie)}</b><span>${esc(x.t)}${x.a ? " · " + esc(x.a) : ""}${x.spr ? " · auf " + esc(x.spr) : ""}${x.y ? ` · ${W.seit} ${x.y}` : ""}</span></div></div></div>`
-      + olOpts(st.opts || [], { ok: rv.ok, mine: mine?.o, lock: true, who: olWho(P, st, id => ans[id]?.o) }) + `<div id="exMsg"></div>` + (host ? `<button class="btn" id="tvNext2">${P.some(p => (p.pts || 0) >= Z) ? "Ergebnis" : (W.next || "Nächste Melodie") + " →"}</button>` : ""); }
+      + olOpts(st.opts || [], { ok: rv.ok, mine: mine?.o, lock: true, who: olWho(P, st, id => ans[id]?.o) }) + `<div id="exMsg"></div>` + olReadyBtn(st, P, host, P.some(p => (p.pts || 0) >= Z) ? "Ergebnis" : (W.next || "Nächste Melodie") + " →"); }
     else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte");
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { opts: null, ans: null, rev: null });
     box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { if (mine || st.phase !== "play") return; box.querySelectorAll("[data-opt]").forEach(x => x.disabled = true); b.classList.add("on"); olPut(`ans/${blPid()}`, { o: +b.dataset.opt, t: SVT, r: st.round }); });
     $("#tvAgain")?.addEventListener("click", () => exPlay(h0.song, { pos: 0 }));
     $("#tvRev")?.addEventListener("click", () => TVQ.reveal(st, P, null));
-    $("#tvNext2")?.addEventListener("click", () => P.some(p => (p.pts || 0) >= Z) ? olPatch({ phase: "end" }) : TVQ.round(st.round + 1));
+    olReadyBind(st, P, host, () => P.some(p => (p.pts || 0) >= Z) ? olPatch({ phase: "end" }) : TVQ.round(st.round + 1), "tv");
     if (host && st.phase === "play") { const right = Object.entries(ans).filter(([, a]) => a.o === h0.ok && a.t).sort((a, b) => a[1].t - b[1].t)[0];
       if (right) TVQ.reveal(st, P, right[0]); else if (Object.keys(ans).length >= P.length) TVQ.reveal(st, P, null); }
   },
