@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.32.2"></script>
-<script src="regeln.js?v=0.32.2"></script>
-<script src="changelog.js?v=0.32.2"></script>
-<script src="geprueft.js?v=0.32.2"></script>
-<script src="ids.js?v=0.32.2"></script>
+<script src="daten.js?v=0.32.3"></script>
+<script src="regeln.js?v=0.32.3"></script>
+<script src="changelog.js?v=0.32.3"></script>
+<script src="geprueft.js?v=0.32.3"></script>
+<script src="ids.js?v=0.32.3"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -477,6 +477,7 @@
   .rsYear .w{font-size:14px;color:#d3c8ef;margin-top:4px}
   .rsBar{height:6px;border-radius:3px;background:#ffffff1f;overflow:hidden;margin:10px 0 12px}.rsBar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
   .rsOpt{display:flex;align-items:center;gap:12px;background:#ffffff14;border:2px solid transparent;border-radius:16px;padding:7px 8px;margin:6px 0;cursor:pointer;user-select:none}
+  .olWho{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.olWho .rsWho{margin:0}
   .rsOpt.on{border-color:var(--accent);background:#ff5fa22a}
   .rsOpt .cv{width:46px;height:46px;border-radius:10px;flex:none;background:linear-gradient(135deg,#ff5fa2,#7c5cff);background-size:cover;background-position:center;display:grid;place-items:center;font-size:22px}
   .rsOpt .tx{flex:1;min-width:0}.rsOpt .tx b{display:block;font-size:16px;line-height:1.2}.rsOpt .tx span{font-size:13px;color:#d3c8ef}
@@ -851,7 +852,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.32.2";
+const APP_VERSION = "0.32.3";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -3402,7 +3403,9 @@ $("#startBtn").addEventListener("click", async () => {
     const m = modeDef(), sets = m.app.typ === "tv" ? (m.app.daten === "mix" ? sonderSel() : [m.app.daten]) : null;
     // Noch in einem alten Raum (z. B. Jahres-Blitz von gestern)? Erst verlassen – sonst landet man wieder dort
     if (bl.code) { const old = bl.code, host = bl.st?.host === blPid(); fb(host ? old : `${old}/players/${blPid()}`, "DELETE").catch(() => {}); blLeave(); }
-    ex = { game: MODE_ONLINE[state.game.mode], view: "setup", fromMix: true, cats: [...state.sel], used: [], ...(sets ? { sets } : {}) }; exSave(); show("extra"); return;
+    ex = { game: MODE_ONLINE[state.game.mode], view: "setup", fromMix: true, cats: [...state.sel], used: [], ...(sets ? { sets } : {}) }; exSave();
+    if (m.app.typ !== "tv") { state.sel = []; save(); store.set("exOpt", { ...store.get("exOpt", {}), cats: [] }); }   // nächster Raum: Kategorien neu wählen
+    show("extra"); return;
   }
   // Modus + Mix gewählt = neue Runde: Punktetafel auf Start (Namen bleiben)
   if (!await okToReset()) return;
@@ -4337,17 +4340,19 @@ function exSetup(box){
   exBackBind(); $("#exBack").onclick = () => { saveO(); show("setup"); };
   $("#exCont")?.addEventListener("click", () => { ex.view = "play"; exSave(); exRender(); });
   box.querySelectorAll("[data-xc]").forEach(b => b.onclick = () => { const c = b.dataset.xc; o.names = names();
-    o.cats = o.cats.includes(c) ? o.cats.filter(x => x !== c) : [...o.cats, c]; if (!o.cats.length) o.cats = [c]; store.set("exOpt", o); exSetup(box); });
+    o.cats = o.cats.includes(c) ? o.cats.filter(x => x !== c) : [...o.cats, c]; store.set("exOpt", o); exSetup(box); });
   box.querySelectorAll("#exR button").forEach(b => b.onclick = () => { o.names = names(); o["R_" + ex.game] = +b.dataset.r; store.set("exOpt", o); exSetup(box); });
   $("#exAdd")?.addEventListener("click", () => { o.names = [...names(), ""]; store.set("exOpt", o); exSetup(box); });
   box.querySelectorAll("[data-xdel]").forEach(b => b.onclick = () => { o.names = names().filter((_, i) => i !== +b.dataset.xdel); store.set("exOpt", o); exSetup(box); });
   box.querySelectorAll("[data-xn]").forEach(el => el.oninput = saveO);
   box.querySelectorAll("#exOn [data-on]").forEach(b => b.onclick = () => { saveO(); store.set("online:" + ex.game, b.dataset.on === "1"); exSetup(box); });
   $("#exGo").onclick = async () => {
-    if (onl) { saveO(); store.set("exOpt", { ...store.get("exOpt", {}), cats: o.cats }); ex = { game: OLK, view: "setup", fromMix: true, cats: [...o.cats], used: [] }; exSave(); return exRender(); }
+    if (onl) { if (!o.cats.length) { $("#exMsg").innerHTML = `<div class="msg warn">Wähle zuerst mindestens eine Kategorie.</div>`; return; }
+      saveO(); store.set("exOpt", { ...store.get("exOpt", {}), cats: [] });   // nächster Raum: Kategorien neu wählen
+      ex = { game: OLK, view: "setup", fromMix: true, cats: [...o.cats], used: [] }; exSave(); return exRender(); }
     const nm = names(), ns = nm.map((n, i) => n || (nm.length > 1 ? "Person " + (i + 1) : "Ich")); saveO();
     if (ns.length < D.min) { $("#exMsg").innerHTML = `<div class="msg warn">Für ${D.name} braucht ihr mindestens ${D.min} Personen.</div>`; return; }
-    if (zsPool(o.cats).length < 30) { $("#exMsg").innerHTML = `<div class="msg warn">Zu wenige Songs – wähle mehr Kategorien.</div>`; return; }
+    if (zsPool(o.cats).length < 30) { $("#exMsg").innerHTML = `<div class="msg warn">${o.cats.length ? "Zu wenige Songs – wähle mehr Kategorien." : "Wähle zuerst mindestens eine Kategorie."}</div>`; return; }
     if (open && !await ask("Die laufende Runde wird beendet. Neue Runde starten?")) return;
     ex = { game: ex.game, id: Date.now(), cats: o.cats, R, used: [], view: "play", done: false, turn: 0, round: 1,
       players: ns.map(n => ({ n, p: 0, chips: 10 })) };
@@ -4561,7 +4566,7 @@ function exSprSolo(box){
   const answer = o => { if (ex.phase !== "play") return; const sec = ex.t0 ? Math.max(0, (Date.now() - ex.t0) / 1000) : SPR_MAX, ok = o === ex.okI, pts = ok && sec <= SPR_MAX ? SPR_PTS(sec) : 0;
     ex.res[ex.i] = { o, s: Math.round(sec * 10) / 10, pts }; P.p += pts; ex.phase = "rev"; exSave(); exSprSolo(box); };
   $("#ssGo")?.addEventListener("click", async () => { ex.phase = "play"; ex.t0 = null; exSave(); exSprSolo(box);
-    const ok = await exPlay(k, { pos: 0, stopMs: SPR_MAX * 1000 }); if (ex.phase !== "play") return;
+    const ok = await exPlay(k, { pos: 0 });   // läuft nach der Auflösung weiter if (ex.phase !== "play") return;
     if (ok === false) { const msg = $("#exMsg"); ex.phase = "start"; exSave(); exSprSolo(box); if (msg) $("#exMsg")?.replaceWith(msg); return; }
     ex.t0 = Date.now(); exSave(); exSprSolo(box); });
   box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => answer(+b.dataset.opt));
@@ -4783,7 +4788,7 @@ function blRender(box){
   if ((st.game || "blitz") !== ex.game && OL_GAMES.includes(st.game || "blitz")) { ex = { ...ex, game: st.game || "blitz" }; exSave(); }   // Titel/Regeln immer zum Raum passend
   const P = blPlayers(), host = blHost(), R = st.cfg?.rounds || 10;
   if (P.length > 1) olFriends(P);
-  if (st.phase === "play" && bl.lastRound !== st.round) { bl.lastRound = st.round; bl.y = 1995; }
+  if (st.phase === "play" && bl.lastRound !== olG() + "|" + st.round) { bl.lastRound = olG() + "|" + st.round; bl.y = 1995; }
   const score = `<div class="zsPl ex">${P.map((p, i) => `<div class="zsP ${p.id === blPid() ? "on" : ""}" style="--c:${EX_COL[i % 6]}"><b>${esc(p.n)}${p.id === st.host ? " <span class=dw data-dw=music></span>" : ""}</b><span>${p.pts || 0}</span></div>`).join("")}</div>`;
   if (st.phase === "lobby") {
     box.innerHTML = exTop("Warteraum") + `<div class="panel" style="text-align:center"><div class="small">Raum-Code</div><div class="blCode">${esc(bl.code)}</div>
@@ -4834,7 +4839,7 @@ function blRender(box){
   $("#blGo")?.addEventListener("click", () => st.game === "zon" ? zonStart() : OL[st.game] ? OL[st.game].start(st, P) : blRound(1));
   $("#blNext")?.addEventListener("click", () => { const g = st.round < R && olGone(P, R - st.round, 5);
     st.round >= R || g ? fb(bl.code, "PATCH", g ? olEarly(g, st.round, R) : { phase: "end" }).then(exStop).catch(() => {}) : blRound(st.round + 1); });
-  $("#blAgain")?.addEventListener("click", () => { const up = { phase: "lobby", round: 0, guess: null, reveal: null, early: null }; P.forEach(p => { up[`players/${p.id}/pts`] = 0; up[`players/${p.id}/zt`] = 0; }); fb(bl.code, "PATCH", up).catch(() => {}); });
+  $("#blAgain")?.addEventListener("click", () => { const up = { phase: "lobby", round: 0, g: olG() + 1, guess: null, reveal: null, early: null }; P.forEach(p => { up[`players/${p.id}/pts`] = 0; up[`players/${p.id}/zt`] = 0; }); fb(bl.code, "PATCH", up).catch(() => {}); });
   $("#blRev")?.addEventListener("click", blReveal);
   // Host löst automatisch auf, sobald alle getippt haben
   if (host && st.phase === "play" && Object.keys(blGuesses(st)).length >= P.length && !bl.revealing) blReveal();
@@ -4967,7 +4972,7 @@ function zonRender(box, st, P, host){
     box.querySelectorAll("[data-gap]").forEach(x => x.disabled = true);
     try { await fb(`${bl.code}/pick`, "PUT", { i: +b.dataset.gap, r: st.round }); } catch(e) { $("#exMsg").innerHTML = `<div class="msg warn">${esc(e.message)}</div>`; box.querySelectorAll("[data-gap]").forEach(x => x.disabled = false); } });
   $("#zlNext")?.addEventListener("click", () => { $("#zlNext").disabled = true; host ? zonNext(st, P) : fb(bl.code, "PATCH", { next: st.round }).catch(() => { $("#zlNext").disabled = false; }); });
-  $("#zlAgain")?.addEventListener("click", () => fb(bl.code, "PATCH", { phase: "lobby", round: 0, tl: null, pick: null, reveal: null, win: null }).catch(() => {}));
+  $("#zlAgain")?.addEventListener("click", () => fb(bl.code, "PATCH", { phase: "lobby", round: 0, g: olG() + 1, tl: null, pick: null, reveal: null, win: null }).catch(() => {}));
   $("#blQuit")?.addEventListener("click", async () => {
     const fertig = st.phase === "end";                                  // Spiel vorbei: ohne Rückfrage raus, danach zur Startseite
     if (!fertig && !await ask(host ? "Raum für alle schließen?" : "Raum verlassen?")) return;
@@ -4985,7 +4990,8 @@ function zonRender(box, st, P, host){
 const olHost = () => { if (bl.h?.code === bl.code) return bl.h; const h = store.get("olHost", null); bl.h = h?.code === bl.code ? h : { code: bl.code }; return bl.h; };
 const olSave = () => store.set("olHost", bl.h);
 const olPatch = up => fb(bl.code, "PATCH", up);
-const olOnce = tag => { bl.once ??= new Set(); const t = bl.code + "|" + tag; if (bl.once.has(t)) return false; bl.once.add(t); return true; };
+const olG = () => bl.st?.g || 0;   // Partie-Nummer im Raum – steigt bei „Nochmal – gleiche Leute“
+const olOnce = tag => { bl.once ??= new Set(); const t = bl.code + "|" + olG() + "|" + tag; if (bl.once.has(t)) return false; bl.once.add(t); return true; };
 // Einträge dieser Runde (z. B. Tipps) von Leuten, die noch im Raum sind
 const olIn = (st, key) => Object.fromEntries(Object.entries(st?.[key] || {}).filter(([id, x]) => x && x.r === st.round && st.players?.[id]));
 const olCol = (P, id) => EX_COL[Math.max(0, P.findIndex(p => p.id === id)) % 6];
@@ -5007,8 +5013,10 @@ function olLine(tl, o = {}){
 function olOpts(list, o = {}){
   return `<div class="olOpts">${list.map((x, j) => { const s = typeof x === "string" && !exS(x) ? null : exS(x);
     const cls = o.ok != null ? (j === o.ok ? "good" : j === o.mine ? "badc" : "") : j === o.mine ? "on" : "";
-    return `<button class="rsOpt ${cls}" data-opt="${j}" ${o.lock ? "disabled" : ""}><div class="tx"><b>${esc(s ? showT(s) : String(x))}</b>${s ? `<span>${esc(showA(s))}</span>` : ""}</div></button>`; }).join("")}</div>`;
+    return `<button class="rsOpt ${cls}" data-opt="${j}" ${o.lock ? "disabled" : ""}><div class="tx"><b>${esc(s ? showT(s) : String(x))}</b>${s ? `<span>${esc(showA(s))}</span>` : ""}${o.who?.[j] ? `<div class="olWho">${o.who[j].join("")}</div>` : ""}</div></button>`; }).join("")}</div>`;
 }
+// Nach dem Auflösen: kleine Namen unter jeder Antwort – wer hat was gewählt (f liefert pro Spieler den Index der Antwort)
+const olWho = (P, st, f) => { const w = []; P.forEach(p => { const j = f(p.id); if (j != null && j >= 0) (w[j] ??= []).push(`<span class="rsWho" style="--c:${olCol(P, p.id)}">${olName(st, p.id)}</span>`); }); return w; };
 // „Nächster Zug“ drückt die Person, die dran war (wer: id). Der Host nur, wenn diese Person nicht mehr im Raum ist.
 // Mitspieler schreiben next = Runde in den Raum, das Host-Handy führt den Zug dann aus.
 const olNextBtn = (st, host, wer, label) => wer === blPid() || (host && !st.players?.[wer]) ? `<button class="btn" id="olNext">${label}</button>`
@@ -5029,7 +5037,7 @@ function olEnd(P, st, val, unit){
 const olFoot = (st, host, P) => `${host && st.phase === "end" ? `<button class="btn" id="olAgain">Nochmal – gleiche Leute</button>` : ""}<button class="btn sec" id="blQuit">${st.phase === "end" ? "Fertig – Raum " + (host ? "schließen" : "verlassen") : host ? "Raum schließen" : "Raum verlassen"}</button>`;
 function olBindCommon(box, st, P, host, reset){
   rsCovers(box); blBack(); exBindPl();
-  $("#olAgain")?.addEventListener("click", () => { const up = { phase: "lobby", round: 0, early: null, ...reset }; P.forEach(p => { up[`players/${p.id}/pts`] = 0; up[`players/${p.id}/out`] = null; }); olPatch(up).catch(() => {}); });
+  $("#olAgain")?.addEventListener("click", () => { const up = { phase: "lobby", round: 0, g: olG() + 1, early: null, ...reset }; P.forEach(p => { up[`players/${p.id}/pts`] = 0; up[`players/${p.id}/out`] = null; }); olPatch(up).catch(() => {}); });
   $("#blQuit")?.addEventListener("click", async () => {
     const fertig = st.phase === "end";                                  // Spiel vorbei: ohne Rückfrage raus, danach zur Startseite
     if (!fertig && !await ask(host ? "Raum für alle schließen?" : "Raum verlassen?")) return;
@@ -5086,7 +5094,7 @@ const SPR = {
   async start(){ const h = olHost(); h.deck = olPool(); olSave(); await SPR.round(1); },
   async round(r){ const h = olHost(); h.song = h.deck.pop(); const opts = olChoices(h.song, h.deck.slice(-60)); h.ok = opts.indexOf(h.song); olSave();
     await olPatch({ phase: "load", round: r, stage: null, opts: null, ans: null, rev: null });   // erst den Song starten, dann läuft die gemeinsame Uhr
-    await exPlay(h.song, { pos: 0, stopMs: SPR_MAX * 1000 });
+    await exPlay(h.song, { pos: 0 });   // läuft nach der Auflösung weiter
     await olPatch({ phase: "play", start: SVT, opts }); },
   async reveal(st, P){ const h = olHost(); if (!olOnce("spr" + st.round)) return; clearTimeout(bl.sprT);
     const ans = olIn(st, "ans"), res = {}, up = { phase: "reveal", rev: { k: h.song, ok: h.ok, res } };
@@ -5099,7 +5107,7 @@ const SPR = {
     const Z = st.cfg?.v || 15, ans = olIn(st, "ans"), mine = ans[blPid()], rv = st.rev || {}, me = blPid();
     clearInterval(bl.sprIv);
     // gemeinsame Uhr: Start der Runde (Server-Zeit) – lokal ab dem ersten Sehen der Runde gezählt
-    bl.sprSeen ??= {}; const key = bl.code + "|" + st.round; if (st.phase === "play" && !bl.sprSeen[key]) bl.sprSeen[key] = Date.now();
+    bl.sprSeen ??= {}; const key = bl.code + "|" + olG() + "|" + st.round; if (st.phase === "play" && !bl.sprSeen[key]) bl.sprSeen[key] = Date.now();
     const t0 = bl.sprSeen[key] || Date.now(), left = () => Math.max(0, SPR_MAX - (Date.now() - t0) / 1000);
     let h = exTop(st.phase === "end" ? "Spiel vorbei" : `Song ${st.round} · bis ${Z} Punkte`) + olScore(P, st);
     if (st.phase === "load") h += exHid("Song lädt …", "Gleich geht die Uhr los") + `<div id="exMsg"></div>`;
@@ -5113,7 +5121,7 @@ const SPR = {
       h += `<div class="zsRes ${my?.pts ? "ok" : "no"}"><div class="zsV">${my ? (my.pts ? `✓ Richtig nach ${my.s} s – +${my.pts}` : my.o < 0 ? "Keine Antwort" : `✗ Falsch (nach ${my.s} s)`) : "Aufgelöst"}</div>${rv.k ? exCard(rv.k) : ""}</div>`
         + `<div class="panel">${[...P].sort((a, b) => (R[b.id]?.pts || 0) - (R[a.id]?.pts || 0) || (R[a.id]?.s ?? 99) - (R[b.id]?.s ?? 99)).map(p => { const x = R[p.id] || {};
           return `<div class="row" style="padding:4px 0"><span>${olTag(P, st, p.id)}</span><span class="small">${x.o == null || x.o < 0 ? "keine Antwort" : (x.ok ? "richtig" : "falsch") + ` · ${x.s} s`}${x.pts ? ` · <b style="color:#9be15d">+${x.pts}</b>` : ""}</span></div>`; }).join("")}</div>`
-        + olOpts(st.opts || [], { ok: rv.ok, mine: mine?.o, lock: true }) + `<div id="exMsg"></div>`
+        + olOpts(st.opts || [], { ok: rv.ok, mine: mine?.o, lock: true, who: olWho(P, st, id => R[id]?.o) }) + `<div id="exMsg"></div>`
         + (host ? `<button class="btn" id="spNext">${P.some(p => (p.pts || 0) >= Z) ? "Ergebnis" : "Nächster Song →"}</button>` : ""); }
     else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte");
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { opts: null, ans: null, rev: null, start: null });
@@ -5146,7 +5154,7 @@ const POK = {
     await olPatch(up); },
   render(box, st, P, host){
     const R = st.cfg?.v || 8, alive = P.filter(p => !p.out), bets = olIn(st, "bet"), mine = bets[blPid()], me = st.players[blPid()], rv = st.rev || {}, n = Object.keys(bets).length;
-    if (st.phase === "play" && bl.lastRound !== "pok" + st.round) { bl.lastRound = "pok" + st.round; bl.y = 1995; bl.b = 1; }
+    if (st.phase === "play" && bl.lastRound !== "pok" + olG() + "|" + st.round) { bl.lastRound = "pok" + olG() + "|" + st.round; bl.y = 1995; bl.b = 1; }
     let h = exTop(st.phase === "end" ? "Spiel vorbei" : `Song ${st.round} von ${R}`) + olScore(P, st, p => (p.chips ?? 10) + " Chips");
     if (st.phase === "play") h += exHid(`Song ${st.round} läuft …`, "Tippt verdeckt ein Jahr und setzt Chips") + olPlayBtn(host, olHost().song) + `<div id="exMsg"></div>`
       + (me?.out ? `<div class="panel small" style="text-align:center">Du hast keine Chips mehr – schau zu.</div>`
@@ -5226,7 +5234,7 @@ const MEMO = {
     else if (st.phase === "q" || st.phase === "qrev") {
       const done = st.phase === "qrev";
       h += `<div class="rsYear"><div class="w"><b>${esc(st.q || "")}</b></div></div>`
-        + olOpts(opts, { mine: mine ? opts.indexOf(mine.k) : undefined, ok: done ? opts.indexOf(rv.a) : undefined, lock: !!mine || done })
+        + olOpts(opts, { mine: mine ? opts.indexOf(mine.k) : undefined, ok: done ? opts.indexOf(rv.a) : undefined, lock: !!mine || done, who: done ? olWho(P, st, id => ans[id] ? opts.indexOf(ans[id].k) : -1) : null })
         + (done ? `<div class="panel small">${P.map(p => `${olTag(P, st, p.id)} ${ans[p.id] ? (ans[p.id].k === rv.a ? "✓" : "✗") : "–"}`).join(" ")}</div>` : `<div class="small" style="text-align:center">${n}/${P.length} haben geantwortet</div>`)
         + `<div id="exMsg"></div>` + (host ? (done ? `<button class="btn" id="mmNext">${st.round >= Q || olGone(P, Q - st.round, 1) ? "Ergebnis" : "Nächste Frage →"}</button>` : `<button class="btn sec" id="mmRev">Auflösen</button>`) : "");
     } else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "richtig");
@@ -5338,7 +5346,7 @@ const TVQ = {
       + (host ? `<button class="btn sec" id="tvAgain">Nochmal von vorn</button><button class="btn sec" id="tvRev">Auflösen</button>` : "");
     else if (st.phase === "reveal" && exS(rv.k)) { const x = exS(rv.k); h += `<div class="zsRes ${rv.win ? "ok" : "no"}"><div class="zsV">${rv.win ? `${olName(st, rv.win)} hat's erkannt! +1` : "Niemand hat's erkannt"}</div>
         <div class="zsCard"><div class="tx"><b>${esc(x.serie)}</b><span>${esc(x.t)}${x.a ? " · " + esc(x.a) : ""}${x.spr ? " · auf " + esc(x.spr) : ""}${x.y ? ` · ${W.seit} ${x.y}` : ""}</span></div></div></div>`
-      + olOpts(st.opts || [], { ok: rv.ok, mine: mine?.o, lock: true }) + `<div id="exMsg"></div>` + (host ? `<button class="btn" id="tvNext2">${P.some(p => (p.pts || 0) >= Z) ? "Ergebnis" : (W.next || "Nächste Melodie") + " →"}</button>` : ""); }
+      + olOpts(st.opts || [], { ok: rv.ok, mine: mine?.o, lock: true, who: olWho(P, st, id => ans[id]?.o) }) + `<div id="exMsg"></div>` + (host ? `<button class="btn" id="tvNext2">${P.some(p => (p.pts || 0) >= Z) ? "Ergebnis" : (W.next || "Nächste Melodie") + " →"}</button>` : ""); }
     else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte");
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { opts: null, ans: null, rev: null });
     box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { if (mine || st.phase !== "play") return; box.querySelectorAll("[data-opt]").forEach(x => x.disabled = true); b.classList.add("on"); olPut(`ans/${blPid()}`, { o: +b.dataset.opt, t: SVT, r: st.round }); });

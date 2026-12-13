@@ -4,6 +4,12 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.32.3", d: "2026-12-13", e: [
+    ["fix", "Online: „Nochmal – gleiche Leute“ hing in allen Modi – die zweite Partie ließ sich nicht auflösen, beim Intro-Sprint lief keine Uhr. Jede Partie im Raum zählt jetzt neu"],
+    ["neu", "Intro-Sprint, Melodien-Quiz und Gedächtnis-Mixtape online: Nach dem Auflösen stehen unter jeder Antwort die Namen, wer sie gewählt hat"],
+    ["change", "Intro-Sprint (online und solo): Der Song läuft nach den 15 Sekunden bzw. nach dem Auflösen weiter"],
+    ["change", "Neuer Online-Raum: Keine Kategorien mehr vorgemerkt – ihr wählt sie bei jedem neuen Raum frisch. „Nochmal – gleiche Leute“ behält die Auswahl"],
+  ]},
   { v: "0.32.2", d: "2026-12-13", e: [
     ["neu", "Cover-Quiz: 18 weitere Cover aus eurer Playlist – u. a. Marie Laforêt und Caterina Caselli (Paint It Black), Hugues Aufray (Like a Rolling Stone), Eva Eva Eva (Stayin' Alive), Virve Rosti, Mona Carita und Bessy Argyraki"],
     ["change", "Nur noch echte Cover: Laura Branigans „Gloria“ und „Sukiyaki“ von A Taste of Honey sind raus – dort ist das bekannte englische Lied selbst das Cover"],
