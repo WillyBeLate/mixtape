@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.32.4"></script>
-<script src="regeln.js?v=0.32.4"></script>
-<script src="changelog.js?v=0.32.4"></script>
-<script src="geprueft.js?v=0.32.4"></script>
-<script src="ids.js?v=0.32.4"></script>
+<script src="daten.js?v=0.32.5"></script>
+<script src="regeln.js?v=0.32.5"></script>
+<script src="changelog.js?v=0.32.5"></script>
+<script src="geprueft.js?v=0.32.5"></script>
+<script src="ids.js?v=0.32.5"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -852,7 +852,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.32.4";
+const APP_VERSION = "0.32.5";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -4963,7 +4963,7 @@ function zonRender(box, st, P, host){
   else head = `<div class="panel" style="text-align:center"><div style="font-size:44px"><span class=dw data-dw=trophy></span></div><h2 style="margin:6px 0">${esc(st.players?.[st.win]?.n || "?")} gewinnt!</h2><div class="small">Keine Karten mehr auf der Hand.</div></div>`;
   box.innerHTML = exTop(st.phase === "end" ? "Spiel vorbei" : `Zug ${st.round} · Stapel: ${st.left ?? "?"}`) + score + head + `<div id="exMsg"></div>
     ${st.win && st.phase === "reveal" ? `<div class="msg ok" style="text-align:center">${esc(st.players?.[st.win]?.n || "")} hat keine Karten mehr!</div>` : ""}
-    ${st.phase === "reveal" && (act || (host && !st.players?.[st.turn])) ? `<button class="btn" id="zlNext">${st.win ? "Ergebnis" : "Nächster Zug →"}</button>` : st.phase === "reveal" ? `<div class="small" style="text-align:center;margin:8px 0">${esc(actP?.n || "")} startet den nächsten Zug</div>` : ""}
+    ${st.phase === "reveal" ? olReadyBtn(st, P, host, st.win ? "Ergebnis" : "Nächster Zug →") : ""}
     ${host && st.phase === "end" ? `<button class="btn" id="zlAgain">Nochmal – gleiche Leute</button>` : ""}
     <div class="small zsLbl">Zeitstrahl (${tl.length} ${tl.length === 1 ? "Karte" : "Karten"})</div>${line}
     <button class="btn sec" id="blQuit">${st.phase === "end" ? "Fertig – Raum " + (host ? "schließen" : "verlassen") : host ? "Raum schließen" : "Raum verlassen"}</button>`;
@@ -4971,7 +4971,6 @@ function zonRender(box, st, P, host){
   box.querySelectorAll("[data-gap]").forEach(b => b.onclick = async () => {
     box.querySelectorAll("[data-gap]").forEach(x => x.disabled = true);
     try { await fb(`${bl.code}/pick`, "PUT", { i: +b.dataset.gap, r: st.round }); } catch(e) { $("#exMsg").innerHTML = `<div class="msg warn">${esc(e.message)}</div>`; box.querySelectorAll("[data-gap]").forEach(x => x.disabled = false); } });
-  $("#zlNext")?.addEventListener("click", () => { $("#zlNext").disabled = true; host ? zonNext(st, P) : fb(bl.code, "PATCH", { next: st.round }).catch(() => { $("#zlNext").disabled = false; }); });
   $("#zlAgain")?.addEventListener("click", () => fb(bl.code, "PATCH", { phase: "lobby", round: 0, g: olG() + 1, tl: null, pick: null, reveal: null, win: null }).catch(() => {}));
   $("#blQuit")?.addEventListener("click", async () => {
     const fertig = st.phase === "end";                                  // Spiel vorbei: ohne Rückfrage raus, danach zur Startseite
@@ -4980,7 +4979,7 @@ function zonRender(box, st, P, host){
     if (fertig) { store.del("olHost"); store.del("zonHost"); blLeave(); blClose(); return show("setup"); }
     store.del("zonHost"); blLeave(); blRender(box); });
   if (host && st.phase === "play" && pend >= 0) zonResolve(st);
-  if (host && st.phase === "reveal" && st.next === st.round && olOnce("zonNext" + st.round)) zonNext(st, P);   // Mitspieler hat „Nächster Zug“ gedrückt
+  olReadyBind(st, P, host, () => zonNext(st, P), "zon");   // alle bereit → nächster Zug
 }
 
 // =====================================================================
@@ -5017,14 +5016,9 @@ function olOpts(list, o = {}){
 }
 // Nach dem Auflösen: kleine Namen unter jeder Antwort – wer hat was gewählt (f liefert pro Spieler den Index der Antwort)
 const olWho = (P, st, f) => { const w = []; P.forEach(p => { const j = f(p.id); if (j != null && j >= 0) (w[j] ??= []).push(`<span class="rsWho" style="--c:${olCol(P, p.id)}">${olName(st, p.id)}</span>`); }); return w; };
-// „Nächster Zug“ drückt die Person, die dran war (wer: id). Der Host nur, wenn diese Person nicht mehr im Raum ist.
-// Mitspieler schreiben next = Runde in den Raum, das Host-Handy führt den Zug dann aus.
-const olNextBtn = (st, host, wer, label) => wer === blPid() || (host && !st.players?.[wer]) ? `<button class="btn" id="olNext">${label}</button>`
-  : `<div class="small" style="text-align:center;margin:10px 0">${olName(st, wer)} startet den nächsten Zug</div>`;
-function olNextBind(st, host, go, tag){
-  $("#olNext")?.addEventListener("click", () => { $("#olNext").disabled = true; if (host) go(); else olPatch({ next: st.round }).catch(() => { $("#olNext").disabled = false; }); });
-  if (host && st.phase === "reveal" && st.next === st.round && olOnce(tag + "next" + st.round)) go();
-}
+// Zug-Modi (DJ-Runde, Duell, Wunschkonzert): weiter geht's, wenn alle „Bereit“ gedrückt haben – wie in den Rate-Modi
+const olNextBtn = (st, host, wer, label) => olReadyBtn(st, blPlayers(), host, label);
+function olNextBind(st, host, go, tag){ olReadyBind(st, blPlayers(), host, go, tag); }
 // Weiter nach dem Auflösen (Modi, in denen alle gleichzeitig raten): jeder drückt „Bereit“.
 // Sind alle im Raum bereit, startet das Host-Handy die nächste Runde. Der Host kann zur Not ohne Wartende weiter.
 const olRdyK = st => olG() + "|" + st.round;
@@ -5376,7 +5370,9 @@ const OL = { pj: PJ, spr: SPR, pok: POK, djo: DJO, memo2: MEMO, duel: DUEL, wun:
 
 // Daten-Bereich (Prüfungen, Abgleich, Import) nur auf freigeschalteten Geräten: 7× auf die Versionsnummer tippen.
 const isAdmin = () => store.get("admin", false);
-function applyAdmin(){ document.body.classList.toggle("admin", isAdmin()); }
+// Beim Umschalten auch die Teile neu zeichnen, die nur per JS erscheinen („Von Hand prüfen“, Zähler, Hinweis auf der Startseite)
+function applyAdmin(){ document.body.classList.toggle("admin", isAdmin());
+  if (applyAdmin.ran) { renderGh(); renderHc(); renderHcRemind(); } applyAdmin.ran = true; }
 applyAdmin();
 let verTaps = 0, verTapT = 0;
 $("#verTap").addEventListener("click", () => {
