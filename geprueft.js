@@ -4097,6 +4097,9 @@ const MB_GEPRUEFT = {
   "Sorry Seems to Be the Hardest Word|Elton John": [1976, 1976],
   "Al Zman Saib|Fadoul": [1971, 2015],
   "Da dou ron ron|Johnny Hallyday": [1963, 1963],
+  "Love Bites|Def Leppard": [1987, 1987],
+  "Home Sweet Home|Mötley Crüe": [1985, 1985],
+  "Lady|Styx": [1973, 1973],
 };
 // Von Hand in der App geprüfte Jahre („Von Hand prüfen“) – gilt als bestätigt, wenn es zum Jahr in daten.js passt
 const HAND_JAHR = {
