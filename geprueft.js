@@ -4100,6 +4100,7 @@ const MB_GEPRUEFT = {
   "Love Bites|Def Leppard": [1987, 1987],
   "Home Sweet Home|Mötley Crüe": [1985, 1985],
   "Lady|Styx": [1973, 1973],
+  "Jar of Hearts|Christina Perri": [2010, 2010],
 };
 // Von Hand in der App geprüfte Jahre („Von Hand prüfen“) – gilt als bestätigt, wenn es zum Jahr in daten.js passt
 const HAND_JAHR = {
