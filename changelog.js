@@ -4,6 +4,12 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.32.7", d: "2026-12-17", e: [
+    ["fix", "Nachtprüfung ausgewertet: 95 Spotify-Versionen übernommen, darunter Foxy Lady, Day Tripper, Against All Odds, Please Forgive Me, Lady und Dinle in der Originalaufnahme; 36 Jahre bestätigt"],
+    ["fix", "23 Jahre korrigiert, weil die früheste Veröffentlichung zählt – z. B. Heart of Glass 1978, Come and Get Your Love 1973, Angel 2000, Get Busy 2002, All Summer Long 2007, Fliegerlied 2008, Missä muruseni on 2010, dazu von Hand geprüft: Einmal wenn du gehst 1977, Pogo in Togo 1981, Bungalow 2016"],
+    ["fix", "Vier doppelte Songs entfernt: Another Brick in the Wall, The House of the Rising Sun, The Fox (Ylvis) und Şıkıdım (= Hepsi Senin mi?)"],
+    ["neu", "Kinderserien-Quiz: Titelmelodie von Adventure Time, Cover-Quiz: Submarino amarillo (Los Mustang)"],
+  ]},
   { v: "0.32.6", d: "2026-12-17", e: [["neu", "Aufstockung: 352 neue Songs – v. a. Internationale Covers (+37, Cover-Quiz jetzt 93), Weihnachten, K-Pop, Disco, EDM, TikTok, Kinder- & Jugend-Hits, Finnland, Polen, Türkei sowie Taylor Swift, Madonna, Coldplay, Queen, Michael Jackson, ABBA, Linkin Park, Eminem, Die Ärzte und Die Toten Hosen"], ["change", "102 vorhandene Songs zusätzlich in passende Kategorien einsortiert (z. B. Covers, One-Hit-Wonder, TikTok). Die neuen Songs werden heute Nacht geprüft und sind danach spielbar"]] },
   { v: "0.32.5", d: "2026-12-14", e: [["change", "Auch DJ-Runde, Duell-Zeitstrahl, Wunschkonzert und Zeitstrahl online: Nach dem Auflösen drücken alle „Bereit“, dann geht der nächste Zug los (statt nur die Person, die dran war)"], ["fix", "Daten-Bereich ausblenden: „Von Hand prüfen“, der Zähler bei Song-Prüfung und der Hinweis auf der Startseite verschwinden jetzt sofort mit"]] },
   { v: "0.32.4", d: "2026-12-13", e: [["neu", "Online-Modi, in denen alle gleichzeitig raten (Intro-Sprint, Jahres-Blitz, Punktejagd, Zeit-Poker, Melodien-/Cover-Quiz, Gedächtnis-Mixtape): Nach dem Auflösen drückt jeder „Bereit“. Angezeigt wird z. B. „2 von 3 Spielern bereit“ – sind alle bereit, startet der nächste Song automatisch"], ["neu", "Der Host kann zur Not mit „Nicht warten – jetzt weiter“ ohne die anderen starten"]] },

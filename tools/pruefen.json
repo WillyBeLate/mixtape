@@ -1,78 +1,7 @@
 {
  "spotify": {
-  "Peggy Sue|Buddy Holly": {
-   "status": "unsicher",
-   "id": "2OARIMw1hpehr86Iwmv04c",
-   "name": "Peggy Sue",
-   "artist": "Buddy Holly, The Crickets",
-   "album": "Buddy Holly",
-   "date": "1958",
-   "typ": "compilation",
-   "jahr": 1957,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "House of the Rising Sun|The Animals": {
-   "status": "unsicher",
-   "id": "3aaGGEGxcFNF5k7he5JEPz",
-   "name": "House of the Rising Sun",
-   "artist": "The Animals",
-   "album": "Boom Boom The Ultimate Animals",
-   "date": "2026-12-04",
-   "typ": "album",
-   "jahr": 1964,
-   "flags": [
-    "nur spätere Ausgabe (2026)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Build Me Up Buttercup|The Foundations": {
-   "status": "unsicher",
-   "id": "16smads7Rc8Lru3aF02uBT",
-   "name": "Build Me Up Buttercup (Stereo)",
-   "artist": "The Foundations",
-   "album": "From the Foundations (Expanded Edition)",
-   "date": "1967",
-   "typ": "album",
-   "jahr": 1968,
-   "flags": [
-    "Spotify-Album von 1967 – älter als unser Jahr 1968"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Get It On|T. Rex": {
-   "status": "unsicher",
-   "id": "0LoQuiekvzqx7n8flgEKzF",
-   "name": "Get It On",
-   "artist": "T. Rex",
-   "album": "Electric Warrior",
-   "date": "1971-09-24",
-   "typ": "compilation",
-   "jahr": 1971,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
   "Ballroom Blitz|Sweet": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "6yopGvY4li6ONCJzYMI3BE",
    "name": "The Ballroom Blitz",
    "artist": "The Sweet, Brian Connelly",
@@ -87,119 +16,10 @@
    "versuche": 1,
    "runden": 5,
    "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Heart of Glass|Blondie": {
-   "status": "unsicher",
-   "id": "4v2rkl1mC3zVAz0nXMx9r4",
-   "name": "Heart Of Glass",
-   "artist": "Blondie",
-   "album": "Parallel Lines",
-   "date": "1978-09-23",
-   "typ": "album",
-   "jahr": 1979,
-   "flags": [
-    "Spotify-Album von 1978 – älter als unser Jahr 1979"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Another Brick in the Wall, Part 2|Pink Floyd": {
-   "status": "nicht gefunden",
-   "jahr": 1979,
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Manic Monday|The Bangles": {
-   "status": "unsicher",
-   "id": "7Di7t9yGoxdZRLAt5a4pi0",
-   "name": "Manic Monday",
-   "artist": "The Bangles",
-   "album": "Different Light",
-   "date": "1985-07-11",
-   "typ": "album",
-   "jahr": 1986,
-   "flags": [
-    "Spotify-Album von 1985 – älter als unser Jahr 1986"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Beds Are Burning|Midnight Oil": {
-   "status": "unsicher",
-   "id": "0XHGKdViVybbZKqEZ2tXqV",
-   "name": "Beds Are Burning",
-   "artist": "Midnight Oil",
-   "album": "Diesel And Dust",
-   "date": "1986",
-   "typ": "album",
-   "jahr": 1987,
-   "flags": [
-    "Spotify-Album von 1986 – älter als unser Jahr 1987"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "As Long as You Love Me|Backstreet Boys": {
-   "status": "unsicher",
-   "id": "00WvmRXTkPBZNhhRK3xfdy",
-   "name": "As Long as You Love Me",
-   "artist": "Backstreet Boys",
-   "album": "Backstreet Boys",
-   "date": "1996",
-   "typ": "album",
-   "jahr": 1997,
-   "flags": [
-    "Spotify-Album von 1996 – älter als unser Jahr 1997"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Memories|Maroon 5": {
-   "status": "unsicher",
-   "id": "1RX2MnJjUxHcFhhmC9cn8D",
-   "name": "Memories",
-   "artist": "Maroon 5",
-   "album": "傷心情歌",
-   "date": "2020-08-28",
-   "typ": "compilation",
-   "jahr": 2019,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "All Shook Up|Elvis Presley": {
-   "status": "unsicher",
-   "id": "5ueyLj6e6oVaTY0KQ6yLaA",
-   "name": "All Shook Up",
-   "artist": "Elvis Presley",
-   "album": "Elvis' Golden Records",
-   "date": "1958-03-21",
-   "typ": "compilation",
-   "jahr": 1957,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
+   "jahrsuche": "2026-12-14",
+   "abgelehnt": [
+    "6yopGvY4li6ONCJzYMI3BE"
+   ]
   },
   "Lollipop|The Chordettes": {
    "status": "unsicher",
@@ -288,41 +108,6 @@
    "zuletzt": "2026-12-17",
    "jahrsuche": "2026-12-14"
   },
-  "Day Tripper|The Beatles": {
-   "status": "unsicher",
-   "id": "5bEuCG8Ih4tOIfMNO3enQo",
-   "name": "Day Tripper (Songwriting Work Tape)",
-   "artist": "The Beatles",
-   "album": "Day Tripper (Songwriting Work Tape)",
-   "date": "2026-08-26",
-   "typ": "single",
-   "jahr": 1965,
-   "flags": [
-    "nur spätere Ausgabe (2026)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Pretty Flamingo|Manfred Mann": {
-   "status": "unsicher",
-   "id": "3LBik9Fp8tZiJLqerkFEJ1",
-   "name": "Pretty Flamingo",
-   "artist": "Manfred Mann",
-   "album": "Down the Road Apiece - the Recordings 1963-1966",
-   "date": "1963",
-   "typ": "album",
-   "jahr": 1966,
-   "flags": [
-    "Spotify-Album von 1963 – älter als unser Jahr 1966"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
   "Gimme Some Lovin'|The Spencer Davis Group": {
    "status": "unsicher",
    "id": "0a3o4RZQ2tY0C0OvtNhZOU",
@@ -334,85 +119,6 @@
    "jahr": 1966,
    "flags": [
     "nur spätere Ausgabe (2005)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Mustang Sally|Wilson Pickett": {
-   "status": "unsicher",
-   "id": "3ikvY0ywnDezRcBN3CoKaA",
-   "name": "Mustang Sally - 45 Version",
-   "artist": "Wilson Pickett",
-   "album": "Mustang Sally / Three Time Loser",
-   "date": "1966",
-   "typ": "single",
-   "jahr": 1966,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Sympathy for the Devil|The Rolling Stones": {
-   "status": "unsicher",
-   "id": "7pcg5HSoWI1Yg5Yt8rixG1",
-   "name": "Sympathy For The Devil",
-   "artist": "The Rolling Stones",
-   "album": "Hot Rocks 1964-1971",
-   "date": "1971-12-20",
-   "typ": "compilation",
-   "jahr": 1968,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Foxy Lady|The Jimi Hendrix Experience": {
-   "status": "nicht gefunden",
-   "jahr": 1967,
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Hair|The Cowsills": {
-   "status": "unsicher",
-   "id": "5pjlEqTAOq1snQlcSMgF14",
-   "name": "Hair",
-   "artist": "The Cowsills",
-   "album": "The Best Of The Cowsills",
-   "date": "1988-01-01",
-   "typ": "compilation",
-   "jahr": 1969,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Albatross|Fleetwood Mac": {
-   "status": "unsicher",
-   "id": "3iZ5twPwvFeOUQA4Deu8tP",
-   "name": "Albatross",
-   "artist": "Fleetwood Mac",
-   "album": "English Rose",
-   "date": "1969-01-01",
-   "typ": "compilation",
-   "jahr": 1968,
-   "flags": [
-    "nur auf Sampler"
    ],
    "seit": "2026-12-13",
    "versuche": 1,
@@ -437,59 +143,6 @@
    "runden": 5,
    "zuletzt": "2026-12-17",
    "jahrsuche": "2026-12-14"
-  },
-  "Cum On Feel the Noize|Slade": {
-   "status": "unsicher",
-   "id": "5ePlRY3BWAYIgkb4B68yA7",
-   "name": "Cum On Feel The Noize",
-   "artist": "Slade",
-   "album": "The No.1's",
-   "date": "2023-09-15",
-   "typ": "single",
-   "jahr": 1973,
-   "flags": [
-    "nur spätere Ausgabe (2023)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Mama Weer All Crazee Now|Slade": {
-   "status": "unsicher",
-   "id": "4976QSeVPkyRCzpZFGKtSo",
-   "name": "Mama Weer All Crazee Now",
-   "artist": "Slade",
-   "album": "Slayed? (Expanded)",
-   "date": "2006-04-10",
-   "typ": "album",
-   "jahr": 1972,
-   "flags": [
-    "nur spätere Ausgabe (2006)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Fox on the Run|Sweet": {
-   "status": "unsicher",
-   "id": "6CHnwA6P1uaF13TwtcQ6GG",
-   "name": "Fox on the Run",
-   "artist": "Sweet",
-   "album": "Desolation Boulevard (New Extended Version)",
-   "date": "1974-11",
-   "typ": "album",
-   "jahr": 1975,
-   "flags": [
-    "Spotify-Album von 1974 – älter als unser Jahr 1975"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
   },
   "Teenage Rampage|Sweet": {
    "status": "unsicher",
@@ -545,76 +198,6 @@
    "zuletzt": "2026-12-17",
    "jahrsuche": "2026-12-14"
   },
-  "Shame, Shame, Shame|Shirley & Company": {
-   "status": "unsicher",
-   "id": "0fYXsPPFHXY5GeTLuMYbQK",
-   "name": "Shame, Shame, Shame - 7 inch Version",
-   "artist": "Shirley & Company",
-   "album": "Shame Shame Shame",
-   "date": "1975-01-01",
-   "typ": "album",
-   "jahr": 1974,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Da Da Da|Trio": {
-   "status": "unsicher",
-   "id": "6S0O1LpQtGyALQ9TVurDMU",
-   "name": "Da Da Da I Don't Love You You Don't Love Me Aha Aha Aha",
-   "artist": "Trio",
-   "album": "Trio (Deluxe Edition)",
-   "date": "1981-01-01",
-   "typ": "album",
-   "jahr": 1982,
-   "flags": [
-    "Spotify-Album von 1981 – älter als unser Jahr 1982"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Moonlight Shadow|Mike Oldfield": {
-   "status": "unsicher",
-   "id": "4dAgaMrchuSCRrol1AAthD",
-   "name": "Moonlight Shadow - Remastered 2013",
-   "artist": "Mike Oldfield",
-   "album": "Crises",
-   "date": "2013-01-01",
-   "typ": "album",
-   "jahr": 1983,
-   "flags": [
-    "nur spätere Ausgabe (2013)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Maid of Orleans|Orchestral Manoeuvres in the Dark": {
-   "status": "unsicher",
-   "id": "5WeMMlylGCVGc0ChHSysJA",
-   "name": "Joan Of Arc (Maid Of Orleans) - Remastered 2003",
-   "artist": "Orchestral Manoeuvres In The Dark",
-   "album": "Architecture And Morality",
-   "date": "1981-11-08",
-   "typ": "compilation",
-   "jahr": 1981,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
   "Ma chérie|DJ Antoine": {
    "status": "unsicher",
    "id": "2TwfqpwieYnr3B2xKCxTQB",
@@ -633,71 +216,6 @@
    "runden": 5,
    "zuletzt": "2026-12-17"
   },
-  "Wir sind wir|Paul van Dyk & Peter Heppner": {
-   "status": "nicht gefunden",
-   "jahr": 2004,
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "She's Like the Wind|Patrick Swayze": {
-   "status": "unsicher",
-   "id": "7BdXRaSlGAzhySfuW3y8h5",
-   "name": "She's Like the Wind (feat. Wendy Fraser) - From \"Dirty Dancing\" Soundtrack",
-   "artist": "Patrick Swayze, Wendy Fraser",
-   "album": "Dirty Dancing (Original Motion Picture Soundtrack)",
-   "date": "1987-09-24",
-   "typ": "compilation",
-   "jahr": 1987,
-   "flags": [
-    "nur auf Sampler",
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Hungry Eyes|Eric Carmen": {
-   "status": "unsicher",
-   "id": "7eafuv44YprITfOdzfVLoU",
-   "name": "Hungry Eyes - From \"Dirty Dancing\" Soundtrack",
-   "artist": "Eric Carmen",
-   "album": "Dirty Dancing (Original Motion Picture Soundtrack)",
-   "date": "1987-09-24",
-   "typ": "compilation",
-   "jahr": 1987,
-   "flags": [
-    "nur auf Sampler",
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Holding Out for a Hero|Bonnie Tyler": {
-   "status": "unsicher",
-   "id": "734Bm0wCyh215uaDkq1Aq0",
-   "name": "Holding Out for a Hero - From \"Footloose\" Soundtrack",
-   "artist": "Bonnie Tyler",
-   "album": "Footloose (15th Anniversary Collectors' Edition)",
-   "date": "1984",
-   "typ": "compilation",
-   "jahr": 1984,
-   "flags": [
-    "nur auf Sampler",
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
   "The Neverending Story|Limahl": {
    "status": "unsicher",
    "id": "2M6q8SznCTMo9XmppUmSJE",
@@ -709,24 +227,6 @@
    "jahr": 1984,
    "flags": [
     "nur spätere Ausgabe (2009)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "GoldenEye|Tina Turner": {
-   "status": "unsicher",
-   "id": "528QhCT2v3HgD71RmrSUNW",
-   "name": "Goldeneye",
-   "artist": "Tina Turner",
-   "album": "Goldeneye",
-   "date": "1995-01-01",
-   "typ": "compilation",
-   "jahr": 1995,
-   "flags": [
-    "nur auf Sampler"
    ],
    "seit": "2026-12-13",
    "versuche": 1,
@@ -751,60 +251,6 @@
    "runden": 5,
    "zuletzt": "2026-12-17"
   },
-  "You Never Can Tell|Chuck Berry": {
-   "status": "unsicher",
-   "id": "6FT83pFXKhDlXDsNJFAHWz",
-   "name": "You Never Can Tell",
-   "artist": "Chuck Berry",
-   "album": "St. Louis To Liverpool",
-   "date": "1964-11-01",
-   "typ": "compilation",
-   "jahr": 1964,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Come and Get Your Love|Redbone": {
-   "status": "unsicher",
-   "id": "23hrvdvkIi1X1voQG2bJH9",
-   "name": "Come and Get Your Love",
-   "artist": "Redbone",
-   "album": "Wovoka",
-   "date": "1973-11-01",
-   "typ": "album",
-   "jahr": 1974,
-   "flags": [
-    "Spotify-Album von 1973 – älter als unser Jahr 1974"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Endless Love|Diana Ross & Lionel Richie": {
-   "status": "unsicher",
-   "id": "6nREOA7AFnn5U1fmFfClmb",
-   "name": "Endless Love - From \"The Endless Love\" Soundtrack",
-   "artist": "Lionel Richie, Diana Ross",
-   "album": "To Love Again (Expanded Edition)",
-   "date": "1981-02-17",
-   "typ": "compilation",
-   "jahr": 1981,
-   "flags": [
-    "nur auf Sampler",
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
   "Kissing You|Des'ree": {
    "status": "unsicher",
    "id": "2GI3XZVyWjliA0lnai8Asx",
@@ -821,110 +267,6 @@
    "versuche": 1,
    "runden": 5,
    "zuletzt": "2026-12-17"
-  },
-  "Hopelessly Devoted to You|Olivia Newton-John": {
-   "status": "unsicher",
-   "id": "5BUq9bdtsm3LWw5laJeJ4R",
-   "name": "Hopelessly Devoted To You - From “Grease”",
-   "artist": "Olivia Newton-John",
-   "album": "Grease (The Original Motion Picture Soundtrack)",
-   "date": "1978-04-04",
-   "typ": "compilation",
-   "jahr": 1978,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Earned It|The Weeknd": {
-   "status": "unsicher",
-   "id": "2PIvq1pGrUjY007X5y1UpM",
-   "name": "Earned It (Fifty Shades Of Grey) - From The \"Fifty Shades Of Grey\" Soundtrack",
-   "artist": "The Weeknd",
-   "album": "Earned It (Fifty Shades Of Grey) [From The \"Fifty Shades Of Grey\" Soundtrack]",
-   "date": "2014-12-23",
-   "typ": "single",
-   "jahr": 2014,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Barbara Ann|The Beach Boys": {
-   "status": "unsicher",
-   "id": "3G2KQpiCXFYqYlUVVskqqr",
-   "name": "Barbara Ann (Mono)",
-   "artist": "The Beach Boys",
-   "album": "Beach Boys’ Party! (Mono & Stereo)",
-   "date": "1965-11-08",
-   "typ": "album",
-   "jahr": 1965,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "All Summer Long|Kid Rock": {
-   "status": "unsicher",
-   "id": "5rX6C5QVvvZB7XckETNych",
-   "name": "All Summer Long",
-   "artist": "Kid Rock",
-   "album": "Rock n Roll Jesus",
-   "date": "2007-10-09",
-   "typ": "album",
-   "jahr": 2008,
-   "flags": [
-    "Spotify-Album von 2007 – älter als unser Jahr 2008"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Angel|Shaggy": {
-   "status": "unsicher",
-   "id": "2u9v2LS9eZJkNBf6BVrhYs",
-   "name": "Angel",
-   "artist": "Shaggy, Rayvon",
-   "album": "Hot Shot",
-   "date": "2000-01-01",
-   "typ": "album",
-   "jahr": 2001,
-   "flags": [
-    "Spotify-Album von 2000 – älter als unser Jahr 2001"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Get Busy|Sean Paul": {
-   "status": "unsicher",
-   "id": "29WVoSfszipBuY4xwMFU4C",
-   "name": "Get Busy",
-   "artist": "Sean Paul",
-   "album": "Reggae Gold 2003",
-   "date": "2003-06-17",
-   "typ": "compilation",
-   "jahr": 2003,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
   },
   "Pata Pata|Miriam Makeba": {
    "status": "unsicher",
@@ -944,221 +286,6 @@
    "zuletzt": "2026-12-17",
    "jahrsuche": "2026-12-14"
   },
-  "Escape (The Piña Colada Song)|Rupert Holmes": {
-   "status": "unsicher",
-   "id": "5I9zIwGB6f0edpjO5oX2b9",
-   "name": "Escape (The Pina Colada Song)",
-   "artist": "Rupert Holmes",
-   "album": "Escape...The Best Of",
-   "date": "1998-01-01",
-   "typ": "compilation",
-   "jahr": 1979,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Wild Horses|The Rolling Stones": {
-   "status": "unsicher",
-   "id": "4M4Q3JLsUbyTkd5WHty1WB",
-   "name": "Wild Horses",
-   "artist": "The Rolling Stones",
-   "album": "Hot Rocks 1964-1971",
-   "date": "1971-12-20",
-   "typ": "compilation",
-   "jahr": 1971,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "How Deep Is Your Love|Bee Gees": {
-   "status": "unsicher",
-   "id": "0qp2BkreL7bxaFdc25VihQ",
-   "name": "How Deep Is Your Love",
-   "artist": "Bee Gees",
-   "album": "Saturday Night Fever (The Original Movie Soundtrack Deluxe Edition)",
-   "date": "1977-11-15",
-   "typ": "compilation",
-   "jahr": 1977,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Words|Bee Gees": {
-   "status": "unsicher",
-   "id": "07PIhdmyYIw8dMeDMsx9FU",
-   "name": "Words",
-   "artist": "Bee Gees",
-   "album": "Horizontal (Deluxe Version)",
-   "date": "1968-02-01",
-   "typ": "compilation",
-   "jahr": 1968,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Against All Odds (Take a Look at Me Now)|Phil Collins": {
-   "status": "unsicher",
-   "id": "4fIsRampN8icdKKrq12qfW",
-   "name": "Against All Odds (feat. Phil Collins)",
-   "artist": "Straight No Chaser, Phil Collins",
-   "album": "Under the Influence (Ultimate Edition)",
-   "date": "2013-05-03",
-   "typ": "album",
-   "jahr": 1984,
-   "flags": [
-    "nur spätere Ausgabe (2013)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Always|Bon Jovi": {
-   "status": "unsicher",
-   "id": "2RChe0r2cMoyOvuKobZy44",
-   "name": "Always",
-   "artist": "Bon Jovi",
-   "album": "Cross Road",
-   "date": "1994-10-18",
-   "typ": "compilation",
-   "jahr": 1994,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Nights in White Satin|The Moody Blues": {
-   "status": "unsicher",
-   "id": "6L5BZEcZmD6RBJnimzlyKr",
-   "name": "Nights In White Satin - Single Version / Mono",
-   "artist": "The Moody Blues",
-   "album": "Days Of Future Passed (Deluxe Version)",
-   "date": "1967-11-10",
-   "typ": "album",
-   "jahr": 1967,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Lady|Kenny Rogers": {
-   "status": "unsicher",
-   "id": "7GH4ZnR9EsWC3bs8UnR0gx",
-   "name": "Lady",
-   "artist": "Lionel Richie, Kenny Rogers",
-   "album": "Tuskegee (Deluxe Version)",
-   "date": "2012-01-01",
-   "typ": "album",
-   "jahr": 1980,
-   "flags": [
-    "nur spätere Ausgabe (2012)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "You Are the Sunshine of My Life|Stevie Wonder": {
-   "status": "unsicher",
-   "id": "0n2pjCIMKwHSXoYfEbYMfX",
-   "name": "You Are The Sunshine Of My Life",
-   "artist": "Stevie Wonder",
-   "album": "Talking Book",
-   "date": "1972-10-28",
-   "typ": "album",
-   "jahr": 1973,
-   "flags": [
-    "Spotify-Album von 1972 – älter als unser Jahr 1973"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Keep On Loving You|REO Speedwagon": {
-   "status": "unsicher",
-   "id": "6brmgmwUUBlrcS10Ynr8i3",
-   "name": "Keep on Loving You",
-   "artist": "REO Speedwagon",
-   "album": "The Hits",
-   "date": "1988",
-   "typ": "compilation",
-   "jahr": 1980,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Please Forgive Me|Bryan Adams": {
-   "status": "unsicher",
-   "id": "3zeYaTbwJTPMfcLiYJsFfV",
-   "name": "Please forgive me",
-   "artist": "Bryan Adams, Orchestra del Teatro Comunale di Bologna, Michael Kamen",
-   "album": "Pavarotti & Friends 2",
-   "date": "1995-01-01",
-   "typ": "album",
-   "jahr": 1993,
-   "flags": [
-    "nur spätere Ausgabe (1995)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Patience|Guns N' Roses": {
-   "status": "unsicher",
-   "id": "1OEoNpiyqBghuEUaT6Je6U",
-   "name": "Patience",
-   "artist": "Guns N' Roses",
-   "album": "Appetite For Destruction (Super Deluxe Edition)",
-   "date": "1987-07-21",
-   "typ": "compilation",
-   "jahr": 1988,
-   "flags": [
-    "Spotify-Album von 1987 – älter als unser Jahr 1988",
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
   "Nothing's Gonna Change My Love for You|Glenn Medeiros": {
    "status": "unsicher",
    "id": "1exLL81vN8mD55M9HMOt1t",
@@ -1171,42 +298,6 @@
    "flags": [
     "Spotify-Album von 1986 – älter als unser Jahr 1987",
     "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Mr. Bojangles|Nitty Gritty Dirt Band": {
-   "status": "unsicher",
-   "id": "58eQPs5CDTS7wITft4Klta",
-   "name": "Mr. Bojangles - Remastered",
-   "artist": "Nitty Gritty Dirt Band",
-   "album": "Uncle Charlie And His Dog Teddy (Remastered)",
-   "date": "2002-12-26",
-   "typ": "album",
-   "jahr": 1970,
-   "flags": [
-    "nur spätere Ausgabe (2002)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
-  "Pregherò|Adriano Celentano": {
-   "status": "unsicher",
-   "id": "72ZQRbitvoZumycNUTSp9Z",
-   "name": "Pregherò (Stand By Me) - Remastered",
-   "artist": "Adriano Celentano",
-   "album": "Non Mi Dir",
-   "date": "1965-01-01",
-   "typ": "album",
-   "jahr": 1962,
-   "flags": [
-    "nur spätere Ausgabe (1965)"
    ],
    "seit": "2026-12-13",
    "versuche": 1,
@@ -1287,24 +378,6 @@
    "zuletzt": "2026-12-17",
    "jahrsuche": "2026-12-14"
   },
-  "雨音はショパンの調べ|Asami Kobayashi": {
-   "status": "unsicher",
-   "id": "2HvlYLdwC1MUnM3XQKiMrJ",
-   "name": "SPRInG FAcTiON",
-   "artist": "アフィリア・サーガ",
-   "album": "Higouriteki katsu teisei funou na omoikomi",
-   "date": "2017-04-19",
-   "typ": "single",
-   "jahr": 1984,
-   "flags": [
-    "nur spätere Ausgabe (2017)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 5,
-   "zuletzt": "2026-12-17",
-   "jahrsuche": "2026-12-14"
-  },
   "Hiedra venenosa|Los Rebeldes del Rock": {
    "status": "unsicher",
    "id": "2eEqCIcnmFHjPYf1nvBJHc",
@@ -1323,23 +396,6 @@
    "zuletzt": "2026-12-17",
    "jahrsuche": "2026-12-14"
   },
-  "Toute la pluie tombe sur moi|Sacha Distel": {
-   "status": "unsicher",
-   "id": "0q1Za2BRPbRWBGCFFIAWsU",
-   "name": "Toute la pluie tombe sur moi",
-   "artist": "Sacha Distel",
-   "album": "Sacha Distel: Disque d'or (1965 à 1972)",
-   "date": "1975-01-01",
-   "typ": "album",
-   "jahr": 1970,
-   "flags": [
-    "nur spätere Ausgabe (1975)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "N'y pense plus, tout est bien|Hugues Aufray": {
    "status": "unsicher",
    "id": "0tsLZDiFxk3eJgnMusxmHg",
@@ -1351,23 +407,6 @@
    "jahr": 1965,
    "flags": [
     "nur spätere Ausgabe (1991)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Eddie sois bon|Les Chaussettes Noires": {
-   "status": "unsicher",
-   "id": "47G7OR9qFk3t6DSfXhBR70",
-   "name": "Eddie Sois Bon",
-   "artist": "Les Chaussettes Noires",
-   "album": "Les Chaussettes Noires / Master Serie",
-   "date": "1940-01-01",
-   "typ": "album",
-   "jahr": 1961,
-   "flags": [
-    "Spotify-Album von 1940 – älter als unser Jahr 1961"
    ],
    "seit": "2026-12-17",
    "versuche": 1,
@@ -1442,40 +481,6 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "Stai lontana da me|Adriano Celentano": {
-   "status": "unsicher",
-   "id": "5IqtK3NEA4JoFm6Pgkz6wW",
-   "name": "Stai Lontana Da Me (Tower Of Strength) - Remastered",
-   "artist": "Adriano Celentano",
-   "album": "Non Mi Dir",
-   "date": "1965-01-01",
-   "typ": "album",
-   "jahr": 1962,
-   "flags": [
-    "nur spätere Ausgabe (1965)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "A chi|Fausto Leali": {
-   "status": "unsicher",
-   "id": "2LYAgzcmX66AgxvF829Lss",
-   "name": "A chi (Hurt) - Remastered",
-   "artist": "Fausto Leali",
-   "album": "Fausto Leali e i suoi Novelty (Remastered)",
-   "date": "1966",
-   "typ": "album",
-   "jahr": 1967,
-   "flags": [
-    "Spotify-Album von 1966 – älter als unser Jahr 1967"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "Che colpa abbiamo noi|The Rokes": {
    "status": "unsicher",
    "id": "6A7hbfn3qFpCSESHeHBpAN",
@@ -1487,23 +492,6 @@
    "jahr": 1966,
    "flags": [
     "nur spätere Ausgabe (1999)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Il volto della vita|Caterina Caselli": {
-   "status": "unsicher",
-   "id": "3q5eYs0nMg6LP5KXJLI7VF",
-   "name": "Il volto della vita",
-   "artist": "Caterina Caselli",
-   "album": "Caterina Caselli (1970)",
-   "date": "1970",
-   "typ": "album",
-   "jahr": 1968,
-   "flags": [
-    "nur spätere Ausgabe (1970)"
    ],
    "seit": "2026-12-17",
    "versuche": 1,
@@ -1527,42 +515,8 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "Città vuota|Mina": {
-   "status": "unsicher",
-   "id": "5ZcGrnGwGJXAlgCLsL8AAZ",
-   "name": "Città vuota - 1998 Remaster",
-   "artist": "Mina",
-   "album": "The Platinum Collection [2001 Remaster (Deluxe Edition)]",
-   "date": "2004",
-   "typ": "album",
-   "jahr": 1963,
-   "flags": [
-    "nur spätere Ausgabe (2004)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Banho de lua|Celly Campello": {
-   "status": "unsicher",
-   "id": "3w2NL0NxtnSou5UcN5eb5c",
-   "name": "Banho De Lua (Tintarella Di Luna)",
-   "artist": "Celly Campello",
-   "album": "Broto Certinho",
-   "date": "2005-01-01",
-   "typ": "album",
-   "jahr": 1960,
-   "flags": [
-    "nur spätere Ausgabe (2005)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "ヒーロー|麻倉未稀": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "301GPK7wnEz9O0YtTgnDcD",
    "name": "ヒーロー (オリジナル・カラオケ)",
    "artist": "Miki Asakura",
@@ -1576,87 +530,14 @@
    "seit": "2026-12-17",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Monica|張國榮": {
-   "status": "unsicher",
-   "id": "26RK68hcCRv2Mxcgh4zTMr",
-   "name": "Monica - Remastered 2026",
-   "artist": "Leslie Cheung",
-   "album": "ETERNAL",
-   "date": "2026-09-12",
-   "typ": "album",
-   "jahr": 1984,
-   "flags": [
-    "nur spätere Ausgabe (2026)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Spotlight|Madonna": {
-   "status": "unsicher",
-   "id": "73WYe6TI6bdfmvnezJ5GvV",
-   "name": "Spotlight",
-   "artist": "Madonna, Jellybean Benitiz, Michael Hutchins",
-   "album": "You Can Dance",
-   "date": "1987-11-13",
-   "typ": "compilation",
-   "jahr": 1987,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "High Speed|Coldplay": {
-   "status": "unsicher",
-   "id": "2nhjxNFCXbnYBpCbrmT1Ol",
-   "name": "High Speed",
-   "artist": "Coldplay",
-   "album": "The Blue Room",
-   "date": "1999-10-11",
-   "typ": "single",
-   "jahr": 2000,
-   "flags": [
-    "Spotify-Album von 1999 – älter als unser Jahr 2000"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
+   "zuletzt": "2026-12-17",
+   "abgelehnt": [
+    "301GPK7wnEz9O0YtTgnDcD"
+   ]
   },
   "Leichtmatrose|Die Ärzte": {
    "status": "nicht gefunden",
    "jahr": 2000,
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Leb in meiner Welt|Herbert Grönemeyer": {
-   "status": "unsicher",
-   "id": "5tkstaMAnENr8OxSOZvNS2",
-   "name": "Leb in meiner Welt",
-   "artist": "Herbert Grönemeyer",
-   "album": "Was Muss Muss - Best Of",
-   "date": "2008-01-01",
-   "typ": "compilation",
-   "jahr": 2007,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Dinle|Şebnem Paker & Grup Etnik": {
-   "status": "nicht gefunden",
-   "jahr": 1997,
    "seit": "2026-12-17",
    "versuche": 1,
    "runden": 1,
@@ -1670,102 +551,9 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "Superstar|Sibel Tüzün": {
-   "status": "unsicher",
-   "id": "0X3T97UbWcbU0CZIHmO8JO",
-   "name": "Superstar - Turkish Version",
-   "artist": "Sibel Tüzün",
-   "album": "Superstar",
-   "date": "2006-01-01",
-   "typ": "single",
-   "jahr": 2006,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Live It Up|Yüksek Sadakat": {
-   "status": "nicht gefunden",
-   "jahr": 2011,
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "Bu Gece|Tarkan": {
    "status": "nicht gefunden",
    "jahr": 2001,
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Yankı|Simge": {
-   "status": "unsicher",
-   "id": "4y3QBJf9E8yDJCEFbRK8xk",
-   "name": "Yankı",
-   "artist": "Simge",
-   "album": "Yankı",
-   "date": "2016-02-05",
-   "typ": "single",
-   "jahr": 2017,
-   "flags": [
-    "Spotify-Album von 2016 – älter als unser Jahr 2017"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "B-Boys & Flygirls|Bomfunk MC's": {
-   "status": "unsicher",
-   "id": "6JbEJ8ik5vEauprNpZSGiv",
-   "name": "B-Boys & Fly Girls - Radio Edit",
-   "artist": "Bomfunk MC's",
-   "album": "In Stereo",
-   "date": "1999-06-02",
-   "typ": "album",
-   "jahr": 1999,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Poison Girl|HIM": {
-   "status": "unsicher",
-   "id": "1wfDvLRSQVFEWC7nfE6C4L",
-   "name": "Poison girl",
-   "artist": "HIM",
-   "album": "Razorblade Romance",
-   "date": "1999-11-15",
-   "typ": "album",
-   "jahr": 2000,
-   "flags": [
-    "Spotify-Album von 1999 – älter als unser Jahr 2000"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Funeral Song|The Rasmus": {
-   "status": "unsicher",
-   "id": "7pqPnBIAZMXgZwAkY1JEPT",
-   "name": "Funeral Song",
-   "artist": "The Rasmus",
-   "album": "Dead Letters",
-   "date": "2003-03-24",
-   "typ": "album",
-   "jahr": 2004,
-   "flags": [
-    "Spotify-Album von 2003 – älter als unser Jahr 2004"
-   ],
    "seit": "2026-12-17",
    "versuche": 1,
    "runden": 1,
@@ -1788,68 +576,9 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "Missä muruseni on|Jenni Vartiainen": {
-   "status": "unsicher",
-   "id": "3tjJyUaaqTIXY7am2mF855",
-   "name": "Missä muruseni on",
-   "artist": "Jenni Vartiainen",
-   "album": "Seili",
-   "date": "2010-03-29",
-   "typ": "album",
-   "jahr": 2007,
-   "flags": [
-    "nur spätere Ausgabe (2010)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Lose Control|Waldo's People": {
-   "status": "unsicher",
-   "id": "7ffiVWrY1ZLIQ733du5aud",
-   "name": "Lose Control",
-   "artist": "Waldo's People",
-   "album": "Lose Control",
-   "date": "2008-12-15",
-   "typ": "single",
-   "jahr": 2009,
-   "flags": [
-    "Spotify-Album von 2008 – älter als unser Jahr 2009"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "Sama|Justyna Steczkowska": {
    "status": "nicht gefunden",
    "jahr": 1995,
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Ale jestem|Anna Maria Jopek": {
-   "status": "nicht gefunden",
-   "jahr": 1997,
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Love Song|Blue Café": {
-   "status": "unsicher",
-   "id": "1B2RXsTj0qe6VI84M9XGaT",
-   "name": "Love Song",
-   "artist": "Blue Cafe",
-   "album": "Demi-Sec",
-   "date": "2003-12-04",
-   "typ": "album",
-   "jahr": 2004,
-   "flags": [
-    "Spotify-Album von 2003 – älter als unser Jahr 2004"
-   ],
    "seit": "2026-12-17",
    "versuche": 1,
    "runden": 1,
@@ -1898,116 +627,6 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "Christmas Time Is Here|Vince Guaraldi Trio": {
-   "status": "unsicher",
-   "id": "3bMfUUpzUzqWp9II00yRhE",
-   "name": "Christmas Time Is Here",
-   "artist": "Vince Guaraldi Trio",
-   "album": "Charlie Brown Holiday Hits",
-   "date": "1998-01-01",
-   "typ": "album",
-   "jahr": 1965,
-   "flags": [
-    "nur spätere Ausgabe (1998)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Father Christmas|The Kinks": {
-   "status": "unsicher",
-   "id": "1ZSxz1KO5hKlOG18MPsZPu",
-   "name": "Father Christmas",
-   "artist": "The Kinks",
-   "album": "Come Dancing with the Kinks (The Best of the Kinks 1977-1986)",
-   "date": "1986-06-01",
-   "typ": "compilation",
-   "jahr": 1977,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Christmas Is the Time to Say I Love You|Billy Squier": {
-   "status": "unsicher",
-   "id": "2NSFg6KZjXOXLOZ3ayZFbV",
-   "name": "Christmas Is The Time To Say \"I Love You\"",
-   "artist": "Billy Squier",
-   "album": "Christmas Is the Time to Say \"I Love You\"",
-   "date": "1983-12-01",
-   "typ": "single",
-   "jahr": 1981,
-   "flags": [
-    "nur spätere Ausgabe (1983)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Let It Snow|Boyz II Men": {
-   "status": "unsicher",
-   "id": "4zgQOaD4TWU85PBCMk48gB",
-   "name": "Let It Snow (feat. Brian Mcknight) - 2020 Holiday Edition",
-   "artist": "Boyz II Men, Brian McKnight",
-   "album": "Let It Snow (feat. Brian McKnight) [2020 Holiday Edition]",
-   "date": "2020-12-04",
-   "typ": "single",
-   "jahr": 1993,
-   "flags": [
-    "nur spätere Ausgabe (2020)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Christmas Is All Around|Bill Nighy": {
-   "status": "nicht gefunden",
-   "jahr": 2003,
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Winter Song|Sara Bareilles & Ingrid Michaelson": {
-   "status": "unsicher",
-   "id": "1KDkSCXJIR4CJaVUK9qP7O",
-   "name": "Winter Song",
-   "artist": "Sara Bareilles, Ingrid Michaelson",
-   "album": "The Hotel Café presents... Winter Songs",
-   "date": "2008-10-14",
-   "typ": "compilation",
-   "jahr": 2008,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Text Me Merry Christmas|Straight No Chaser": {
-   "status": "unsicher",
-   "id": "2Pc3sIt3654ULen1qDRWXv",
-   "name": "Text Me Merry Christmas (feat. Kristen Bell)",
-   "artist": "Straight No Chaser, Kristen Bell",
-   "album": "Under the Influence (Ultimate Edition)",
-   "date": "2013-05-03",
-   "typ": "album",
-   "jahr": 2014,
-   "flags": [
-    "Spotify-Album von 2013 – älter als unser Jahr 2014"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "One Night in Bangkok|Murray Head": {
    "status": "unsicher",
    "id": "6erBowZaW6Ur3vNOWhS2zM",
@@ -2019,23 +638,6 @@
    "jahr": 1984,
    "flags": [
     "Spotify-Album von 1980 – älter als unser Jahr 1984"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Whoomp! (There It Is)|Tag Team": {
-   "status": "unsicher",
-   "id": "3oWXoSkjdbTlQlteizN7Hb",
-   "name": "Whoomp! There It Is - Radio Edit",
-   "artist": "Tag Team",
-   "album": "Whoomp! There It Is (Radio Edit)",
-   "date": "1993-05-07",
-   "typ": "single",
-   "jahr": 1993,
-   "flags": [
-    "Versionshinweis im Titel"
    ],
    "seit": "2026-12-17",
    "versuche": 1,
@@ -2059,24 +661,6 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "MacArthur Park|Donna Summer": {
-   "status": "unsicher",
-   "id": "42tYHqMxXxXHAAWqLaoOfQ",
-   "name": "MacArthur Park - Single Version",
-   "artist": "Donna Summer",
-   "album": "On The Radio: Greatest Hits Volumes I & II",
-   "date": "1979-10-15",
-   "typ": "compilation",
-   "jahr": 1978,
-   "flags": [
-    "nur auf Sampler",
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "I Love the Nightlife (Disco 'Round)|Alicia Bridges": {
    "status": "unsicher",
    "id": "3YTWrpzI5n1UibmAOEDBfj",
@@ -2094,57 +678,6 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "On the Radio|Donna Summer": {
-   "status": "unsicher",
-   "id": "0bIPqZYXyiRkOeqOkpOT0R",
-   "name": "On The Radio - Long Version",
-   "artist": "Donna Summer",
-   "album": "Bad Girls (Deluxe Edition)",
-   "date": "1979-04-25",
-   "typ": "album",
-   "jahr": 1979,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Relight My Fire|Dan Hartman": {
-   "status": "unsicher",
-   "id": "6UW4Uo5zRI5gJw5urNwiwN",
-   "name": "Relight My Fire - Single Version",
-   "artist": "Dan Hartman",
-   "album": "Relight My Fire (Expanded Edition)",
-   "date": "1979-06-01",
-   "typ": "album",
-   "jahr": 1979,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Finally|CeCe Peniston": {
-   "status": "unsicher",
-   "id": "0uqvSVhGgQTIdj9G51vhvv",
-   "name": "Finally",
-   "artist": "CeCe Peniston",
-   "album": "Finally",
-   "date": "1992-01-01",
-   "typ": "compilation",
-   "jahr": 1991,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "Gypsy Woman (She's Homeless)|Crystal Waters": {
    "status": "unsicher",
    "id": "1SShxVVBeZBCY7WddnksPz",
@@ -2154,91 +687,6 @@
    "date": "1991-01-01",
    "typ": "album",
    "jahr": 1991,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Take Over Control|Afrojack": {
-   "status": "unsicher",
-   "id": "5DdDbJvoaT8fqQMJkiGg4T",
-   "name": "Take Over Control (feat. Eva Simons) - Radio Edit",
-   "artist": "AFROJACK, Eva Simons",
-   "album": "Take Over Control (feat. Eva Simons) [Radio Edit]",
-   "date": "2010-08-12",
-   "typ": "single",
-   "jahr": 2010,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Silhouettes|Avicii": {
-   "status": "unsicher",
-   "id": "06h3McKzmxS8Bx58USHiMq",
-   "name": "Silhouettes - Original Radio Edit",
-   "artist": "Avicii",
-   "album": "Silhouettes",
-   "date": "2012-04-27",
-   "typ": "single",
-   "jahr": 2012,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "I Could Be the One|Avicii": {
-   "status": "unsicher",
-   "id": "1sh6lL6cmlcwhqZKGiKBua",
-   "name": "I Could Be The One (Avicii Vs. Nicky Romero) - Radio Edit",
-   "artist": "Avicii, Nicky Romero",
-   "album": "I Could Be The One [Avicii vs Nicky Romero]",
-   "date": "2012-12-26",
-   "typ": "single",
-   "jahr": 2012,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Toulouse|Nicky Romero": {
-   "status": "unsicher",
-   "id": "0nCqIG2hXGUHCQF3qXa0MN",
-   "name": "Toulouse",
-   "artist": "Nicky Romero",
-   "album": "UPTRAX Vol.01",
-   "date": "2012-07-27",
-   "typ": "compilation",
-   "jahr": 2012,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Gecko (Overdrive)|Oliver Heldens": {
-   "status": "unsicher",
-   "id": "483XiZ5o13Cc1zoWV7jGml",
-   "name": "Gecko (Overdrive) - Radio Edit",
-   "artist": "Oliver Heldens, Becky Hill",
-   "album": "Gecko (Overdrive) [Radio Edit]",
-   "date": "2014-06-03",
-   "typ": "single",
-   "jahr": 2014,
    "flags": [
     "Versionshinweis im Titel"
    ],
@@ -2292,40 +740,6 @@
    "jahr": 1985,
    "flags": [
     "nur spätere Ausgabe (2001)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Cenere|Lazza": {
-   "status": "unsicher",
-   "id": "0mHC3BK9vFGoEU0EcGPWRZ",
-   "name": "CENERE",
-   "artist": "Lazza",
-   "album": "SIRIO",
-   "date": "2022-04-07",
-   "typ": "album",
-   "jahr": 2023,
-   "flags": [
-    "Spotify-Album von 2022 – älter als unser Jahr 2023"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Hoedown Throwdown|Miley Cyrus": {
-   "status": "unsicher",
-   "id": "6ntkwU1MhehTKgx4BWxX3f",
-   "name": "Hoedown Throwdown",
-   "artist": "Miley Cyrus",
-   "album": "Hannah Montana The Movie",
-   "date": "2009-01-01",
-   "typ": "compilation",
-   "jahr": 2009,
-   "flags": [
-    "nur auf Sampler"
    ],
    "seit": "2026-12-17",
    "versuche": 1,
@@ -2391,44 +805,9 @@
    "album": "So Ein Schöner Tag (Fliegerlied)",
    "date": "2008-01-01",
    "typ": "single",
-   "jahr": 2010,
+   "jahr": 2008,
    "flags": [
-    "Spotify-Album von 2008 – älter als unser Jahr 2010",
     "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Phenomenal|Eminem": {
-   "status": "unsicher",
-   "id": "4e5lEqydMatcEio6ef9Dpf",
-   "name": "Phenomenal",
-   "artist": "Eminem",
-   "album": "Southpaw (Music From And Inspired By The Motion Picture)",
-   "date": "2015-07-24",
-   "typ": "compilation",
-   "jahr": 2015,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Kings Never Die|Eminem": {
-   "status": "unsicher",
-   "id": "4uX7M3U4I1nsZ7SFM4XNCn",
-   "name": "Kings Never Die",
-   "artist": "Eminem, Gwen Stefani",
-   "album": "Southpaw (Music From And Inspired By The Motion Picture)",
-   "date": "2015-07-24",
-   "typ": "compilation",
-   "jahr": 2015,
-   "flags": [
-    "nur auf Sampler"
    ],
    "seit": "2026-12-17",
    "versuche": 1,
@@ -2445,14 +824,6 @@
    "runden": 18,
    "zuletzt": "2026-12-17"
   },
-  "Einmal wenn du gehst|Udo Jürgens": {
-   "wir": 1978,
-   "hand": 1977,
-   "status": "von Hand geprüft: richtiges Jahr ist 1977 – in daten.js ändern",
-   "seit": "2026-11-29",
-   "runden": 6,
-   "zuletzt": "2026-12-17"
-  },
   "Telefony|Republika": {
    "wir": 1983,
    "mb": 1991,
@@ -2462,88 +833,10 @@
    "runden": 18,
    "zuletzt": "2026-12-17"
   },
-  "Pogo in Togo|United Balls": {
-   "wir": 1982,
-   "hand": 1981,
-   "status": "von Hand geprüft: richtiges Jahr ist 1981 – in daten.js ändern",
-   "seit": "2026-11-29",
-   "runden": 6,
-   "zuletzt": "2026-12-17"
-  },
-  "Bungalow|Bilderbuch": {
-   "wir": 2015,
-   "hand": 2016,
-   "status": "von Hand geprüft: richtiges Jahr ist 2016 – in daten.js ändern",
-   "seit": "2026-12-06",
-   "runden": 6,
-   "zuletzt": "2026-12-17"
-  },
-  "House of the Rising Sun|The Animals": {
-   "wir": 1964,
-   "mb": 1969,
-   "datum": "1969",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
   "Twist and Shout|The Beatles": {
    "wir": 1963,
    "mb": 1973,
    "datum": "1973",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Turn! Turn! Turn!|The Byrds": {
-   "wir": 1965,
-   "mb": 1970,
-   "datum": "1970-01-02",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Suspicious Minds|Elvis Presley": {
-   "wir": 1969,
-   "mb": 1975,
-   "datum": "1975",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Build Me Up Buttercup|The Foundations": {
-   "wir": 1968,
-   "mb": 1976,
-   "datum": "1976",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Itchycoo Park|Small Faces": {
-   "wir": 1967,
-   "mb": 1969,
-   "datum": "1969",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Heart of Glass|Blondie": {
-   "wir": 1979,
-   "mb": 1978,
-   "datum": "1978-09-08",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "London Calling|The Clash": {
-   "wir": 1979,
-   "mb": 1981,
-   "datum": "1981-10-22",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-13",
    "runden": 5,
@@ -2592,37 +885,10 @@
    "runden": 5,
    "zuletzt": "2026-12-17"
   },
-  "All Shook Up|Elvis Presley": {
-   "wir": 1957,
-   "mb": 1973,
-   "datum": "1973",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
   "Lollipop|The Chordettes": {
    "wir": 1958,
    "mb": 1950,
    "datum": "1950-03-10",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Venus|Frankie Avalon": {
-   "wir": 1959,
-   "mb": 1964,
-   "datum": "1964",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "I Got a Woman|Ray Charles": {
-   "wir": 1954,
-   "mb": 1958,
-   "datum": "1958",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-13",
    "runden": 5,
    "zuletzt": "2026-12-17"
@@ -2663,81 +929,10 @@
    "runden": 5,
    "zuletzt": "2026-12-17"
   },
-  "Gimme Shelter|The Rolling Stones": {
-   "wir": 1969,
-   "mb": 1971,
-   "datum": "1971",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Pinball Wizard|The Who": {
-   "wir": 1969,
-   "mb": 1973,
-   "datum": "1973",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
   "Me and Bobby McGee|Janis Joplin": {
    "wir": 1971,
    "mb": 1970,
    "datum": "1970",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Highway Star|Deep Purple": {
-   "wir": 1972,
-   "mb": 1976,
-   "datum": "1976",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Immigrant Song|Led Zeppelin": {
-   "wir": 1970,
-   "mb": 1972,
-   "datum": "1972",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Rock and Roll|Led Zeppelin": {
-   "wir": 1971,
-   "mb": 1984,
-   "datum": "1984-09-09",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Black Dog|Led Zeppelin": {
-   "wir": 1971,
-   "mb": 1992,
-   "datum": "1992",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Kashmir|Led Zeppelin": {
-   "wir": 1975,
-   "mb": 1982,
-   "datum": "1982-08",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Fox on the Run|Sweet": {
-   "wir": 1975,
-   "mb": 1974,
-   "datum": "1974-11",
    "seit": "2026-12-13",
    "runden": 5,
    "zuletzt": "2026-12-17"
@@ -2759,23 +954,6 @@
    "runden": 5,
    "zuletzt": "2026-12-17"
   },
-  "Da Da Da|Trio": {
-   "wir": 1982,
-   "mb": 1981,
-   "datum": "1981",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Sweet Little Sixteen|Chuck Berry": {
-   "wir": 1958,
-   "mb": 1963,
-   "datum": "1963-08",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
   "The Neverending Story|Limahl": {
    "wir": 1984,
    "mb": 1994,
@@ -2785,37 +963,10 @@
    "runden": 5,
    "zuletzt": "2026-12-17"
   },
-  "You Never Can Tell|Chuck Berry": {
-   "wir": 1964,
-   "mb": 1989,
-   "datum": "1989",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Come and Get Your Love|Redbone": {
-   "wir": 1974,
-   "mb": 1991,
-   "datum": "1991-02-11",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
   "Mad World|Michael Andrews & Gary Jules": {
    "wir": 2001,
    "mb": 2004,
    "datum": "2004",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "All Summer Long|Kid Rock": {
-   "wir": 2008,
-   "mb": 2011,
-   "datum": "2011-11-28",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-13",
    "runden": 5,
@@ -2837,62 +988,10 @@
    "runden": 5,
    "zuletzt": "2026-12-17"
   },
-  "Angel|Shaggy": {
-   "wir": 2001,
-   "mb": 2000,
-   "datum": "2000-08-08",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
   "Oh Carolina|Shaggy": {
    "wir": 1993,
    "mb": 1992,
    "datum": "1992",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Get Busy|Sean Paul": {
-   "wir": 2003,
-   "mb": 2002,
-   "datum": "2002-11-12",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Tequila|The Champs": {
-   "wir": 1958,
-   "mb": 1973,
-   "datum": "1973",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Wonderful Tonight|Eric Clapton": {
-   "wir": 1977,
-   "mb": 1983,
-   "datum": "1983",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "Without You|Harry Nilsson": {
-   "wir": 1971,
-   "mb": 1991,
-   "datum": "1991",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 5,
-   "zuletzt": "2026-12-17"
-  },
-  "In My Life|The Beatles": {
-   "wir": 1965,
-   "mb": 1980,
-   "datum": "1980-11-03",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-13",
    "runden": 5,
    "zuletzt": "2026-12-17"
@@ -2937,24 +1036,6 @@
    "runden": 4,
    "zuletzt": "2026-12-17"
   },
-  "Fire and Rain|James Taylor": {
-   "wir": 1970,
-   "mb": 1972,
-   "datum": "1972",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-14",
-   "runden": 4,
-   "zuletzt": "2026-12-17"
-  },
-  "Nights in White Satin|The Moody Blues": {
-   "wir": 1967,
-   "mb": 1972,
-   "datum": "1972",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-14",
-   "runden": 4,
-   "zuletzt": "2026-12-17"
-  },
   "Lady|Kenny Rogers": {
    "wir": 1980,
    "mb": 1972,
@@ -2995,46 +1076,10 @@
    "runden": 4,
    "zuletzt": "2026-12-17"
   },
-  "Jealous Guy|John Lennon": {
-   "wir": 1971,
-   "mb": 1988,
-   "datum": "1988",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-14",
-   "runden": 4,
-   "zuletzt": "2026-12-17"
-  },
-  "Comfortably Numb|Pink Floyd": {
-   "wir": 1979,
-   "mb": 1982,
-   "datum": "1982",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-14",
-   "runden": 4,
-   "zuletzt": "2026-12-17"
-  },
   "Hymn|Barclay James Harvest": {
    "wir": 1977,
    "mb": 1975,
    "datum": "1975-10",
-   "seit": "2026-12-14",
-   "runden": 4,
-   "zuletzt": "2026-12-17"
-  },
-  "Knockin' on Heaven's Door|Bob Dylan": {
-   "wir": 1973,
-   "mb": 1987,
-   "datum": "1987",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-14",
-   "runden": 4,
-   "zuletzt": "2026-12-17"
-  },
-  "Blowin' in the Wind|Bob Dylan": {
-   "wir": 1963,
-   "mb": 1972,
-   "datum": "1972",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-14",
    "runden": 4,
    "zuletzt": "2026-12-17"
@@ -3064,24 +1109,6 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "Belles! Belles! Belles!|Claude François": {
-   "wir": 1962,
-   "mb": 1991,
-   "datum": "1991",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Ragazzo triste|Patty Pravo": {
-   "wir": 1966,
-   "mb": 1968,
-   "datum": "1968",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "Stai lontana da me|Adriano Celentano": {
    "wir": 1962,
    "mb": 1965,
@@ -3091,27 +1118,10 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "A chi|Fausto Leali": {
-   "wir": 1967,
-   "mb": 1966,
-   "datum": "1966-11",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "Il volto della vita|Caterina Caselli": {
    "wir": 1968,
    "mb": 1970,
    "datum": "1970",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Città vuota|Mina": {
-   "wir": 1963,
-   "mb": 1965,
-   "datum": "1965-03",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-17",
    "runden": 1,
@@ -3133,50 +1143,10 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "I've Been Waiting for You|ABBA": {
-   "wir": 1975,
-   "mb": 1974,
-   "datum": "1974-11-18",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Rescue Me|Madonna": {
-   "wir": 1991,
-   "mb": 1990,
-   "datum": "1990-11-12",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "Nothing Really Matters|Madonna": {
    "wir": 1998,
    "mb": 1997,
    "datum": "1997-06-06",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Bitch I'm Madonna|Madonna": {
-   "wir": 2015,
-   "mb": 2014,
-   "datum": "2014-12-17",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Figure.09|Linkin Park": {
-   "wir": 2003,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "High Speed|Coldplay": {
-   "wir": 2000,
-   "mb": 1999,
-   "datum": "1999-10-11",
    "seit": "2026-12-17",
    "runden": 1,
    "zuletzt": "2026-12-17"
@@ -3197,34 +1167,10 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "Dinle|Şebnem Paker & Grup Etnik": {
-   "wir": 1997,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "Bu Gece|Tarkan": {
    "wir": 2001,
    "mb": 1999,
    "datum": "1999",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Yankı|Simge": {
-   "wir": 2017,
-   "mb": 2016,
-   "datum": "2016-01-29",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Poison Girl|HIM": {
-   "wir": 2000,
-   "mb": 1999,
-   "datum": "1999-12-19",
    "seit": "2026-12-17",
    "runden": 1,
    "zuletzt": "2026-12-17"
@@ -3237,43 +1183,10 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "Funeral Song|The Rasmus": {
-   "wir": 2004,
-   "mb": 2003,
-   "datum": "2003-03-21",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "Mikan faijan BMW|Anssi Kela": {
    "wir": 2001,
    "mb": 2000,
    "datum": "2000-10",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Missä muruseni on|Jenni Vartiainen": {
-   "wir": 2007,
-   "mb": 2010,
-   "datum": "2010-08",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Lose Control|Waldo's People": {
-   "wir": 2009,
-   "mb": 2008,
-   "datum": "2008",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Love Song|Blue Café": {
-   "wir": 2004,
-   "mb": 2003,
-   "datum": "2003-12-04",
    "seit": "2026-12-17",
    "runden": 1,
    "zuletzt": "2026-12-17"
@@ -3303,15 +1216,6 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "Happy Holiday / The Holiday Season|Andy Williams": {
-   "wir": 1963,
-   "mb": 2013,
-   "datum": "2013",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "Christmas Time Is Here|Vince Guaraldi Trio": {
    "wir": 1965,
    "mb": 2002,
@@ -3330,44 +1234,11 @@
    "runden": 1,
    "zuletzt": "2026-12-17"
   },
-  "Text Me Merry Christmas|Straight No Chaser": {
-   "wir": 2014,
-   "mb": 2013,
-   "datum": "2013-10-29",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "What Does the Fox Say?|Ylvis": {
-   "wir": 2013,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "I Love the Nightlife (Disco 'Round)|Alicia Bridges": {
-   "wir": 1978,
-   "mb": 1980,
-   "datum": "1980",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
   "In the Navy|Village People": {
    "wir": 1979,
    "mb": 1989,
    "datum": "1989",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 1,
-   "zuletzt": "2026-12-17"
-  },
-  "Last Night a D.J. Saved My Life|Indeep": {
-   "wir": 1982,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-12-17",
    "runden": 1,
    "zuletzt": "2026-12-17"
@@ -5083,55 +2954,6 @@
    "kandidaten": [],
    "seit": "2026-12-04"
   },
-  "kids:Adventure Time": {
-   "serie": "Adventure Time",
-   "titel": "Adventure Time",
-   "komponist": "",
-   "jahr": 2010,
-   "kandidaten": [
-    {
-     "id": "6yNbHeDxDJb89AaUIBOLOZ",
-     "name": "It´s Adventure Time - Travel Music Song",
-     "artist": "Europa United, Europa-Park (Official)",
-     "album": "Ed´s Adventure Parade (45th Anniversary Europa-Park)",
-     "date": "2020-07-07",
-     "score": 6
-    },
-    {
-     "id": "2RoioJnyuCvOXQSiDOg0lw",
-     "name": "Adventure Time Main Title - Side Quests",
-     "artist": "Adventure Time, The Moldy Peaches",
-     "album": "Adventure Time: Side Quests - Seasons 1 & 2 (Soundtrack from the Animated Series)",
-     "date": "2026-10-02",
-     "score": 6
-    },
-    {
-     "id": "5V0eqcWfBl8LmX0hWX4txT",
-     "name": "Adventure Time Theme Song - Extended Version",
-     "artist": "Dangle, Tfmjonny, CupOfNoodles, Krugini, lalastarr, rocchi, Qing",
-     "album": "Adventure Time Theme Song (Extended Version)",
-     "date": "2021-05-22",
-     "score": 6
-    },
-    {
-     "id": "1WUDRDxbDgxYcnL8cFhSxx",
-     "name": "Adventure Time Opening",
-     "artist": "The Marcus Hedges Trend Orchestra",
-     "album": "Adventure Time Orchestrated",
-     "date": "2019-01-04",
-     "score": 6
-    },
-    {
-     "id": "6dyQ50j0xkSocR1tMWZKj0",
-     "name": "Adventure Time Main Title (feat. Pendleton Ward)",
-     "artist": "Adventure Time, Pendleton Ward",
-     "album": "Adventure Time, Vol.1 (Original Soundtrack)",
-     "date": "2019-05-01",
-     "score": 6
-    }
-   ],
-   "seit": "2026-12-04"
-  },
   "kids:Der kleine Drache Kokosnuss": {
    "serie": "Der kleine Drache Kokosnuss",
    "titel": "Drache Kokosnuss",
@@ -5678,65 +3500,6 @@
     }
    ],
    "seit": "2026-12-05"
-  },
-  "cover:Yellow Submarine – The Beatles|Submarino amarillo": {
-   "serie": "Yellow Submarine – The Beatles",
-   "titel": "Submarino amarillo",
-   "komponist": "Los Mustang",
-   "jahr": 0,
-   "kandidaten": [
-    {
-     "id": "6H7KXCgdkKXXjByU07iUxu",
-     "name": "Submarino amarillo (Yellow Submarine) - 2015 Remastered Version",
-     "artist": "Los Mustang",
-     "album": "Grandes grupos de los 60 (Remasterizado 2015)",
-     "date": "1988",
-     "score": 8
-    },
-    {
-     "id": "6ibjPEFRcVs6yaLsGSAj7Z",
-     "name": "Submarino Amarillo",
-     "artist": "Los Mustang",
-     "album": "Ayer una Vez Más",
-     "date": "1991-05-24",
-     "score": 8
-    },
-    {
-     "id": "556u5iJYEaSEWb1mMrkzjz",
-     "name": "Submarino Amarillo",
-     "artist": "Los Mustang",
-     "album": "Decálogo Sus 10 Mayores Exitos",
-     "date": "2023-02-08",
-     "score": 8
-    },
-    {
-     "id": "5ZAIWUE1cijTfCQDgRdwea",
-     "name": "Submarino amarillo",
-     "artist": "Los Mustang",
-     "album": "Grandes Exitos",
-     "date": "1989",
-     "score": 8
-    },
-    {
-     "id": "4Glj6xzg7uZi5hcdQWoCGm",
-     "name": "Submarino Amarillo",
-     "artist": "Los Mustang",
-     "album": "Pioneros del Pop Rock Español : Los Mustang",
-     "date": "2007-06-04",
-     "score": 8
-    }
-   ],
-   "seit": "2026-12-14"
   }
- },
- "doppelt": {
-  "72QQfTR5KfRJbVxaDrSmWO": [
-   "Şıkıdım|Tarkan",
-   "Hepsi Senin mi?|Tarkan"
-  ],
-  "5HOpkTTVcmZHnthgyxrIL8": [
-   "The Fox (What Does the Fox Say?)|Ylvis",
-   "What Does the Fox Say?|Ylvis"
-  ]
  }
 }
