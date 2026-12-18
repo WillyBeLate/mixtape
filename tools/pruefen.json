@@ -1,7 +1,7 @@
 {
  "spotify": {
   "Ballroom Blitz|Sweet": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7vk3UjlfuxWCPtB38BpCbu",
    "name": "Ballroom Blitz",
    "artist": "Sweet",
@@ -13,7 +13,8 @@
     "nur spätere Ausgabe (2020)"
    ],
    "abgelehnt": [
-    "6yopGvY4li6ONCJzYMI3BE"
+    "6yopGvY4li6ONCJzYMI3BE",
+    "7vk3UjlfuxWCPtB38BpCbu"
    ],
    "seit": "2026-12-13",
    "versuche": 2,
@@ -118,24 +119,6 @@
    "jahr": 1966,
    "flags": [
     "nur spätere Ausgabe (2005)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
-   "jahrsuche": "2026-12-14"
-  },
-  "Black Night|Deep Purple": {
-   "status": "unsicher",
-   "id": "5eQ3SKfYaCYp2FGSrijY44",
-   "name": "Black Night",
-   "artist": "Deep Purple",
-   "album": "Rock Classics: The Collection",
-   "date": "2017-05-05",
-   "typ": "compilation",
-   "jahr": 1970,
-   "flags": [
-    "nur auf Sampler"
    ],
    "seit": "2026-12-13",
    "versuche": 1,
@@ -250,23 +233,6 @@
    "runden": 6,
    "zuletzt": "2026-12-18"
   },
-  "Kissing You|Des'ree": {
-   "status": "unsicher",
-   "id": "2GI3XZVyWjliA0lnai8Asx",
-   "name": "I'm Kissing You - Full Length Version",
-   "artist": "Des'ree",
-   "album": "I'm Kissing You",
-   "date": "1997-05-26",
-   "typ": "single",
-   "jahr": 1996,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
   "Pata Pata|Miriam Makeba": {
    "status": "unsicher",
    "id": "151vetNVhtSVBiTFqII0yz",
@@ -278,44 +244,6 @@
    "jahr": 1967,
    "flags": [
     "nur spätere Ausgabe (2003)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
-   "jahrsuche": "2026-12-14"
-  },
-  "Nothing's Gonna Change My Love for You|Glenn Medeiros": {
-   "status": "unsicher",
-   "id": "1exLL81vN8mD55M9HMOt1t",
-   "name": "Nothing's Gonna Change My Love For You",
-   "artist": "Glenn Medeiros",
-   "album": "Nothing's Gonna Change My Love For You",
-   "date": "1986-01-01",
-   "typ": "compilation",
-   "jahr": 1987,
-   "flags": [
-    "Spotify-Album von 1986 – älter als unser Jahr 1987",
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
-   "jahrsuche": "2026-12-14"
-  },
-  "Hotel California|Gipsy Kings": {
-   "status": "unsicher",
-   "id": "7kqJYwslL9On4GkYviioFG",
-   "name": "Hotel California - Spanish Mix",
-   "artist": "Gipsy Kings",
-   "album": "The Essential Gipsy Kings",
-   "date": "2012-08-27",
-   "typ": "compilation",
-   "jahr": 1990,
-   "flags": [
-    "nur auf Sampler",
-    "Versionshinweis im Titel"
    ],
    "seit": "2026-12-13",
    "versuche": 1,
@@ -521,27 +449,6 @@
    "zuletzt": "2026-12-18",
    "jahrsuche": "2026-12-18"
   },
-  "ヒーロー|麻倉未稀": {
-   "status": "unsicher",
-   "id": "51NmKQAgAJJc3VSvsBFsMG",
-   "name": "ヒーロー (35th Anniversary Version)",
-   "artist": "Miki Asakura",
-   "album": "Voice of Power",
-   "date": "2016-07-27",
-   "typ": "album",
-   "jahr": 1984,
-   "flags": [
-    "nur spätere Ausgabe (2016)",
-    "Versionshinweis im Titel"
-   ],
-   "abgelehnt": [
-    "301GPK7wnEz9O0YtTgnDcD"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 2,
-   "runden": 2,
-   "zuletzt": "2026-12-18"
-  },
   "Leichtmatrose|Die Ärzte": {
    "status": "nicht gefunden",
    "jahr": 2000,
@@ -601,7 +508,7 @@
    "zuletzt": "2026-12-18"
   },
   "Einmal nur mit Erika|Hubert Kah": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "112lFUGK49stHeHakLOD59",
    "name": "Einmal nur mit Erika - Special Maxi Version",
    "artist": "Hubert Kah",
@@ -617,7 +524,10 @@
    "versuche": 1,
    "runden": 2,
    "zuletzt": "2026-12-18",
-   "jahrsuche": "2026-12-18"
+   "jahrsuche": "2026-12-18",
+   "abgelehnt": [
+    "112lFUGK49stHeHakLOD59"
+   ]
   },
   "(There's No Place Like) Home for the Holidays|Perry Como": {
    "status": "unsicher",
@@ -688,23 +598,6 @@
    "runden": 2,
    "zuletzt": "2026-12-18",
    "jahrsuche": "2026-12-18"
-  },
-  "Gypsy Woman (She's Homeless)|Crystal Waters": {
-   "status": "unsicher",
-   "id": "1SShxVVBeZBCY7WddnksPz",
-   "name": "Gypsy Woman (She's Homeless) (La Da Dee La Da Da) - Basement Boy Strip To The Bone Mix",
-   "artist": "Crystal Waters, The Basement Boys",
-   "album": "Surprise",
-   "date": "1991-01-01",
-   "typ": "album",
-   "jahr": 1991,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18"
   },
   "Il mondo|Jimmy Fontana": {
    "status": "unsicher",
@@ -813,23 +706,6 @@
    "runden": 2,
    "zuletzt": "2026-12-18",
    "jahrsuche": "2026-12-18"
-  },
-  "So ein schöner Tag (Fliegerlied)|Tim Toupet": {
-   "status": "unsicher",
-   "id": "2i1rj1tPT3oIsGp1KAGjZu",
-   "name": "So ein schöner Tag (Fliegerlied) - Party Mix",
-   "artist": "Tim Toupet",
-   "album": "So Ein Schöner Tag (Fliegerlied)",
-   "date": "2008-01-01",
-   "typ": "single",
-   "jahr": 2008,
-   "flags": [
-    "Versionshinweis im Titel"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18"
   }
  },
  "jahr": {
@@ -850,33 +726,6 @@
    "runden": 19,
    "zuletzt": "2026-12-18"
   },
-  "Twist and Shout|The Beatles": {
-   "wir": 1963,
-   "mb": 1973,
-   "datum": "1973",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
-  "Roxanne|The Police": {
-   "wir": 1978,
-   "mb": 1986,
-   "datum": "1986-11-03",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
-  "Manic Monday|The Bangles": {
-   "wir": 1986,
-   "mb": 2004,
-   "datum": "2004",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
   "How You Remind Me|Nickelback": {
    "wir": 2001,
    "mb": 2000,
@@ -885,35 +734,10 @@
    "runden": 6,
    "zuletzt": "2026-12-18"
   },
-  "Save Your Tears|The Weeknd": {
-   "wir": 2020,
-   "mb": 2019,
-   "datum": "2019-11-07",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
   "Good Golly, Miss Molly|Little Richard": {
    "wir": 1958,
    "mb": 1974,
    "datum": "1974",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
-  "Lollipop|The Chordettes": {
-   "wir": 1958,
-   "mb": 1950,
-   "datum": "1950-03-10",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
-  "Will You Love Me Tomorrow|The Shirelles": {
-   "wir": 1960,
-   "mb": 1963,
-   "datum": "1963",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-13",
    "runden": 6,
@@ -928,15 +752,6 @@
    "runden": 6,
    "zuletzt": "2026-12-18"
   },
-  "(You Make Me Feel Like) A Natural Woman|Aretha Franklin": {
-   "wir": 1967,
-   "mb": 1994,
-   "datum": "1994",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
   "I Feel Good|James Brown": {
    "wir": 1965,
    "mb": 1975,
@@ -946,27 +761,10 @@
    "runden": 6,
    "zuletzt": "2026-12-18"
   },
-  "Me and Bobby McGee|Janis Joplin": {
-   "wir": 1971,
-   "mb": 1970,
-   "datum": "1970",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
   "Sacramento|Middle of the Road": {
    "wir": 1972,
    "mb": 1971,
    "datum": "1971",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
-  "(Shake, Shake, Shake) Shake Your Booty|KC and the Sunshine Band": {
-   "wir": 1976,
-   "mb": 1998,
-   "datum": "1998-09-15",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-13",
    "runden": 6,
    "zuletzt": "2026-12-18"
@@ -989,50 +787,10 @@
    "runden": 6,
    "zuletzt": "2026-12-18"
   },
-  "Could You Be Loved|Bob Marley & The Wailers": {
-   "wir": 1980,
-   "mb": 1979,
-   "datum": "1979",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
-  "Is This Love|Bob Marley & The Wailers": {
-   "wir": 1978,
-   "mb": 1977,
-   "datum": "1977",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
   "Oh Carolina|Shaggy": {
    "wir": 1993,
    "mb": 1992,
    "datum": "1992",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
-  "Always|Bon Jovi": {
-   "wir": 1994,
-   "mb": 1985,
-   "datum": "1985-06-05",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
-  "More Than Words|Extreme": {
-   "wir": 1990,
-   "mb": 1989,
-   "datum": "1989",
-   "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
-  },
-  "Because of You|Kelly Clarkson": {
-   "wir": 2004,
-   "mb": 2003,
-   "datum": "2003",
    "seit": "2026-12-13",
    "runden": 6,
    "zuletzt": "2026-12-18"
@@ -1053,14 +811,6 @@
    "runden": 5,
    "zuletzt": "2026-12-18"
   },
-  "Lady|Kenny Rogers": {
-   "wir": 1980,
-   "mb": 1972,
-   "datum": "1972",
-   "seit": "2026-12-14",
-   "runden": 5,
-   "zuletzt": "2026-12-18"
-  },
   "My Immortal|Evanescence": {
    "wir": 2003,
    "mb": 1998,
@@ -1069,26 +819,10 @@
    "runden": 5,
    "zuletzt": "2026-12-18"
   },
-  "Alone|Heart": {
-   "wir": 1987,
-   "mb": 1985,
-   "datum": "1985",
-   "seit": "2026-12-14",
-   "runden": 5,
-   "zuletzt": "2026-12-18"
-  },
   "Don't Cry|Guns N' Roses": {
    "wir": 1991,
    "mb": 1985,
    "datum": "1985-08",
-   "seit": "2026-12-14",
-   "runden": 5,
-   "zuletzt": "2026-12-18"
-  },
-  "Nothing's Gonna Change My Love for You|Glenn Medeiros": {
-   "wir": 1987,
-   "mb": 1986,
-   "datum": "1986",
    "seit": "2026-12-14",
    "runden": 5,
    "zuletzt": "2026-12-18"
@@ -1126,44 +860,10 @@
    "runden": 2,
    "zuletzt": "2026-12-18"
   },
-  "Stai lontana da me|Adriano Celentano": {
-   "wir": 1962,
-   "mb": 1965,
-   "datum": "1965",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
-  },
-  "Il volto della vita|Caterina Caselli": {
-   "wir": 1968,
-   "mb": 1970,
-   "datum": "1970",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
-  },
   "Banho de lua|Celly Campello": {
    "wir": 1960,
    "mb": 1959,
    "datum": "1959",
-   "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
-  },
-  "Xscape|Michael Jackson": {
-   "wir": 2014,
-   "mb": 2005,
-   "datum": "2005",
-   "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
-  },
-  "Nothing Really Matters|Madonna": {
-   "wir": 1998,
-   "mb": 1997,
-   "datum": "1997-06-06",
    "seit": "2026-12-17",
    "runden": 2,
    "zuletzt": "2026-12-18"
@@ -1233,57 +933,6 @@
    "runden": 2,
    "zuletzt": "2026-12-18"
   },
-  "Christmas Time Is Here|Vince Guaraldi Trio": {
-   "wir": 1965,
-   "mb": 2002,
-   "datum": "2002",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
-  },
-  "Christmas Is All Around|Bill Nighy": {
-   "wir": 2003,
-   "mb": 2016,
-   "datum": "2016-11-04",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
-  },
-  "In the Navy|Village People": {
-   "wir": 1979,
-   "mb": 1989,
-   "datum": "1989",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
-  },
-  "Toulouse|Nicky Romero": {
-   "wir": 2012,
-   "mb": 2011,
-   "datum": "2011-12-11",
-   "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
-  },
-  "Gecko (Overdrive)|Oliver Heldens": {
-   "wir": 2014,
-   "mb": 2013,
-   "datum": "2013-12-30",
-   "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
-  },
-  "The Subway|Chappell Roan": {
-   "wir": 2025,
-   "mb": 2024,
-   "datum": "2024-08-01",
-   "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
-  },
   "Genie|Girls' Generation": {
    "wir": 2009,
    "mb": null,
@@ -1298,22 +947,6 @@
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-12-17",
    "runden": 2,
-   "zuletzt": "2026-12-18"
-  },
-  "Cenere|Lazza": {
-   "wir": 2023,
-   "mb": 2022,
-   "datum": "2022-04-07",
-   "seit": "2026-12-18",
-   "runden": 1,
-   "zuletzt": "2026-12-18"
-  },
-  "Breakaway|Kelly Clarkson": {
-   "wir": 2004,
-   "mb": 2003,
-   "datum": "2003",
-   "seit": "2026-12-18",
-   "runden": 1,
    "zuletzt": "2026-12-18"
   },
   "Volks-Rock'n'Roller|Andreas Gabalier": {
@@ -1352,26 +985,10 @@
    "kuenstler": [],
    "seit": "2026-12-06"
   },
-  "I maschi|Gianna Nannini": {
-   "jahr": 1987,
-   "land": "IT",
-   "kategorien": "italienisch",
-   "rette": [],
-   "kuenstler": [],
-   "seit": "2026-12-12"
-  },
   "Moonlight Shadow|Groove Coverage": {
    "jahr": 2002,
    "land": "DE",
    "kategorien": "kidshits",
-   "rette": [],
-   "kuenstler": [],
-   "seit": "2026-12-12"
-  },
-  "Liebe ist|Nena": {
-   "jahr": 2005,
-   "land": "DE",
-   "kategorien": "deutsch",
    "rette": [],
    "kuenstler": [],
    "seit": "2026-12-12"

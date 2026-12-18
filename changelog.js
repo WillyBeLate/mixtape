@@ -4,6 +4,12 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.32.8", d: "2026-12-18", e: [
+    ["fix", "Nachtprüfung ausgewertet: 27 Jahre bestätigt, darunter Twist and Shout, Roxanne, Manic Monday, Me and Bobby McGee, Could You Be Loved und In the Navy"],
+    ["fix", "Zwei Jahre korrigiert: Toulouse 2011 und Nothing's Gonna Change My Love for You 1986"],
+    ["fix", "Sieben Spotify-Versionen übernommen: Black Night, Nothing's Gonna Change My Love for You, Kissing You, ヒーロー, Hotel California (Gipsy Kings), Gypsy Woman und Fliegerlied"],
+    ["neu", "Zwei Ersatzsongs: Si può dare di più (1987) und Gekommen um zu bleiben (2005) – spielbar, sobald die Nachtprüfung sie bestätigt hat"],
+  ]},
   { v: "0.32.7", d: "2026-12-17", e: [
     ["fix", "Nachtprüfung ausgewertet: 95 Spotify-Versionen übernommen, darunter Foxy Lady, Day Tripper, Against All Odds, Please Forgive Me, Lady und Dinle in der Originalaufnahme; 36 Jahre bestätigt"],
     ["fix", "23 Jahre korrigiert, weil die früheste Veröffentlichung zählt – z. B. Heart of Glass 1978, Come and Get Your Love 1973, Angel 2000, Get Busy 2002, All Summer Long 2007, Fliegerlied 2008, Missä muruseni on 2010, dazu von Hand geprüft: Einmal wenn du gehst 1977, Pogo in Togo 1981, Bungalow 2016"],
