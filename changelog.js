@@ -4,6 +4,13 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.32.9", d: "2026-12-19", e: [
+    ["fix", "Nachtprüfung ausgewertet: 14 Jahre bestätigt, darunter How You Remind Me, Don't Cry, When a Man Loves a Woman, Good Golly, Miss Molly und Hymn"],
+    ["fix", "Jahr korrigiert: Baśka von Wilki ist von 2002"],
+    ["fix", "Drei Spotify-Versionen übernommen: Ballroom Blitz, Einmal nur mit Erika und TSOP"],
+    ["neu", "Sieben Titelmelodien in der Originalaufnahme: Grey's Anatomy, Buffy, Charmed, Die wilden Siebziger, Downton Abbey, GTA: San Andreas und Forrest Gump"],
+    ["neu", "Zwei Ersatzsongs: God Is a Girl (2002) und Hop, szklankę piwa (1977) – spielbar, sobald die Nachtprüfung sie bestätigt hat"],
+  ]},
   { v: "0.32.8", d: "2026-12-18", e: [
     ["fix", "Nachtprüfung ausgewertet: 27 Jahre bestätigt, darunter Twist and Shout, Roxanne, Manic Monday, Me and Bobby McGee, Could You Be Loved und In the Navy"],
     ["fix", "Zwei Jahre korrigiert: Toulouse 2011 und Nothing's Gonna Change My Love for You 1986"],

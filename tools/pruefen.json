@@ -1,26 +1,5 @@
 {
  "spotify": {
-  "Ballroom Blitz|Sweet": {
-   "status": "unsicher",
-   "id": "1PcERoNH2UMQ19lnD2BWfn",
-   "name": "The Ballroom Blitz",
-   "artist": "Sweet",
-   "album": "Strung Up (New Extended Version)",
-   "date": "1975-11",
-   "typ": "compilation",
-   "jahr": 1973,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "abgelehnt": [
-    "6yopGvY4li6ONCJzYMI3BE",
-    "7vk3UjlfuxWCPtB38BpCbu"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 3,
-   "runden": 7,
-   "zuletzt": "2026-12-19"
-  },
   "Lollipop|The Chordettes": {
    "status": "unsicher",
    "id": "4TIiDUROUnwuWRZkn4ej1P",
@@ -507,27 +486,6 @@
    "runden": 3,
    "zuletzt": "2026-12-19"
   },
-  "Einmal nur mit Erika|Hubert Kah": {
-   "status": "unsicher",
-   "id": "4C6K7zfJyT1dUvntlqcMcf",
-   "name": "Einmal Nur Mit Erika... (Dieser Welt Entfliehn) - 7\" Version",
-   "artist": "Hubert Kah",
-   "album": "The Very Best of Hubert Kah (Curated by Blank & Jones)",
-   "date": "2014-08-08",
-   "typ": "compilation",
-   "jahr": 1982,
-   "flags": [
-    "nur auf Sampler",
-    "Versionshinweis im Titel"
-   ],
-   "abgelehnt": [
-    "112lFUGK49stHeHakLOD59"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 2,
-   "runden": 3,
-   "zuletzt": "2026-12-19"
-  },
   "(There's No Place Like) Home for the Holidays|Perry Como": {
    "status": "unsicher",
    "id": "6IfZEAxRyaQ0tDpFxMsgLF",
@@ -557,23 +515,6 @@
    "jahr": 1984,
    "flags": [
     "Spotify-Album von 1980 – älter als unser Jahr 1984"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 3,
-   "zuletzt": "2026-12-19"
-  },
-  "TSOP (The Sound of Philadelphia)|MFSB": {
-   "status": "unsicher",
-   "id": "7kllQQPam6HumbUCIPSvHJ",
-   "name": "T.S.O.P. (The Sound of Philadelphia) (feat. The Three Degrees)",
-   "artist": "MFSB, The Three Degrees",
-   "album": "Love Is The Message",
-   "date": "1973-12-01",
-   "typ": "album",
-   "jahr": 1974,
-   "flags": [
-    "Spotify-Album von 1973 – älter als unser Jahr 1974"
    ],
    "seit": "2026-12-17",
    "versuche": 1,
@@ -725,23 +666,6 @@
    "runden": 20,
    "zuletzt": "2026-12-19"
   },
-  "How You Remind Me|Nickelback": {
-   "wir": 2001,
-   "mb": 2000,
-   "datum": "2000",
-   "seit": "2026-12-13",
-   "runden": 7,
-   "zuletzt": "2026-12-19"
-  },
-  "Good Golly, Miss Molly|Little Richard": {
-   "wir": 1958,
-   "mb": 1974,
-   "datum": "1974",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-13",
-   "runden": 7,
-   "zuletzt": "2026-12-19"
-  },
   "Duke of Earl|Gene Chandler": {
    "wir": 1962,
    "mb": 1974,
@@ -764,15 +688,6 @@
    "wir": 1972,
    "mb": 1971,
    "datum": "1971",
-   "seit": "2026-12-13",
-   "runden": 7,
-   "zuletzt": "2026-12-19"
-  },
-  "The Neverending Story|Limahl": {
-   "wir": 1984,
-   "mb": 1994,
-   "datum": "1994",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-13",
    "runden": 7,
    "zuletzt": "2026-12-19"
@@ -802,34 +717,10 @@
    "runden": 6,
    "zuletzt": "2026-12-19"
   },
-  "When a Man Loves a Woman|Percy Sledge": {
-   "wir": 1966,
-   "mb": 1965,
-   "datum": "1965",
-   "seit": "2026-12-14",
-   "runden": 6,
-   "zuletzt": "2026-12-19"
-  },
   "My Immortal|Evanescence": {
    "wir": 2003,
    "mb": 1998,
    "datum": "1998-12",
-   "seit": "2026-12-14",
-   "runden": 6,
-   "zuletzt": "2026-12-19"
-  },
-  "Don't Cry|Guns N' Roses": {
-   "wir": 1991,
-   "mb": 1985,
-   "datum": "1985-08",
-   "seit": "2026-12-14",
-   "runden": 6,
-   "zuletzt": "2026-12-19"
-  },
-  "Hymn|Barclay James Harvest": {
-   "wir": 1977,
-   "mb": 1975,
-   "datum": "1975-10",
    "seit": "2026-12-14",
    "runden": 6,
    "zuletzt": "2026-12-19"
@@ -875,26 +766,10 @@
    "runden": 3,
    "zuletzt": "2026-12-19"
   },
-  "Rod Loves You|Die Ärzte": {
-   "wir": 1995,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 3,
-   "zuletzt": "2026-12-19"
-  },
   "Bu Gece|Tarkan": {
    "wir": 2001,
    "mb": 1999,
    "datum": "1999",
-   "seit": "2026-12-17",
-   "runden": 3,
-   "zuletzt": "2026-12-19"
-  },
-  "Solitary Man|HIM": {
-   "wir": 2004,
-   "mb": 2003,
-   "datum": "2003",
    "seit": "2026-12-17",
    "runden": 3,
    "zuletzt": "2026-12-19"
@@ -907,14 +782,6 @@
    "runden": 3,
    "zuletzt": "2026-12-19"
   },
-  "Miłość w Zakopanem|Sławomir": {
-   "wir": 2017,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 3,
-   "zuletzt": "2026-12-19"
-  },
   "Fragezeichen|Nena": {
    "wir": 1984,
    "mb": 1983,
@@ -922,60 +789,10 @@
    "seit": "2026-12-17",
    "runden": 3,
    "zuletzt": "2026-12-19"
-  },
-  "(There's No Place Like) Home for the Holidays|Perry Como": {
-   "wir": 1954,
-   "mb": 1959,
-   "datum": "1959",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 3,
-   "zuletzt": "2026-12-19"
-  },
-  "Genie|Girls' Generation": {
-   "wir": 2009,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 3,
-   "zuletzt": "2026-12-19"
-  },
-  "I Got a Boy|Girls' Generation": {
-   "wir": 2013,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-12-17",
-   "runden": 3,
-   "zuletzt": "2026-12-19"
-  },
-  "Volks-Rock'n'Roller|Andreas Gabalier": {
-   "wir": 2011,
-   "mb": 2019,
-   "datum": "2019-12-06",
-   "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
-   "seit": "2026-12-18",
-   "runden": 2,
-   "zuletzt": "2026-12-19"
-  },
-  "Si può dare di più|Gianni Morandi, Enrico Ruggeri & Umberto Tozzi": {
-   "wir": 1987,
-   "mb": null,
-   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
-   "seit": "2026-12-19",
-   "runden": 1,
-   "zuletzt": "2026-12-19"
   }
  },
  "luecken": {},
  "ersatz": {
-  "Kolorowe jarmarki|Maryla Rodowicz": {
-   "jahr": 1977,
-   "land": "PL",
-   "kategorien": "polen",
-   "rette": [],
-   "kuenstler": [],
-   "seit": "2026-12-06"
-  },
   "Carpe diem|Udo Jürgens": {
    "jahr": 1992,
    "land": "AT",
@@ -992,14 +809,6 @@
    "kuenstler": [],
    "seit": "2026-12-06"
   },
-  "Moonlight Shadow|Groove Coverage": {
-   "jahr": 2002,
-   "land": "DE",
-   "kategorien": "kidshits",
-   "rette": [],
-   "kuenstler": [],
-   "seit": "2026-12-12"
-  },
   "Biała flaga|Republika": {
    "jahr": 1982,
    "land": "PL",
@@ -1010,14 +819,6 @@
   },
   "Jolka, Jolka pamiętasz|Budka Suflera": {
    "jahr": 1982,
-   "land": "PL",
-   "kategorien": "polen",
-   "rette": [],
-   "kuenstler": [],
-   "seit": "2026-12-13"
-  },
-  "Chciałbym umrzeć z miłości|Myslovitz": {
-   "jahr": 2002,
    "land": "PL",
    "kategorien": "polen",
    "rette": [],
@@ -1222,129 +1023,6 @@
    ],
    "seit": "2026-11-29"
   },
-  "tv:Buffy – Im Bann der Dämonen": {
-   "serie": "Buffy – Im Bann der Dämonen",
-   "titel": "Buffy the Vampire Slayer",
-   "komponist": "Nerf Herder",
-   "jahr": 1997,
-   "kandidaten": [
-    {
-     "id": "3Mr1OpafE8IOKtNOM3sNuX",
-     "name": "Buffy The Vampire Slayer- Theme From The Television Series",
-     "artist": "Brandon K. Verrett",
-     "album": "Buffy The Vampire Slayer- Theme From The Television Series",
-     "date": "2012-04-24",
-     "score": 6
-    },
-    {
-     "id": "5gtwZcDHnamyM8Puyc0IPz",
-     "name": "Buffy The Vampire Slayer: Theme",
-     "artist": "Brandon K. Verrett",
-     "album": "Halloween Horror Hits Volume Two: Classic Horror Themes From film And Television",
-     "date": "2018-10-19",
-     "score": 6
-    },
-    {
-     "id": "1mS3ZR5cxC1kRKeSo87g9C",
-     "name": "Opening Theme (From \"Buffy the Vampire Slayer\")",
-     "artist": "Brandon K. Verrett",
-     "album": "Television's Finest Vol. 4: The Nineties",
-     "date": "2014-01-08",
-     "score": 6
-    },
-    {
-     "id": "5al3EJFY3nCzYaejHtUosY",
-     "name": "Main Title (From “Buffy The Vampire Slayer”)",
-     "artist": "Brandon K. Verrett",
-     "album": "Music For Super Heroines",
-     "date": "2023-05-05",
-     "score": 6
-    },
-    {
-     "id": "5KwgkGWoudTeaKCiFPxYOn",
-     "name": "Buffy the Vampire Slayer: Main Title",
-     "artist": "Brandon K. Verrett",
-     "album": "Dracula: Greatest Vampire Themes From Film And Television Volume 1",
-     "date": "2015-06-23",
-     "score": 6
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Charmed – Zauberhafte Hexen": {
-   "serie": "Charmed – Zauberhafte Hexen",
-   "titel": "How Soon Is Now",
-   "komponist": "Love Spit Love",
-   "jahr": 1998,
-   "kandidaten": [
-    {
-     "id": "0NWgepQUz3RUXpKRVhbYMS",
-     "name": "Charmed - How Soon Is Now?",
-     "artist": "TV Sounds Unlimited",
-     "album": "Greatest TV Themes: Fantasy",
-     "date": "2012-09-20",
-     "score": 6
-    },
-    {
-     "id": "6DbXfYNePgVQxvVXfTS6C5",
-     "name": "How Soon Is Now",
-     "artist": "Power of Three",
-     "album": "Charmed",
-     "date": "2026-07-15",
-     "score": 3
-    },
-    {
-     "id": "1YrnDTqvcnUKxAIeXyaEmU",
-     "name": "How Soon Is Now? - 2011 Remaster",
-     "artist": "The Smiths",
-     "album": "Hatful of Hollow",
-     "date": "1984",
-     "score": 3
-    },
-    {
-     "id": "5gXlabehojXdqcfFN8ncey",
-     "name": "How Soon Is Now? - 2008 Remaster",
-     "artist": "The Smiths",
-     "album": "The Sound of the Smiths (Deluxe; 2008 Remaster)",
-     "date": "2008-11-11",
-     "score": 3
-    },
-    {
-     "id": "1wS3gRK4Yryz0Vcvegifaj",
-     "name": "How Soon Is Now?",
-     "artist": "t.A.T.u.",
-     "album": "200 KM/H In The Wrong Lane (10th Anniversary Edition)",
-     "date": "2002",
-     "score": 3
-    }
-   ],
-   "seit": "2026-11-29"
-  },
-  "tv:Die wilden Siebziger": {
-   "serie": "Die wilden Siebziger",
-   "titel": "In the Street",
-   "komponist": "Cheap Trick",
-   "jahr": 1998,
-   "kandidaten": [
-    {
-     "id": "1K5EwMhgrW9sjrWyuBeEeK",
-     "name": "In the Street of Fire",
-     "artist": "Nirvana Melodies, Sibille Crawford",
-     "album": "Surprising Life",
-     "date": "2025-06-12",
-     "score": 3
-    },
-    {
-     "id": "6hjzbNHcf5nTiXRP3wqri7",
-     "name": "In the Streets",
-     "artist": "ZMY",
-     "album": "In the Streets",
-     "date": "2026-09-25",
-     "score": 3
-    }
-   ],
-   "seit": "2026-11-29"
-  },
   "tv:Sex and the City": {
    "serie": "Sex and the City",
    "titel": "Sex and the City",
@@ -1394,55 +1072,6 @@
    ],
    "seit": "2026-11-29"
   },
-  "tv:Grey's Anatomy": {
-   "serie": "Grey's Anatomy",
-   "titel": "Cosy in the Rocket",
-   "komponist": "Psapp",
-   "jahr": 2005,
-   "kandidaten": [
-    {
-     "id": "7rjIdALe1O0licKY85oYY9",
-     "name": "Cosy in the Rocket (Title Song from \"Grey's Anatomy\")",
-     "artist": "Original TV Soundtrack",
-     "album": "Tv Themes Forever",
-     "date": "2019-02-14",
-     "score": 6
-    },
-    {
-     "id": "1TIIRREa1Z8KlpiYFMbdTY",
-     "name": "Cosy in the Rocket (Titelsong von \"Grey's Anatomy\")",
-     "artist": "Titelmusik",
-     "album": "TV-Titelsongs Show-Musik, Vol. 1",
-     "date": "2016-04-30",
-     "score": 6
-    },
-    {
-     "id": "0BkIgSc3Sqr40CkL9yLi9r",
-     "name": "Cosy in the Rocket (Titelsong Von \"Grey's Anatomy\")",
-     "artist": "TV Series Music",
-     "album": "The Best of Tv Themes",
-     "date": "2019-06-15",
-     "score": 6
-    },
-    {
-     "id": "1yXmxP5gB3x7ut0G3p6R9R",
-     "name": "Cosy in the Rocket (From \"Grey's Anatomy\")",
-     "artist": "KnightsBridge",
-     "album": "Meredith Grey Playlist (Soundtrack Inspired from TV Series Grey's Anatomy)",
-     "date": "2018-06-22",
-     "score": 3
-    },
-    {
-     "id": "4ZYI8hLIvDwCCmwskImgZr",
-     "name": "Cosy in the Rocket",
-     "artist": "The Seattle Grace Choir",
-     "album": "Grey's Anatomy Soundtrack (Music Inspired from the TV Series)",
-     "date": "2014-08-22",
-     "score": 3
-    }
-   ],
-   "seit": "2026-11-30"
-  },
   "tv:The Office": {
    "serie": "The Office",
    "titel": "The Office",
@@ -1488,55 +1117,6 @@
      "album": "Television and Movie Themes",
      "date": "2015-06-03",
      "score": 6
-    }
-   ],
-   "seit": "2026-11-30"
-  },
-  "tv:Downton Abbey": {
-   "serie": "Downton Abbey",
-   "titel": "Downton Abbey",
-   "komponist": "John Lunn",
-   "jahr": 2010,
-   "kandidaten": [
-    {
-     "id": "1dsqTdFXepiboy2nkhPJ2p",
-     "name": "Theme - From \"Downton Abbey\"",
-     "artist": "John Lunn, The City of Prague Philharmonic Orchestra, James Fitzpatrick",
-     "album": "Downton Abbey",
-     "date": "2012-09-28",
-     "score": 11
-    },
-    {
-     "id": "5TeBHcKNBc7DzpIBQJdaIB",
-     "name": "Downton Abbey - The Suite",
-     "artist": "John Lunn, The Chamber Orchestra Of London",
-     "album": "Downton Abbey: A New Era (Original Motion Picture Soundtrack)",
-     "date": "2022-04-29",
-     "score": 8
-    },
-    {
-     "id": "2hXux4ypQcrw2kNVxgqBre",
-     "name": "One Hundred Years Of Downton - From \"Downton Abbey\"",
-     "artist": "John Lunn, The Chamber Orchestra Of London",
-     "album": "Downton Abbey (Original Score)",
-     "date": "2019-09-13",
-     "score": 8
-    },
-    {
-     "id": "6bNsV5mYtxGL4QiqiuLLzQ",
-     "name": "A Royal Command - From \"Downton Abbey\"",
-     "artist": "John Lunn, The Chamber Orchestra Of London",
-     "album": "Downton Abbey (Original Score)",
-     "date": "2019-09-13",
-     "score": 8
-    },
-    {
-     "id": "7bBqymwnBBZGkGh91iBWpm",
-     "name": "Such Good Luck - From “Downton Abbey” Soundtrack",
-     "artist": "John Lunn, The Chamber Orchestra Of London",
-     "album": "Downton Abbey - The Ultimate Collection (Music From The Original TV Series)",
-     "date": "2015-12-04",
-     "score": 8
     }
    ],
    "seit": "2026-11-30"
@@ -2971,55 +2551,6 @@
    ],
    "seit": "2026-12-04"
   },
-  "games:GTA: San Andreas": {
-   "serie": "GTA: San Andreas",
-   "titel": "Grand Theft Auto: San Andreas Theme",
-   "komponist": "Michael Hunter",
-   "jahr": 2004,
-   "kandidaten": [
-    {
-     "id": "34A7In5eL8bDiwv53zwgg1",
-     "name": "Grand Theft Auto San Andreas Theme",
-     "artist": "Gaming World",
-     "album": "Grand Theft Auto San Andreas Theme",
-     "date": "2019-11-20",
-     "score": 6
-    },
-    {
-     "id": "6YMjWTCZNdmL0gi5gyJgi4",
-     "name": "Grand Theft Auto: San Andreas Theme - Epic Version",
-     "artist": "L'Orchestra Cinematique",
-     "album": "Gaming Epic Collection Volume 2",
-     "date": "2026-01-29",
-     "score": 6
-    },
-    {
-     "id": "1VXNNc4gQR0g8CpEpfRSU5",
-     "name": "grand theft auto san andreas theme (lofi edit)",
-     "artist": "The Remix Station, ControllerFi",
-     "album": "Gaming Theme Songs (LoFi) [Vol. 3]",
-     "date": "2024-05-31",
-     "score": 6
-    },
-    {
-     "id": "4kwGUzwYmokW0e9VgkdOhc",
-     "name": "GTA San Andreas Theme (Remake)",
-     "artist": "Ben Morfitt (SquidPhysics)",
-     "album": "Squidography, Vol. IV",
-     "date": "2000",
-     "score": 3
-    },
-    {
-     "id": "10gsmKUpyp0g48ciYJb7Ps",
-     "name": "GTA San Andreas Theme",
-     "artist": "Iván Cairo",
-     "album": "Grand Theft Auto Trilogy: Definitive Covers",
-     "date": "2021-11-25",
-     "score": 3
-    }
-   ],
-   "seit": "2026-12-04"
-  },
   "games:Wii (Mii-Kanal)": {
    "serie": "Wii (Mii-Kanal)",
    "titel": "Mii Channel",
@@ -3114,55 +2645,6 @@
      "album": "The Fields of Ard Skellig from The Witcher 3",
      "date": "2025-02-03",
      "score": 3
-    }
-   ],
-   "seit": "2026-12-05"
-  },
-  "film:Forrest Gump": {
-   "serie": "Forrest Gump",
-   "titel": "Feather Theme",
-   "komponist": "Alan Silvestri",
-   "jahr": 1994,
-   "kandidaten": [
-    {
-     "id": "0b5saP9WwszLNpTT7BUJNK",
-     "name": "Feather Theme (From \"Forrest Gump\") - Symphonic",
-     "artist": "Alan Silvestri, Café del Mundo, Deutsches Filmorchester Babelsberg",
-     "album": "GuitaRize the World - Best of Café del Mundo",
-     "date": "2026-10-09",
-     "score": 11
-    },
-    {
-     "id": "5vDFjRBJuI7Ok6pyJM8gWv",
-     "name": "Feather Theme (From “Forrest Gump”)",
-     "artist": "Alan Silvestri, Cincinnati Pops Orchestra, Erich Kunzel, Steven Reineke",
-     "album": "The Greatest American Movie Soundtracks",
-     "date": "2024-11-28",
-     "score": 11
-    },
-    {
-     "id": "5iMQfCNQOxJMB4YLdT4tac",
-     "name": "Forrest Gump - \"Feather Theme\"",
-     "artist": "Alan Silvestri, Ulrich Herkenhoff, Florian Merz, Radiophilharmonie des NDR Hannover",
-     "album": "Zauber der Panflöte Vol. 2",
-     "date": "2006-01-01",
-     "score": 11
-    },
-    {
-     "id": "1gw3kHlQn1XscF7azt2QiG",
-     "name": "Feather Theme from \"Forrest Gump\"",
-     "artist": "Alan Silvestri, Ivar Anton Waagaard",
-     "album": "Feather Theme from \"Forrest Gump\"",
-     "date": "2024-08-29",
-     "score": 11
-    },
-    {
-     "id": "4gfmIfhRM48lBmhyWlgQN8",
-     "name": "Feather Theme (from \"Forrest Gump\")",
-     "artist": "Alan Silvestri, MOVIEGUITARDUO",
-     "album": "Feather Theme (from \"Forrest Gump\")",
-     "date": "2023-01-27",
-     "score": 11
     }
    ],
    "seit": "2026-12-05"

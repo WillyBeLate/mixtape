@@ -1400,6 +1400,7 @@ const SONGS = [
   ["Tyle słońca w całym mieście", "Anna Jantar", 1974, "PL", "polen"],
   ["Parostatek", "Krzysztof Krawczyk", 1976, "PL", "polen"],
   ["Kolorowe jarmarki", "Maryla Rodowicz", 1977, "PL", "polen"],
+  ["Hop, szklankę piwa", "Marek Grechuta", 1977, "PL", "polen"],
   ["Jolka, Jolka pamiętasz", "Budka Suflera", 1982, "PL", "polen"],
   ["Biała flaga", "Republika", 1982, "PL", "polen"],
   ["Autobiografia", "Perfect", 1982, "PL", "polen"],
@@ -1412,7 +1413,7 @@ const SONGS = [
   ["Polska", "Kult", 1987, "PL", "polen"],
   ["Nie pytaj o Polskę", "Obywatel G.C.", 1988, "PL", "polen"],
   ["Co mi Panie dasz", "Bajm", 1982, "PL", "polen"],
-  ["Baśka", "Wilki", 1992, "PL", "polen"],
+  ["Baśka", "Wilki", 2002, "PL", "polen"],
   ["Teksański", "Hey", 1993, "PL", "polen"],
   ["To nie ja!", "Edyta Górniak", 1994, "PL", "polen esc"],
   ["Orła cień", "Varius Manx", 1996, "PL", "polen"],
@@ -3687,6 +3688,7 @@ const SONGS = [
   ["Let's Get Back to Bed – Boy!", "Sarah Connor", 2001, "DE", "kidshits"],
   ["Rivers of Joy", "No Angels", 2001, "DE", "kidshits"],
   ["Moonlight Shadow", "Groove Coverage", 2002, "DE", "kidshits"],
+  ["God Is a Girl", "Groove Coverage", 2002, "DE", "kidshits"],
   ["Rock My Life", "Jeanette", 2002, "DE", "kidshits"],
   ["Für dich", "Yvonne Catterfeld", 2003, "DE", "kidshits"],
   ["Everyday Girl", "Preluders", 2003, "DE", "kidshits"],
@@ -4774,6 +4776,22 @@ const PRUEFEN = {
 
 // Manuell bestätigt (Jahr gegen Quellen geprüft) – die Jahres-Prüfung meldet sie nicht mehr.
 const BESTAETIGT = new Set([
+  // Auswertung Nachtprüfung (19.12.2026)
+  "How You Remind Me|Nickelback",
+  "Good Golly, Miss Molly|Little Richard",
+  "The Neverending Story|Limahl",
+  "When a Man Loves a Woman|Percy Sledge",
+  "Don't Cry|Guns N' Roses",
+  "Hymn|Barclay James Harvest",
+  "Rod Loves You|Die Ärzte",
+  "Solitary Man|HIM",
+  "Miłość w Zakopanem|Sławomir",
+  "(There's No Place Like) Home for the Holidays|Perry Como",
+  "Genie|Girls' Generation",
+  "I Got a Boy|Girls' Generation",
+  "Volks-Rock'n'Roller|Andreas Gabalier",
+  "Si può dare di più|Gianni Morandi, Enrico Ruggeri & Umberto Tozzi",
+  "Baśka|Wilki",
   // Auswertung Nachtprüfung (18.12.2026)
   "Twist and Shout|The Beatles",
   "Roxanne|The Police",
