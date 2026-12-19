@@ -1,25 +1,25 @@
 {
  "spotify": {
   "Ballroom Blitz|Sweet": {
-   "status": "neu suchen",
-   "id": "7vk3UjlfuxWCPtB38BpCbu",
-   "name": "Ballroom Blitz",
+   "status": "unsicher",
+   "id": "1PcERoNH2UMQ19lnD2BWfn",
+   "name": "The Ballroom Blitz",
    "artist": "Sweet",
-   "album": "Isolation Boulevard",
-   "date": "2020-12-18",
-   "typ": "album",
+   "album": "Strung Up (New Extended Version)",
+   "date": "1975-11",
+   "typ": "compilation",
    "jahr": 1973,
    "flags": [
-    "nur spätere Ausgabe (2020)"
+    "nur auf Sampler"
    ],
    "abgelehnt": [
     "6yopGvY4li6ONCJzYMI3BE",
     "7vk3UjlfuxWCPtB38BpCbu"
    ],
    "seit": "2026-12-13",
-   "versuche": 2,
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "versuche": 3,
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "Lollipop|The Chordettes": {
    "status": "unsicher",
@@ -35,8 +35,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "I Got a Woman|Ray Charles": {
    "status": "unsicher",
@@ -52,8 +52,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
+   "runden": 7,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-14"
   },
   "Hey! Baby|Bruce Channel": {
@@ -70,8 +70,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "My Boyfriend's Back|The Angels": {
    "status": "unsicher",
@@ -87,8 +87,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "Sugar Shack|Jimmy Gilmer and the Fireballs": {
    "status": "unsicher",
@@ -104,8 +104,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
+   "runden": 7,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-14"
   },
   "Gimme Some Lovin'|The Spencer Davis Group": {
@@ -122,8 +122,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
+   "runden": 7,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-14"
   },
   "Teenage Rampage|Sweet": {
@@ -140,8 +140,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
+   "runden": 7,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-14"
   },
   "Chirpy Chirpy Cheep Cheep|Middle of the Road": {
@@ -158,8 +158,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
+   "runden": 7,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-14"
   },
   "Mouldy Old Dough|Lieutenant Pigeon": {
@@ -176,8 +176,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
+   "runden": 7,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-14"
   },
   "Ma chérie|DJ Antoine": {
@@ -195,8 +195,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "The Neverending Story|Limahl": {
    "status": "unsicher",
@@ -212,8 +212,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
+   "runden": 7,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-14"
   },
   "Misirlou|Dick Dale & His Del-Tones": {
@@ -230,8 +230,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "Pata Pata|Miriam Makeba": {
    "status": "unsicher",
@@ -247,8 +247,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
+   "runden": 7,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-14"
   },
   "Sognando la California|Dik Dik": {
@@ -265,8 +265,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
+   "runden": 7,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-14"
   },
   "Senza luce|Dik Dik": {
@@ -283,8 +283,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
+   "runden": 7,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-14"
   },
   "Bang-bang|Sheila": {
@@ -301,8 +301,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
+   "runden": 7,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-14"
   },
   "Hiedra venenosa|Los Rebeldes del Rock": {
@@ -319,8 +319,8 @@
    ],
    "seit": "2026-12-13",
    "versuche": 1,
-   "runden": 6,
-   "zuletzt": "2026-12-18",
+   "runden": 7,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-14"
   },
   "N'y pense plus, tout est bien|Hugues Aufray": {
@@ -337,8 +337,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Ya ya twist|Petula Clark": {
@@ -355,8 +355,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Ragazzo triste|Patty Pravo": {
@@ -373,8 +373,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Come potete giudicar|Nomadi": {
@@ -391,8 +391,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Bandiera gialla|Gianni Pettenati": {
@@ -409,8 +409,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Che colpa abbiamo noi|The Rokes": {
@@ -427,8 +427,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Un ragazzo di strada|I Corvi": {
@@ -445,8 +445,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Leichtmatrose|Die Ärzte": {
@@ -454,24 +454,24 @@
    "jahr": 2000,
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Rimi Rimi Ley|Gülseren": {
    "status": "nicht gefunden",
    "jahr": 2005,
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Bu Gece|Tarkan": {
    "status": "nicht gefunden",
    "jahr": 2001,
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Mikan faijan BMW|Anssi Kela": {
    "status": "unsicher",
@@ -487,8 +487,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Sama|Justyna Steczkowska": {
@@ -496,38 +496,37 @@
    "jahr": 1995,
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Czarna dziewczyna|Ivan & Delfin": {
    "status": "nicht gefunden",
    "jahr": 2005,
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Einmal nur mit Erika|Hubert Kah": {
-   "status": "neu suchen",
-   "id": "112lFUGK49stHeHakLOD59",
-   "name": "Einmal nur mit Erika - Special Maxi Version",
+   "status": "unsicher",
+   "id": "4C6K7zfJyT1dUvntlqcMcf",
+   "name": "Einmal Nur Mit Erika... (Dieser Welt Entfliehn) - 7\" Version",
    "artist": "Hubert Kah",
-   "album": "So8Os Presents Hubert Kah (Curated by Blank & Jones)",
-   "date": "2011-09-02",
-   "typ": "album",
+   "album": "The Very Best of Hubert Kah (Curated by Blank & Jones)",
+   "date": "2014-08-08",
+   "typ": "compilation",
    "jahr": 1982,
    "flags": [
-    "nur spätere Ausgabe (2011)",
+    "nur auf Sampler",
     "Versionshinweis im Titel"
    ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
-   "jahrsuche": "2026-12-18",
    "abgelehnt": [
     "112lFUGK49stHeHakLOD59"
-   ]
+   ],
+   "seit": "2026-12-17",
+   "versuche": 2,
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "(There's No Place Like) Home for the Holidays|Perry Como": {
    "status": "unsicher",
@@ -543,8 +542,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "One Night in Bangkok|Murray Head": {
@@ -561,8 +560,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "TSOP (The Sound of Philadelphia)|MFSB": {
    "status": "unsicher",
@@ -578,8 +577,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "I Love the Nightlife (Disco 'Round)|Alicia Bridges": {
    "status": "unsicher",
@@ -595,8 +594,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Il mondo|Jimmy Fontana": {
@@ -613,8 +612,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Che sarà|Ricchi e Poveri": {
@@ -631,8 +630,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Se m'innamoro|Ricchi e Poveri": {
@@ -649,8 +648,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Hey Boss, ich brauch mehr Geld|Gunter Gabriel": {
@@ -667,8 +666,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Marleen|Marianne Rosenberg": {
@@ -685,8 +684,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   },
   "Aufrecht geh'n|Mary Roos": {
@@ -703,8 +702,8 @@
    ],
    "seit": "2026-12-17",
    "versuche": 1,
-   "runden": 2,
-   "zuletzt": "2026-12-18",
+   "runden": 3,
+   "zuletzt": "2026-12-19",
    "jahrsuche": "2026-12-18"
   }
  },
@@ -714,8 +713,8 @@
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-11-28",
-   "runden": 19,
-   "zuletzt": "2026-12-18"
+   "runden": 20,
+   "zuletzt": "2026-12-19"
   },
   "Telefony|Republika": {
    "wir": 1983,
@@ -723,16 +722,16 @@
    "datum": "1991",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-11-29",
-   "runden": 19,
-   "zuletzt": "2026-12-18"
+   "runden": 20,
+   "zuletzt": "2026-12-19"
   },
   "How You Remind Me|Nickelback": {
    "wir": 2001,
    "mb": 2000,
    "datum": "2000",
    "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "Good Golly, Miss Molly|Little Richard": {
    "wir": 1958,
@@ -740,8 +739,8 @@
    "datum": "1974",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "Duke of Earl|Gene Chandler": {
    "wir": 1962,
@@ -749,8 +748,8 @@
    "datum": "1974",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "I Feel Good|James Brown": {
    "wir": 1965,
@@ -758,16 +757,16 @@
    "datum": "1975-05",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "Sacramento|Middle of the Road": {
    "wir": 1972,
    "mb": 1971,
    "datum": "1971",
    "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "The Neverending Story|Limahl": {
    "wir": 1984,
@@ -775,8 +774,8 @@
    "datum": "1994",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "Mad World|Michael Andrews & Gary Jules": {
    "wir": 2001,
@@ -784,56 +783,56 @@
    "datum": "2004",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "Oh Carolina|Shaggy": {
    "wir": 1993,
    "mb": 1992,
    "datum": "1992",
    "seit": "2026-12-13",
-   "runden": 6,
-   "zuletzt": "2026-12-18"
+   "runden": 7,
+   "zuletzt": "2026-12-19"
   },
   "Dance to the Music|Sly & the Family Stone": {
    "wir": 1968,
    "mb": 1967,
    "datum": "1967-11-18",
    "seit": "2026-12-14",
-   "runden": 5,
-   "zuletzt": "2026-12-18"
+   "runden": 6,
+   "zuletzt": "2026-12-19"
   },
   "When a Man Loves a Woman|Percy Sledge": {
    "wir": 1966,
    "mb": 1965,
    "datum": "1965",
    "seit": "2026-12-14",
-   "runden": 5,
-   "zuletzt": "2026-12-18"
+   "runden": 6,
+   "zuletzt": "2026-12-19"
   },
   "My Immortal|Evanescence": {
    "wir": 2003,
    "mb": 1998,
    "datum": "1998-12",
    "seit": "2026-12-14",
-   "runden": 5,
-   "zuletzt": "2026-12-18"
+   "runden": 6,
+   "zuletzt": "2026-12-19"
   },
   "Don't Cry|Guns N' Roses": {
    "wir": 1991,
    "mb": 1985,
    "datum": "1985-08",
    "seit": "2026-12-14",
-   "runden": 5,
-   "zuletzt": "2026-12-18"
+   "runden": 6,
+   "zuletzt": "2026-12-19"
   },
   "Hymn|Barclay James Harvest": {
    "wir": 1977,
    "mb": 1975,
    "datum": "1975-10",
    "seit": "2026-12-14",
-   "runden": 5,
-   "zuletzt": "2026-12-18"
+   "runden": 6,
+   "zuletzt": "2026-12-19"
   },
   "Al Zman Saib|Fadoul": {
    "wir": 1971,
@@ -841,88 +840,88 @@
    "datum": "2015-12-18",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-14",
-   "runden": 5,
-   "zuletzt": "2026-12-18"
+   "runden": 6,
+   "zuletzt": "2026-12-19"
   },
   "N'y pense plus, tout est bien|Hugues Aufray": {
    "wir": 1965,
    "mb": 1964,
    "datum": "1964-02",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Ya ya twist|Petula Clark": {
    "wir": 1962,
    "mb": 1961,
    "datum": "1961",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Banho de lua|Celly Campello": {
    "wir": 1960,
    "mb": 1959,
    "datum": "1959",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Leichtmatrose|Die Ärzte": {
    "wir": 2000,
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Rod Loves You|Die Ärzte": {
    "wir": 1995,
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Bu Gece|Tarkan": {
    "wir": 2001,
    "mb": 1999,
    "datum": "1999",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Solitary Man|HIM": {
    "wir": 2004,
    "mb": 2003,
    "datum": "2003",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Mikan faijan BMW|Anssi Kela": {
    "wir": 2001,
    "mb": 2000,
    "datum": "2000-10",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Miłość w Zakopanem|Sławomir": {
    "wir": 2017,
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Fragezeichen|Nena": {
    "wir": 1984,
    "mb": 1983,
    "datum": "1983",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "(There's No Place Like) Home for the Holidays|Perry Como": {
    "wir": 1954,
@@ -930,24 +929,24 @@
    "datum": "1959",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Genie|Girls' Generation": {
    "wir": 2009,
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "I Got a Boy|Girls' Generation": {
    "wir": 2013,
    "mb": null,
    "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
    "seit": "2026-12-17",
-   "runden": 2,
-   "zuletzt": "2026-12-18"
+   "runden": 3,
+   "zuletzt": "2026-12-19"
   },
   "Volks-Rock'n'Roller|Andreas Gabalier": {
    "wir": 2011,
@@ -955,8 +954,16 @@
    "datum": "2019-12-06",
    "status": "MusicBrainz kennt erst eine spätere Veröffentlichung – Jahr per Quelle prüfen",
    "seit": "2026-12-18",
+   "runden": 2,
+   "zuletzt": "2026-12-19"
+  },
+  "Si può dare di più|Gianni Morandi, Enrico Ruggeri & Umberto Tozzi": {
+   "wir": 1987,
+   "mb": null,
+   "status": "bei MusicBrainz nicht gefunden – Jahr per Quelle prüfen",
+   "seit": "2026-12-19",
    "runden": 1,
-   "zuletzt": "2026-12-18"
+   "zuletzt": "2026-12-19"
   }
  },
  "luecken": {},

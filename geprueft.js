@@ -4448,6 +4448,8 @@ const MB_GEPRUEFT = {
   "Love Somebody|Morgan Wallen": [2024, 2024],
   "Guess|Charli xcx": [2024, 2024],
   "Saturn|SZA": [2024, 2024],
+  "Gekommen um zu bleiben|Wir sind Helden": [2005, 2005],
+  "Si può dare di più|Gianni Morandi, Enrico Ruggeri & Umberto Tozzi": [1987, null],
 };
 // Von Hand in der App geprüfte Jahre („Von Hand prüfen“) – gilt als bestätigt, wenn es zum Jahr in daten.js passt
 const HAND_JAHR = {
