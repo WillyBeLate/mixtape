@@ -4450,6 +4450,8 @@ const MB_GEPRUEFT = {
   "Saturn|SZA": [2024, 2024],
   "Gekommen um zu bleiben|Wir sind Helden": [2005, 2005],
   "Si può dare di più|Gianni Morandi, Enrico Ruggeri & Umberto Tozzi": [1987, null],
+  "Hop, szklankę piwa|Marek Grechuta": [1977, 1977],
+  "God Is a Girl|Groove Coverage": [2002, 2002],
 };
 // Von Hand in der App geprüfte Jahre („Von Hand prüfen“) – gilt als bestätigt, wenn es zum Jahr in daten.js passt
 const HAND_JAHR = {
