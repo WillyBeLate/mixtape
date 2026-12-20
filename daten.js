@@ -1404,6 +1404,8 @@ const SONGS = [
   ["Jolka, Jolka pamiętasz", "Budka Suflera", 1982, "PL", "polen"],
   ["Biała flaga", "Republika", 1982, "PL", "polen"],
   ["Autobiografia", "Perfect", 1982, "PL", "polen"],
+  ["O! nie rób tyle hałasu", "Maanam", 1982, "PL", "polen"],
+  ["Paranoja jest goła", "Maanam", 1982, "PL", "polen"],
   ["Kocham cię, kochanie moje", "Maanam", 1983, "PL", "polen"],
   ["Mniej niż zero", "Lady Pank", 1983, "PL", "polen"],
   ["Kryzysowa narzeczona", "Lady Pank", 1983, "PL", "polen"],

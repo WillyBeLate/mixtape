@@ -17,58 +17,6 @@
    "runden": 8,
    "zuletzt": "2026-12-20"
   },
-  "I Got a Woman|Ray Charles": {
-   "status": "unsicher",
-   "id": "4eHWJt5XHmmpb9p5QUmaWO",
-   "name": "I Got a Woman",
-   "artist": "Ray Charles",
-   "album": "The Genious of Soul - Ray Charles",
-   "date": "2011-03-29",
-   "typ": "album",
-   "jahr": 1954,
-   "flags": [
-    "nur spätere Ausgabe (2011)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 8,
-   "zuletzt": "2026-12-20",
-   "jahrsuche": "2026-12-14"
-  },
-  "Hey! Baby|Bruce Channel": {
-   "status": "unsicher",
-   "id": "1YIbvK0q6kv7rb3wze9pKj",
-   "name": "Hey! Baby",
-   "artist": "Bruce Channel",
-   "album": "Lonely Nights, Hot Licks",
-   "date": "1959-01-09",
-   "typ": "album",
-   "jahr": 1961,
-   "flags": [
-    "Spotify-Album von 1959 – älter als unser Jahr 1961"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 8,
-   "zuletzt": "2026-12-20"
-  },
-  "My Boyfriend's Back|The Angels": {
-   "status": "unsicher",
-   "id": "0RoLGe0bDcxhvg8zsuCV0e",
-   "name": "My Boyfriend's Back",
-   "artist": "The Angels",
-   "album": "Lipstick Halo",
-   "date": "1961-06-04",
-   "typ": "album",
-   "jahr": 1963,
-   "flags": [
-    "Spotify-Album von 1961 – älter als unser Jahr 1963"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 8,
-   "zuletzt": "2026-12-20"
-  },
   "Sugar Shack|Jimmy Gilmer and the Fireballs": {
    "status": "unsicher",
    "id": "6gSN8Q5pqSjASWf8sbZMik",
@@ -80,24 +28,6 @@
    "jahr": 1963,
    "flags": [
     "nur spätere Ausgabe (2006)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 8,
-   "zuletzt": "2026-12-20",
-   "jahrsuche": "2026-12-14"
-  },
-  "Gimme Some Lovin'|The Spencer Davis Group": {
-   "status": "unsicher",
-   "id": "0a3o4RZQ2tY0C0OvtNhZOU",
-   "name": "Gimme Some Lovin'",
-   "artist": "The Spencer Davis Group",
-   "album": "The Return, All the Hits Plus More",
-   "date": "2005-09-15",
-   "typ": "album",
-   "jahr": 1966,
-   "flags": [
-    "nur spätere Ausgabe (2005)"
    ],
    "seit": "2026-12-13",
    "versuche": 1,
@@ -195,41 +125,6 @@
    "zuletzt": "2026-12-20",
    "jahrsuche": "2026-12-14"
   },
-  "Misirlou|Dick Dale & His Del-Tones": {
-   "status": "unsicher",
-   "id": "6wmb6Mi0XcPEALiyCGWi2N",
-   "name": "Misirlou",
-   "artist": "Dick Dale & His Del-Tones",
-   "album": "Reverb at High Tide",
-   "date": "1958-01-09",
-   "typ": "album",
-   "jahr": 1962,
-   "flags": [
-    "Spotify-Album von 1958 – älter als unser Jahr 1962"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 8,
-   "zuletzt": "2026-12-20"
-  },
-  "Pata Pata|Miriam Makeba": {
-   "status": "unsicher",
-   "id": "151vetNVhtSVBiTFqII0yz",
-   "name": "Pata Pata",
-   "artist": "Miriam Makeba",
-   "album": "Reflections",
-   "date": "2003-11-24",
-   "typ": "album",
-   "jahr": 1967,
-   "flags": [
-    "nur spätere Ausgabe (2003)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 8,
-   "zuletzt": "2026-12-20",
-   "jahrsuche": "2026-12-14"
-  },
   "Sognando la California|Dik Dik": {
    "status": "unsicher",
    "id": "13OUCtTyVAyOcfYfYFhIpb",
@@ -259,24 +154,6 @@
    "jahr": 1967,
    "flags": [
     "nur spätere Ausgabe (1995)"
-   ],
-   "seit": "2026-12-13",
-   "versuche": 1,
-   "runden": 8,
-   "zuletzt": "2026-12-20",
-   "jahrsuche": "2026-12-14"
-  },
-  "Bang-bang|Sheila": {
-   "status": "unsicher",
-   "id": "6liexpfYZRbLtJ4l7Z7gRd",
-   "name": "Bang Bang",
-   "artist": "Sheila",
-   "album": "L'heure de la sortie",
-   "date": "2007-01-15",
-   "typ": "album",
-   "jahr": 1966,
-   "flags": [
-    "nur spätere Ausgabe (2007)"
    ],
    "seit": "2026-12-13",
    "versuche": 1,
@@ -486,41 +363,6 @@
    "runden": 4,
    "zuletzt": "2026-12-20"
   },
-  "(There's No Place Like) Home for the Holidays|Perry Como": {
-   "status": "unsicher",
-   "id": "6IfZEAxRyaQ0tDpFxMsgLF",
-   "name": "Home for the Holidays",
-   "artist": "Perry Como",
-   "album": "Christmas / Noël Essentials: Celebrate with Joy Thanks to Crooners' and Divas' Classics!",
-   "date": "2023-12-08",
-   "typ": "compilation",
-   "jahr": 1954,
-   "flags": [
-    "nur auf Sampler"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 4,
-   "zuletzt": "2026-12-20",
-   "jahrsuche": "2026-12-18"
-  },
-  "One Night in Bangkok|Murray Head": {
-   "status": "unsicher",
-   "id": "6erBowZaW6Ur3vNOWhS2zM",
-   "name": "One Night in Bangkok",
-   "artist": "Murray Head",
-   "album": "Emotions (My Favourite Songs)",
-   "date": "1980",
-   "typ": "album",
-   "jahr": 1984,
-   "flags": [
-    "Spotify-Album von 1980 – älter als unser Jahr 1984"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 4,
-   "zuletzt": "2026-12-20"
-  },
   "I Love the Nightlife (Disco 'Round)|Alicia Bridges": {
    "status": "unsicher",
    "id": "3YTWrpzI5n1UibmAOEDBfj",
@@ -532,24 +374,6 @@
    "jahr": 1978,
    "flags": [
     "nur spätere Ausgabe (2007)"
-   ],
-   "seit": "2026-12-17",
-   "versuche": 1,
-   "runden": 4,
-   "zuletzt": "2026-12-20",
-   "jahrsuche": "2026-12-18"
-  },
-  "Il mondo|Jimmy Fontana": {
-   "status": "unsicher",
-   "id": "76wd1XWvYWeFgpDVnpqImK",
-   "name": "Il Mondo",
-   "artist": "Jimmy Fontana",
-   "album": "Il Meglio Di Jimmy Fontana",
-   "date": "1996",
-   "typ": "album",
-   "jahr": 1965,
-   "flags": [
-    "nur spätere Ausgabe (1996)"
    ],
    "seit": "2026-12-17",
    "versuche": 1,
@@ -648,7 +472,7 @@
    "jahrsuche": "2026-12-18"
   },
   "Hop, szklankę piwa|Marek Grechuta": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "6U4OFAno6QlDyFBOjQi1Av",
    "name": "Hop szklanke piwa",
    "artist": "Marek Grechuta i Anawa",
@@ -662,7 +486,10 @@
    "seit": "2026-12-20",
    "versuche": 1,
    "runden": 1,
-   "zuletzt": "2026-12-20"
+   "zuletzt": "2026-12-20",
+   "abgelehnt": [
+    "6U4OFAno6QlDyFBOjQi1Av"
+   ]
   }
  },
  "jahr": {
@@ -825,22 +652,6 @@
    "rette": [],
    "kuenstler": [],
    "seit": "2026-12-06"
-  },
-  "Biała flaga|Republika": {
-   "jahr": 1982,
-   "land": "PL",
-   "kategorien": "polen",
-   "rette": [],
-   "kuenstler": [],
-   "seit": "2026-12-13"
-  },
-  "Jolka, Jolka pamiętasz|Budka Suflera": {
-   "jahr": 1982,
-   "land": "PL",
-   "kategorien": "polen",
-   "rette": [],
-   "kuenstler": [],
-   "seit": "2026-12-13"
   }
  },
  "tv": {
@@ -2319,55 +2130,6 @@
      "album": "Overworld Theme",
      "date": "2018-06-14",
      "score": 6
-    }
-   ],
-   "seit": "2026-12-04"
-  },
-  "games:Sonic the Hedgehog": {
-   "serie": "Sonic the Hedgehog",
-   "titel": "Green Hill Zone",
-   "komponist": "",
-   "jahr": 1991,
-   "kandidaten": [
-    {
-     "id": "6McTHmA1ZfckH2Jo6a8Xb9",
-     "name": "Green Hill Zone Theme (From \"Sonic the Hedgehog\")",
-     "artist": "Video Game Players",
-     "album": "The Sonic Collection",
-     "date": "2015-05-03",
-     "score": 6
-    },
-    {
-     "id": "6CxzevOoPAG3b1Hxmsth3S",
-     "name": "Sonic the Hedgehog - Green Hill Zone Theme - Epic Version",
-     "artist": "Sofa Sounds",
-     "album": "Video Game Music - Collection 1",
-     "date": "2019-10-17",
-     "score": 6
-    },
-    {
-     "id": "6a2fuZyx6sp6PCPOQdxpjk",
-     "name": "Sonic The Hedgehog - Green Hill Zone",
-     "artist": "Game & Sound",
-     "album": "Game & Sound: VGM Covers, Vol. 3",
-     "date": "2015-11-16",
-     "score": 3
-    },
-    {
-     "id": "1PelHvfha97WRQfRLIxw9O",
-     "name": "Green Hill Zone (From \"Sonic the Hedgehog\")",
-     "artist": "Qumu",
-     "album": "Year 5",
-     "date": "2020-08-03",
-     "score": 3
-    },
-    {
-     "id": "6YAQzG3H2fUuN09KyyT2K6",
-     "name": "Green Hill Zone (From \"Sonic The Hedgehog\") - Electro House Version",
-     "artist": "IncredFx",
-     "album": "Green Hill Zone (From \"Sonic The Hedgehog\") [Electro House Version]",
-     "date": "2025-11-09",
-     "score": 3
     }
    ],
    "seit": "2026-12-04"
