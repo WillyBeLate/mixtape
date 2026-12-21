@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.32.11", d: "2026-12-21", e: [
+    ["neu", "Zwei Songs von Maanam sind jetzt spielbar: O! nie rób tyle hałasu und Paranoja jest goła (1982)"],
+  ]},
   { v: "0.32.10", d: "2026-12-20", e: [
     ["fix", "Zehn Songs mit Original-Single statt unklarer Ausgabe: Home for the Holidays, One Night in Bangkok, I Got a Woman, Hey! Baby, My Boyfriend's Back, Gimme Some Lovin', Misirlou, Pata Pata, Bang-bang und Il mondo"],
     ["neu", "Spiele-Quiz: Sonic the Hedgehog in der Original-Aufnahme vom Mega Drive"],

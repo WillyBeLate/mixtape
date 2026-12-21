@@ -472,7 +472,7 @@
    "jahrsuche": "2026-12-18"
   },
   "Hop, szklankę piwa|Marek Grechuta": {
-   "status": "unsicher",
+   "status": "neu suchen",
    "id": "7CBBTmNc0Mt8D434QKMQht",
    "name": "Hop - szklanke piwa",
    "artist": "Marek Grechuta",
@@ -484,7 +484,8 @@
     "nur spätere Ausgabe (2014)"
    ],
    "abgelehnt": [
-    "6U4OFAno6QlDyFBOjQi1Av"
+    "6U4OFAno6QlDyFBOjQi1Av",
+    "7CBBTmNc0Mt8D434QKMQht"
    ],
    "seit": "2026-12-20",
    "versuche": 2,
