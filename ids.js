@@ -4235,7 +4235,9 @@ const SPOTIFY_IDS = {
   "Misirlou|Dick Dale & His Del-Tones": "6p5MrYPnXtvb9DHOscgFlL",
   "Pata Pata|Miriam Makeba": "1BLXxFPDL2BT37nHKD7KrA",
   "Bang-bang|Sheila": "63axOybsPYmvykwy9PMufV",
-  "Il mondo|Jimmy Fontana": "6sg9EvCSknQgAkVf9CdmsG"
+  "Il mondo|Jimmy Fontana": "6sg9EvCSknQgAkVf9CdmsG",
+  "O! nie rób tyle hałasu|Maanam": "7yOLeWJhL9RxuUMd5wz2jZ",
+  "Paranoja jest goła|Maanam": "3c2ONgtWfeO0zkcyZTPR2M"
 };
 // Von euch über „Falscher Song“ als „gibt es bei Spotify nicht“ gemeldet – ist in keinem Spiel mehr
 const NICHT_BEI_SPOTIFY = ["Ein Augenblick|Peter Fox", "Herr Sorge|Die Ärzte", "Weil du nur einmal lebst|Peter Fox", "Geschwisterliebe|Die Ärzte", "The Dance|Garth Brooks", "Die Antwort bin ich|Die Ärzte", "Kolorowe jarmarki|Maryla Rodowicz", "Bettina, zieh dir bitte etwas an|Fred Sonnenschein", "Die immer lacht|Stereoact", "Carpe diem|Udo Jürgens", "Telefony|Republika", "Kebabträume|Fehlfarben", "Die Liebe meines Lebens (Für immer du)|Claudia Jung", "Café del Mar|Energy 52", "I maschi|Gianna Nannini", "Moonlight Shadow|Groove Coverage", "Liebe ist|Nena", "Biała flaga|Republika", "Jolka, Jolka pamiętasz|Budka Suflera", "Chciałbym umrzeć z miłości|Myslovitz"];

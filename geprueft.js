@@ -4452,6 +4452,8 @@ const MB_GEPRUEFT = {
   "Si può dare di più|Gianni Morandi, Enrico Ruggeri & Umberto Tozzi": [1987, null],
   "Hop, szklankę piwa|Marek Grechuta": [1977, 1977],
   "God Is a Girl|Groove Coverage": [2002, 2002],
+  "O! nie rób tyle hałasu|Maanam": [1982, 1982],
+  "Paranoja jest goła|Maanam": [1982, 1982],
 };
 // Von Hand in der App geprüfte Jahre („Von Hand prüfen“) – gilt als bestätigt, wenn es zum Jahr in daten.js passt
 const HAND_JAHR = {
