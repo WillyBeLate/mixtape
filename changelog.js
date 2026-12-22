@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.33.1", d: "2026-12-22", e: [
+    ["fix", "„Einsatz!“ läuft jetzt auch, wenn das Spotify-Kontingent aufgebraucht ist, und verbraucht selbst keins mehr"]
+  ] },
   { v: "0.33.0", d: "2026-12-22", e: [
     ["neu", "Neuer Modus „Einsatz!“ (bei den Extras): Das Intro läuft, dann wird es still – tippe genau dann, wenn der Gesang einsetzen müsste. Allein oder reihum an einem Handy (1–6 Personen) oder online mit 2–10 Personen. Zum Start mit gut 2.100 Songs"],
     ["fix", "Online-Räume aus dem Mix und aus den Extras ließen sich nicht mehr eröffnen („Zu wenige Songs“)"],

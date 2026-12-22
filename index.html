@@ -14,12 +14,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.33.0"></script>
-<script src="regeln.js?v=0.33.0"></script>
-<script src="changelog.js?v=0.33.0"></script>
-<script src="geprueft.js?v=0.33.0"></script>
-<script src="ids.js?v=0.33.0"></script>
-<script src="einsatz.js?v=0.33.0"></script>
+<script src="daten.js?v=0.33.1"></script>
+<script src="regeln.js?v=0.33.1"></script>
+<script src="changelog.js?v=0.33.1"></script>
+<script src="geprueft.js?v=0.33.1"></script>
+<script src="ids.js?v=0.33.1"></script>
+<script src="einsatz.js?v=0.33.1"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -859,7 +859,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.33.0";
+const APP_VERSION = "0.33.1";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -4604,42 +4604,36 @@ function exSprSolo(box){
 const EINS_MIN = 15, EINS_ZEIT = 8;   // so viele Songs muss der Mix hergeben · Sekunden nach dem Einsatz, dann ist Schluss
 const EINS_WENIG = `<div class="msg warn">Zu wenige passende Songs – wähle mehr Kategorien. Gebraucht werden Songs mit längerem Intro und bekannter Einsatzzeit.</div>`;
 const EINS_PTS = d => { d = Math.abs(d); return d <= .5 ? 3 : d <= 1.5 ? 2 : d <= 3 ? 1 : 0; };
-const einsPool = cats => typeof EINSATZ === "undefined" ? [] : zsPool(cats).filter(s => !offPlay(s) && EINSATZ[zsKey(s)]).map(zsKey);
+const einsPool = cats => typeof EINSATZ === "undefined" ? [] : zsPool(cats).filter(s => s.sid && !offPlay(s) && EINSATZ[zsKey(s)]).map(zsKey);   // nur feste Versionen – braucht keine Spotify-Suche
 const einsS = d => Math.abs(d).toFixed(1).replace(".", ",") + " s";
 const einsTxt = d => d == null ? "nicht getippt" : Math.abs(d) < .05 ? "auf den Punkt!" : `${einsS(d)} zu ${d < 0 ? "früh" : "spät"}`;
 const einsHalt = async () => { exNow = null; exMark(); await sp.api("/me/player/pause", { method: "PUT" }).catch(() => {}); };
 let einsTok = 0;   // laufende Runde – jede neue Runde (oder Verlassen) macht die alte ungültig
-// Nächster Song vom Stapel, dessen Spotify-Länge zu einer bekannten Version passt
-async function einsSong(deck, stale){
-  let fehler = null;
-  for (let n = 0; n < 12 && deck.length; n++) {
-    const k = deck.pop(), V = EINSATZ[k]; if (!V || !exS(k)) continue;
-    try {
-      const tr = await resolveTrack(exS(k)); if (stale()) return null;
-      const id = tr.uri.split(":").pop(); let dur = tr.dur || store.get("dur:" + id, null);
-      if (!dur) { dur = (await sp.api(`/tracks/${id}?market=DE`))?.duration_ms; if (dur) store.set("dur:" + id, dur); }
-      if (stale()) return null;
-      const v = V.map(x => [Math.abs(x[0] - dur / 1000), x[1]]).sort((a, b) => a[0] - b[0])[0];
-      if (v && v[0] <= 2.5) return { k, t: v[1] };
-    } catch(e) { fehler = e; if (!/nicht gefunden/.test(e.message || "")) break; }
-  }
-  throw fehler || new Error("Kein passender Song gefunden – bitte nochmal versuchen oder mehr Kategorien wählen.");
-}
+// Einsatzzeit der Version, die zur Länge der Spotify-Aufnahme passt (null = keine passende Version)
+const einsZeit = (k, dur) => { const v = (EINSATZ[k] || []).map(x => [Math.abs(x[0] - dur / 1000), x[1]]).sort((a, b) => a[0] - b[0])[0]; return v && v[0] <= 2.5 ? v[1] : null; };
 // Eine Runde abspielen bis zur Stille. Ergebnis: { k, t, t0 } – t0 = Uhrzeit (dieses Handy), zu der der Song bei 0:00 war. null = abgebrochen.
+// Die Länge kommt vom laufenden Player, nicht aus der Songabfrage – die zählt aufs knappe Spotify-Kontingent. Einmal gesehen, wird sie gemerkt.
 async function einsRun(deck, stale, onIntro){
-  for (let versuch = 0; versuch < 4; versuch++) {
+  for (let n = 0; n < 15 && deck.length; n++) {
+    const k = deck.pop(); if (!EINSATZ[k] || !exS(k)) continue;
+    const uri = (await resolveTrack(exS(k))).uri, dk = "dur:" + uri.split(":").pop(), kenn = store.get(dk, null);
+    if (stale()) return null;
+    if (kenn && einsZeit(k, kenn) == null) continue;        // passt bekanntlich nicht
     if (exNow) await einsHalt();                            // alter Song läuft nach der Auflösung noch
-    const s = await einsSong(deck, stale); if (!s || stale()) return null;
-    const ok = await exPlay(s.k, { pos: 0 });
+    const ok = await exPlay(k, { pos: 0 });
     if (stale()) { if (ok) einsHalt(); return null; }
     if (!ok) return null;                                   // Meldung steht schon in #exMsg
-    let t0 = Date.now(); await onIntro?.(s);
-    const stand = async () => { const a = Date.now(), pl = await sp.api("/me/player").catch(() => null), b = Date.now(); return pl?.progress_ms == null ? null : { an: !!pl.is_playing, p: pl.progress_ms, b, m: (a + b) / 2 }; };
-    await sleep(1300); if (stale()) return null;
-    let m = await stand(); if (stale()) return null;
-    if (m && !m.an) { await sleep(900); m = await stand(); if (stale()) return null; }
-    if (m && !m.an) throw new Error("Spotify spielt den Song nicht ab. Bitte nochmal versuchen.");
-    if (m?.an && Math.abs(m.m - m.p - t0) < 4000) t0 = m.m - m.p;
+    let t0 = Date.now();
+    const stand = async () => { const a = Date.now(), pl = await sp.api("/me/player").catch(() => null), b = Date.now(); return pl?.progress_ms == null ? null : { an: !!pl.is_playing, p: pl.progress_ms, b, m: (a + b) / 2, i: pl.item }; };
+    // Warten, bis der Player wirklich diesen Song meldet (ersetzt Spotify die Version, reicht beim letzten Blick „läuft“)
+    let m = null, da = false;
+    for (let v = 0; v < 5 && !da; v++) { await sleep(v ? 500 : 700); if (stale()) return null; m = await stand(); if (stale()) return null;
+      da = !!(m?.an && m.i?.duration_ms && (m.i.uri === uri || m.i.linked_from?.uri === uri || v === 4)); }
+    if (!da) throw new Error("Spotify spielt den Song nicht ab. Bitte nochmal versuchen.");
+    store.set(dk, m.i.duration_ms);
+    const t = einsZeit(k, m.i.duration_ms); if (t == null) continue;   // andere Aufnahme → nächster Song
+    const s = { k, t }; if (Math.abs(m.m - m.p - t0) < 4000) t0 = m.m - m.p;
+    await onIntro?.(s); if (stale()) return null;
     const stille = 4 + Math.random() * 8, aus = Math.max(3, s.t - stille);     // 4–12 s Stille bis zum Gesang, mind. 3 s Musik
     await sleep(Math.max(0, t0 + aus * 1000 - Date.now())); if (stale()) return null;
     await einsHalt(); let halt = Date.now(); if (stale()) return null;
@@ -4649,7 +4643,7 @@ async function einsRun(deck, stale, onIntro){
     if (z && Math.abs(halt - z.p - t0) < 3000) t0 = halt - z.p;                 // pausiert ist die Position genau
     if (Date.now() < t0 + s.t * 1000 - 1500) return { ...s, t0 };               // sonst war der Gesang (fast) schon zu hören → anderer Song
   }
-  throw new Error("Spotify reagiert gerade zu langsam. Bitte nochmal versuchen.");
+  throw new Error("Gerade kein passender Song gefunden. Bitte nochmal versuchen.");
 }
 // Auflösung: ab 3 Sekunden vor dem Gesang weiterspielen, damit man den Einsatz hört
 const einsZeigen = (k, t) => exPlay(k, { pos: Math.max(0, Math.round((t - 3) * 1000)) });
@@ -4664,7 +4658,7 @@ function einsLinie(L){
 function exEinsatz(box){
   const P = ex.players, multi = P.length > 1, me = P[ex.turn];
   if (["load", "intro", "still"].includes(ex.phase) && ex._tok !== einsTok) ex.phase = "start";   // App wurde neu geladen
-  let h = exTop(`Song ${ex.round} von ${ex.R}${multi ? "" : ` · ${me.p} Punkte`}`) + (multi ? exScore() : "");
+  let h = exTop(`Song ${ex.round} von ${ex.R}${multi ? "" : ` · ${me.p} ${me.p === 1 ? "Punkt" : "Punkte"}`}`) + (multi ? exScore() : "");
   if (ex.phase === "start") h += `<div class="panel" style="text-align:center"><b>${multi ? exName(ex.turn) + " ist dran" : "Bereit?"}</b><div class="small" style="margin-top:6px">Das Intro läuft, dann wird es still. Tippe, wenn der Gesang einsetzen müsste.</div></div><div id="exMsg"></div><button class="btn" id="einsGo">${IC_PLAY} Song starten</button>`;
   else if (ex.phase === "load") h += exHid("Song lädt …", "Gleich geht das Intro los") + `<div id="exMsg"></div>`;
   else if (ex.phase !== "rev") h += einsKopf(ex.phase === "still", ex.phase === "still" ? "Tippe, wenn der Gesang einsetzen müsste" : "Gleich wird es still – das ist kein Hinweis") + `<div id="exMsg"></div>` + einsBtn(ex.phase === "still");
