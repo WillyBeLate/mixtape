@@ -55,6 +55,7 @@ async function gh(path, opt = {}){
   if (!r.ok) throw new Error("GitHub " + r.status + " " + path);
   return r.status === 204 ? null : r.json();
 }
+let EINS_HAND = {}; try { EINS_HAND = JSON.parse(fs.readFileSync(ROOT + "tools/einsatz-hand.json", "utf8")); } catch {}
 // Stand vor den App-Korrekturen – für „Rückgängig“
 const ORIG = { ids: { ...SPOTIFY_IDS }, nos: new Set(NOSPOT), sp: structuredClone(pruefen.spotify), j: structuredClone(pruefen.jahr), hj: { ...HAND_JAHR } };
 if (process.env.GH_TOKEN) {
@@ -68,7 +69,7 @@ if (process.env.GH_TOKEN) {
     const m = (it.body || "").match(/```json\s*([\s\S]*?)```/);
     let d = null; try { d = m && JSON.parse(m[1]); } catch(e) {}
     if (!d || typeof d !== "object") { sum.bad.push(it.number); continue; }      // unlesbar → Workflow schließt mit Hinweis
-    const vorher = sum.fix + sum.nospot + (sum.tvfix || 0) + (sum.jahr || 0) + (sum.undo || 0);
+    const vorher = sum.fix + sum.nospot + (sum.tvfix || 0) + (sum.jahr || 0) + (sum.undo || 0) + (sum.einsatz || 0);
     for (const [k, v] of Object.entries(d.fix || {})) {
       if (!v?.id || !/^[A-Za-z0-9]{22}$/.test(v.id)) continue;
       SPOTIFY_IDS[k] = v.id; NOSPOT.delete(k); delete pruefen.spotify[k]; sum.fix++;
@@ -85,6 +86,11 @@ if (process.env.GH_TOKEN) {
       if (y === s[2]) delete pruefen.jahr[k];
       else pruefen.jahr[k] = { wir: s[2], hand: y, status: `von Hand geprüft: richtiges Jahr ist ${y} – in daten.js ändern`, seit: pruefen.jahr[k]?.seit || HEUTE };
     }
+    // „Einsatz!“: nach Gehör korrigierte Einsatzzeiten (0 = kein klarer Einsatz) → tools/einsatz-hand.json, daraus entsteht einsatz.js
+    for (const [k, t] of Object.entries(d.einsatz && typeof d.einsatz === "object" ? d.einsatz : {})) {
+      if (typeof t !== "number" || !(t === 0 || (t > 0 && t < 120)) || !SONGS.some(x => key(x) === k)) continue;
+      EINS_HAND[k] = Math.round(t * 10) / 10; sum.einsatz = (sum.einsatz || 0) + 1;
+    }
     // Zurückgenommene Entscheidungen (App → „Rückgängig“): Stand vor der Entscheidung wiederherstellen, Fall kommt wieder zu Willy
     for (const [k, u] of Object.entries(d.undo && typeof d.undo === "object" ? d.undo : {})) {
       const s = SONGS.find(x => key(x) === k); if (!s || !u || !["s", "j"].includes(u.typ)) continue;
@@ -98,7 +104,7 @@ if (process.env.GH_TOKEN) {
       }
       sum.undo = (sum.undo || 0) + 1;
     }
-    if (sum.fix + sum.nospot + (sum.tvfix || 0) + (sum.jahr || 0) + (sum.undo || 0) === vorher) { sum.bad.push(it.number); continue; }  // nichts Gültiges drin
+    if (sum.fix + sum.nospot + (sum.tvfix || 0) + (sum.jahr || 0) + (sum.undo || 0) + (sum.einsatz || 0) === vorher) { sum.bad.push(it.number); continue; }  // nichts Gültiges drin
     sum.issues.push(it.number + ":" + it.updated_at);
   }
 }
@@ -300,6 +306,7 @@ for (const g of [pruefen.spotify, pruefen.jahr]) for (const v of Object.values(g
 }
 schreiben(ROOT, { SPOTIFY_IDS, NICHT_BEI_SPOTIFY: NOSPOT, TV_IDS: ctx.TV_IDS, SYNC_FALSCH_IDS: SYNC_FALSCH, MB_GEPRUEFT, HAND_JAHR, pruefen });
 
+if (sum.einsatz) { fs.writeFileSync(ROOT + "tools/einsatz-hand.json", JSON.stringify(EINS_HAND, null, 1) + "\n"); console.log(execSync("node " + JSON.stringify(ROOT + "tools/einsatz-daten.mjs")).toString().trim()); }
 // Unsichere Songs (Liste UNSICHER in ids.js) und Lücken je Main-Kategorie (pruefen.luecken) neu berechnen
 console.log(execSync("node " + JSON.stringify(ROOT + "tools/unsicher.mjs")).toString().trim());
 const parts = [];
@@ -309,6 +316,7 @@ if (sum.nospot) parts.push(`${sum.nospot} ohne Spotify`);
 if (sum.tvfix) parts.push(`${sum.tvfix} Titelmelodien`);
 if (sum.jahr) parts.push(`${sum.jahr} Jahre von Hand`);
 if (sum.undo) parts.push(`${sum.undo} zurückgenommen`);
+if (sum.einsatz) parts.push(`${sum.einsatz} Einsatzzeiten`);
 if (sum.neu) parts.push(`${sum.neu} neu gefunden`);
 if (sum.tv) parts.push(`${sum.tv} Melodien zur Auswahl`);
 if (sum.mb) parts.push(`${sum.mb} Jahre geprüft`);

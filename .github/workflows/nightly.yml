@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "mixtape-nachtpruefung"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A ids.js geprueft.js tools/pruefen.json
+          git add -A ids.js geprueft.js tools/pruefen.json einsatz.js tools/einsatz-hand.json
           if git diff --cached --quiet; then echo "Nichts zu speichern."; exit 0; fi
           git commit -m "Nächtliche Prüfung: $(cat tools/.summary)"
           # Falls in der Zwischenzeit jemand gepusht hat (z. B. die Morgen-Auswertung): erst den neuen Stand holen, dann pushen
@@ -48,11 +48,13 @@ jobs:
               rm -rf /tmp/B /tmp/N && mkdir -p /tmp/B/tools /tmp/N/tools
               for f in ids.js geprueft.js tools/pruefen.json; do git show "$BASE:$f" > /tmp/B/$f; git show "HEAD:$f" > /tmp/N/$f; done
               cp tools/merge.mjs tools/schreiben.mjs /tmp/
+              cp tools/einsatz-hand.json /tmp/eh.json
               git fetch origin main && git reset --hard origin/main
+              cp /tmp/eh.json tools/einsatz-hand.json && node tools/einsatz-daten.mjs
               cp /tmp/merge.mjs /tmp/schreiben.mjs tools/ 2>/dev/null || true
               node tools/merge.mjs /tmp/B /tmp/N && node tools/unsicher.mjs >/dev/null
               git checkout -- tools/merge.mjs tools/schreiben.mjs 2>/dev/null || true
-              git add ids.js geprueft.js tools/pruefen.json
+              git add ids.js geprueft.js tools/pruefen.json einsatz.js tools/einsatz-hand.json
               git diff --cached --quiet || git commit -m "Nächtliche Prüfung (mit neuem Stand zusammengeführt): $(cat tools/.summary)"
               git push origin HEAD:main && ok=1 && break
             fi

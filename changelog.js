@@ -4,6 +4,11 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.33.6", d: "2026-12-23", e: [
+    ["neu", "„Einsatz!“: Kommt der Gesang woanders als angezeigt? Nach der Auflösung auf „Korrigieren“ tippen und beim echten Einsatz drücken – die Runde wird neu gewertet und die Zeit gemerkt. Songs ohne klaren Einsatz lassen sich rausnehmen"],
+    ["change", "„Einsatz!“: Einsatzzeiten neu geprüft – nur noch Songs, bei denen mindestens 3 verschiedene Quellen übereinstimmen"],
+    ["fix", "„Einsatz!“: Der blaue Strich lernt, wie lange dein Gerät bis zum Loslaufen braucht"]
+  ] },
   { v: "0.33.5", d: "2026-12-22", e: [
     ["neu", "„Einsatz!“ mit Alexa und anderen Lautsprechern: Einmal „Lautsprecher einmessen“, dann rechnet die App die Verzögerung beim Starten und Stoppen heraus"]
   ] },

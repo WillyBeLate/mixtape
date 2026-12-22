@@ -1,8 +1,6 @@
 name: Einsatzzeiten prüfen
 on:
   workflow_dispatch:
-  push:
-    paths: ["tools/einsatz.mjs"]
 permissions:
   contents: write
 concurrency: nightly

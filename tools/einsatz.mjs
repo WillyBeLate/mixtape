@@ -50,8 +50,8 @@ async function finde(s){
 }
 const erg = {}; let n = 0;
 // Songs, bei denen der Gesang laut letzter Prüfung sofort beginnt, braucht der Modus nicht
-let alt = {}; try { alt = JSON.parse(rd("tools/einsatz.json")); } catch {}
-const queue = songs.filter(s => { const v = alt[key(s)]; return !v || v.some(x => x[1] >= 7); });
+let alt = {}; try { alt = JSON.parse(rd("tools/einsatz2.json")); } catch {}
+const queue = songs.filter(s => { const v = alt[key(s)]; return !v || v.some(x => x[0] >= 7); });
 async function worker(){
   while (queue.length && Date.now() < deadline) {
     const s = queue.shift(); n++;
