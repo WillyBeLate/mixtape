@@ -1,0 +1,29 @@
+name: Einsatzzeiten prüfen
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/einsatz.mjs"]
+permissions:
+  contents: write
+concurrency: nightly
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prüfen
+        run: node tools/einsatz.mjs
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+      - name: Speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/einsatz.json tools/einsatz-bericht.txt
+          git commit -m "Einsatzzeiten geprüft" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
