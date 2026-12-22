@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.33.5", d: "2026-12-22", e: [
+    ["neu", "„Einsatz!“ mit Alexa und anderen Lautsprechern: Einmal „Lautsprecher einmessen“, dann rechnet die App die Verzögerung beim Starten und Stoppen heraus"]
+  ] },
   { v: "0.33.4", d: "2026-12-22", e: [
     ["fix", "„Einsatz!“: Nach dem Tipp läuft der Song wirklich ab deiner Stelle weiter statt von vorn, die Zeit wird genauer gemessen, und der blaue Strich startet erst mit der Musik"],
     ["neu", "Rückfrage beim Verlassen: Wer in einer laufenden Runde oder Lobby auf einen anderen Reiter, „Zurück“ oder die Zurück-Taste des Handys tippt, wird erst gefragt"]
