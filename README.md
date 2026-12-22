@@ -6,6 +6,7 @@ Eigenes Musik-Zeitstrahl-Spiel mit QR-Jahreskarten und versteckter Spotify-Wiede
 
 - `index.html` – die App (Mix, Spiel, Extras ohne Karten, Karten drucken, Einstellungen)
 - `daten.js` – Kategorien und Songs (SONGS, RETTE_8, KUENSTLER_10, BESTAETIGT, ANZEIGE …)
+- `einsatz.js` – wann bei welchem Song der Gesang einsetzt (Modus „Einsatz!“); erzeugt mit `node tools/einsatz-daten.mjs` aus `tools/einsatz.json` (Workflow „Einsatzzeiten prüfen“, Quelle LRCLIB)
 - `ids.js` – feste Spotify-IDs, Songs ohne Spotify-Version (NICHT_BEI_SPOTIFY) und noch unsichere Songs (UNSICHER) – wird nachts geschrieben
 - `geprueft.js` – Ergebnisse der Jahres-Prüfung über MusicBrainz – wird nachts geschrieben
 - `changelog.js` – Neuigkeiten in der App

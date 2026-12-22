@@ -14,11 +14,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.32.11"></script>
-<script src="regeln.js?v=0.32.11"></script>
-<script src="changelog.js?v=0.32.11"></script>
-<script src="geprueft.js?v=0.32.11"></script>
-<script src="ids.js?v=0.32.11"></script>
+<script src="daten.js?v=0.33.0"></script>
+<script src="regeln.js?v=0.33.0"></script>
+<script src="changelog.js?v=0.33.0"></script>
+<script src="geprueft.js?v=0.33.0"></script>
+<script src="ids.js?v=0.33.0"></script>
+<script src="einsatz.js?v=0.33.0"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -288,6 +289,12 @@
   .score .tm.two{flex-wrap:wrap;justify-content:flex-end}.score .tm.two .tn{flex:1 1 100%}
   .hcI{padding:10px 0;border-top:1px solid #ffffff1f}.hcI .fixit{border:0;padding:6px 0}.hcA{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.hcA .btn{width:auto;margin:0}
   .hcI input[type=number]{width:90px;padding:8px 10px}
+  .einsBox{text-align:center;margin:14px 0;padding:22px 14px;border-radius:20px;background:#ffffff12;border:1px solid #ffffff22}.einsBox b{font-size:20px}
+  .einsW{display:flex;justify-content:center;align-items:center;gap:5px;height:56px;margin-bottom:10px}.einsW i{width:6px;height:44px;border-radius:3px;background:linear-gradient(#ffd23f,#ff5fa2);transform:scaleY(.3);animation:einsW .9s ease-in-out infinite alternate}
+  .einsW i:nth-child(2n){animation-duration:.7s}.einsW i:nth-child(3n){animation-duration:1.15s}.einsBox.still .einsW i{animation:none;transform:scaleY(.1);opacity:.5}@keyframes einsW{to{transform:scaleY(1)}}
+  .btn.einsJ{min-height:150px;font-size:34px;font-weight:900;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .einsL{position:relative;height:26px;margin:14px 6px 2px;border-radius:13px;background:linear-gradient(90deg,#ff5fa233,#9be15d66,#ff5fa233)}.einsL em{position:absolute;left:50%;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:#fff;border-radius:2px}
+  .einsL i{position:absolute;top:5px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2px solid #fff;box-sizing:border-box}.einsLt{display:flex;justify-content:space-between;font-size:12px;opacity:.75;margin:0 6px 10px}
   .sprClock{text-align:center;margin:8px 0 12px}.sprNum{font-size:56px;font-weight:900;line-height:1;background:linear-gradient(90deg,#ffd23f,#ff5fa2);-webkit-background-clip:text;background-clip:text;color:transparent}.sprNum.low{background:none;color:#ff4d6d}.sprBar{height:10px;border-radius:99px;background:#ffffff1a;overflow:hidden;margin:8px 0 6px}.sprBar i{display:block;height:100%;background:linear-gradient(90deg,#9be15d,#ffd23f,#ff5fa2);transition:width .2s linear}
   .wuCats{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}.wuCat{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:18px;border:1px solid #ffffff22;background:#ffffff12;color:#fff;font-size:18px;font-weight:700;text-align:left;cursor:pointer}.wuCat:active{transform:scale(.98);background:#ffffff22}.wuCat .dot{flex:none}
   .wuGot{display:flex;align-items:center;gap:12px;margin:8px 0;padding:12px 14px;border-radius:16px;background:#ffffff12;border:1px solid #ffd23f55}.wuGot b{font-size:17px}.wuGot .dot{flex:none}
@@ -852,7 +859,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.32.11";
+const APP_VERSION = "0.33.0";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -2238,6 +2245,8 @@ const MODE_ICON = {
     <path d="M24 23v5M21.5 25.5L24 28l2.5-2.5" stroke="#3ee8ff" stroke-width="2"/><path d="M8 42h4M22 42h4M36 42h4" stroke="#b06cff" stroke-width="1.8"/>`, "#3ee8ff"),
   memo: MI(`<path d="M24 40c-9 0-16-6-16-15 0-6 4-11 9-12 1-4 5-7 9-6 4-1 9 2 10 6 5 1 8 6 8 11 0 9-9 16-20 16z" stroke="url(#miD)" stroke-width="2.3"/>
     <path d="M24 9v30M16 18c3 0 5 2 5 5M32 18c-3 0-5 2-5 5M14 30c3-1 6 0 7 3M34 30c-3-1-6 0-7 3" stroke="#b06cff" stroke-width="1.7"/>${SPARK(42, 8, 1.5, "#ffd23f")}${SPARK(6, 10, 1.3, "#3ee8ff")}`, "#b06cff"),
+  einsatz: MI(`<rect x="18" y="5" width="12" height="21" rx="6" stroke="url(#miA)" stroke-width="2.4"/><path d="M12 21c0 7 5 12 12 12s12-5 12-12M24 33v8M17 42h14" stroke="#3ee8ff" stroke-width="2.3"/>
+    <path d="M3 18v8M8 14v16" stroke="#9be15d" stroke-width="2.2"/><path d="M40 22h.2M45 22h.2" stroke="#ffd23f" stroke-width="3"/>${SPARK(42, 8, 1.5, "#ffd23f")}`, "#ff4fb0"),
   rette: MI(`<path d="M8 6h26l7 7v29H8z" stroke="url(#miB)" stroke-width="2.4"/><path d="M15 6v10h16V6" stroke="#ffd23f" stroke-width="2"/><path d="M26 9v4" stroke="#ffd23f" stroke-width="2"/>
     <rect x="13" y="24" width="23" height="14" rx="2" stroke="#ff6f61" stroke-width="1.8"/><path d="M26 27v7" stroke="#ff4fb0" stroke-width="1.8"/><circle cx="24" cy="34.5" r="2" fill="#ff4fb0" stroke="none"/><path d="M26 27l3.5 1.2" stroke="#ff4fb0" stroke-width="1.8"/>
     ${SPARK(44, 6, 1.4, "#ffd23f")}`, "#ffb23d"),
@@ -2282,12 +2291,12 @@ function showModeInfo(id){
   $("#mpRules")?.addEventListener("click", () => { close(); show("rules"); setTimeout(() => document.getElementById("r-" + id)?.scrollIntoView(), 50); });
 }
 // Online-Varianten nutzen das Icon ihres Originals
-Object.entries({ pj: "punktejagd", spr: "sprint", duel: "duell", wun: "wunsch", tvq: "tv", pok: "poker", djo: "dj", memo2: "memo" }).forEach(([a, b]) => { if (!MODE_ICON[a]) Object.defineProperty(MODE_ICON, a, { get: () => MODE_ICON[b], enumerable: false }); });
+Object.entries({ pj: "punktejagd", spr: "sprint", duel: "duell", wun: "wunsch", tvq: "tv", pok: "poker", djo: "dj", memo2: "memo", eio: "einsatz" }).forEach(([a, b]) => { if (!MODE_ICON[a]) Object.defineProperty(MODE_ICON, a, { get: () => MODE_ICON[b], enumerable: false }); });
 // Modi, die es auch online gibt (Spielmodus-ID → Online-Spiel). Online wählt man im Mix-Schritt.
 const MODE_ONLINE = { zeitstrahl: "zon", punktejagd: "pj", sprint: "spr", duell: "duel", wunsch: "wun", tv: "tvq", kids: "tvq", games: "tvq", disney: "tvq", film: "tvq", cover: "tvq", sondermix: "tvq" };
-const EX_ONLINE = { poker: "pok", dj: "djo", memo: "memo2" };   // Extras mit Online-Variante (Umschalter in ihren Einstellungen)
-const NEU_IDS = [];   // „NEU“-Schild auf Kacheln (z. B. ["blitz"]) – Neuigkeiten stehen sonst im Neu-für-dich-Hinweis
-const EX_ONLY_MIX = ["sprsolo", "zon", "pj", "spr", "pok", "djo", "memo2", "duel", "wun", "tvq"];   // keine eigene Kachel – erreichbar über den Spielmodus
+const EX_ONLINE = { poker: "pok", dj: "djo", memo: "memo2", einsatz: "eio" };   // Extras mit Online-Variante (Umschalter in ihren Einstellungen)
+const NEU_IDS = ["einsatz"];   // „NEU“-Schild auf Kacheln (z. B. ["blitz"]) – Neuigkeiten stehen sonst im Neu-für-dich-Hinweis
+const EX_ONLY_MIX = ["sprsolo", "zon", "pj", "spr", "pok", "djo", "memo2", "duel", "wun", "tvq", "eio"];   // keine eigene Kachel – erreichbar über den Spielmodus
 const ONLINE_IC = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="4" width="5.5" height="9" rx="1.3"/><rect x="9" y="4" width="5.5" height="9" rx="1.3"/><path d="M5.6 2.2c1.4-.9 3.4-.9 4.8 0"/><circle cx="4.25" cy="11" r=".5" fill="currentColor"/><circle cx="11.75" cy="11" r=".5" fill="currentColor"/></svg>';
 const playOnline = () => !!MODE_ONLINE[state.game.mode] && store.get("online:" + state.game.mode, false);
 // ---------- Favoriten: Stern auf jeder Kachel, Favoriten stehen oben in eigener Gruppe ----------
@@ -4233,6 +4242,10 @@ const EX_DEF = {
     info: ["Du suchst dem Nächsten die Kategorie aus – verdeckt.", "Der Vorgänger wählt auf seinem Handy eine von drei Kategorien, der Song läuft, und wer dran ist, ordnet ihn in den gemeinsamen Zeitstrahl ein."] },
   tvq: { name: "Melodien-Quiz online", wer: "2–10 Personen", sub: "vier Antworten, wer zuerst?", min: 2, opt: { vals: [5, 10, 15], unit: "Punkte", def: 10 },
     info: ["Melodie läuft – wer erkennt sie zuerst?", "Jeder sieht vier Antworten. Wer zuerst richtig tippt, bekommt den Punkt, falsch heißt raus für diese Melodie."] },
+  einsatz: { name: "Einsatz!", wer: "1–6 Personen", sub: "Wann beginnt der Gesang?", R: [[3, "3"], [5, "5"], [8, "8"]], Rd: 5, Rl: "Songs pro Person", min: 1,
+    info: ["Triffst du den Moment, in dem der Gesang losgeht?", "Das Intro läuft – und irgendwann wird es still. Zähl im Kopf weiter und tippe auf „Jetzt!“, wenn deiner Meinung nach der Gesang einsetzt. Wann es still wird, ist Zufall und kein Hinweis. Bis 0,5 Sekunden daneben gibt 3 Punkte, bis 1,5 Sekunden 2, bis 3 Sekunden 1."] },
+  eio: { name: "Einsatz! online", wer: "2–10 Personen", sub: "Wer trifft den Gesang am besten?", min: 2, opt: { vals: [5, 8, 12], unit: "Songs", def: 8 },
+    info: ["Wer trifft den Moment, in dem der Gesang losgeht?", "Das Intro läuft – und irgendwann wird es still. Alle zählen im Kopf weiter und tippen am eigenen Handy auf „Jetzt!“, wenn der Gesang einsetzen müsste. Wer am nächsten dran ist, bekommt 2 Punkte. Höchstens 0,5 Sekunden daneben gibt 1 Punkt extra – für jeden."] },
   memo: { name: "Gedächtnis-Mixtape", wer: "1–6 Personen", sub: "6 Songs merken", R: [[4, "4"], [6, "6"], [8, "8"]], Rd: 6, Rl: "Fragen", min: 1,
     info: ["Gut zuhören – danach wird gefragt.", "6 Songs laufen hintereinander, je 15 Sekunden, ohne Titel. Danach kommen Fragen: Welcher kam als vierter? Welcher war der älteste? Welcher kam direkt nach …? Reihum beantwortet jeder eine Frage."] },
 };
@@ -4260,7 +4273,7 @@ async function exPlay(k, o = {}){
   if (!sp.tok()) { if (m) m.innerHTML = `<div class="msg warn">Zum Abspielen erst unter „Spiel“ bei Spotify anmelden.</div>`; return false; }
   // Ein anderer Song läuft noch (z. B. weil er nach dem Auflösen weiterlaufen durfte)? Sofort anhalten – sonst hört man ihn,
   // während der neue noch lädt, und tippt auf den falschen.
-  if (exNow && exNow !== k) sp.api("/me/player/pause", { method: "PUT" }).catch(() => {});
+  const halt = exNow && exNow !== k ? sp.api("/me/player/pause", { method: "PUT" }).catch(() => {}) : null;
   clearTimeout(exTimer); exNow = k; exMark();
   try {
     const it = exS(k), tr = it?.tv ? await resolveTV(it) : await resolveTrack(it); if (exNow !== k) return false;
@@ -4268,6 +4281,8 @@ async function exPlay(k, o = {}){
     if (!dev) { exNow = null; exMark(); if (m) { m.innerHTML = `<div class="msg warn">Spotify schläft gerade.</div><button class="btn" id="exWake">Spotify wecken &amp; abspielen</button>`; $("#exWake").onclick = () => openSpotify(() => exPlay(k, o)); } return false; }
     if (dev.is_active === false) { await sp.api("/me/player", { method: "PUT", body: JSON.stringify({ device_ids: [dev.id], play: false }) }).catch(() => {}); await sleep(600); }
     const pos = o.pos ?? (it?.tv ? 0 : tr.dur ? Math.floor(tr.dur * .3) : 40000), sil = await silentList().catch(() => null);
+    await halt;   // sonst kann die Pause für den alten Song erst nach dem Start ankommen und den neuen anhalten
+    if (exNow !== k) return false;
     await sp.api(`/me/player/play?device_id=${dev.id}`, { method: "PUT", body: JSON.stringify(sil ? { uris: [tr.uri, ...sil], offset: { position: 0 }, position_ms: pos } : { uris: [tr.uri], position_ms: pos }) });
     rsDevC = { id: dev.id, t: Date.now() }; store.set("lastDev", { id: dev.id, t: Date.now() });
     if (o.stopMs) exTimer = setTimeout(exStop, o.stopMs);
@@ -4314,7 +4329,7 @@ function exRender(){
   if (OL_GAMES.includes(ex.game)) return blRender(box);
   if (ex.view === "setup") return exSetup(box);
   if (ex.done) return exEnd(box);
-  ({ blind: exBlind, poker: exPoker, dj: exDj, memo: exMemo, sprsolo: exSprSolo })[ex.game](box);
+  ({ blind: exBlind, poker: exPoker, dj: exDj, memo: exMemo, sprsolo: exSprSolo, einsatz: exEinsatz })[ex.game](box);
 }
 function exSetup(box){
   const D = EX_DEF[ex.game], o = { cats: ["global", "dehits"], names: ["", ""], ...store.get("exOpt", {}) };
@@ -4331,7 +4346,7 @@ function exSetup(box){
       <div id="exNames" style="margin-top:8px">${o.names.map((n, i) => `<div class="row" style="margin-bottom:6px"><input type="text" data-xn="${i}" value="${esc(n)}" placeholder="Name ${i + 1}" maxlength="16">${o.names.length > D.min ? `<button class="btn sec small" data-xdel="${i}" style="width:auto;margin:0">✕</button>` : ""}</div>`).join("")}</div>
       ${o.names.length < 6 ? `<button id="exAdd" style="background:none;border:0;color:#ffd1e6;font-weight:700;cursor:pointer;padding:4px 0">+ Person hinzufügen</button>` : ""}</div>
     <div class="panel" ${onl ? 'style="display:none"' : ""}><b>${D.Rl}</b><div class="seg" id="exR" style="margin-top:8px">${D.R.map(([v, l]) => `<button data-r="${v}" class="${v === R ? "on" : ""}">${l}</button>`).join("")}</div></div>
-    <div class="panel"><b>Welche Songs?</b> <span class="small">(${zsPool(o.cats).length} Songs im Mix)</span>
+    <div class="panel"><b>Welche Songs?</b> <span class="small">(${ex.game === "einsatz" ? einsPool(o.cats).length + " passende Songs im Mix" : zsPool(o.cats).length + " Songs im Mix"})</span>
       ${groups.map(([g, l]) => `<div class="small" style="margin:10px 0 4px;opacity:.8">${g}</div><div class="chips">${l.map(c => `<button data-xc="${c.id}" class="${o.cats.includes(c.id) ? "on" : ""}">${esc(c.name)}</button>`).join("")}</div>`).join("")}</div>
     <div id="exMsg"></div>
     <button class="btn" id="exGo">${onl ? "Online-Raum öffnen" : open ? "Neue Runde starten" : "Los geht's"}</button>`;
@@ -4348,11 +4363,13 @@ function exSetup(box){
   box.querySelectorAll("#exOn [data-on]").forEach(b => b.onclick = () => { saveO(); store.set("online:" + ex.game, b.dataset.on === "1"); exSetup(box); });
   $("#exGo").onclick = async () => {
     if (onl) { if (!o.cats.length) { $("#exMsg").innerHTML = `<div class="msg warn">Wähle zuerst mindestens eine Kategorie.</div>`; return; }
+      if (ex.game === "einsatz" && einsPool(o.cats).length < EINS_MIN) { $("#exMsg").innerHTML = EINS_WENIG; return; }
       saveO(); store.set("exOpt", { ...store.get("exOpt", {}), cats: [] });   // nächster Raum: Kategorien neu wählen
       ex = { game: OLK, view: "setup", fromMix: true, cats: [...o.cats], used: [] }; exSave(); return exRender(); }
     const nm = names(), ns = nm.map((n, i) => n || (nm.length > 1 ? "Person " + (i + 1) : "Ich")); saveO();
     if (ns.length < D.min) { $("#exMsg").innerHTML = `<div class="msg warn">Für ${D.name} braucht ihr mindestens ${D.min} Personen.</div>`; return; }
     if (zsPool(o.cats).length < 30) { $("#exMsg").innerHTML = `<div class="msg warn">${o.cats.length ? "Zu wenige Songs – wähle mehr Kategorien." : "Wähle zuerst mindestens eine Kategorie."}</div>`; return; }
+    if (ex.game === "einsatz" && einsPool(o.cats).length < EINS_MIN) { $("#exMsg").innerHTML = EINS_WENIG; return; }
     if (open && !await ask("Die laufende Runde wird beendet. Neue Runde starten?")) return;
     ex = { game: ex.game, id: Date.now(), cats: o.cats, R, used: [], view: "play", done: false, turn: 0, round: 1,
       players: ns.map(n => ({ n, p: 0, chips: 10 })) };
@@ -4364,6 +4381,7 @@ function exStart(){
   if (ex.game === "poker") { ex.song = exDraw(1)[0]; ex.phase = "listen"; ex.bets = []; ex.who = null; }
   if (ex.game === "dj") { ex.dj = (ex.round - 1) % ex.players.length; ex.song = exDraw(1)[0]; ex.phase = "hand"; ex.claim = null; ex.votes = {}; }
   if (ex.game === "sprsolo") { ex.songs = exDraw(ex.R); ex.i = 0; ex.phase = "start"; ex.res = []; }
+  if (ex.game === "einsatz") { ex.phase = "start"; ex.deck = exShuf(einsPool(ex.cats)).slice(0, 300); ex.song = null; }
   if (ex.game === "memo") { ex.songs = exDraw(6, true); ex.phase = "listen"; ex.i = -1; ex.qs = exMemoQs(ex.songs, ex.R); ex.qi = 0; ex.ans = null; }
 }
 // Vorzeitig entschieden? Der Führende liegt weiter vorn, als der Zweite in den restlichen Runden höchstens holen kann.
@@ -4566,7 +4584,8 @@ function exSprSolo(box){
   const answer = o => { if (ex.phase !== "play") return; const sec = ex.t0 ? Math.max(0, (Date.now() - ex.t0) / 1000) : SPR_MAX, ok = o === ex.okI, pts = ok && sec <= SPR_MAX ? SPR_PTS(sec) : 0;
     ex.res[ex.i] = { o, s: Math.round(sec * 10) / 10, pts }; P.p += pts; ex.phase = "rev"; exSave(); exSprSolo(box); };
   $("#ssGo")?.addEventListener("click", async () => { ex.phase = "play"; ex.t0 = null; exSave(); exSprSolo(box);
-    const ok = await exPlay(k, { pos: 0 });   // läuft nach der Auflösung weiter if (ex.phase !== "play") return;
+    const ok = await exPlay(k, { pos: 0 });   // läuft nach der Auflösung weiter
+    if (ex?.game !== "sprsolo" || ex.phase !== "play") return;
     if (ok === false) { const msg = $("#exMsg"); ex.phase = "start"; exSave(); exSprSolo(box); if (msg) $("#exMsg")?.replaceWith(msg); return; }
     ex.t0 = Date.now(); exSave(); exSprSolo(box); });
   box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => answer(+b.dataset.opt));
@@ -4576,6 +4595,101 @@ function exSprSolo(box){
     if (!nEl || ex.phase !== "play") return clearInterval(ex._iv); nEl.textContent = Math.ceil(l); b.style.width = (l / SPR_MAX * 100) + "%"; nEl.classList.toggle("low", l <= 3);
     if (pt) pt.textContent = l > 0 ? `Jetzt richtig: ${SPR_PTS(SPR_MAX - l)} ${SPR_PTS(SPR_MAX - l) === 1 ? "Punkt" : "Punkte"}` : "";
     if (l <= 0) { clearInterval(ex._iv); answer(-1); } }, 200);
+}
+// =====================================================================
+//  EINSATZ! – Intro läuft, es wird still, und man tippt, wann der Gesang einsetzt
+//  EINSATZ (einsatz.js): Song → [[Länge der Aufnahme, Einsatz], …]. Genommen wird nur die Version, deren Länge zur Spotify-Aufnahme passt.
+//  Statt stummzuschalten (geht auf vielen Handys nicht) wird pausiert und die Songzeit ab dem Pausenpunkt weitergezählt.
+// =====================================================================
+const EINS_MIN = 15, EINS_ZEIT = 8;   // so viele Songs muss der Mix hergeben · Sekunden nach dem Einsatz, dann ist Schluss
+const EINS_WENIG = `<div class="msg warn">Zu wenige passende Songs – wähle mehr Kategorien. Gebraucht werden Songs mit längerem Intro und bekannter Einsatzzeit.</div>`;
+const EINS_PTS = d => { d = Math.abs(d); return d <= .5 ? 3 : d <= 1.5 ? 2 : d <= 3 ? 1 : 0; };
+const einsPool = cats => typeof EINSATZ === "undefined" ? [] : zsPool(cats).filter(s => !offPlay(s) && EINSATZ[zsKey(s)]).map(zsKey);
+const einsS = d => Math.abs(d).toFixed(1).replace(".", ",") + " s";
+const einsTxt = d => d == null ? "nicht getippt" : Math.abs(d) < .05 ? "auf den Punkt!" : `${einsS(d)} zu ${d < 0 ? "früh" : "spät"}`;
+const einsHalt = async () => { exNow = null; exMark(); await sp.api("/me/player/pause", { method: "PUT" }).catch(() => {}); };
+let einsTok = 0;   // laufende Runde – jede neue Runde (oder Verlassen) macht die alte ungültig
+// Nächster Song vom Stapel, dessen Spotify-Länge zu einer bekannten Version passt
+async function einsSong(deck, stale){
+  let fehler = null;
+  for (let n = 0; n < 12 && deck.length; n++) {
+    const k = deck.pop(), V = EINSATZ[k]; if (!V || !exS(k)) continue;
+    try {
+      const tr = await resolveTrack(exS(k)); if (stale()) return null;
+      const id = tr.uri.split(":").pop(); let dur = tr.dur || store.get("dur:" + id, null);
+      if (!dur) { dur = (await sp.api(`/tracks/${id}?market=DE`))?.duration_ms; if (dur) store.set("dur:" + id, dur); }
+      if (stale()) return null;
+      const v = V.map(x => [Math.abs(x[0] - dur / 1000), x[1]]).sort((a, b) => a[0] - b[0])[0];
+      if (v && v[0] <= 2.5) return { k, t: v[1] };
+    } catch(e) { fehler = e; if (!/nicht gefunden/.test(e.message || "")) break; }
+  }
+  throw fehler || new Error("Kein passender Song gefunden – bitte nochmal versuchen oder mehr Kategorien wählen.");
+}
+// Eine Runde abspielen bis zur Stille. Ergebnis: { k, t, t0 } – t0 = Uhrzeit (dieses Handy), zu der der Song bei 0:00 war. null = abgebrochen.
+async function einsRun(deck, stale, onIntro){
+  for (let versuch = 0; versuch < 4; versuch++) {
+    if (exNow) await einsHalt();                            // alter Song läuft nach der Auflösung noch
+    const s = await einsSong(deck, stale); if (!s || stale()) return null;
+    const ok = await exPlay(s.k, { pos: 0 });
+    if (stale()) { if (ok) einsHalt(); return null; }
+    if (!ok) return null;                                   // Meldung steht schon in #exMsg
+    let t0 = Date.now(); await onIntro?.(s);
+    const stand = async () => { const a = Date.now(), pl = await sp.api("/me/player").catch(() => null), b = Date.now(); return pl?.progress_ms == null ? null : { an: !!pl.is_playing, p: pl.progress_ms, b, m: (a + b) / 2 }; };
+    await sleep(1300); if (stale()) return null;
+    let m = await stand(); if (stale()) return null;
+    if (m && !m.an) { await sleep(900); m = await stand(); if (stale()) return null; }
+    if (m && !m.an) throw new Error("Spotify spielt den Song nicht ab. Bitte nochmal versuchen.");
+    if (m?.an && Math.abs(m.m - m.p - t0) < 4000) t0 = m.m - m.p;
+    const stille = 4 + Math.random() * 8, aus = Math.max(3, s.t - stille);     // 4–12 s Stille bis zum Gesang, mind. 3 s Musik
+    await sleep(Math.max(0, t0 + aus * 1000 - Date.now())); if (stale()) return null;
+    await einsHalt(); let halt = Date.now(); if (stale()) return null;
+    await sleep(350); let z = await stand(); if (stale()) return null;
+    if (z?.an) { await einsHalt(); halt = Date.now(); await sleep(350); z = await stand(); if (stale()) return null; }   // Pause kam nicht an → nochmal
+    if (z?.an) throw new Error("Spotify lässt sich gerade nicht anhalten. Bitte nochmal versuchen.");
+    if (z && Math.abs(halt - z.p - t0) < 3000) t0 = halt - z.p;                 // pausiert ist die Position genau
+    if (Date.now() < t0 + s.t * 1000 - 1500) return { ...s, t0 };               // sonst war der Gesang (fast) schon zu hören → anderer Song
+  }
+  throw new Error("Spotify reagiert gerade zu langsam. Bitte nochmal versuchen.");
+}
+// Auflösung: ab 3 Sekunden vor dem Gesang weiterspielen, damit man den Einsatz hört
+const einsZeigen = (k, t) => exPlay(k, { pos: Math.max(0, Math.round((t - 3) * 1000)) });
+const einsKopf = (still, txt) => `<div class="einsBox ${still ? "still" : ""}"><div class="einsW">${"<i></i>".repeat(9)}</div><b>${still ? "Stille – zähl weiter!" : "Das Intro läuft …"}</b><div class="small">${txt}</div></div>`;
+const einsBtn = (an, id = "einsJetzt") => `<button class="btn einsJ" id="${id}" ${an ? "" : "disabled"}>${an ? "Jetzt!" : "Gleich …"}</button>`;
+// Zeigt auf einer Linie, wer wie weit daneben lag (Mitte = Gesang). L: [{ n, c, d }]
+function einsLinie(L){
+  const M = Math.max(3, ...L.filter(x => x.d != null).map(x => Math.abs(x.d)));
+  return `<div class="einsL"><em></em>${L.filter(x => x.d != null).map(x => `<i style="left:${50 + x.d / M * 46}%;background:${x.c}"></i>`).join("")}</div><div class="einsLt"><span>zu früh</span><span>Gesang</span><span>zu spät</span></div>`;
+}
+// ---------- Einsatz! an einem Handy: reihum, jeder hat seine eigenen Songs ----------
+function exEinsatz(box){
+  const P = ex.players, multi = P.length > 1, me = P[ex.turn];
+  if (["load", "intro", "still"].includes(ex.phase) && ex._tok !== einsTok) ex.phase = "start";   // App wurde neu geladen
+  let h = exTop(`Song ${ex.round} von ${ex.R}${multi ? "" : ` · ${me.p} Punkte`}`) + (multi ? exScore() : "");
+  if (ex.phase === "start") h += `<div class="panel" style="text-align:center"><b>${multi ? exName(ex.turn) + " ist dran" : "Bereit?"}</b><div class="small" style="margin-top:6px">Das Intro läuft, dann wird es still. Tippe, wenn der Gesang einsetzen müsste.</div></div><div id="exMsg"></div><button class="btn" id="einsGo">${IC_PLAY} Song starten</button>`;
+  else if (ex.phase === "load") h += exHid("Song lädt …", "Gleich geht das Intro los") + `<div id="exMsg"></div>`;
+  else if (ex.phase !== "rev") h += einsKopf(ex.phase === "still", ex.phase === "still" ? "Tippe, wenn der Gesang einsetzen müsste" : "Gleich wird es still – das ist kein Hinweis") + `<div id="exMsg"></div>` + einsBtn(ex.phase === "still");
+  else { const r = ex.res, letzter = ex.round >= ex.R && ex.turn === P.length - 1;
+    h += `<div class="zsRes ${r.pts ? "ok" : "no"}"><div class="zsV">${multi ? esc(me.n) + ": " : ""}${einsTxt(r.d)}${r.pts ? ` – +${r.pts}` : ""}</div>${exCard(ex.song.k)}</div>` + einsLinie([{ d: r.d, c: EX_COL[ex.turn % 6] }])
+      + `<div class="small" style="text-align:center">Der Gesang beginnt nach ${einsS(ex.song.t)}</div><div id="exMsg"></div><button class="btn" id="einsNext">${letzter ? "Ergebnis" : multi ? `Weiter – ${esc(P[(ex.turn + 1) % P.length].n)} ist dran` : "Nächster Song →"}</button>`; }
+  box.innerHTML = h; rsCovers(box);
+  $("#exBack").onclick = () => { einsTok++; clearTimeout(ex._zu); if (ex.phase !== "rev") ex.phase = "start"; exStop(); ex.view = "setup"; exSave(); show("setup"); };
+  const fertig = d => { if (ex.phase !== "still") return; clearTimeout(ex._zu); const pts = d == null ? 0 : EINS_PTS(d); ex.res = { d, pts }; me.p += pts; ex.phase = "rev"; exSave(); const s = ex.song; exEinsatz(box); einsZeigen(s.k, s.t); };
+  $("#einsJetzt")?.addEventListener("pointerdown", () => { if (ex.phase === "still") fertig(Math.round((Date.now() - ex.song.t0) / 100 - ex.song.t * 10) / 10); });
+  $("#einsGo")?.addEventListener("click", async () => {
+    const tok = ++einsTok, id = ex.id, stale = () => tok !== einsTok || ex?.id !== id;
+    const setze = p => { ex.phase = p; ex._tok = tok; exSave(); exEinsatz(box); };
+    if (ex.deck.length < 15) ex.deck = exShuf(einsPool(ex.cats)).slice(0, 300);
+    setze("load");
+    try {
+      const s = await einsRun(ex.deck, stale, () => setze("intro")); if (stale()) return;
+      if (!s) { const m = $("#exMsg"); setze("start"); if (m) $("#exMsg").replaceWith(m); return; }
+      ex.song = s; setze("still");
+      ex._zu = setTimeout(() => { if (!stale()) fertig(null); }, Math.max(0, s.t0 + (s.t + EINS_ZEIT) * 1000 - Date.now()));
+    } catch(e) { if (stale()) return; setze("start"); $("#exMsg").innerHTML = `<div class="msg warn">${esc(e.message)}</div>`; }
+  });
+  $("#einsNext")?.addEventListener("click", () => {
+    if (ex.turn === P.length - 1) { if (ex.round >= ex.R) return exFinish(); ex.round++; }
+    exNextTurn(); ex.phase = "start"; exSave(); exEinsatz(box); window.scrollTo(0, 0); if (!multi) $("#einsGo")?.click(); });
 }
 function exMemo(box){
   const P = ex.players, multi = P.length > 1;
@@ -4765,7 +4879,7 @@ function blConnect(){
 function blClose(){ try { bl.es?.close(); } catch(_) {} bl.es = null; }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && bl.code && curView === "extra" && blOnline() && (!bl.es || bl.es.readyState === 2)) blConnect(); });
 const blMe = () => bl.st?.players?.[blPid()];
-const OL_GAMES = ["blitz", "zon", "pj", "spr", "pok", "djo", "memo2", "duel", "wun", "tvq"];
+const OL_GAMES = ["blitz", "zon", "pj", "spr", "pok", "djo", "memo2", "duel", "wun", "tvq", "eio"];
 const blOnline = () => OL_GAMES.includes(ex?.game);
 // Nur Tipps dieser Runde von Leuten, die noch im Raum sind
 const blGuesses = st => Object.fromEntries(Object.entries(st?.guess || {}).filter(([id, x]) => x && x.r === st.round && st.players?.[id]));
@@ -4852,6 +4966,7 @@ function blBack(){ $("#exBack").onclick = () => {
 // Start: eröffnen oder beitreten
 function blStart(box){
   const D = EX_DEF[ex.game] || EX_DEF.blitz, o = { cats: ["global", "dehits"], ...store.get("exOpt", {}) }, OV = store.get("olOpt:" + ex.game, D.opt?.def ?? 10), name = store.get("blitzName", "");
+  if (ex.fromMix && ex.cats?.length) o.cats = ex.cats;   // Auswahl kommt aus dem Mix – die gespeicherte ist da schon für den nächsten Raum geleert
   const groups = [["Main", KATEGORIEN.filter(c => effTyp(c.id) === "main")], ["Support", KATEGORIEN.filter(c => effTyp(c.id) === "support")], ["Künstler", KATEGORIEN.filter(c => c.typ === "kuenstler")]];
   box.innerHTML = exTop(D.sub) + `<p class="sub" style="margin-top:4px"><b>${D.info[0]}</b> ${D.info[1]}</p>
     <div class="panel"><b>Dein Name</b><input type="text" id="blName" value="${esc(name)}" placeholder="Name" maxlength="16" style="margin-top:6px"></div>
@@ -4877,6 +4992,7 @@ function blStart(box){
     if (!n) return $("#exMsg").innerHTML = `<div class="msg warn">Bitte erst deinen Namen eintragen.</div>`;
     if (!sp.tok()) return $("#exMsg").innerHTML = `<div class="msg warn">Wer eröffnet, spielt die Musik – bitte erst unter „Spiel“ bei Spotify anmelden. Alle anderen können ohne Spotify beitreten.</div>`;
     if (!["tvq", "wun"].includes(ex.game) && zsPool(o.cats).filter(s => !offPlay(s)).length < 30) return $("#exMsg").innerHTML = `<div class="msg warn">Zu wenige Songs – wähle mehr Kategorien.</div>`;
+    if (ex.game === "eio" && einsPool(o.cats).length < EINS_MIN) return $("#exMsg").innerHTML = EINS_WENIG;
     const code = Array.from(crypto.getRandomValues(new Uint8Array(5)), x => BL_ABC[x % BL_ABC.length]).join("");
     try { await fb(code, "PUT", { game: ex.game, host: blPid(), ts: SVT, phase: "lobby", round: 0, cfg: { v: OV, rounds: OV, hand: OV, ...(ex.sets ? { sets: ex.sets } : {}) }, players: { [blPid()]: { n, pts: 0, j: SVT } } });
       // Vorher selbst eröffneten Raum aufräumen (nur wenn wir dort noch Host sind)
@@ -5366,7 +5482,54 @@ const TVQ = {
       if (right) TVQ.reveal(st, P, right[0]); else if (Object.keys(ans).length >= P.length) TVQ.reveal(st, P, null); }
   },
 };
-const OL = { pj: PJ, spr: SPR, pok: POK, djo: DJO, memo2: MEMO, duel: DUEL, wun: WUN, tvq: TVQ };
+// ---------- Einsatz! online: alle tippen gleichzeitig, wann der Gesang einsetzt ----------
+// Die Einsatzzeit kennt bis zur Auflösung nur der Host. Gerechnet wird mit Server-Zeitstempeln, damit Handy-Uhren egal sind.
+const EIO = {
+  async start(){ const h = olHost(); h.deck = exShuf(einsPool(ex.cats || [])).slice(0, 300); olSave(); await EIO.round(1); },
+  async round(r){
+    const h = olHost(), tok = ++einsTok, code = bl.code, g = olG(), stale = () => tok !== einsTok || bl.code !== code || olG() !== g;
+    const warn = t => { const m = $("#exMsg"); if (m && !stale()) m.innerHTML = `<div class="msg warn">${esc(t)}</div>`; };
+    try {
+      if (!h.deck || h.deck.length < 15) h.deck = exShuf(einsPool(ex.cats || [])).slice(0, 300);
+      await olPatch({ phase: "load", round: r, start: null, ans: null, rev: null });
+      const s = await einsRun(h.deck, stale, () => olPatch({ phase: "intro" })); if (stale() || !s) return;
+      h.song = s.k; h.t = s.t; h.off = Math.round(s.t0 + s.t * 1000 - Date.now()); h.ende = Date.now() + h.off; olSave();   // off: ms vom Start-Zeitstempel bis zum Gesang
+      await olPatch({ phase: "still", start: SVT });
+    } catch(e) { warn(e.message); }
+  },
+  async reveal(st, P){ const h = olHost(); if (st.phase !== "still" || !h.song || !olOnce("eio" + st.round)) return; clearTimeout(bl.eioT);
+    const ans = olIn(st, "ans"), res = {}, up = {};
+    for (const p of P) { const a = ans[p.id]; res[p.id] = { d: a ? Math.round(((a.t || 0) - (st.start || 0) - h.off) / 100) / 10 : null, pts: 0 }; }
+    const best = Math.min(...Object.values(res).filter(x => x.d != null).map(x => Math.abs(x.d)));
+    for (const [id, x] of Object.entries(res)) { if (x.d == null) continue; const d = Math.abs(x.d); x.pts = (d === best ? 2 : 0) + (d <= .5 ? 1 : 0); if (x.pts) up[`players/${id}/pts`] = (st.players[id].pts || 0) + x.pts; }
+    await olPatch({ ...up, phase: "reveal", rev: { k: h.song, t: h.t, res } }); einsZeigen(h.song, h.t); },
+  render(box, st, P, host){
+    const R = st.cfg?.v || 8, ans = olIn(st, "ans"), n = Object.keys(ans).length, me = blPid(), mine = ans[me], rv = st.rev || {}, still = st.phase === "still";
+    let h = exTop(st.phase === "end" ? "Spiel vorbei" : `Song ${st.round} von ${R}`) + olScore(P, st);
+    if (st.phase === "load") h += exHid("Song lädt …", "Gleich geht das Intro los") + `<div id="exMsg"></div>`;
+    else if (st.phase === "intro" || still) h += einsKopf(still, mine ? `Getippt! Warte auf die anderen (${n}/${P.length})` : still ? "Tippe, wenn der Gesang einsetzen müsste" : "Gleich wird es still – das ist kein Hinweis")
+      + `<div id="exMsg"></div>` + (mine ? "" : einsBtn(still, "eioJetzt"));
+    else if (st.phase === "reveal" && rv.k) { const S = rv.res || {}, my = S[me], rang = [...P].sort((a, b) => Math.abs(S[a.id]?.d ?? 999) - Math.abs(S[b.id]?.d ?? 999));
+      h += `<div class="zsRes ${my?.pts ? "ok" : "no"}"><div class="zsV">${my ? `Du: ${einsTxt(my.d)}${my.pts ? ` – +${my.pts}` : ""}` : "Aufgelöst"}</div>${exCard(rv.k)}</div>`
+        + einsLinie(P.map(p => ({ d: S[p.id]?.d, c: olCol(P, p.id) })))
+        + `<div class="panel">${rang.map(p => `<div class="row" style="padding:4px 0"><span>${olTag(P, st, p.id)}</span><span class="small">${einsTxt(S[p.id]?.d)}${S[p.id]?.pts ? ` · <b style="color:#9be15d">+${S[p.id].pts}</b>` : ""}</span></div>`).join("")}</div>
+        <div class="small" style="text-align:center;margin-bottom:8px">Der Gesang beginnt nach ${einsS(rv.t || 0)}</div><div id="exMsg"></div>`
+        + olReadyBtn(st, P, host, st.round >= R || olGone(P, R - st.round, 3) ? "Ergebnis" : "Nächster Song →"); }
+    else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte");
+    if (host && ["load", "intro", "still"].includes(st.phase)) h += `<button class="btn sec small" id="eioSkip">Anderer Song</button>`;
+    // Neuzeichnen löscht #exMsg – eine Meldung derselben Phase bleibt stehen
+    const alt = bl.eioP === st.phase + st.round ? $("#exMsg")?.innerHTML : ""; bl.eioP = st.phase + st.round;
+    box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { ans: null, rev: null, start: null });
+    if (alt && $("#exMsg")) { $("#exMsg").innerHTML = alt; $("#exWake")?.addEventListener("click", () => openSpotify(() => EIO.round(st.round))); }
+    $("#eioJetzt")?.addEventListener("pointerdown", e => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; b.textContent = "Getippt!"; olPut(`ans/${me}`, { t: SVT, r: st.round }); });
+    $("#eioSkip")?.addEventListener("click", () => { clearTimeout(bl.eioT); einsHalt(); EIO.round(st.round); });
+    olReadyBind(st, P, host, () => { const g = st.round < R && olGone(P, R - st.round, 3); st.round >= R || g ? olPatch(g ? olEarly(g, st.round, R) : { phase: "end" }) : EIO.round(st.round + 1); }, "eio");
+    clearTimeout(bl.eioT);
+    if (host && still) { if (n >= P.length) EIO.reveal(st, P);
+      else bl.eioT = setTimeout(() => { if (bl.st?.phase === "still" && bl.st.round === st.round) EIO.reveal(bl.st, blPlayers()); }, Math.max(0, (olHost().ende || 0) + EINS_ZEIT * 1000 - Date.now())); }
+  },
+};
+const OL = { pj: PJ, spr: SPR, pok: POK, djo: DJO, memo2: MEMO, duel: DUEL, wun: WUN, tvq: TVQ, eio: EIO };
 
 // Daten-Bereich (Prüfungen, Abgleich, Import) nur auf freigeschalteten Geräten: 7× auf die Versionsnummer tippen.
 const isAdmin = () => store.get("admin", false);
