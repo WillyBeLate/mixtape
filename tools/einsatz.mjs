@@ -20,35 +20,7 @@ const spielbar = s => { const k = key(s), mb = ctx.MB[k];
 const songs = ctx.S.filter(spielbar);
 console.log("spielbare Songs:", songs.length);
 
-// ---------- Spotify: Länge der Aufnahme ----------
-let tok = null;
-const r0 = await fetch("https://accounts.spotify.com/api/token", { method: "POST",
-  headers: { Authorization: "Basic " + Buffer.from(process.env.SPOTIFY_CLIENT_ID + ":" + process.env.SPOTIFY_CLIENT_SECRET).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" },
-  body: "grant_type=client_credentials" });
-tok = (await r0.json()).access_token;
-async function sp(p){
-  for (let k = 0; k < 6; k++) {
-    const r = await fetch("https://api.spotify.com/v1" + p, { headers: { Authorization: "Bearer " + tok } });
-    if (r.status === 429) { const ra = +(r.headers.get("retry-after") || 30); if (ra > 600) throw new Error("Spotify-Sperre " + ra + "s"); await sleep((ra + 1) * 1000); continue; }
-    if (r.status >= 500) { await sleep(4000 * (k + 1)); continue; }
-    return r.ok ? r.json() : { fehler: r.status };
-  }
-  return { fehler: "timeout" };
-}
-const dauer = {};           // Spotify-ID → Sekunden
-const ids = [...new Set(songs.map(sid))];
-let batchOk = true;
-for (let i = 0; i < ids.length && batchOk; i += 50) {
-  const j = await sp("/tracks?ids=" + ids.slice(i, i + 50).join(","));
-  if (j.fehler) { console.log("Sammelabfrage nicht erlaubt (" + j.fehler + ") – frage einzeln"); batchOk = false; break; }
-  for (const t of j.tracks || []) if (t) dauer[t.id] = t.duration_ms / 1000;
-}
-if (!batchOk) for (const id of ids) {
-  if (Date.now() > T0 + 20 * 60e3) break;
-  if (dauer[id]) continue; const t = await sp("/tracks/" + id); if (t.duration_ms) dauer[id] = t.duration_ms / 1000; await sleep(120);
-}
-console.log("Spotify-Längen:", Object.keys(dauer).length, "/", ids.length);
-
+// Spotify ist (Stand 22.12.) gesperrt → ohne Spotify-Länge: alle Versionen mit Länge speichern, die App wählt beim Abspielen die passende.
 // ---------- LRCLIB ----------
 const UA = { "User-Agent": "Mixtape-Musikquiz (github.com/WillyBeLate/mixtape)" };
 const ersteZeile = lrc => { for (const l of (lrc || "").split("\n")) { const m = l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/); if (m && m[3].trim()) return { t: +m[1] * 60 + +m[2], z: m[3].trim().slice(0, 40) }; } return null; };
@@ -62,36 +34,42 @@ async function lr(u){
   }
   return null;
 }
-async function finde(s, d){
+// Alle zeitgesteuerten Versionen sammeln, nach Länge gruppiert (±2 s): [[Länge, Einsatz, Anzahl Einträge], …]
+async function finde(s){
   const q = (t, a) => "track_name=" + encodeURIComponent(t) + "&artist_name=" + encodeURIComponent(a);
-  const ok = x => x && !x.instrumental && x.syncedLyrics && Math.abs(x.duration - d) <= 2;
+  const alle = [];
   for (const [t, a] of [[s[0], s[1]], [ohneKlammer(s[0]), hauptInterpret(s[1])]]) {
-    const g = await lr("get?" + q(t, a) + "&duration=" + Math.round(d)); if (ok(g)) return g;
+    const l = await lr("search?" + q(t, a)); if (Array.isArray(l)) alle.push(...l);
+    if (alle.some(x => x.syncedLyrics)) break;
   }
-  const l = await lr("search?" + q(ohneKlammer(s[0]), hauptInterpret(s[1])));
-  return (Array.isArray(l) ? l : []).filter(ok).sort((x, y) => Math.abs(x.duration - d) - Math.abs(y.duration - d))[0] || null;
+  const gr = [];
+  for (const x of alle) { if (x.instrumental || !x.syncedLyrics) continue; const e = ersteZeile(x.syncedLyrics); if (!e) continue;
+    const g = gr.find(g => Math.abs(g[0] - x.duration) <= 2); if (g) { g[2]++; g[3].push(e.t); } else gr.push([Math.round(x.duration), 0, 1, [e.t]]); }
+  // Einsatz je Länge = Median der Einträge; Ausreißer zwischen Einträgen (> 1,5 s) merken
+  return gr.map(g => { const t = g[3].sort((a, b) => a - b), m = t[t.length >> 1]; return [g[0], Math.round(m * 10) / 10, g[2], Math.round((t[t.length - 1] - t[0]) * 10) / 10]; })
+    .sort((a, b) => b[2] - a[2]).slice(0, 5);
 }
-const erg = {}; let n = 0, ohneDauer = 0;
+const erg = {}; let n = 0;
 const queue = songs.slice();
 async function worker(){
   while (queue.length && Date.now() < deadline) {
-    const s = queue.shift(), d = dauer[sid(s)]; n++;
-    if (!d) { ohneDauer++; continue; }
-    const x = await finde(s, d); const e = x && ersteZeile(x.syncedLyrics);
-    erg[key(s)] = e ? { t: Math.round(e.t * 10) / 10, d: Math.round(d), z: e.z } : { t: null, d: Math.round(d) };
+    const s = queue.shift(); n++;
+    erg[key(s)] = await finde(s);
     if (n % 250 === 0) console.log(n, "/", songs.length);
   }
 }
 await Promise.all([1, 2, 3, 4].map(worker));
 
-// ---------- Bericht ----------
-const v = Object.values(erg), mit = v.filter(x => x.t != null);
+// ---------- Bericht ---------- (gezählt wird die häufigste Version je Song)
+const v = Object.values(erg), mit = v.filter(x => x.length).map(x => ({ t: x[0][1], n: x[0][2], spr: x[0][3] }));
 const ab = s => mit.filter(x => x.t >= s).length;
+const sicher = mit.filter(x => x.n >= 2 && x.spr <= 1.5).length;
 const bericht = [
   "Einsatzzeiten-Prüfung " + new Date().toISOString().slice(0, 16).replace("T", " ") + " (" + Math.round((Date.now() - T0) / 60e3) + " Min.)",
-  "spielbare Songs: " + songs.length + " | abgefragt: " + v.length + " | ohne Spotify-Länge: " + ohneDauer + " | nicht geschafft (Zeit): " + queue.length,
-  "mit Einsatzzeit (passende Version, zeitgesteuerter Text): " + mit.length + " (" + Math.round(100 * mit.length / Math.max(1, v.length)) + " %)",
+  "spielbare Songs: " + songs.length + " | abgefragt: " + v.length + " | nicht geschafft (Zeit): " + queue.length,
+  "mit Einsatzzeit: " + mit.length + " (" + Math.round(100 * mit.length / Math.max(1, v.length)) + " %) | davon von ≥ 2 Einträgen bestätigt (±1,5 s): " + sicher,
   "Gesang ab ≥ 5 s: " + ab(5) + " | ≥ 8 s: " + ab(8) + " | ≥ 12 s: " + ab(12) + " | ≥ 20 s: " + ab(20) + " | ≥ 30 s: " + ab(30),
+  "bestätigt und ≥ 8 s: " + mit.filter(x => x.n >= 2 && x.spr <= 1.5 && x.t >= 8).length,
 ];
 console.log(bericht.join("\n"));
 fs.writeFileSync(path.join(ROOT, "tools/einsatz.json"), JSON.stringify(erg, null, 0).replace(/\},"/g, '},\n"'));
