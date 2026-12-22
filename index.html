@@ -14,12 +14,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.33.1"></script>
-<script src="regeln.js?v=0.33.1"></script>
-<script src="changelog.js?v=0.33.1"></script>
-<script src="geprueft.js?v=0.33.1"></script>
-<script src="ids.js?v=0.33.1"></script>
-<script src="einsatz.js?v=0.33.1"></script>
+<script src="daten.js?v=0.33.2"></script>
+<script src="regeln.js?v=0.33.2"></script>
+<script src="changelog.js?v=0.33.2"></script>
+<script src="geprueft.js?v=0.33.2"></script>
+<script src="ids.js?v=0.33.2"></script>
+<script src="einsatz.js?v=0.33.2"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -859,7 +859,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.33.1";
+const APP_VERSION = "0.33.2";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -4645,6 +4645,12 @@ async function einsRun(deck, stale, onIntro){
   }
   throw new Error("Gerade kein passender Song gefunden. Bitte nochmal versuchen.");
 }
+// „Jetzt!“ zählt schon beim Berühren. Beim Loslassen liegt dort bereits ein anderer Knopf („Nächster Song“) – dieser Klick wird verschluckt.
+function einsKlickWeg(){
+  const weg = e => { e.preventDefault(); e.stopImmediatePropagation(); }, los = () => setTimeout(() => document.removeEventListener("click", weg, true), 500);
+  document.addEventListener("click", weg, true);
+  document.addEventListener("pointerup", los, { once: true, capture: true }); document.addEventListener("pointercancel", los, { once: true, capture: true });
+}
 // Auflösung: ab 3 Sekunden vor dem Gesang weiterspielen, damit man den Einsatz hört
 const einsZeigen = (k, t) => exPlay(k, { pos: Math.max(0, Math.round((t - 3) * 1000)) });
 const einsKopf = (still, txt) => `<div class="einsBox ${still ? "still" : ""}"><div class="einsW">${"<i></i>".repeat(9)}</div><b>${still ? "Stille – zähl weiter!" : "Das Intro läuft …"}</b><div class="small">${txt}</div></div>`;
@@ -4668,7 +4674,7 @@ function exEinsatz(box){
   box.innerHTML = h; rsCovers(box);
   $("#exBack").onclick = () => { einsTok++; clearTimeout(ex._zu); if (ex.phase !== "rev") ex.phase = "start"; exStop(); ex.view = "setup"; exSave(); show("setup"); };
   const fertig = d => { if (ex.phase !== "still") return; clearTimeout(ex._zu); const pts = d == null ? 0 : EINS_PTS(d); ex.res = { d, pts }; me.p += pts; ex.phase = "rev"; exSave(); const s = ex.song; exEinsatz(box); einsZeigen(s.k, s.t); };
-  $("#einsJetzt")?.addEventListener("pointerdown", () => { if (ex.phase === "still") fertig(Math.round((Date.now() - ex.song.t0) / 100 - ex.song.t * 10) / 10); });
+  $("#einsJetzt")?.addEventListener("pointerdown", () => { if (ex.phase !== "still") return; einsKlickWeg(); fertig(Math.round((Date.now() - ex.song.t0) / 100 - ex.song.t * 10) / 10); });
   $("#einsGo")?.addEventListener("click", async () => {
     const tok = ++einsTok, id = ex.id, stale = () => tok !== einsTok || ex?.id !== id;
     const setze = p => { ex.phase = p; ex._tok = tok; exSave(); exEinsatz(box); };
@@ -5515,7 +5521,7 @@ const EIO = {
     const alt = bl.eioP === st.phase + st.round ? $("#exMsg")?.innerHTML : ""; bl.eioP = st.phase + st.round;
     box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { ans: null, rev: null, start: null });
     if (alt && $("#exMsg")) { $("#exMsg").innerHTML = alt; $("#exWake")?.addEventListener("click", () => openSpotify(() => EIO.round(st.round))); }
-    $("#eioJetzt")?.addEventListener("pointerdown", e => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; b.textContent = "Getippt!"; olPut(`ans/${me}`, { t: SVT, r: st.round }); });
+    $("#eioJetzt")?.addEventListener("pointerdown", e => { const b = e.currentTarget; if (b.disabled) return; einsKlickWeg(); b.disabled = true; b.textContent = "Getippt!"; olPut(`ans/${me}`, { t: SVT, r: st.round }); });
     $("#eioSkip")?.addEventListener("click", () => { clearTimeout(bl.eioT); einsHalt(); EIO.round(st.round); });
     olReadyBind(st, P, host, () => { const g = st.round < R && olGone(P, R - st.round, 3); st.round >= R || g ? olPatch(g ? olEarly(g, st.round, R) : { phase: "end" }) : EIO.round(st.round + 1); }, "eio");
     clearTimeout(bl.eioT);

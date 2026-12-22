@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.33.2", d: "2026-12-22", e: [
+    ["fix", "„Einsatz!“: Die Auflösung bleibt jetzt stehen, bis ihr weiterdrückt – vorher löste der Tipp auf „Jetzt!“ gleich auch „Nächster Song“ aus"]
+  ] },
   { v: "0.33.1", d: "2026-12-22", e: [
     ["fix", "„Einsatz!“ läuft jetzt auch, wenn das Spotify-Kontingent aufgebraucht ist, und verbraucht selbst keins mehr"]
   ] },
