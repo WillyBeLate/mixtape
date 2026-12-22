@@ -1,6 +1,6 @@
 // Einmalige Prüfung für einen möglichen Modus „Einsatz“: Wann setzt bei jedem spielbaren Song der Gesang ein?
 // Quelle: LRCLIB (freie, zeitgesteuerte Liedtexte). Damit die Version passt, wird mit der Länge der Spotify-Aufnahme gesucht.
-// Ergebnis: tools/einsatz.json (pro Song) und tools/einsatz-bericht.txt (Zusammenfassung).
+// Ergebnis: tools/einsatz2.json (pro Song) und tools/einsatz-bericht.txt (Zusammenfassung).
 import fs from "fs"; import vm from "vm"; import path from "path";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -34,7 +34,8 @@ async function lr(u){
   }
   return null;
 }
-// Alle zeitgesteuerten Versionen sammeln, nach Länge gruppiert (±2 s): [[Länge, Einsatz, Anzahl Einträge], …]
+// Alle UNTERSCHIEDLICHEN Einsatzzeiten sammeln: [[Einsatz, Länge der Aufnahme, Anzahl Einträge], …]
+// Viele LRCLIB-Einträge sind Kopien derselben Datei – die zählen nur einmal, sonst sieht eine einzelne Quelle wie viele aus.
 async function finde(s){
   const q = (t, a) => "track_name=" + encodeURIComponent(t) + "&artist_name=" + encodeURIComponent(a);
   const alle = [];
@@ -42,15 +43,15 @@ async function finde(s){
     const l = await lr("search?" + q(t, a)); if (Array.isArray(l)) alle.push(...l);
     if (alle.some(x => x.syncedLyrics)) break;
   }
-  const gr = [];
+  const M = new Map();
   for (const x of alle) { if (x.instrumental || !x.syncedLyrics) continue; const e = ersteZeile(x.syncedLyrics); if (!e) continue;
-    const g = gr.find(g => Math.abs(g[0] - x.duration) <= 2); if (g) { g[2]++; g[3].push(e.t); } else gr.push([Math.round(x.duration), 0, 1, [e.t]]); }
-  // Einsatz je Länge = Median der Einträge; Ausreißer zwischen Einträgen (> 1,5 s) merken
-  return gr.map(g => { const t = g[3].sort((a, b) => a - b), m = t[t.length >> 1]; return [g[0], Math.round(m * 10) / 10, g[2], Math.round((t[t.length - 1] - t[0]) * 10) / 10]; })
-    .sort((a, b) => b[2] - a[2]).slice(0, 5);
+    const k = e.t.toFixed(2), m = M.get(k); if (m) m[2]++; else M.set(k, [e.t, Math.round(x.duration), 1]); }
+  return [...M.values()].sort((a, b) => b[2] - a[2]).slice(0, 14);
 }
 const erg = {}; let n = 0;
-const queue = songs.slice();
+// Songs, bei denen der Gesang laut letzter Prüfung sofort beginnt, braucht der Modus nicht
+let alt = {}; try { alt = JSON.parse(rd("tools/einsatz.json")); } catch {}
+const queue = songs.filter(s => { const v = alt[key(s)]; return !v || v.some(x => x[1] >= 7); });
 async function worker(){
   while (queue.length && Date.now() < deadline) {
     const s = queue.shift(); n++;
@@ -60,17 +61,12 @@ async function worker(){
 }
 await Promise.all([1, 2, 3, 4].map(worker));
 
-// ---------- Bericht ---------- (gezählt wird die häufigste Version je Song)
-const v = Object.values(erg), mit = v.filter(x => x.length).map(x => ({ t: x[0][1], n: x[0][2], spr: x[0][3] }));
-const ab = s => mit.filter(x => x.t >= s).length;
-const sicher = mit.filter(x => x.n >= 2 && x.spr <= 1.5).length;
-const bericht = [
+// ---------- Bericht ----------
+const v = Object.values(erg), bericht = [
   "Einsatzzeiten-Prüfung " + new Date().toISOString().slice(0, 16).replace("T", " ") + " (" + Math.round((Date.now() - T0) / 60e3) + " Min.)",
-  "spielbare Songs: " + songs.length + " | abgefragt: " + v.length + " | nicht geschafft (Zeit): " + queue.length,
-  "mit Einsatzzeit: " + mit.length + " (" + Math.round(100 * mit.length / Math.max(1, v.length)) + " %) | davon von ≥ 2 Einträgen bestätigt (±1,5 s): " + sicher,
-  "Gesang ab ≥ 5 s: " + ab(5) + " | ≥ 8 s: " + ab(8) + " | ≥ 12 s: " + ab(12) + " | ≥ 20 s: " + ab(20) + " | ≥ 30 s: " + ab(30),
-  "bestätigt und ≥ 8 s: " + mit.filter(x => x.n >= 2 && x.spr <= 1.5 && x.t >= 8).length,
+  "abgefragt: " + v.length + " | nicht geschafft (Zeit): " + queue.length + " | mit Einsatzzeit: " + v.filter(x => x.length).length,
+  "unabhängige Zeiten je Song: " + [1, 2, 3, 4, 5].map(n => "≥ " + n + ": " + v.filter(x => x.length >= n).length).join(" | "),
 ];
 console.log(bericht.join("\n"));
-fs.writeFileSync(path.join(ROOT, "tools/einsatz.json"), JSON.stringify(erg, null, 0).replace(/\},"/g, '},\n"'));
+fs.writeFileSync(path.join(ROOT, "tools/einsatz2.json"), JSON.stringify(erg, null, 0).replace(/\},"/g, '},\n"'));
 fs.writeFileSync(path.join(ROOT, "tools/einsatz-bericht.txt"), bericht.join("\n") + "\n");
