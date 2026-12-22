@@ -4,6 +4,10 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.33.4", d: "2026-12-22", e: [
+    ["fix", "„Einsatz!“: Nach dem Tipp läuft der Song wirklich ab deiner Stelle weiter statt von vorn, die Zeit wird genauer gemessen, und der blaue Strich startet erst mit der Musik"],
+    ["neu", "Rückfrage beim Verlassen: Wer in einer laufenden Runde oder Lobby auf einen anderen Reiter, „Zurück“ oder die Zurück-Taste des Handys tippt, wird erst gefragt"]
+  ] },
   { v: "0.33.3", d: "2026-12-22", e: [
     ["neu", "„Einsatz!“: Nach deinem Tipp läuft der Song genau ab dieser Stelle weiter – so hörst du, wie nah du dran warst. Ein Strich läuft auf der Linie mit. Online könnt ihr euch jeden Tipp anhören"],
     ["fix", "„Einsatz!“: Zwischen zwei Songs wird nicht mehr kurz ein falscher Song angespielt"]

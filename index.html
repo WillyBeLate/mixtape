@@ -14,12 +14,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.33.3"></script>
-<script src="regeln.js?v=0.33.3"></script>
-<script src="changelog.js?v=0.33.3"></script>
-<script src="geprueft.js?v=0.33.3"></script>
-<script src="ids.js?v=0.33.3"></script>
-<script src="einsatz.js?v=0.33.3"></script>
+<script src="daten.js?v=0.33.4"></script>
+<script src="regeln.js?v=0.33.4"></script>
+<script src="changelog.js?v=0.33.4"></script>
+<script src="geprueft.js?v=0.33.4"></script>
+<script src="ids.js?v=0.33.4"></script>
+<script src="einsatz.js?v=0.33.4"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -295,6 +295,7 @@
   .btn.einsJ{min-height:150px;font-size:34px;font-weight:900;touch-action:manipulation;user-select:none;-webkit-user-select:none}
   .einsL{position:relative;height:26px;margin:14px 6px 2px;border-radius:13px;background:linear-gradient(90deg,#ff5fa233,#9be15d66,#ff5fa233)}.einsL em{position:absolute;left:50%;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:#fff;border-radius:2px}
   .einsL i{position:absolute;top:5px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2px solid #fff;box-sizing:border-box}.einsL b{display:none;position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#3ee8ff;box-shadow:0 0 8px #3ee8ff}
+  .einsHf{margin:10px 4px;opacity:.75}.einsHf summary{cursor:pointer;margin-bottom:4px}
   .einsHb{display:flex;gap:8px;justify-content:center;margin:8px 0}.einsHb .btn{width:auto;margin:0}.einsAb{background:#ffffff1f;border:0;color:#fff;border-radius:50%;width:32px;height:32px;margin-left:6px;vertical-align:middle;cursor:pointer}.einsAb.on{background:#3ee8ff;color:#1b1040}
   .einsLt{display:flex;justify-content:space-between;font-size:12px;opacity:.75;margin:0 6px 10px}
   .sprClock{text-align:center;margin:8px 0 12px}.sprNum{font-size:56px;font-weight:900;line-height:1;background:linear-gradient(90deg,#ffd23f,#ff5fa2);-webkit-background-clip:text;background-clip:text;color:transparent}.sprNum.low{background:none;color:#ff4d6d}.sprBar{height:10px;border-radius:99px;background:#ffffff1a;overflow:hidden;margin:8px 0 6px}.sprBar i{display:block;height:100%;background:linear-gradient(90deg,#9be15d,#ffd23f,#ff5fa2);transition:width .2s linear}
@@ -861,7 +862,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.33.3";
+const APP_VERSION = "0.33.4";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -3309,6 +3310,41 @@ function renderMixLine(){
 }
 $("#mixEye").addEventListener("click", () => { store.set("hideMix", !store.get("hideMix", false)); renderMixLine(); });
 
+// ---------- Rückfrage beim Verlassen eines laufenden Spiels (Reiter unten, Zurück-Pfeil, Hauptmenü, Zurück-Taste des Handys) ----------
+// "online" = im Raum (auch Warteraum) · "lokal" = Runde an diesem Handy · "" = kein laufendes Spiel auf dem Bildschirm
+function imSpiel(){
+  if (curView === "extra") { if (olActive()) return bl.st && bl.st.phase !== "end" ? "online" : ""; return ex && ex.view === "play" && !ex.done && !OL_GAMES.includes(ex.game) ? "lokal" : ""; }
+  if (curView === "zeitsprung") return zs && zs.view === "play" && !zs.done ? "lokal" : "";
+  if (curView === "rette") return rs && rs.view === "play" && !rs.done && !rsShow ? "lokal" : "";
+  return ["game", "play"].includes(curView) && state.running ? "lokal" : "";
+}
+let verlFrage = false;
+async function spielVerlassen(){   // true = verlassen (aufgeräumt), false = weiterspielen
+  if (verlFrage) return false; const art = imSpiel(); if (!art) return true;
+  verlFrage = true;
+  const lobby = bl.st?.phase === "lobby", host = art === "online" && blHost(), was = lobby ? "die Lobby" : "das Spiel";
+  const ja = await ask(art === "lokal" ? "Runde wirklich verlassen? Dein Spielstand bleibt gespeichert, du kannst später weiterspielen."
+    : host ? `Möchtest du ${was} wirklich verlassen? Du hast den Raum eröffnet – er wird dann für alle geschlossen.` : `Möchtest du ${was} wirklich verlassen? Du verlässt damit den Raum, die anderen können weiterspielen.`,
+    art === "lokal" ? "Runde verlassen" : lobby ? "Lobby verlassen" : "Spiel verlassen", "Weiterspielen");
+  verlFrage = false; if (!ja) return false;
+  if (art === "online" && olActive()) { const c = bl.code; fb(host ? c : `${c}/players/${blPid()}`, "DELETE").catch(() => {}); einsTok++; store.del("olHost"); store.del("zonHost"); blLeave(); ex.view = "setup"; exSave(); }
+  else if (curView === "extra" && ex?.view === "play") $("#exBack")?.onclick?.();
+  else if (curView === "zeitsprung") $("#zsBack")?.onclick?.();
+  else if (curView === "rette") $("#rsBack")?.onclick?.();
+  return true;
+}
+// Tipp auf einen Ausgang abfangen, bevor er wirkt
+document.addEventListener("click", e => {
+  const nav = e.target.closest?.(".nav button"), raus = nav || e.target.closest?.("#exBack, #zsBack, #rsBack, #backSetup, [data-home]");
+  if (!raus) return; const art = imSpiel(); if (!art) return;
+  const v = nav?.dataset.v; if (v === "spiel" && (art === "online" || ["game", "play"].includes(curView))) return;   // bleibt ohnehin im Spiel
+  e.preventDefault(); e.stopImmediatePropagation();
+  const kartenspiel = ["game", "play"].includes(curView);
+  spielVerlassen().then(ja => { if (!ja) return; if (kartenspiel) stopScanner(); if (v && v !== "spiel") show(v); else if (curView !== "rette" || v) show("setup"); });
+}, true);
+// Zurück-Taste/-Geste des Handys: Beim Spielen liegt ein Eintrag im Verlauf bereit, damit „Zurück“ nicht sofort hinausführt
+document.addEventListener("click", () => setTimeout(() => { if (imSpiel() && !history.state?.spiel) try { history.pushState({ spiel: 1 }, ""); } catch(_) {} }, 400));
+function spielZurueck(){ if (!verlFrage) spielVerlassen().then(ja => { if (ja) { stopScanner(); show("setup"); } }); }
 // Reiter „Spiel“: läuft eine Runde, geht's dorthin zurück – sonst zur Auswahl von Modus & Mix
 // Läuft ein Online-Raum, führt „Spiel“ immer zurück in den Raum
 const olActive = () => typeof bl !== "undefined" && !!bl.code && !!ex && OL_GAMES.includes(ex.game);
@@ -3375,7 +3411,7 @@ function goStep(n){
 }
 $("#toMixBtn").addEventListener("click", () => goStep(2));
 $("#stepBack").addEventListener("click", () => { if (stepPushed) history.back(); else goStep(1); });
-window.addEventListener("popstate", () => { stepPushed = false; if (setupStep === 2) goStep(1); });
+window.addEventListener("popstate", () => { if (imSpiel()) return spielZurueck(); stepPushed = false; if (setupStep === 2) goStep(1); });
 // Vollbild: versteckt die Statusleiste (Android zeigt dort sonst Titel/Interpret des Spotify-Songs)
 const fsWanted = () => store.get("fullscreen", true);
 function goFullscreen(){
@@ -4611,6 +4647,18 @@ const einsS = d => Math.abs(d).toFixed(1).replace(".", ",") + " s";
 const einsTxt = d => d == null ? "nicht getippt" : Math.abs(d) < .05 ? "auf den Punkt!" : `${einsS(d)} zu ${d < 0 ? "früh" : "spät"}`;
 const einsHalt = async () => { exNow = null; exMark(); await sp.api("/me/player/pause", { method: "PUT" }).catch(() => {}); };
 let einsTok = 0;   // laufende Runde – jede neue Runde (oder Verlassen) macht die alte ungültig
+// Stand des Players. Wichtig: Während ein Song läuft, ist die gemeldete Position ungenau (oft 0,5–1,5 s, manchmal mehrere Sekunden daneben
+// oder eingefroren). Nur im pausierten Zustand stimmt sie genau – deshalb wird ausschließlich pausiert gemessen und gesprungen.
+const einsStand = async () => { const a = Date.now(), pl = await sp.api("/me/player").catch(() => null), b = Date.now(); return pl?.progress_ms == null ? null : { an: !!pl.is_playing, p: +pl.progress_ms, b, m: (a + b) / 2, i: pl.item }; };
+// Pausierte Position, zweimal gleich gelesen (direkt nach der Pause kommt manchmal noch der alte Stand). null = nicht zu bekommen
+async function einsPos(){
+  let alt = null;
+  for (let v = 0; v < 6; v++) { await sleep(v ? 250 : 200); const z = await einsStand(); if (!z) continue;
+    if (z.an) { alt = null; if (v === 2) await sp.api("/me/player/pause", { method: "PUT" }).catch(() => {}); continue; }
+    if (alt != null && Math.abs(alt - z.p) < 60) return z.p; alt = z.p; }
+  return null;
+}
+let einsMess = "";   // Messwerte der letzten Runde (unter „Stimmt etwas nicht?“)
 // Eine Runde abspielen bis zur Stille. Ergebnis: { k, t, t0 } – t0 = Uhrzeit (dieses Handy), zu der der Song bei 0:00 war. null = abgebrochen.
 async function einsRun(deck, stale, onIntro){
   for (let n = 0; n < 15 && deck.length; n++) {
@@ -4621,23 +4669,27 @@ async function einsRun(deck, stale, onIntro){
     if (stale()) { if (ok) einsHalt(); return null; }
     if (!ok) return null;                                   // Meldung steht schon in #exMsg
     let t0 = Date.now();
-    const stand = async () => { const a = Date.now(), pl = await sp.api("/me/player").catch(() => null), b = Date.now(); return pl?.progress_ms == null ? null : { an: !!pl.is_playing, p: pl.progress_ms, b, m: (a + b) / 2, i: pl.item }; };
     // Warten, bis der Player wirklich diesen Song meldet (ersetzt Spotify die Version, reicht beim letzten Blick „läuft“)
     let m = null, da = false;
-    for (let v = 0; v < 5 && !da; v++) { await sleep(v ? 500 : 700); if (stale()) return null; m = await stand(); if (stale()) return null;
+    for (let v = 0; v < 5 && !da; v++) { await sleep(v ? 500 : 700); if (stale()) return null; m = await einsStand(); if (stale()) return null;
       da = !!(m?.an && m.i && (m.i.uri === uri || m.i.linked_from?.uri === uri || v === 4));
       if (!da && v === 2 && !m?.an) { if (!await exPlay(k, { pos: 0 }) || stale()) return null; t0 = Date.now(); } }   // Start kam nicht an → einmal nachlegen
     if (!da) throw new Error("Spotify spielt den Song nicht ab. Bitte nochmal versuchen.");
-    const s = { k, t: EINSATZ[k] }; if (Math.abs(m.m - m.p - t0) < 4000) t0 = m.m - m.p;
+    const s = { k, t: EINSATZ[k], uri: m.i.uri };
     await onIntro?.(s); if (stale()) return null;
     const stille = 4 + Math.random() * 8, aus = Math.max(3, s.t - stille);     // 4–12 s Stille bis zum Gesang, mind. 3 s Musik
-    await sleep(Math.max(0, t0 + aus * 1000 - Date.now())); if (stale()) return null;
-    await einsHalt(); let halt = Date.now(); if (stale()) return null;
-    await sleep(350); let z = await stand(); if (stale()) return null;
-    if (z?.an) { await einsHalt(); halt = Date.now(); await sleep(350); z = await stand(); if (stale()) return null; }   // Pause kam nicht an → nochmal
-    if (z?.an) throw new Error("Spotify lässt sich gerade nicht anhalten. Bitte nochmal versuchen.");
-    if (z && Math.abs(halt - z.p - t0) < 3000) t0 = halt - z.p;                 // pausiert ist die Position genau
-    if (Date.now() < t0 + s.t * 1000 - 1500) return { ...s, t0 };               // sonst war der Gesang (fast) schon zu hören → anderer Song
+    let halt = 0, p = null, warte = t0 + aus * 1000 - Date.now();
+    for (let v = 0; v < 3; v++) {
+      await sleep(Math.max(0, warte)); if (stale()) return null;
+      await einsHalt(); halt = Date.now(); p = await einsPos(); if (stale()) return null;
+      if (p == null) throw new Error("Spotify meldet die Position nicht. Bitte nochmal versuchen.");
+      if (p >= 2500 || s.t * 1000 - p < 6000) break;
+      // Der Song ist verspätet angelaufen und es war kaum etwas zu hören → noch etwas weiterspielen
+      await sp.api("/me/player/play", { method: "PUT" }).catch(() => {}); exNow = k; warte = 3300 - p;
+    }
+    t0 = halt - p;                                                             // ab hier zählt die App selbst weiter
+    einsMess = `Pause bei ${(p / 1000).toFixed(2)} s (geplant ${aus.toFixed(2)}) · Gesang ${s.t}`;
+    if (p >= 1000 && Date.now() < t0 + s.t * 1000 - 1500) return { ...s, t0 };  // sonst war der Gesang (fast) schon zu hören → anderer Song
   }
   throw new Error("Gerade kein passender Song gefunden. Bitte nochmal versuchen.");
 }
@@ -4650,11 +4702,32 @@ function einsKlickWeg(){
 }
 // Auflösung: Der Song läuft genau ab dem Tipp weiter (d = Sekunden neben dem Gesang) – so hört man, wie nah man dran war.
 // Ohne Tipp (d = null) ab 3 Sekunden vor dem Gesang.
+// Der Song wird nicht neu gestartet (dabei fängt Spotify gern wieder bei 0:00 an), sondern pausiert, an die Stelle gesprungen,
+// die Position nachgeprüft und erst dann weitergespielt.
 let einsLf = null;   // was gerade läuft: für den wandernden Strich auf der Linie
-async function einsZeigen(k, t, d){
-  const ab = Math.max(-t, d ?? -3), tag = einsLf = { ab, t0: 0 }; einsLauf();
-  if (await exPlay(k, { pos: Math.round((t + ab) * 1000) }) && einsLf === tag) { tag.t0 = Date.now(); einsLauf(); }
+async function einsZeigen(k, t, d, uri){
+  const ab = Math.max(-t, d ?? -3), ziel = Math.round((t + ab) * 1000), tag = einsLf = { ab, t0: 0 }, weg = () => einsLf !== tag;
+  einsLauf();
+  const spring = () => sp.api("/me/player/seek?position_ms=" + ziel, { method: "PUT" }).catch(() => {});
+  let st = await einsStand(); if (weg()) return;
+  if (!st || (uri && st.i?.uri !== uri)) {                                   // anderer Song geladen (z. B. Lied war zu Ende) → neu laden
+    if (!await exPlay(k, { pos: ziel }) || weg()) return; await sleep(500); if (weg()) return; }
+  await einsHalt(); if (weg()) return;
+  let p = null;
+  for (let v = 0; v < 3; v++) { await spring(); if (weg()) return; p = await einsPos(); if (weg()) return; if (p != null && Math.abs(p - ziel) < 400) break; }
+  const genau = p != null && Math.abs(p - ziel) < 400;
+  await sp.api("/me/player/play", { method: "PUT" }).catch(() => {}); let start = Date.now() + 200; if (weg()) return;
+  if (!genau) { await sleep(300); await spring(); start = Date.now() + 200; if (weg()) return; }   // Gerät springt nur, während es spielt
+  exNow = k; exMark();
+  await sleep(600); st = await einsStand(); if (weg()) return;
+  let neu = "";
+  if (st && !st.an) { await sp.api("/me/player/play", { method: "PUT" }).catch(() => {}); start = Date.now() + 200; neu = " · Start wiederholt"; }
+  else if (st && ziel - st.p > 2500) { await spring(); start = Date.now() + 200; neu = " · nachgesprungen"; }   // doch von vorn losgelaufen
+  if (weg()) return;
+  einsMess = einsMess.split(" · Sprung")[0] + ` · Sprung auf ${(ziel / 1000).toFixed(2)}: ${p == null ? "keine Antwort" : (p / 1000).toFixed(2)}, danach ${st ? (st.p / 1000).toFixed(2) : "?"}${neu}`;
+  tag.t0 = start; einsLauf(); const m = $("#einsMs"); if (m) m.textContent = einsMess;
 }
+const einsHilfe = () => `<details class="small einsHf"><summary>Stimmt etwas nicht?</summary>Mach davon einen Screenshot: <span id="einsMs">${esc(einsMess)}</span></details>`;
 // Strich, der auf der Linie mitläuft: zeigt, wo der Song gerade ist
 function einsLauf(){
   const L = $(".einsL"), b = L?.querySelector("b"); if (!b) return;
@@ -4682,11 +4755,11 @@ function exEinsatz(box){
   else if (ex.phase !== "rev") h += einsKopf(ex.phase === "still", ex.phase === "still" ? "Tippe, wenn der Gesang einsetzen müsste" : "Gleich wird es still – das ist kein Hinweis") + `<div id="exMsg"></div>` + einsBtn(ex.phase === "still");
   else { const r = ex.res, letzter = ex.round >= ex.R && ex.turn === P.length - 1;
     h += `<div class="zsRes ${r.pts ? "ok" : "no"}"><div class="zsV">${multi ? esc(me.n) + ": " : ""}${einsTxt(r.d)}${r.pts ? ` – +${r.pts}` : ""}</div>${exCard(ex.song.k)}</div>` + einsLinie([{ d: r.d, c: EX_COL[ex.turn % 6] }])
-      + `<div class="small" style="text-align:center" id="einsHt">${einsHoer(r.d)}</div><div class="einsHb">${r.d == null ? "" : `<button class="btn sec small" data-ab="1">${IC_PLAY} Ab meinem Tipp</button>`}<button class="btn sec small" data-ab="0">${IC_PLAY} 3 s vor dem Gesang</button></div><div id="exMsg"></div><button class="btn" id="einsNext">${letzter ? "Ergebnis" : multi ? `Weiter – ${esc(P[(ex.turn + 1) % P.length].n)} ist dran` : "Nächster Song →"}</button>`; }
+      + `<div class="small" style="text-align:center" id="einsHt">${einsHoer(r.d)}</div><div class="einsHb">${r.d == null ? "" : `<button class="btn sec small" data-ab="1">${IC_PLAY} Ab meinem Tipp</button>`}<button class="btn sec small" data-ab="0">${IC_PLAY} 3 s vor dem Gesang</button></div><div id="exMsg"></div><button class="btn" id="einsNext">${letzter ? "Ergebnis" : multi ? `Weiter – ${esc(P[(ex.turn + 1) % P.length].n)} ist dran` : "Nächster Song →"}</button>` + einsHilfe(); }
   box.innerHTML = h; rsCovers(box); if (ex.phase === "rev") einsLauf();
-  box.querySelectorAll("[data-ab]").forEach(b => b.onclick = () => { const d = +b.dataset.ab ? ex.res.d : null; $("#einsHt").textContent = einsHoer(d); einsZeigen(ex.song.k, ex.song.t, d); });
+  box.querySelectorAll("[data-ab]").forEach(b => b.onclick = () => { const d = +b.dataset.ab ? ex.res.d : null; $("#einsHt").textContent = einsHoer(d); einsZeigen(ex.song.k, ex.song.t, d, ex.song.uri); });
   $("#exBack").onclick = () => { einsTok++; clearTimeout(ex._zu); if (ex.phase !== "rev") ex.phase = "start"; exStop(); ex.view = "setup"; exSave(); show("setup"); };
-  const fertig = d => { if (ex.phase !== "still") return; clearTimeout(ex._zu); const pts = d == null ? 0 : EINS_PTS(d); ex.res = { d, pts }; me.p += pts; ex.phase = "rev"; exSave(); const s = ex.song; exEinsatz(box); einsZeigen(s.k, s.t, d); };
+  const fertig = d => { if (ex.phase !== "still") return; clearTimeout(ex._zu); const pts = d == null ? 0 : EINS_PTS(d); ex.res = { d, pts }; me.p += pts; ex.phase = "rev"; exSave(); const s = ex.song; exEinsatz(box); einsMess += ` · Tipp bei ${d == null ? "–" : (s.t + d).toFixed(1)}`; einsZeigen(s.k, s.t, d, s.uri); };
   $("#einsJetzt")?.addEventListener("pointerdown", () => { if (ex.phase !== "still") return; einsKlickWeg(); fertig(Math.round((Date.now() - ex.song.t0) / 100 - ex.song.t * 10) / 10); });
   $("#einsGo")?.addEventListener("click", async () => {
     const tok = ++einsTok, id = ex.id, stale = () => tok !== einsTok || ex?.id !== id;
@@ -5506,7 +5579,7 @@ const EIO = {
       if (!h.deck || h.deck.length < 15) h.deck = exShuf(einsPool(ex.cats || [])).slice(0, 300);
       await olPatch({ phase: "load", round: r, start: null, ans: null, rev: null, hoer: null });
       const s = await einsRun(h.deck, stale, () => olPatch({ phase: "intro" })); if (stale() || !s) return;
-      h.song = s.k; h.t = s.t; h.off = Math.round(s.t0 + s.t * 1000 - Date.now()); h.ende = Date.now() + h.off; olSave();   // off: ms vom Start-Zeitstempel bis zum Gesang
+      h.song = s.k; h.t = s.t; h.uri = s.uri; h.off = Math.round(s.t0 + s.t * 1000 - Date.now()); h.ende = Date.now() + h.off; olSave();   // off: ms vom Start-Zeitstempel bis zum Gesang
       await olPatch({ phase: "still", start: SVT });
     } catch(e) { warn(e.message); }
   },
@@ -5516,7 +5589,7 @@ const EIO = {
     const best = Math.min(...Object.values(res).filter(x => x.d != null).map(x => Math.abs(x.d)));
     for (const [id, x] of Object.entries(res)) { if (x.d == null) continue; const d = Math.abs(x.d); x.pts = (d === best ? 2 : 0) + (d <= .5 ? 1 : 0); if (x.pts) up[`players/${id}/pts`] = (st.players[id].pts || 0) + x.pts; }
     await olPatch({ ...up, phase: "reveal", rev: { k: h.song, t: h.t, res } });
-    const erst = P.find(p => res[p.id].d != null && Math.abs(res[p.id].d) === best); einsZeigen(h.song, h.t, erst ? res[erst.id].d : null); },
+    const erst = P.find(p => res[p.id].d != null && Math.abs(res[p.id].d) === best); einsZeigen(h.song, h.t, erst ? res[erst.id].d : null, h.uri); },
   render(box, st, P, host){
     const R = st.cfg?.v || 8, ans = olIn(st, "ans"), n = Object.keys(ans).length, me = blPid(), mine = ans[me], rv = st.rev || {}, still = st.phase === "still";
     let h = exTop(st.phase === "end" ? "Spiel vorbei" : `Song ${st.round} von ${R}`) + olScore(P, st);
@@ -5529,7 +5602,7 @@ const EIO = {
         + einsLinie(P.map(p => ({ d: S[p.id]?.d, c: olCol(P, p.id) })))
         + `<div class="panel">${rang.map(p => `<div class="row" style="padding:4px 0"><span>${olTag(P, st, p.id)}</span><span class="small">${einsTxt(S[p.id]?.d)}${S[p.id]?.pts ? ` · <b style="color:#9be15d">+${S[p.id].pts}</b>` : ""}${S[p.id]?.d != null ? ` <button class="einsAb ${wer === p.id ? "on" : ""}" data-hoer="${esc(p.id)}" aria-label="Ab diesem Tipp anhören">${IC_PLAY}</button>` : ""}</span></div>`).join("")}</div>
         <div class="small" style="text-align:center;margin-bottom:4px">${wer === "vor" ? "Der Song läuft ab 3 Sekunden vor dem Gesang." : `Der Song läuft ab dem Tipp von <b>${olName(st, wer)}</b>.`} Tippe auf ${IC_PLAY}, um einen anderen Tipp zu hören.</div><div class="einsHb"><button class="btn sec small" data-hoer="vor">${IC_PLAY} 3 s vor dem Gesang</button></div><div id="exMsg"></div>`
-        + olReadyBtn(st, P, host, st.round >= R || olGone(P, R - st.round, 3) ? "Ergebnis" : "Nächster Song →"); }
+        + olReadyBtn(st, P, host, st.round >= R || olGone(P, R - st.round, 3) ? "Ergebnis" : "Nächster Song →") + (host ? einsHilfe() : ""); }
     else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte");
     if (host && ["load", "intro", "still"].includes(st.phase)) h += `<button class="btn sec small" id="eioSkip">Anderer Song</button>`;
     // Neuzeichnen löscht #exMsg – eine Meldung derselben Phase bleibt stehen
@@ -5538,7 +5611,7 @@ const EIO = {
     // Tipps anhören: Jeder darf drücken, gespielt wird auf dem Host-Handy
     box.querySelectorAll("[data-hoer]").forEach(b => b.onclick = () => olPut("hoer", { id: b.dataset.hoer, r: st.round, t: SVT }));
     if (host && st.phase === "reveal" && rv.k) { const w = st.hoer; einsLauf();
-      if (w?.r === st.round && bl.hoerT !== w.t) { bl.hoerT = w.t; einsZeigen(rv.k, rv.t, rv.res?.[w.id]?.d ?? null); } }
+      if (w?.r === st.round && bl.hoerT !== w.t) { bl.hoerT = w.t; einsZeigen(rv.k, rv.t, rv.res?.[w.id]?.d ?? null, olHost().uri); } }
     if (alt && $("#exMsg")) { $("#exMsg").innerHTML = alt; $("#exWake")?.addEventListener("click", () => openSpotify(() => EIO.round(st.round))); }
     $("#eioJetzt")?.addEventListener("pointerdown", e => { const b = e.currentTarget; if (b.disabled) return; einsKlickWeg(); b.disabled = true; b.textContent = "Getippt!"; olPut(`ans/${me}`, { t: SVT, r: st.round }); });
     $("#eioSkip")?.addEventListener("click", () => { clearTimeout(bl.eioT); einsTok++; einsHalt().then(() => EIO.round(st.round)); });
