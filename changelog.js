@@ -4,6 +4,14 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.34.0", d: "2026-12-23", e: [
+    ["change", "„Einsatz!“: Ab jetzt entscheidet euer Gehör. Kommt ein Song zum ersten Mal dran, läuft er nach den Tipps weiter und ihr tippt beim echten Gesang – erst dann wird gewertet. Die Stelle wird gemerkt, beim nächsten Mal geht es direkt. Dadurch sind auch wieder deutlich mehr Songs dabei"],
+    ["change", "Gedächtnis-Mixtape: neue, schwerere Fragen (z. B. „Welcher Song lief gar nicht?“) und 12 Sekunden Zeit – bis 5 Sekunden gibt es 2 Punkte, danach 1. Zu leichte Fragen sind raus"],
+    ["change", "Der DJ lügt geht erst ab 3 Personen"],
+    ["fix", "Bleibt ein Song stumm, merkt die App das. Melodien- und Cover-Quiz online nehmen dann sofort eine andere Melodie"],
+    ["fix", "Wunschkonzert online: Bilder und Symbole der Kategorien wieder rund und auch bei Künstlern zu sehen"],
+    ["fix", "Antippen markiert keinen Text mehr und öffnet keine Google-Suche; in der installierten App kommt der Vollbild-Hinweis nicht mehr"]
+  ] },
   { v: "0.33.6", d: "2026-12-23", e: [
     ["neu", "„Einsatz!“: Kommt der Gesang woanders als angezeigt? Nach der Auflösung auf „Korrigieren“ tippen und beim echten Einsatz drücken – die Runde wird neu gewertet und die Zeit gemerkt. Songs ohne klaren Einsatz lassen sich rausnehmen"],
     ["change", "„Einsatz!“: Einsatzzeiten neu geprüft – nur noch Songs, bei denen mindestens 3 verschiedene Quellen übereinstimmen"],

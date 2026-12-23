@@ -14,12 +14,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.33.6"></script>
-<script src="regeln.js?v=0.33.6"></script>
-<script src="changelog.js?v=0.33.6"></script>
-<script src="geprueft.js?v=0.33.6"></script>
-<script src="ids.js?v=0.33.6"></script>
-<script src="einsatz.js?v=0.33.6"></script>
+<script src="daten.js?v=0.34.0"></script>
+<script src="regeln.js?v=0.34.0"></script>
+<script src="changelog.js?v=0.34.0"></script>
+<script src="geprueft.js?v=0.34.0"></script>
+<script src="ids.js?v=0.34.0"></script>
+<script src="einsatz.js?v=0.34.0"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -27,6 +27,8 @@
     --r:18px;
   }
   *{box-sizing:border-box}
+  /* Antippen soll keinen Text markieren (Android öffnet sonst die Google-Suche); Eingabefelder und .sel bleiben markierbar */
+  body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,.sel,.sel *{-webkit-user-select:text;user-select:text}
   html,body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#3a1f6b 0%,var(--bg) 60%);color:#fff;
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100%}
   body{min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -299,6 +301,7 @@
   .einsHb{display:flex;gap:8px;justify-content:center;margin:8px 0}.einsHb .btn{width:auto;margin:0}.einsAb{background:#ffffff1f;border:0;color:#fff;border-radius:50%;width:32px;height:32px;margin-left:6px;vertical-align:middle;cursor:pointer}.einsAb.on{background:#3ee8ff;color:#1b1040}
   .einsLt{display:flex;justify-content:space-between;font-size:12px;opacity:.75;margin:0 6px 10px}
   .sprClock{text-align:center;margin:8px 0 12px}.sprNum{font-size:56px;font-weight:900;line-height:1;background:linear-gradient(90deg,#ffd23f,#ff5fa2);-webkit-background-clip:text;background-clip:text;color:transparent}.sprNum.low{background:none;color:#ff4d6d}.sprBar{height:10px;border-radius:99px;background:#ffffff1a;overflow:hidden;margin:8px 0 6px}.sprBar i{display:block;height:100%;background:linear-gradient(90deg,#9be15d,#ffd23f,#ff5fa2);transition:width .2s linear}
+  .wuCat .dot,.wuGot .dot{width:38px;height:38px;border-radius:50%;flex:none}
   .wuCats{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}.wuCat{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:18px;border:1px solid #ffffff22;background:#ffffff12;color:#fff;font-size:18px;font-weight:700;text-align:left;cursor:pointer}.wuCat:active{transform:scale(.98);background:#ffffff22}.wuCat .dot{flex:none}
   .wuGot{display:flex;align-items:center;gap:12px;margin:8px 0;padding:12px 14px;border-radius:16px;background:#ffffff12;border:1px solid #ffd23f55}.wuGot b{font-size:17px}.wuGot .dot{flex:none}
   .hcI{transition:opacity .35s}.hcGone{opacity:0}.hcOk{display:flex;align-items:center;gap:8px;justify-content:space-between}.hcOk .btn,.hcDn .btn{width:auto;margin:0;flex:none}.hcDn .fixit>div{flex:1}.hcDn summary{cursor:pointer;padding:4px 0}
@@ -862,7 +865,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.33.6";
+const APP_VERSION = "0.34.0";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -919,7 +922,9 @@ const unsicher = s => { const k = s.t + "|" + s.a, fx = store.get("fix:" + k, nu
   if (!hand && !JAHR_OK.has(k) && !(mb && mb[0] === s.y && mb[1] != null)) return true;
   if (!s.sid && !fx?.uri) return true;                              // noch keine feste Spotify-Version
   return UNS_ALL.has(k) && !fx; };
-const offPlay = s => noSpot(s) || unsicher(s);
+const offPlay = s => noSpot(s) || unsicher(s) || totSong(s.t + "|" + s.a);
+// Songs, die Spotify auf diesem Gerät annimmt, aber nicht abspielt (z. B. hier nicht verfügbar) – 14 Tage Pause, dann neuer Versuch
+function totSong(k){ const T = store.get("totSongs", null); return !!(T && T[k] && Date.now() - T[k] < 14 * 864e5); }
 const ACTIVE = DB.filter(s => !offPlay(s));
 const byYearCat = {};   // byYearCat[cat][year] = [songs]
 for (const s of ACTIVE) for (const c of s.cats) {
@@ -1351,7 +1356,7 @@ $("#devPickBtn").addEventListener("click", () => openDevPicker("#devPickBox"));
 const BK_SECRET = ["tok", "pkce", "ghTok"];
 // Gehört nur zu diesem Gerät (Spotify-Gerät, offene Online-Räume, Stille-Track, Kontingent) – wird nicht gesichert
 // und beim Laden einer Sicherung auf diesem Gerät beibehalten.
-const BK_DEVICE = ["ghIss", "myPhone", "lastDev", "blitzPid", "blitzRoom", "blitzSong", "blitzRnd", "zonHost", "olHost", "blitzHosted", "silentOk", "silentTry2", "spQuota", "fbUrl", "einsDev", "einsCal", "einsAuto"];
+const BK_DEVICE = ["ghIss", "myPhone", "lastDev", "blitzPid", "blitzRoom", "blitzSong", "blitzRnd", "zonHost", "olHost", "blitzHosted", "silentOk", "silentTry2", "spQuota", "fbUrl", "einsDev", "einsCal", "einsAuto", "totSongs"];
 const BK_SKIP = [...BK_SECRET, ...BK_DEVICE];
 async function backupNow(){
   store.set("bkLast", Date.now());
@@ -2518,7 +2523,7 @@ const tvW = x => { const pre = (typeof x === "string" ? x : x.i).split(":")[0];
   return pre === "mix" ? { ...TV_W0, ...TV_W_MIX } : { ...TV_W0, ...(TV_DATEN[pre]?.w || {}) }; };
 // „Gesichert“ = feste Spotify-ID, eure Korrektur oder bekannter Interpret (strenge Suche).
 // Serien ohne all das spielen nur mit, wenn ihr das unter Daten → Sonderkategorien erlaubt.
-const tvSafe = x => !!(x.sid || tvFix(x) || x.a);
+const tvSafe = x => !totSong(x.i) && !!(x.sid || tvFix(x) || (x.a && !String(x.i).startsWith("cover:")));   // Covers nur mit fester Version
 // Sonder-Mix: mehrere Sonderkategorien zusammen (Auswahl in store "sonderSel")
 const SONDER_IDS = () => Object.keys(TV_DATEN).filter(k => TV_DATEN[k].liste.length);
 const sonderSel = () => { const s = store.get("sonderSel", null); const ok = (s || SONDER_IDS()).filter(k => TV_DATEN[k]); return ok.length ? ok : SONDER_IDS(); };
@@ -2960,7 +2965,8 @@ const CAT_ICON = { global:"<span class=dw data-dw=globe></span>", dehits:flagSvg
 function catDot(c){
   const img = c.typ === "kuenstler" && store.get("artimg:" + c.id, null);
   if (img) return `<div class="dot" style="background:#222 url('${img}') center/cover"></div>`;
-  return `<div class="dot" style="background:${catColor(c.id)};display:grid;place-items:center;font-size:20px">${CAT_ICON[c.id] || (c.typ === "kuenstler" ? "<span class=dw data-dw=mic></span>" : "<span class=dw data-dw=music></span>")}</div>`;
+  if (c.typ === "kuenstler") setTimeout(loadArtistImages, 300);   // fehlt noch → im Hintergrund holen, wird dann ausgetauscht
+  return `<div class="dot" ${c.typ === "kuenstler" ? `data-artdot="${c.id}"` : ""} style="background:${catColor(c.id)};display:grid;place-items:center;font-size:20px">${CAT_ICON[c.id] || (c.typ === "kuenstler" ? "<span class=dw data-dw=mic></span>" : "<span class=dw data-dw=music></span>")}</div>`;
 }
 let artImgBusy = false, artImgRan = false;   // pro App-Start nur ein Durchlauf (kein Dauerfeuer bei Fehlern)
 // Künstlerbild: 1) Künstler-Suche, 2) Künstler einzeln abrufen, 3) notfalls Albumcover eines Songs des Künstlers
@@ -2984,7 +2990,7 @@ async function loadArtistImages(){
   for (const c of todo) {
     try {
       const url = await artistImage(c);
-      if (url) { store.set("artimg:" + c.id, url); store.del("artimgErr"); if (state.tab === "kuenstler") renderCats(); }
+      if (url) { store.set("artimg:" + c.id, url); store.del("artimgErr"); if (state.tab === "kuenstler") renderCats(); document.querySelectorAll(`[data-artdot="${c.id}"]`).forEach(e => { e.outerHTML = catDot(c); }); }
       else { store.set("artimgTry2:" + c.id, Date.now()); store.set("artimgErr", "Spotify liefert für „" + c.name + "“ kein Bild."); }
     } catch(e) {
       store.set("artimgErr", (e.status ? "HTTP " + e.status + ": " : "") + e.message);
@@ -3419,7 +3425,7 @@ window.addEventListener("popstate", () => { if (imSpiel()) return spielZurueck()
 // Vollbild: versteckt die Statusleiste (Android zeigt dort sonst Titel/Interpret des Spotify-Songs)
 const fsWanted = () => store.get("fullscreen", true);
 function goFullscreen(){
-  if (!fsWanted() || document.fullscreenElement) return;
+  if (!fsWanted() || document.fullscreenElement || matchMedia("(display-mode: fullscreen)").matches) return;   // installierte App ist schon Vollbild – sonst käme jedes Mal der Android-Hinweis
   try { (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)?.call(document.documentElement, { navigationUI: "hide" })?.catch?.(() => {}); } catch(e) {}
 }
 $("#fsOn").checked = fsWanted();
@@ -4260,7 +4266,7 @@ const EX_DEF = {
     info: ["Sortieren, ohne zu wissen, was noch kommt.", "Nacheinander kommen 5 Songs. Jeden legst du sofort auf einen der 5 Plätze – vom ältesten bis zum neuesten. Was liegt, bleibt liegen. Pro richtig sortiertem Nachbarpaar gibt's einen Punkt, für alles richtig einen Bonus."] },
   poker: { name: "Zeit-Poker", wer: "2–6 Personen", sub: "tippen & setzen", R: [[6, "6"], [8, "8"], [12, "12"]], Rd: 8, Rl: "Songs", min: 2,
     info: ["Tippen, setzen, bluffen.", "Ein Song läuft. Reihum tippt jeder verdeckt ein Jahr und setzt 1–5 Chips. Wer am nächsten dran ist, gewinnt alle Einsätze – bei genau richtigem Jahr legt die Bank den Pot noch einmal drauf. Wer keine Chips mehr hat, ist raus."] },
-  dj: { name: "Der DJ lügt", wer: "2–6 Personen", sub: "Lüge erkennen", R: [[1, "1×"], [2, "2×"], [3, "3×"]], Rd: 2, Rl: "DJ-Runden pro Person", min: 2,
+  dj: { name: "Der DJ lügt", wer: "3–6 Personen", sub: "Lüge erkennen", R: [[1, "1×"], [2, "2×"], [3, "3×"]], Rd: 2, Rl: "DJ-Runden pro Person", min: 3,
     info: ["Nur der DJ kennt das Jahr – und vielleicht lügt er.", "Reihum ist einer DJ, sieht als Einziger Titel und Jahr und sagt ein Jahr an – echt oder gelogen. Die anderen tippen: „Glaub ich“ oder „Gelogen!“. Richtig getippt gibt einen Punkt, der DJ bekommt einen für jeden, den er reinlegt."] },
   blitz: { name: "Jahres-Blitz", wer: "2–8 Personen", sub: "jeder am eigenen Handy", min: 2, opt: { vals: [5, 10, 15], unit: "Songs", def: 10 },
     info: ["Wer kennt das Jahr am schnellsten?", "Ein Handy eröffnet einen Raum und spielt die Musik, alle anderen treten mit dem Raum-Code am eigenen Handy bei. Ein Song läuft, alle tippen gleichzeitig das Jahr. Punkte gibt es für jeden: genau richtig 5, ein Jahr daneben 3, bis drei Jahre daneben 1. Bei Punktgleichstand am Ende gewinnt, wer insgesamt schneller getippt hat."] },
@@ -4274,10 +4280,10 @@ const EX_DEF = {
     info: ["15 Sekunden – wer erkennt den Song am schnellsten?", "Der Song läuft 15 Sekunden, alle sehen dieselben vier Antworten und dieselbe Uhr. Jeder tippt einmal: richtig bis 3 Sekunden gibt 3 Punkte, bis 7 Sekunden 2, bis 15 Sekunden 1. Falsch oder zu spät: 0."] },
   pok: { name: "Zeit-Poker online", wer: "2–8 Personen", sub: "verdeckt tippen & setzen", min: 2, opt: { vals: [6, 8, 12], unit: "Songs", def: 8 },
     info: ["Tippen, setzen, bluffen – jeder am eigenen Handy.", "Jeder tippt verdeckt ein Jahr und setzt Chips. Wer am nächsten dran ist, gewinnt den Pot, bei genau richtig verdoppelt die Bank."] },
-  djo: { name: "Der DJ lügt online", wer: "2–8 Personen", sub: "Wahrheit oder Lüge?", min: 2, opt: { vals: [1, 2, 3], unit: "× DJ", def: 2 },
+  djo: { name: "Der DJ lügt online", wer: "3–8 Personen", sub: "Wahrheit oder Lüge?", min: 3, opt: { vals: [1, 2, 3], unit: "× DJ", def: 2 },
     info: ["Nur der DJ sieht das Jahr – auf seinem Handy.", "Der DJ sagt ein Jahr an, echt oder gelogen. Alle anderen stimmen gleichzeitig ab: „Glaub ich“ oder „Gelogen!“."] },
   memo2: { name: "Gedächtnis-Mixtape online", wer: "2–8 Personen", sub: "alle antworten gleichzeitig", min: 2, opt: { vals: [4, 6, 8], unit: "Fragen", def: 6 },
-    info: ["Gut zuhören – dann antworten alle gleichzeitig.", "6 Songs laufen je 15 Sekunden. Danach beantwortet jeder die Fragen auf seinem Handy."] },
+    info: ["Gut zuhören – dann antworten alle gleichzeitig.", "6 Songs laufen je 15 Sekunden. Danach beantwortet jeder die Fragen auf seinem Handy – auf Zeit: Richtig bis 5 Sekunden gibt 2 Punkte, bis 12 Sekunden 1."] },
   duel: { name: "Duell-Zeitstrahl online", wer: "2 Personen", sub: "eigener Zeitstrahl, Klauen", min: 2, max: 2, opt: { vals: [5, 10], unit: "Karten", def: 10 },
     info: ["Jeder baut seinen eigenen Zeitstrahl – am eigenen Handy.", "Wer dran ist, legt den Song in den eigenen Zeitstrahl. Der andere kann für eine Klau-Marke tippen, wo er wirklich hingehört. Wer Titel & Interpret erkennt, bekommt eine Marke."] },
   wun: { name: "Wunschkonzert online", wer: "2–6 Personen", sub: "Kategorie verdeckt wählen", min: 2, opt: { vals: [5, 10], unit: "Karten", def: 10 },
@@ -4285,11 +4291,11 @@ const EX_DEF = {
   tvq: { name: "Melodien-Quiz online", wer: "2–10 Personen", sub: "vier Antworten, wer zuerst?", min: 2, opt: { vals: [5, 10, 15], unit: "Punkte", def: 10 },
     info: ["Melodie läuft – wer erkennt sie zuerst?", "Jeder sieht vier Antworten. Wer zuerst richtig tippt, bekommt den Punkt, falsch heißt raus für diese Melodie."] },
   einsatz: { name: "Einsatz!", wer: "1–6 Personen", sub: "Wann beginnt der Gesang?", R: [[3, "3"], [5, "5"], [8, "8"]], Rd: 5, Rl: "Songs pro Person", min: 1,
-    info: ["Triffst du den Moment, in dem der Gesang losgeht?", "Das Intro läuft – und irgendwann wird es still. Zähl im Kopf weiter und tippe auf „Jetzt!“, wenn deiner Meinung nach der Gesang einsetzt. Danach läuft der Song ab deinem Tipp weiter – du hörst also, wie nah du dran warst. Wann es still wird, ist Zufall und kein Hinweis. Bis 0,5 Sekunden daneben gibt 3 Punkte, bis 1,5 Sekunden 2, bis 3 Sekunden 1."] },
+    info: ["Triffst du den Moment, in dem der Gesang losgeht?", "Das Intro läuft – und irgendwann wird es still. Zähl im Kopf weiter und tippe auf „Jetzt!“, wenn deiner Meinung nach der Gesang einsetzt. Danach läuft der Song ab deinem Tipp weiter – du hörst also, wie nah du dran warst. Wann es still wird, ist Zufall und kein Hinweis. Kommt ein Song zum ersten Mal dran, läuft er nach deinem Tipp erst weiter und du tippst beim echten Gesang – danach kennt die App die Stelle. Bis 0,5 Sekunden daneben gibt 3 Punkte, bis 1,5 Sekunden 2, bis 3 Sekunden 1."] },
   eio: { name: "Einsatz! online", wer: "2–10 Personen", sub: "Wer trifft den Gesang am besten?", min: 2, opt: { vals: [5, 8, 12], unit: "Songs", def: 8 },
-    info: ["Wer trifft den Moment, in dem der Gesang losgeht?", "Das Intro läuft – und irgendwann wird es still. Alle zählen im Kopf weiter und tippen am eigenen Handy auf „Jetzt!“, wenn der Gesang einsetzen müsste. Danach läuft der Song ab dem besten Tipp weiter, die anderen Tipps könnt ihr auch anhören. Wer am nächsten dran ist, bekommt 2 Punkte. Höchstens 0,5 Sekunden daneben gibt 1 Punkt extra – für jeden."] },
+    info: ["Wer trifft den Moment, in dem der Gesang losgeht?", "Das Intro läuft – und irgendwann wird es still. Alle zählen im Kopf weiter und tippen am eigenen Handy auf „Jetzt!“, wenn der Gesang einsetzen müsste. Kommt ein Song zum ersten Mal dran, hört ihr danach gemeinsam hin und das Musik-Handy tippt beim echten Gesang. Dann läuft der Song ab dem besten Tipp weiter, die anderen Tipps könnt ihr auch anhören. Wer am nächsten dran ist, bekommt 2 Punkte. Höchstens 0,5 Sekunden daneben gibt 1 Punkt extra – für jeden."] },
   memo: { name: "Gedächtnis-Mixtape", wer: "1–6 Personen", sub: "6 Songs merken", R: [[4, "4"], [6, "6"], [8, "8"]], Rd: 6, Rl: "Fragen", min: 1,
-    info: ["Gut zuhören – danach wird gefragt.", "6 Songs laufen hintereinander, je 15 Sekunden, ohne Titel. Danach kommen Fragen: Welcher kam als vierter? Welcher war der älteste? Welcher kam direkt nach …? Reihum beantwortet jeder eine Frage."] },
+    info: ["Gut zuhören – danach wird gefragt.", "6 Songs laufen hintereinander, je 15 Sekunden, ohne Titel. Danach kommen Fragen: Welcher kam als vierter? Welcher lief gar nicht? Welcher kam direkt nach …? Reihum beantwortet jeder eine Frage, und zwar auf Zeit: Richtig bis 5 Sekunden gibt 2 Punkte, bis 12 Sekunden 1."] },
 };
 const EX_COL = ZS_COL;
 let ex = store.get("ex", null), exNow = null, exTimer = null, exMemoT = null;
@@ -4328,11 +4334,27 @@ async function exPlay(k, o = {}){
     await sp.api(`/me/player/play?device_id=${dev.id}`, { method: "PUT", body: JSON.stringify(sil ? { uris: [tr.uri, ...sil], offset: { position: 0 }, position_ms: pos } : { uris: [tr.uri], position_ms: pos }) });
     rsDevC = { id: dev.id, t: Date.now() }; store.set("lastDev", { id: dev.id, t: Date.now() });
     if (o.stopMs) exTimer = setTimeout(exStop, o.stopMs);
+    if (!o.still) setTimeout(() => exWache(k, tr.uri, sil, o), 1800);
     return true;
   } catch(e) {
     exNow = null; exMark(); const f = friendlyErr(e);
     if (m) m.innerHTML = `<div class="msg warn"><b>${f.t}</b><br>${esc(f.d)}</div>`; return false;
   }
+}
+// Kurz nach dem Start nachsehen, ob wirklich dieser Song läuft. Kann Spotify ihn nicht abspielen, springt es wortlos zum stillen Track dahinter.
+async function exWache(k, uri, sil, o, nochmal){
+  if (exNow !== k) return; const pl = await sp.api("/me/player").catch(() => null); if (exNow !== k || !pl) return;
+  const i = pl.item?.uri, da = i === uri || pl.item?.linked_from?.uri === uri;
+  if (da && pl.is_playing) return;
+  const it = exS(k), nm = norm(cleanTitle(pl.item?.name || ""));   // ohne stillen Track: nach zwei Blicken läuft immer noch etwas ganz anderes
+  const fremd = nochmal && !da && i && it && (!it.tv || String(k).startsWith("cover:")) && nm && !nm.includes(norm(cleanTitle(it.t))) && !norm(cleanTitle(it.t)).includes(nm);
+  const stumm = (!da && i && (sil || []).includes(i)) || fremd || (nochmal && da && !pl.is_playing && (pl.progress_ms || 0) < 1500);   // geladen, bleibt aber trotz zweitem Start bei 0:00
+  if (!stumm && nochmal) { const m = $("#exMsg"); if (!pl.is_playing && m) { exNow = null; exMark(); m.innerHTML = `<div class="msg warn">Spotify reagiert gerade nicht. Tippe auf „Abspielen“ oder „Nochmal von vorn“.</div>`; } return; }
+  if (!stumm) { if (!pl.is_playing) { if (da) await sp.api("/me/player/play", { method: "PUT" }).catch(() => {}); else await exPlay(k, { ...o, still: true }); } setTimeout(() => exWache(k, uri, sil, o, true), 1800); return; }
+  const T = store.get("totSongs", {}); T[k] = Date.now(); store.set("totSongs", T); exNow = null; exMark();
+  // Melodien-/Cover-Quiz online: gleich eine andere Melodie nehmen
+  if (ex?.game === "tvq" && olActive() && blHost() && bl.st?.phase === "play" && olHost().song === k) return TVQ.round(bl.st.round);
+  const m = $("#exMsg"); if (m) m.innerHTML = `<div class="msg warn">Diesen Song kann Spotify hier nicht abspielen. Er kommt nicht mehr dran – löst ihn auf und macht mit dem nächsten weiter.</div>`;
 }
 async function exStop(){ clearTimeout(exTimer); if (!exNow) return; exNow = null; exMark();
   try { if (keepAliveOn() && store.get("silentOk", null)) await sp.api("/me/player/next", { method: "POST" }); else await sp.api("/me/player/pause", { method: "PUT" }); } catch(e) {} }
@@ -4377,7 +4399,7 @@ function exSetup(box){
   const D = EX_DEF[ex.game], o = { cats: ["global", "dehits"], names: ["", ""], ...store.get("exOpt", {}) };
   const R = o["R_" + ex.game] ?? D.Rd, open = ex.players && !ex.done;
   const groups = [["Main", KATEGORIEN.filter(c => effTyp(c.id) === "main")], ["Support", KATEGORIEN.filter(c => effTyp(c.id) === "support")], ["Künstler", KATEGORIEN.filter(c => c.typ === "kuenstler")]];
-  if (o.names.length < D.min) o.names.push("");
+  while (o.names.length < D.min) o.names.push("");
   const OLK = EX_ONLINE[ex.game], onl = !!OLK && store.get("online:" + ex.game, false);
   box.innerHTML = exTop(D.sub) + `
     ${open ? `<div class="panel"><div class="small">Laufende Runde: ${ex.players.map(p => esc(p.n)).join(" · ")}</div><button class="btn" id="exCont">${IC_PLAY} Weiterspielen</button></div>` : ""}
@@ -4425,7 +4447,7 @@ function exStart(){
   if (ex.game === "dj") { ex.dj = (ex.round - 1) % ex.players.length; ex.song = exDraw(1)[0]; ex.phase = "hand"; ex.claim = null; ex.votes = {}; }
   if (ex.game === "sprsolo") { ex.songs = exDraw(ex.R); ex.i = 0; ex.phase = "start"; ex.res = []; }
   if (ex.game === "einsatz") { ex.phase = "start"; ex.deck = exShuf(einsPool(ex.cats)).slice(0, 300); ex.song = null; }
-  if (ex.game === "memo") { ex.songs = exDraw(6, true); ex.phase = "listen"; ex.i = -1; ex.qs = exMemoQs(ex.songs, ex.R); ex.qi = 0; ex.ans = null; }
+  if (ex.game === "memo") { ex.songs = exDraw(6, true); ex.phase = "listen"; ex.i = -1; ex.qs = exMemoQs(ex.songs, ex.R); ex.qi = 0; ex.ans = null; ex.qBereit = -1; }
 }
 // Vorzeitig entschieden? Der Führende liegt weiter vorn, als der Zweite in den restlichen Runden höchstens holen kann.
 // scores: [{ n, v }] · left: noch offene Runden · maxPer: höchstens mögliche Punkte pro Runde und Person
@@ -4445,7 +4467,7 @@ function exEnd(box){
   box.innerHTML = exTop("Runde vorbei") + `
     <div class="panel" style="text-align:center"><div style="font-size:44px"><span class=dw data-dw=trophy></span></div>
       <h2 style="margin:6px 0">${multi ? (tie ? "Unentschieden!" : esc(P[0].n) + " gewinnt!") : P[0][key] + " " + unit}</h2>${earlyNote(ex.early)}
-      ${ex.game === "memo" && !multi ? `<div class="small">von ${ex.qs.length} Fragen richtig</div>` : ""}${ex.game === "sprsolo" ? `<div class="small">${ex.rekord ? "<span class=dw data-dw=party></span> Neuer Rekord!" : "Rekord: " + store.get("sprRekord", 0) + " Punkte"} · höchstens ${ex.songs.length * 3} möglich</div>` : ""}</div>
+      ${ex.game === "memo" && !multi ? `<div class="small">bei ${ex.qs.length} Fragen (höchstens ${ex.qs.length * 2})</div>` : ""}${ex.game === "sprsolo" ? `<div class="small">${ex.rekord ? "<span class=dw data-dw=party></span> Neuer Rekord!" : "Rekord: " + store.get("sprRekord", 0) + " Punkte"} · höchstens ${ex.songs.length * 3} möglich</div>` : ""}</div>
     ${multi ? `<div class="panel">${P.map((p, r) => `<div class="row" style="padding:6px 0"><span><b>${r + 1}. ${esc(p.n)}</b></span><span class="small">${p[key]} ${unit}</span></div>`).join("")}</div>` : ""}
     <button class="btn" id="exAgainG"><span class=dw data-dw=repeat></span> Nochmal – gleiche Leute</button>
     <button class="btn sec" id="exSetupB">Leute oder Songs ändern</button>`;
@@ -4588,20 +4610,34 @@ function exDj(box){
 }
 
 // ---------- 4) Gedächtnis-Mixtape ----------
+// Nur Fragen, für die man zugehört haben muss (Reihenfolge, Nachbarn, untergeschobener Song). Höchstens eine zum Jahr – und nur, wenn es knapp ist.
+// q.o = eigene Antwortauswahl (sonst alle 6 Songs)
+const MEMO_MAX = 12, MEMO_PTS = s => s <= 5 ? 2 : s <= MEMO_MAX ? 1 : 0;   // Sekunden je Frage · bis 5 s: 2 Punkte
 function exMemoQs(songs, n){
-  const S = songs.map(exS), ys = S.map(s => s.y), qs = [], ord = ["erster", "zweiter", "dritter", "vierter", "fünfter", "sechster"];
-  const pos = exShuf([0, 1, 2, 3, 4, 5]);
-  const minY = Math.min(...ys), maxY = Math.max(...ys);
-  if (ys.filter(y => y === minY).length === 1) qs.push({ t: "Welcher dieser Songs ist der älteste?", a: songs[ys.indexOf(minY)] });
-  if (ys.filter(y => y === maxY).length === 1) qs.push({ t: "Welcher dieser Songs ist der neueste?", a: songs[ys.indexOf(maxY)] });
-  const de = songs.filter(k => rsIsDe(exS(k))); if (de.length === 1) qs.push({ t: "Welcher Song war deutschsprachig?", a: de[0] });
-  const j = 1 + Math.floor(Math.random() * 5); qs.push({ t: `Welcher Song kam direkt nach „${showT(S[j - 1])}“?`, a: songs[j] });
-  const j2 = Math.floor(Math.random() * 5); qs.push({ t: `Welcher Song kam direkt vor „${showT(S[j2 + 1])}“?`, a: songs[j2] });
-  pos.forEach(p => qs.push({ t: `Welcher Song lief als ${ord[p]}?`, a: songs[p] }));
-  const out = [], seen = new Set();
-  for (const q of exShuf(qs.slice(0, qs.length - 6)).concat(qs.slice(qs.length - 6))) { if (out.length >= n) break; if (seen.has(q.t)) continue; seen.add(q.t); out.push(q); }
+  const T = i => `„${showT(exS(songs[i]))}“`, r = m => Math.floor(Math.random() * m), ord = ["erster", "zweiter", "dritter", "vierter", "fünfter", "letzter"], G = [];
+  const drei = () => exShuf([0, 1, 2, 3, 4, 5]).slice(0, 3).sort((a, b) => a - b);
+  // je Gruppe ein paar Varianten; gezogen wird reihum aus den Gruppen, damit es abwechslungsreich bleibt
+  G.push(exShuf([1, 2, 3, 4]).map(i => ({ t: `Welcher Song lief als ${ord[i]}?`, a: songs[i] })));
+  G.push(exShuf([0, 1, 2, 3]).map(i => ({ t: `Welcher Song lief zwischen ${T(i)} und ${T(i + 2)}?`, a: songs[i + 1], o: songs.filter((_, x) => x !== i && x !== i + 2) })));
+  G.push([0, 1].map(() => { const d = drei(); return { t: "Welcher dieser drei Songs lief zuerst?", a: songs[d[0]], o: d.map(i => songs[i]) }; }));
+  G.push([0, 1].map(() => { const d = drei(); return { t: "Welcher dieser drei Songs lief zuletzt?", a: songs[d[2]], o: d.map(i => songs[i]) }; }));
+  G.push(exShuf([0, 1, 2, 3, 4]).map(i => Math.random() < .5 ? { t: `Welcher Song kam direkt nach ${T(i)}?`, a: songs[i + 1], o: songs.filter((_, x) => x !== i) } : { t: `Welcher Song kam direkt vor ${T(i + 1)}?`, a: songs[i], o: songs.filter((_, x) => x !== i + 1) }));
+  G.push(exShuf([0, 1, 2, 3]).map(i => ({ t: `Welcher Song kam zwei Plätze nach ${T(i)}?`, a: songs[i + 2], o: songs.filter((_, x) => x !== i) })));
+  const fremd = exDraw(2, false).filter(k => !songs.includes(k)); if (fremd.length) G.push(fremd.map(k => ({ t: "Welcher dieser Songs lief gar nicht?", a: k, o: [...exShuf(songs).slice(0, 5), k] })));
+  const nachJahr = songs.map(k => [k, exS(k).y]).sort((a, b) => a[1] - b[1]);
+  const alt = nachJahr[1][1] - nachJahr[0][1], neu = nachJahr[5][1] - nachJahr[4][1], J = [];
+  if (alt > 0 && alt <= 6) J.push({ t: "Welcher dieser Songs ist der älteste?", a: nachJahr[0][0] }); if (neu > 0 && neu <= 6) J.push({ t: "Welcher dieser Songs ist der neueste?", a: nachJahr[5][0] });
+  if (J.length) G.push([J[r(J.length)]]);
+  const out = [], da = new Set(), GG = exShuf(G);
+  for (let v = 0; v < 6 && out.length < n; v++) for (const g of GG) { const q = g[v]; if (!q || out.length >= n) continue; const id = q.t + (q.o || []).slice().sort().join(); if (da.has(id)) continue; da.add(id); out.push(q); }
   return exShuf(out);
 }
+const memoUhr = rest => `<div class="sprClock"><div class="sprNum" id="mmNum">${Math.ceil(rest)}</div><div class="sprBar"><i id="mmBar" style="width:${rest / MEMO_MAX * 100}%"></i></div><div class="small">bis 5 s: 2 Punkte · danach 1 · falsch oder zu spät: 0</div></div>`;
+let memoIv = 0;
+// Uhr laufen lassen; t0 = Beginn der Frage auf diesem Handy, um = wird einmal gerufen, wenn die Zeit vorbei ist
+function memoTick(t0, um){ clearInterval(memoIv);
+  memoIv = setInterval(() => { const rest = Math.max(0, MEMO_MAX - (Date.now() - t0) / 1000), a = $("#mmNum"), b = $("#mmBar"); if (!a) return clearInterval(memoIv);
+    a.textContent = Math.ceil(rest); a.classList.toggle("low", rest <= 3); b.style.width = rest / MEMO_MAX * 100 + "%"; if (rest <= 0) { clearInterval(memoIv); um?.(); } }, 100); }
 function exMemoRun(){
   clearTimeout(exMemoT);
   if (!ex || ex.game !== "memo" || ex.phase !== "listen") return;
@@ -4644,17 +4680,15 @@ function exSprSolo(box){
 //  EINSATZ (einsatz.js): Song → Sekunde, in der der Gesang einsetzt (nur Songs, bei denen das für alle bekannten Versionen gleich ist).
 //  Statt stummzuschalten (geht auf vielen Handys nicht) wird pausiert und die Songzeit ab dem Pausenpunkt weitergezählt.
 // =====================================================================
-const EINS_MIN = 15, EINS_ZEIT = 8;   // so viele Songs muss der Mix hergeben · Sekunden nach dem Einsatz, dann ist Schluss
+const EINS_MIN = 15, EINS_ZEIT = 9;   // so viele Songs muss der Mix hergeben · Sekunden nach dem Einsatz, dann ist Schluss
 const EINS_WENIG = `<div class="msg warn">Zu wenige passende Songs – wähle mehr Kategorien. Gebraucht werden Songs mit längerem Intro und bekannter Einsatzzeit.</div>`;
 const EINS_PTS = d => { d = Math.abs(d); return d <= .5 ? 3 : d <= 1.5 ? 2 : d <= 3 ? 1 : 0; };
-// Einsatzzeit: eigene Korrektur nach Gehör > von Hand geprüft (EINSATZ_HAND) > LRCLIB. Die LRCLIB-Zeiten sind von Nutzern getippt und oft
-// etwas zu früh – ab 4 eigenen Korrekturen verschiebt die App die ungeprüften Zeiten um deren mittlere Abweichung.
-let einsBiasC = null;
-function einsBias(){ if (einsBiasC != null) return einsBiasC;
-  const d = Object.values(store.get("einsFix", {})).filter(f => f.t && f.r).map(f => f.t - f.r).sort((a, b) => a - b);
-  return einsBiasC = d.length < 4 ? 0 : Math.round(Math.max(-1.5, Math.min(1.5, (d[(d.length - 1) >> 1] + d[d.length >> 1]) / 2)) * 10) / 10; }
+// Einsatzzeit: eigene Messung nach Gehör > von anderen nach Gehör geprüft (EINSATZ_HAND) > LRCLIB.
+// Die LRCLIB-Zeiten sind von Nutzern getippt und oft 1–2 s daneben (mal zu früh, mal zu spät). Sie dienen nur dazu, die Stille rechtzeitig zu setzen.
+// Gewertet wird erst nach Gehör: Beim ersten Mal läuft der Song nach den Tipps weiter und man tippt beim echten Gesang (Phase „ohr“).
 const einsHand = k => typeof EINSATZ_HAND !== "undefined" && EINSATZ_HAND.has(k);
-function einsT(k){ const f = store.get("einsFix", {})[k]; if (f) return f.t || 0; const t = EINSATZ[k]; return !t ? 0 : einsHand(k) ? t : Math.round((t + einsBias()) * 10) / 10; }
+function einsT(k){ const f = store.get("einsFix", {})[k]; if (f) return f.t || 0; const t = EINSATZ[k]; return t || 0; }
+const einsSicher = k => (store.get("einsFix", {})[k]?.t || 0) > 0 || (einsHand(k) && !store.get("einsFix", {})[k]);
 const einsPool = cats => typeof EINSATZ === "undefined" ? [] : zsPool(cats).filter(s => s.sid && !offPlay(s) && einsT(zsKey(s)) > 0).map(zsKey);   // nur feste Versionen – braucht keine Spotify-Suche
 const einsS = d => Math.abs(d).toFixed(1).replace(".", ",") + " s";
 const einsTxt = d => d == null ? "nicht getippt" : Math.abs(d) < .05 ? "auf den Punkt!" : `${einsS(d)} zu ${d < 0 ? "früh" : "spät"}`;
@@ -4697,7 +4731,7 @@ async function einsMessen(){
     await tipp(120000); zeig("Song lädt …", "Noch nicht tippen", knopf("Gleich …", false));
     await einsHalt(); pr();
     const S = DB.filter(x => x.sid && EINSATZ[zsKey(x)]), k = zsKey(S[Math.floor(Math.random() * S.length)]), X = 60000;
-    if (!await exPlay(k, { pos: X })) throw new Error("Spotify spielt gerade nicht. Öffne Spotify, wähle den Lautsprecher und versuch es nochmal.");
+    if (!await exPlay(k, { pos: X, still: true })) throw new Error("Spotify spielt gerade nicht. Öffne Spotify, wähle den Lautsprecher und versuch es nochmal.");
     await warte(3500); let st = await einsStand(); pr(); if (!st?.an) { await warte(2500); st = await einsStand(); pr(); } if (!st?.d?.id) throw new Error("Spotify meldet kein Gerät. Bitte nochmal versuchen.");
     const dev = st.d; await einsHalt(); if (await einsPos() == null) throw new Error("Spotify meldet die Position nicht. Bitte nochmal versuchen."); pr(); await warte(2500);   // auch träge Geräte sind jetzt still
     const M = [];
@@ -4735,15 +4769,16 @@ async function einsRun(deck, stale, onIntro){
     const k = deck.pop(); if (!(einsT(k) > 0) || !exS(k)) continue;
     const uri = (await resolveTrack(exS(k))).uri; if (stale()) return null;
     if (exNow) { await einsHalt(); if (einsLf?.cmd) { const h0 = Date.now(); einsLern(h0, await einsPos()); } if (stale()) return null; }   // alter Song läuft nach der Auflösung noch
-    const ok = await exPlay(k, { pos: 0 });
+    const ok = await exPlay(k, { pos: 0, still: true });
     if (stale()) { if (ok) einsHalt(); return null; }
     if (!ok) return null;                                   // Meldung steht schon in #exMsg
     let t0 = Date.now(), cal = null;
     // Warten, bis der Player wirklich diesen Song meldet (ersetzt Spotify die Version, reicht beim letzten Blick „läuft“)
     let m = null, da = false;
     for (let v = 0; v < 5 && !da; v++) { await sleep(v ? 500 : 700); if (stale()) return null; m = await einsStand(); if (stale()) return null;
-      da = !!(m?.an && m.i && (m.i.uri === uri || m.i.linked_from?.uri === uri || v === 4));
-      if (!da && v === 2 && !m?.an) { if (!await exPlay(k, { pos: 0 }) || stale()) return null; t0 = Date.now(); } }   // Start kam nicht an → einmal nachlegen
+      da = !!(m?.an && m.i && (m.i.uri === uri || m.i.linked_from?.uri === uri || (v === 4 && m.i.uri !== store.get("silentOk", null)?.uri)));
+      if (!da && v === 2 && !m?.an) { if (!await exPlay(k, { pos: 0, still: true }) || stale()) return null; t0 = Date.now(); } }   // Start kam nicht an → einmal nachlegen
+    if (!da && m?.i && m.i.uri === store.get("silentOk", null)?.uri) { const T = store.get("totSongs", {}); T[k] = Date.now(); store.set("totSongs", T); continue; }   // hier nicht abspielbar
     if (!da) throw new Error("Spotify spielt den Song nicht ab. Bitte nochmal versuchen.");
     const s = { k, t: einsT(k), uri: m.i.uri };
     einsMerkDev(m.d); cal = einsCal() || { an: 0, aus: 0, off: 0 }; t0 += cal.an;
@@ -4761,7 +4796,7 @@ async function einsRun(deck, stale, onIntro){
     }
     t0 = halt - p;                                                             // ab hier zählt die App selbst weiter
     einsMess = `Pause bei ${(p / 1000).toFixed(2)} s (geplant ${aus.toFixed(2)}) · Gesang ${s.t} · ${m.d?.name || "?"}${einsCal() ? ` (an ${cal.an}, aus ${cal.aus}, off ${cal.off})` : " (nicht eingemessen)"}`;
-    if (p >= 1000 && Date.now() < t0 + s.t * 1000 - 1500) return { ...s, t0 };  // sonst war der Gesang (fast) schon zu hören → anderer Song
+    if (p >= 1000 && Date.now() < t0 + s.t * 1000 - 1500) return { ...s, t0, p };  // sonst war der Gesang (fast) schon zu hören → anderer Song
   }
   throw new Error("Gerade kein passender Song gefunden. Bitte nochmal versuchen.");
 }
@@ -4783,7 +4818,7 @@ async function einsZeigen(k, t, d, uri){
   const spring = () => sp.api("/me/player/seek?position_ms=" + ziel, { method: "PUT" }).catch(() => {});
   let st = await einsStand(); if (weg()) return;
   if (!st || (uri && st.i?.uri !== uri)) {                                   // anderer Song geladen (z. B. Lied war zu Ende) → neu laden
-    if (!await exPlay(k, { pos: ziel }) || weg()) return; await sleep(500); if (weg()) return; }
+    if (!await exPlay(k, { pos: ziel, still: true }) || weg()) return; await sleep(500); if (weg()) return; }
   await einsHalt(); if (weg()) return;
   let p = null;
   for (let v = 0; v < 3; v++) { await spring(); if (weg()) return; p = await einsPos(); if (weg()) return; if (p != null && da(p)) break; }
@@ -4803,7 +4838,7 @@ async function einsZeigen(k, t, d, uri){
 // Der Song läuft ab 5 s vor der bisherigen Stelle, man tippt beim echten Einsatz. Gilt sofort hier, per GitHub nach der nächsten Nacht überall.
 const einsKorrBtn = k => { const f = store.get("einsFix", {})[k]; return `<button class="btn sec small" data-einskorr style="display:block;margin:10px auto 0">${f || einsHand(k) ? "✓ Einsatz nach Gehör geprüft – nochmal ändern" : "Gesang kommt woanders? Korrigieren"}</button>`; };
 document.addEventListener("click", e => { if (e.target.closest?.("[data-einskorr]")) einsKorr(); });
-function einsSpeich(k, t){ const F = store.get("einsFix", {}); F[k] = { t, r: F[k]?.r ?? (einsHand(k) ? null : EINSATZ[k] ?? null) }; store.set("einsFix", F); einsBiasC = null; ghQueue("einsatz", k, t); }
+function einsSpeich(k, t){ const F = store.get("einsFix", {}); F[k] = { t, r: F[k]?.r ?? (einsHand(k) ? null : EINSATZ[k] ?? null) }; store.set("einsFix", F); ghQueue("einsatz", k, t); }
 // Laufende Auflösung mit der neuen Zeit neu werten
 function einsWerten(k, neu){
   if (ex?.game === "einsatz" && ex.phase === "rev" && ex.song?.k === k) {
@@ -4818,6 +4853,14 @@ function einsWerten(k, neu){
     h.t = neu; olSave(); olPatch({ ...up, rev: { k, t: neu, res } });
   }
 }
+// Beim Tipp sofort anhalten und die Position im pausierten Zustand ablesen → Sekunde im Song, an der getippt wurde (0,2 s Reaktionszeit abgezogen)
+async function einsOhrPos(tipp){
+  await einsHalt(); const halt = Date.now(), p = await einsPos(), c = einsCal() || { an: 0, aus: 0, off: 0 }; if (p == null) return null;
+  einsLern(halt, p); const t = Math.round(((p - c.off) - (halt + c.aus - tipp) - 200) / 100) / 10; return t > 0 ? t : null;
+}
+// Ansicht „Hört hin“: da = Song läuft schon, tippen möglich
+const einsOhrHtml = (da, multi) => `<div class="einsBox"><div class="einsW">${"<i></i>".repeat(9)}</div><b>${da ? "Tippe, sobald gesungen wird!" : "Gleich geht der Song weiter …"}</b><div class="small">${multi ? "Alle hören mit. " : ""}Euer Tipp steht schon fest – jetzt wird geschaut, wann der Gesang wirklich kommt. Es zählt der erste gesungene Text, kein „Oh“ oder „Yeah“. Das ist nur beim ersten Mal nötig.</div></div>
+  <div id="exMsg"></div><button class="btn einsJ" id="ohrJetzt" ${da ? "" : "disabled"}>${da ? "Jetzt singt er!" : "Gleich …"}</button><div class="einsHb"><button class="btn sec small" id="ohrNoch">${IC_PLAY} Nochmal hören</button><button class="btn sec small" id="ohrWeg">Kein klarer Einsatz</button></div>`;
 let einsKorrAn = false;
 async function einsKorr(){
   const on = olActive(), h = on ? olHost() : null, k = on ? h.song : ex?.song?.k, uri = on ? h.uri : ex?.song?.uri, alt = on ? h.t : ex?.song?.t;
@@ -4839,10 +4882,8 @@ async function einsKorr(){
     if (w[0] === "weg") { einsSpeich(k, 0); zeig("Alles klar.", "Der Song kommt in „Einsatz!“ nicht mehr dran.", `<button class="btn" data-w="ab">OK</button>`); await wahl(0); break; }
     if (w[0] === "tipp") {
       // Sofort anhalten und die genaue Position ablesen – die Uhr allein wüsste nicht, wie spät die Musik angelaufen ist
-      zeig("Einen Moment …", "", ""); await einsHalt(); const halt = Date.now(), p = await einsPos(), c = einsCal() || { an: 0, aus: 0, off: 0 };
-      if (p == null) { zeig("Spotify meldet die Position nicht.", "", `<button class="btn" data-w="neu">Nochmal</button><button class="btn sec small" data-w="ab">Abbrechen</button>`); if ((await wahl(0))[0] === "ab") break; continue; }
-      einsLern(halt, p); neu = Math.round(((p - c.off) - (halt + c.aus - w[1]) - 200) / 100) / 10;            // 0,2 s Reaktionszeit
-      if (neu <= 0) continue;
+      zeig("Einen Moment …", "", ""); neu = await einsOhrPos(w[1]);
+      if (neu == null) { zeig("Spotify meldet die Position nicht.", "", `<button class="btn" data-w="neu">Nochmal</button><button class="btn sec small" data-w="ab">Abbrechen</button>`); if ((await wahl(0))[0] === "ab") break; continue; }
       zeig(`Gesang bei <b>${einsS(neu)}</b>`, Math.abs(neu - alt) < .15 ? "Das passt zur bisherigen Zeit." : `Bisher war ${einsS(alt)} hinterlegt.`, `<button class="btn" data-w="ok">Übernehmen</button><button class="btn sec small" data-w="neu">Nochmal tippen</button><button class="btn sec small" data-w="ab">Abbrechen</button>`);
       const e = await wahl(0); if (e[0] === "ok") { einsSpeich(k, neu); einsWerten(k, neu); break; } if (e[0] === "ab") break;
     } else { zeig("Kein Tipp angekommen.", "", `<button class="btn" data-w="neu">Nochmal</button><button class="btn sec small" data-w="ab">Abbrechen</button>`); if ((await wahl(0))[0] === "ab") break; }
@@ -4871,17 +4912,31 @@ function einsLinie(L){
 function exEinsatz(box){
   const P = ex.players, multi = P.length > 1, me = P[ex.turn];
   if (["load", "intro", "still"].includes(ex.phase) && ex._tok !== einsTok) ex.phase = "start";   // App wurde neu geladen
+  if (ex.phase === "ohr" && ex._tok !== einsTok) ex.ohrDa = false;
   let h = exTop(`Song ${ex.round} von ${ex.R}${multi ? "" : ` · ${me.p} ${me.p === 1 ? "Punkt" : "Punkte"}`}`) + (multi ? exScore() : "");
   if (ex.phase === "start") h += `<div class="panel" style="text-align:center"><b>${multi ? exName(ex.turn) + " ist dran" : "Bereit?"}</b><div class="small" style="margin-top:6px">Das Intro läuft, dann wird es still. Tippe, wenn der Gesang einsetzen müsste.</div></div><div id="exMsg"></div><button class="btn" id="einsGo">${IC_PLAY} Song starten</button>`;
   else if (ex.phase === "load") h += exHid("Song lädt …", "Gleich geht das Intro los") + `<div id="exMsg"></div>`;
+  else if (ex.phase === "ohr") h += einsOhrHtml(ex.ohrDa, multi);
   else if (ex.phase !== "rev") h += einsKopf(ex.phase === "still", ex.phase === "still" ? "Tippe, wenn der Gesang einsetzen müsste" : "Gleich wird es still – das ist kein Hinweis") + `<div id="exMsg"></div>` + einsBtn(ex.phase === "still");
   else { const r = ex.res, letzter = ex.round >= ex.R && ex.turn === P.length - 1;
     h += `<div class="zsRes ${r.pts ? "ok" : "no"}"><div class="zsV">${multi ? esc(me.n) + ": " : ""}${einsTxt(r.d)}${r.pts ? ` – +${r.pts}` : ""}</div>${exCard(ex.song.k)}</div>` + einsLinie([{ d: r.d, c: EX_COL[ex.turn % 6] }])
       + `<div class="small" style="text-align:center" id="einsHt">${einsHoer(r.d)}</div><div class="einsHb">${r.d == null ? "" : `<button class="btn sec small" data-ab="1">${IC_PLAY} Ab meinem Tipp</button>`}<button class="btn sec small" data-ab="0">${IC_PLAY} 3 s vor dem Gesang</button></div><div id="exMsg"></div><button class="btn" id="einsNext">${letzter ? "Ergebnis" : multi ? `Weiter – ${esc(P[(ex.turn + 1) % P.length].n)} ist dran` : "Nächster Song →"}</button>` + einsHilfe(ex.song.k); }
   box.innerHTML = h; rsCovers(box); if (ex.phase === "rev") einsLauf();
   box.querySelectorAll("[data-ab]").forEach(b => b.onclick = () => { const d = +b.dataset.ab ? ex.res.d : null; $("#einsHt").textContent = einsHoer(d); einsZeigen(ex.song.k, ex.song.t, d, ex.song.uri); });
-  $("#exBack").onclick = () => { einsTok++; clearTimeout(ex._zu); if (ex.phase !== "rev") ex.phase = "start"; exStop(); ex.view = "setup"; exSave(); show("setup"); };
-  const fertig = d => { if (ex.phase !== "still") return; clearTimeout(ex._zu); const pts = d == null ? 0 : EINS_PTS(d); ex.res = { d, pts }; me.p += pts; ex.phase = "rev"; exSave(); const s = ex.song; exEinsatz(box); einsMess += ` · Tipp bei ${d == null ? "–" : (s.t + d).toFixed(1)}`; einsZeigen(s.k, s.t, d, s.uri); };
+  $("#exBack").onclick = () => { einsTok++; clearTimeout(ex._zu); if (!["rev", "ohr"].includes(ex.phase)) ex.phase = "start"; exStop(); ex.view = "setup"; exSave(); show("setup"); };
+  // tipp = Sekunde im Song, an der getippt wurde (null = nicht getippt)
+  const werten = (tipp, t) => { const d = tipp == null ? null : Math.round((tipp - t) * 10) / 10, pts = d == null ? 0 : EINS_PTS(d); ex.song.t = t; ex.res = { d, pts }; me.p += pts; ex.phase = "rev"; exSave(); const s = ex.song; exEinsatz(box); einsZeigen(s.k, t, d, s.uri); };
+  const ohrLos = async () => { const id = ex.id, r = ex.round, g = ex.turn, s = ex.song; ex.ohrDa = false; exSave(); exEinsatz(box);
+    await einsZeigen(s.k, s.t, s.p / 1000 - s.t, s.uri); if (ex?.id !== id || ex.phase !== "ohr" || ex.round !== r || ex.turn !== g || ex.view !== "play") return;
+    ex._tok = einsTok; ex.ohrDa = !!einsLf?.t0; exEinsatz(box); if (!ex.ohrDa) $("#exMsg").innerHTML = `<div class="msg warn">Der Song ließ sich nicht abspielen. Tippe auf „Nochmal hören“.</div>`; };
+  const fertig = d => { if (ex.phase !== "still") return; clearTimeout(ex._zu); const s = ex.song, tipp = d == null ? null : s.t + d; einsMess += ` · Tipp bei ${tipp == null ? "–" : tipp.toFixed(1)}`;
+    if (einsSicher(s.k)) return werten(tipp, s.t);
+    ex.tipp = tipp; ex.phase = "ohr"; ohrLos(); };
+  $("#ohrJetzt")?.addEventListener("pointerdown", async e => { const b = e.currentTarget; if (b.disabled) return; const z = Date.now(); b.disabled = true; einsKlickWeg(); const s = ex.song, neu = await einsOhrPos(z);
+    if (ex.song !== s || ex.phase !== "ohr") return; if (neu == null) { ex.ohrDa = false; exEinsatz(box); $("#exMsg").innerHTML = `<div class="msg warn">Spotify hat die Stelle nicht gemeldet. Tippe auf „Nochmal hören“.</div>`; return; }
+    einsMess += ` · nach Gehör ${neu}`; einsSpeich(s.k, neu); werten(ex.tipp, neu); });
+  $("#ohrNoch")?.addEventListener("click", ohrLos);
+  $("#ohrWeg")?.addEventListener("click", () => { einsSpeich(ex.song.k, 0); ex.phase = "start"; exSave(); exEinsatz(box); $("#einsGo").click(); });   // Song zählt nicht, ein anderer kommt
   $("#einsJetzt")?.addEventListener("pointerdown", () => { if (ex.phase !== "still") return; einsKlickWeg(); fertig(Math.round((Date.now() - ex.song.t0) / 100 - ex.song.t * 10) / 10); });
   $("#einsGo")?.addEventListener("click", async () => {
     const tok = ++einsTok, id = ex.id, stale = () => tok !== einsTok || ex?.id !== id;
@@ -4912,17 +4967,22 @@ function exMemo(box){
     $("#memoGo")?.addEventListener("click", exMemoRun);
     return;
   }
-  const q = ex.qs[ex.qi], who = multi ? ex.qi % P.length : 0, A = ex.ans;
+  const q = ex.qs[ex.qi], who = multi ? ex.qi % P.length : 0, A = ex.ans; clearInterval(memoIv);
+  if (!A && ex.qBereit !== ex.qi) {   // erst wenn die Person bereit ist, läuft die Uhr
+    box.innerHTML = exTop(`Frage ${ex.qi + 1} von ${ex.qs.length}`) + (multi ? exScore() : "") + `<div class="panel" style="text-align:center"><b>${multi ? exName(who) + " ist dran" : "Bereit?"}</b><div class="small" style="margin-top:6px">Du hast ${MEMO_MAX} Sekunden. Bis 5 Sekunden gibt es 2 Punkte, danach 1.</div></div><button class="btn" id="mmBereit">Frage zeigen</button>`;
+    exBackBind(); $("#mmBereit").onclick = () => { ex.qBereit = ex.qi; ex.qt = Date.now(); exSave(); exRender(); }; return;
+  }
   box.innerHTML = exTop(`Frage ${ex.qi + 1} von ${ex.qs.length}`) + (multi ? exScore() : "") + `
-    <div class="rsYear"><div class="w">${multi ? exName(who) + " " : ""}<b>${esc(q.t)}</b></div></div>
-    <div id="rsOpts">${exShuf(ex.songs).sort((x, y) => ex._ord ? ex._ord.indexOf(x) - ex._ord.indexOf(y) : 0).map(k => { const s = exS(k), cls = A ? (k === q.a ? "good" : k === A ? "badc" : "") : "";
+    <div class="rsYear"><div class="w">${multi ? exName(who) + " " : ""}<b>${esc(q.t)}</b></div></div>${A ? "" : memoUhr(Math.max(0, MEMO_MAX - (Date.now() - ex.qt) / 1000))}
+    <div id="rsOpts">${exShuf(q.o || ex.songs).sort((x, y) => ex._ord ? ex._ord.indexOf(x) - ex._ord.indexOf(y) : 0).map(k => { const s = exS(k), cls = A ? (k === q.a ? "good" : k === A ? "badc" : "") : "";
       return `<div class="rsOpt memoO ${cls}" data-mk="${esc(k)}"><div class="cvw"><div class="cv" data-cov="${esc(k)}"><span class=dw data-dw=music></span></div>${flagSvg(s.land, 11)}</div><div class="tx"><b>${esc(showT(s))}</b><span>${esc(showA(s))}${A ? ` · ${s.y}` : ""}</span></div></div>`; }).join("")}</div>
-    ${A ? `<div class="zsRes ${A === q.a ? "ok" : "no"}"><div class="zsV">${A === q.a ? "✓ Richtig!" : "✗ Leider nicht"}</div></div><button class="btn" id="exNext">${ex.qi + 1 >= ex.qs.length ? "Ergebnis" : "Nächste Frage →"}</button>` : ""}`;
+    ${A ? `<div class="zsRes ${A === q.a ? "ok" : "no"}"><div class="zsV">${A === q.a ? `✓ Richtig! +${ex.qp || 1}` : A === "zeit" ? "Zeit ist um" : "✗ Leider nicht"}</div></div><button class="btn" id="exNext">${ex.qi + 1 >= ex.qs.length ? "Ergebnis" : "Nächste Frage →"}</button>` : ""}`;
   if (!ex._ord) { ex._ord = [...box.querySelectorAll("[data-mk]")].map(e => e.dataset.mk); exSave(); }
   exBackBind(); rsCovers(box);
-  if (!A) box.querySelectorAll("[data-mk]").forEach(el => el.onclick = () => { ex.ans = el.dataset.mk; if (ex.ans === q.a) P[who].p++; exSave(); exRender(); });
+  if (!A) { memoTick(ex.qt, () => { if (ex?.game === "memo" && !ex.ans && ex.qBereit === ex.qi && ex.view === "play") { ex.ans = "zeit"; exSave(); exRender(); } });
+    box.querySelectorAll("[data-mk]").forEach(el => el.onclick = () => { if (ex.ans) return; ex.ans = el.dataset.mk; ex.qp = Math.max(1, MEMO_PTS((Date.now() - ex.qt) / 1000)); if (ex.ans === q.a) P[who].p += ex.qp; exSave(); exRender(); }); }
   $("#exNext")?.addEventListener("click", () => { if (ex.qi + 1 >= ex.qs.length) return exFinish();
-    { const g = exDecided(P.map(p => ({ n: p.n, v: p.p })), ex.qs.length - (ex.qi + 1), 1); if (g) { ex.early = { n: g.n, r: ex.qi + 1, R: ex.qs.length }; return exFinish(); } }
+    { const g = exDecided(P.map(p => ({ n: p.n, v: p.p })), ex.qs.length - (ex.qi + 1), 2); if (g) { ex.early = { n: g.n, r: ex.qi + 1, R: ex.qs.length }; return exFinish(); } }
     ex.qi++; ex.ans = null; delete ex._ord; exSave(); exRender(); window.scrollTo(0, 0); });
 }
 
@@ -5096,6 +5156,10 @@ const blPlayers = () => Object.entries(bl.st?.players || {}).map(([id, p]) => ({
 function blLeave(){ blClose(); bl.code = ""; bl.st = null; bl.got = false; bl.song = null; store.del("blitzRoom"); store.del("blitzSong"); exStop(); }
 
 function blRender(box){
+  const alt = box?.querySelector("#exMsg"), key = bl.st && bl.code + bl.st.phase + bl.st.round, merk = alt?.childNodes.length && bl.msgKey === key ? [...alt.childNodes] : null; bl.msgKey = key;
+  blRender2(box); const neu = box?.querySelector("#exMsg"); if (merk && neu && !neu.childNodes.length) neu.append(...merk);
+}
+function blRender2(box){
   if (!box) return;
   const D = EX_DEF[ex.game] || EX_DEF.blitz;
   if (!fbBase()) { box.innerHTML = exTop(D.sub) + `<div class="panel"><b>Noch nicht eingerichtet</b><p class="small">Für den Jahres-Blitz braucht Mixtape eine kleine Online-Datenbank (Firebase), damit sich die Handys abgleichen. Claude richtet sie mit dir ein.</p></div>`; return exBackBind(); }
@@ -5113,12 +5177,12 @@ function blRender(box){
   if (st.phase === "play" && bl.lastRound !== olG() + "|" + st.round) { bl.lastRound = olG() + "|" + st.round; bl.y = 1995; }
   const score = `<div class="zsPl ex">${P.map((p, i) => `<div class="zsP ${p.id === blPid() ? "on" : ""}" style="--c:${EX_COL[i % 6]}"><b>${esc(p.n)}${p.id === st.host ? " <span class=dw data-dw=music></span>" : ""}</b><span>${p.pts || 0}</span></div>`).join("")}</div>`;
   if (st.phase === "lobby") {
-    box.innerHTML = exTop("Warteraum") + `<div class="panel" style="text-align:center"><div class="small">Raum-Code</div><div class="blCode">${esc(bl.code)}</div>
+    box.innerHTML = exTop("Warteraum") + `<div class="panel" style="text-align:center"><div class="small">Raum-Code</div><div class="blCode sel">${esc(bl.code)}</div>
         <div class="small">Die anderen öffnen Mixtape → Extras → ${esc(D.name)} → <b>Beitreten</b> und geben den Code ein.</div></div>
       <div class="panel"><b>Dabei (${P.length})</b>${P.map((p, i) => `<div class="row" style="padding:5px 0"><span><span class="rsWho rsMe" style="--c:${EX_COL[i % 6]}">${esc(p.n)}</span>${p.id === st.host ? " spielt die Musik" : ""}</span>${host && p.id !== blPid() ? `<button class="btn sec small" data-kick="${esc(p.id)}" style="width:auto;margin:0">✕</button>` : ""}</div>`).join("")}</div>
       <div class="panel" id="olInv"></div>
       <div id="exMsg"></div>
-      ${host ? `<button class="btn" id="blGo" ${P.length < (D.min || 2) || (D.max && P.length > D.max) ? "disabled" : ""}>${P.length < (D.min || 2) ? "Warte auf Mitspieler …" : D.max && P.length > D.max ? `Nur ${D.max} Personen möglich` : `Los geht's (${st.cfg?.v ?? R} ${D.opt?.unit || "Songs"})`}</button>` : `<div class="panel small" style="text-align:center">Warte, bis ${esc(st.players?.[st.host]?.n || "der Host")} startet …</div>`}
+      ${host ? `<button class="btn" id="blGo" ${P.length < (D.min || 2) || (D.max && P.length > D.max) ? "disabled" : ""}>${P.length < (D.min || 2) ? (D.min > 2 ? `Warte auf Mitspieler (mindestens ${D.min}) …` : "Warte auf Mitspieler …") : D.max && P.length > D.max ? `Nur ${D.max} Personen möglich` : `Los geht's (${st.cfg?.v ?? R} ${D.opt?.unit || "Songs"})`}</button>` : `<div class="panel small" style="text-align:center">Warte, bis ${esc(st.players?.[st.host]?.n || "der Host")} startet …</div>`}
       <button class="btn sec" id="blQuit">${st.phase === "end" ? "Fertig – Raum " + (host ? "schließen" : "verlassen") : host ? "Raum schließen" : "Raum verlassen"}</button>`;
   } else if (st.game === "zon") return zonRender(box, st, P, host);
   else if (OL[st.game]) return OL[st.game].render(box, st, P, host);
@@ -5554,9 +5618,9 @@ const MEMO = {
   async listen(){ const h = olHost();
     for (let i = 0; i < 6; i++) { if (!bl.code || bl.st?.phase !== "listen") return; await olPatch({ i }); exPlay(h.songs[i]); await sleep(15000); }
     exStop(); await MEMO.ask(1); },
-  async ask(r){ const h = olHost(), q = h.qs[r - 1]; await olPatch({ phase: "q", round: r, q: q.t, opts: exShuf(h.songs), ans: null, rev: null }); },
+  async ask(r){ const h = olHost(), q = h.qs[r - 1]; await olPatch({ phase: "q", round: r, q: q.t, opts: exShuf(q.o || h.songs), start: SVT, ans: null, rev: null }); },
   async reveal(st, P){ const h = olHost(); if (!olOnce("memo" + st.round)) return; const a = h.qs[st.round - 1].a, ans = olIn(st, "ans"), up = { phase: "qrev", rev: { a } };
-    for (const [id, x] of Object.entries(ans)) if (x.k === a) up[`players/${id}/pts`] = (st.players[id].pts || 0) + 1;
+    for (const [id, x] of Object.entries(ans)) { const p = x.k === a ? MEMO_PTS(((x.t || 0) - (st.start || 0)) / 1000 - .4) : 0; if (p) { up[`players/${id}/pts`] = (st.players[id].pts || 0) + p; up.rev[id] = p; } }   // 0,4 s Nachsicht fürs Netz
     await olPatch(up); },
   render(box, st, P, host){
     const Q = st.cfg?.v || 6, ans = olIn(st, "ans"), mine = ans[blPid()], n = Object.keys(ans).length, rv = st.rev || {}, opts = st.opts || [];
@@ -5566,16 +5630,19 @@ const MEMO = {
       + `<div id="exMsg"></div>` + (host && st.i < 0 ? `<button class="btn" id="mmGo">${IC_PLAY} Mixtape starten</button>` : "");
     else if (st.phase === "q" || st.phase === "qrev") {
       const done = st.phase === "qrev";
-      h += `<div class="rsYear"><div class="w"><b>${esc(st.q || "")}</b></div></div>`
+      bl.mmSeen ??= {}; const mk = bl.code + "|" + olG() + "|" + st.round; bl.mmSeen[mk] ??= Date.now();
+      h += `<div class="rsYear"><div class="w"><b>${esc(st.q || "")}</b></div></div>` + (done ? "" : memoUhr(Math.max(0, MEMO_MAX - (Date.now() - bl.mmSeen[mk]) / 1000)))
         + olOpts(opts, { mine: mine ? opts.indexOf(mine.k) : undefined, ok: done ? opts.indexOf(rv.a) : undefined, lock: !!mine || done, who: done ? olWho(P, st, id => ans[id] ? opts.indexOf(ans[id].k) : -1) : null })
-        + (done ? `<div class="panel small">${P.map(p => `${olTag(P, st, p.id)} ${ans[p.id] ? (ans[p.id].k === rv.a ? "✓" : "✗") : "–"}`).join(" ")}</div>` : `<div class="small" style="text-align:center">${n}/${P.length} haben geantwortet</div>`)
-        + `<div id="exMsg"></div>` + (done ? olReadyBtn(st, P, host, st.round >= Q || olGone(P, Q - st.round, 1) ? "Ergebnis" : "Nächste Frage →") : host ? `<button class="btn sec" id="mmRev">Auflösen</button>` : "");
-    } else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "richtig");
-    box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { i: null, q: null, opts: null, ans: null, rev: null });
+        + (done ? `<div class="panel small">${P.map(p => `${olTag(P, st, p.id)} ${ans[p.id] ? (ans[p.id].k === rv.a ? rv[p.id] ? `✓ <b style="color:#9be15d">+${rv[p.id]}</b>` : "✓ zu spät" : "✗") : "–"}`).join(" ")}</div>` : `<div class="small" style="text-align:center">${n}/${P.length} haben geantwortet</div>`)
+        + `<div id="exMsg"></div>` + (done ? olReadyBtn(st, P, host, st.round >= Q || olGone(P, Q - st.round, 2) ? "Ergebnis" : "Nächste Frage →") : host ? `<button class="btn sec" id="mmRev">Auflösen</button>` : "");
+    } else if (st.phase === "end") h += olEnd(P, st, p => p.pts || 0, "Punkte");
+    box.innerHTML = h + olFoot(st, host, P); olBindCommon(box, st, P, host, { i: null, q: null, opts: null, ans: null, rev: null, start: null });
     $("#mmGo")?.addEventListener("click", MEMO.listen);
     box.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { if (mine || st.phase !== "q") return; box.querySelectorAll("[data-opt]").forEach(x => x.disabled = true); olPut(`ans/${blPid()}`, { k: opts[+b.dataset.opt], t: SVT, r: st.round }); });
     $("#mmRev")?.addEventListener("click", () => MEMO.reveal(st, P));
-    olReadyBind(st, P, host, () => { const g = st.round < Q && olGone(P, Q - st.round, 1); st.round >= Q || g ? olPatch(g ? olEarly(g, st.round, Q) : { phase: "end" }) : MEMO.ask(st.round + 1); }, "mm", "qrev");
+    olReadyBind(st, P, host, () => { const g = st.round < Q && olGone(P, Q - st.round, 2); st.round >= Q || g ? olPatch(g ? olEarly(g, st.round, Q) : { phase: "end" }) : MEMO.ask(st.round + 1); }, "mm", "qrev");
+    clearInterval(memoIv); if (st.phase === "q") memoTick(bl.mmSeen[bl.code + "|" + olG() + "|" + st.round], () => { box.querySelectorAll("[data-opt]").forEach(x => x.disabled = true);
+      if (host) setTimeout(() => { if (bl.st?.phase === "q" && bl.st.round === st.round) MEMO.reveal(bl.st, blPlayers()); }, 700); });
     if (host && st.phase === "q" && n >= P.length) MEMO.reveal(st, P);
   },
 };
@@ -5642,7 +5709,7 @@ const WUN = {
   render(box, st, P, host){
     const Z = st.cfg?.v || 10, me = blPid(), act = st.turn === me, isCh = st.chooser === me, tl = st.tl || [], rv = st.rev || {}, pick = st.pick?.r === st.round ? st.pick : null;
     const done = (st.ti + 1) % P.length === 0 && P.some(p => (p.pts || 0) >= Z);   // erst am Ende einer Runde – jeder war gleich oft dran
-    let h = exTop(st.phase === "end" ? "Spiel vorbei" : `${olName(st, st.turn)} ist dran · bis ${Z} Karten`) + olScore(P, st, p => (p.pts || 0) + " Karten", st.turn);
+    let h = exTop(st.phase === "end" ? "Spiel vorbei" : `${olName(st, st.turn)} ist dran · bis ${Z} Karten`) + olScore(P, st, p => (p.pts || 0) + (p.pts === 1 ? " Karte" : " Karten"), st.turn);
     if (st.phase === "choose") h += isCh ? `<div class="rsYear"><div class="w">Du suchst für ${olName(st, st.turn)} die Kategorie aus – verdeckt:</div></div><div class="wuCats">${(st.offers || []).map(c => `<button class="wuCat" data-wc="${c}">${CAT[c] ? catDot(CAT[c]) : ""}<span>${esc(CAT[c]?.name || c)}</span></button>`).join("")}</div>`
       : exHid(`${olName(st, st.chooser)} wählt die Kategorie …`, act ? "Gleich läuft dein Song" : "");
     else if (st.phase === "play") h += exHid(act ? "Du bist dran – Song läuft …" : `${olName(st, st.turn)} ordnet ein`, act ? (pick ? "Gelegt – gleich wird aufgelöst" : "Tippe die Lücke im Zeitstrahl") : isCh ? `Du hast „${esc(CAT[st.choice?.c]?.name || "")}“ gewählt` : "")
@@ -5701,11 +5768,16 @@ const EIO = {
       if (!h.deck || h.deck.length < 15) h.deck = exShuf(einsPool(ex.cats || [])).slice(0, 300);
       await olPatch({ phase: "load", round: r, start: null, ans: null, rev: null, hoer: null });
       const s = await einsRun(h.deck, stale, () => olPatch({ phase: "intro" })); if (stale() || !s) return;
-      h.song = s.k; h.t = s.t; h.uri = s.uri; h.off = Math.round(s.t0 + s.t * 1000 - Date.now()); h.ende = Date.now() + h.off; olSave();   // off: ms vom Start-Zeitstempel bis zum Gesang
+      h.song = s.k; h.t = s.t; h.uri = s.uri; h.p = s.p; h.off = Math.round(s.t0 + s.t * 1000 - Date.now()); h.ende = Date.now() + h.off; olSave();   // off: ms vom Start-Zeitstempel bis zum Gesang
       await olPatch({ phase: "still", start: SVT });
     } catch(e) { warn(e.message); }
   },
-  async reveal(st, P){ const h = olHost(); if (st.phase !== "still" || !h.song || !olOnce("eio" + st.round)) return; clearTimeout(bl.eioT);
+  // Song noch nicht nach Gehör geprüft: läuft ab der Stille weiter, der Host tippt beim echten Gesang
+  async ohr(){ const h = olHost(), k = h.song; bl.ohrDa = false; blRender($("#exBox")); await einsZeigen(k, h.t, h.p / 1000 - h.t, h.uri);
+    if (bl.st?.phase !== "ohr" || olHost().song !== k) return; bl.ohrDa = !!einsLf?.t0; blRender($("#exBox")); },
+  async reveal(st, P){ const h = olHost(); if (!["still", "ohr"].includes(st.phase) || !h.song) return; clearTimeout(bl.eioT);
+    if (st.phase === "still" && !einsSicher(h.song)) { if (olOnce("eioOhr" + st.round + h.song)) { bl.ohrDa = false; await olPatch({ phase: "ohr" }); EIO.ohr(); } return; }
+    if (!olOnce("eio" + st.round)) return;
     const ans = olIn(st, "ans"), res = {}, up = {};
     for (const p of P) { const a = ans[p.id]; res[p.id] = { d: a ? Math.round(((a.t || 0) - (st.start || 0) - h.off) / 100) / 10 : null, pts: 0 }; }
     const best = Math.min(...Object.values(res).filter(x => x.d != null).map(x => Math.abs(x.d)));
@@ -5718,6 +5790,7 @@ const EIO = {
     if (st.phase === "load") h += exHid("Song lädt …", "Gleich geht das Intro los") + `<div id="exMsg"></div>`;
     else if (st.phase === "intro" || still) h += einsKopf(still, mine ? `Getippt! Warte auf die anderen (${n}/${P.length})` : still ? "Tippe, wenn der Gesang einsetzen müsste" : "Gleich wird es still – das ist kein Hinweis")
       + `<div id="exMsg"></div>` + (mine ? "" : einsBtn(still, "eioJetzt"));
+    else if (st.phase === "ohr") h += host ? einsOhrHtml(bl.ohrDa, true) : einsKopf(false, `Hört hin! <b>${olName(st, st.host)}</b> tippt, sobald der Gesang wirklich kommt.`).replace("Das Intro läuft …", "Alle Tipps sind da") + `<div id="exMsg"></div>`;
     else if (st.phase === "reveal" && rv.k) { const S = rv.res || {}, my = S[me], rang = [...P].sort((a, b) => Math.abs(S[a.id]?.d ?? 999) - Math.abs(S[b.id]?.d ?? 999));
       const wer = st.hoer?.r === st.round ? st.hoer.id : S[rang[0]?.id]?.d != null ? rang[0].id : "vor";   // ab wessen Tipp der Song gerade läuft
       h += `<div class="zsRes ${my?.pts ? "ok" : "no"}"><div class="zsV">${my ? `Du: ${einsTxt(my.d)}${my.pts ? ` – +${my.pts}` : ""}` : "Aufgelöst"}</div>${exCard(rv.k)}</div>`
@@ -5736,6 +5809,11 @@ const EIO = {
       if (w?.r === st.round && bl.hoerT !== w.t) { bl.hoerT = w.t; einsZeigen(rv.k, rv.t, rv.res?.[w.id]?.d ?? null, olHost().uri); } }
     if (alt && $("#exMsg")) { $("#exMsg").innerHTML = alt; $("#exWake")?.addEventListener("click", () => openSpotify(() => EIO.round(st.round))); }
     $("#eioJetzt")?.addEventListener("pointerdown", e => { const b = e.currentTarget; if (b.disabled) return; einsKlickWeg(); b.disabled = true; b.textContent = "Getippt!"; olPut(`ans/${me}`, { t: SVT, r: st.round }); });
+    $("#ohrJetzt")?.addEventListener("pointerdown", async e => { const b = e.currentTarget; if (b.disabled) return; const z = Date.now(), h = olHost(), k = h.song; b.disabled = true; bl.ohrDa = false; einsKlickWeg(); const neu = await einsOhrPos(z);
+      if (bl.st?.phase !== "ohr" || olHost().song !== k) return; if (neu == null) { blRender($("#exBox")); $("#exMsg").innerHTML = `<div class="msg warn">Spotify hat die Stelle nicht gemeldet. Tippe auf „Nochmal hören“.</div>`; return; }
+      einsMess += ` · nach Gehör ${neu}`; einsSpeich(k, neu); h.off += Math.round((neu - h.t) * 1000); h.t = neu; olSave(); EIO.reveal(bl.st, blPlayers()); });
+    $("#ohrNoch")?.addEventListener("click", () => EIO.ohr());
+    $("#ohrWeg")?.addEventListener("click", () => { einsSpeich(olHost().song, 0); einsTok++; einsHalt().then(() => EIO.round(st.round)); });
     $("#eioSkip")?.addEventListener("click", () => { clearTimeout(bl.eioT); einsTok++; einsHalt().then(() => EIO.round(st.round)); });
     olReadyBind(st, P, host, () => { const g = st.round < R && olGone(P, R - st.round, 3); st.round >= R || g ? olPatch(g ? olEarly(g, st.round, R) : { phase: "end" }) : EIO.round(st.round + 1); }, "eio");
     clearTimeout(bl.eioT);
