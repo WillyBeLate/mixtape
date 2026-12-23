@@ -14,12 +14,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mixtape">
 <script src="lib/qrcode.js"></script>
-<script src="daten.js?v=0.34.0"></script>
-<script src="regeln.js?v=0.34.0"></script>
-<script src="changelog.js?v=0.34.0"></script>
-<script src="geprueft.js?v=0.34.0"></script>
-<script src="ids.js?v=0.34.0"></script>
-<script src="einsatz.js?v=0.34.0"></script>
+<script src="daten.js?v=0.34.1"></script>
+<script src="regeln.js?v=0.34.1"></script>
+<script src="changelog.js?v=0.34.1"></script>
+<script src="geprueft.js?v=0.34.1"></script>
+<script src="ids.js?v=0.34.1"></script>
+<script src="einsatz.js?v=0.34.1"></script>
 <style>
   :root{
     --bg:#1b1033; --bg2:#2a1850; --card:#fff; --ink:#1b1033; --muted:#8a7fa8;
@@ -865,7 +865,7 @@
 // =====================================================================
 const APP_NAME = "Mixtape";
 const APP_OWNER = "© Willy";
-const APP_VERSION = "0.34.0";
+const APP_VERSION = "0.34.1";
 const QR_PREFIX = "MIXTAPE:J:";       // Inhalt der Jahreskarten: MIXTAPE:J:1987
 const DEFAULT_FROM = 1930, DEFAULT_TO = 2026;
 const MAX_MIX = 4;
@@ -5692,7 +5692,10 @@ const DUEL = {
 const WUN = {
   async start(st, P){ const h = olHost(); h.used = []; olSave(); const k = exShuf(ACTIVE.map(zsKey))[0];
     await WUN.round(1, P, 0, [{ k, y: exS(k).y }]); },
-  async round(r, P, ti, tl){ const h = olHost(), years = [...new Set(ACTIVE.map(s => s.y))], ys = exShuf(years);
+  async round(r, P, ti, tl){ const h = olHost(), nJ = {};
+    for (const s of ACTIVE) if (s.y && !h.used.includes(zsKey(s))) nJ[s.y] = (nJ[s.y] || 0) + 1;
+    // Jahre nach Songanzahl gewichtet losen (Jahr mit doppelt so vielen Songs kommt doppelt so oft)
+    const ys = Object.keys(nJ).map(y => [Math.random() ** (1 / nJ[y]), +y]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
     let y, offers = [];
     let best = null;   // ein Jahr mit möglichst 5 Kategorien zur Auswahl
     for (const cand of ys) { const o = exShuf(KATEGORIEN.filter(c => (byYearCat[c.id]?.[cand] || []).some(s => !h.used.includes(zsKey(s))))).slice(0, 5);

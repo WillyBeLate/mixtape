@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.34.1", d: "2026-12-23", e: [
+    ["change", "Wunschkonzert online: Die Jahre werden jetzt nach Songanzahl ausgelost. Dadurch kommen deutlich weniger ganz alte und mehr neuere Songs"],
+  ] },
   { v: "0.34.0", d: "2026-12-23", e: [
     ["change", "„Einsatz!“: Ab jetzt entscheidet euer Gehör. Kommt ein Song zum ersten Mal dran, läuft er nach den Tipps weiter und ihr tippt beim echten Gesang – erst dann wird gewertet. Die Stelle wird gemerkt, beim nächsten Mal geht es direkt. Dadurch sind auch wieder deutlich mehr Songs dabei"],
     ["change", "Gedächtnis-Mixtape: neue, schwerere Fragen (z. B. „Welcher Song lief gar nicht?“) und 12 Sekunden Zeit – bis 5 Sekunden gibt es 2 Punkte, danach 1. Zu leichte Fragen sind raus"],
