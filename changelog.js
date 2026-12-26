@@ -4,6 +4,9 @@
 //  Bei jeder Änderung an der App hier einen Eintrag ergänzen.
 // =====================================================================
 const CHANGELOG = [
+  { v: "0.34.2", d: "2026-12-26", e: [
+    ["fix", "Nachtprüfung ausgewertet: „I Feel Good“ (James Brown) ist jetzt spielbar"],
+  ] },
   { v: "0.34.1", d: "2026-12-23", e: [
     ["change", "Wunschkonzert online: Die Jahre werden jetzt nach Songanzahl ausgelost. Dadurch kommen deutlich weniger ganz alte und mehr neuere Songs"],
   ] },

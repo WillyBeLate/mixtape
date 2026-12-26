@@ -4778,6 +4778,7 @@ const PRUEFEN = {
 
 // Manuell bestätigt (Jahr gegen Quellen geprüft) – die Jahres-Prüfung meldet sie nicht mehr.
 const BESTAETIGT = new Set([
+  "I Feel Good|James Brown",
   // Auswertung Nachtprüfung (19.12.2026)
   "How You Remind Me|Nickelback",
   "Good Golly, Miss Molly|Little Richard",
